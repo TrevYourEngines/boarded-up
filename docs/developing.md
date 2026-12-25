@@ -23,10 +23,10 @@ All the files in `src/` share one scope, so a `const` must come before the file 
 
 1. Add an entry at the top of `CHANGELOG.md`: the next version, the date, and what a player would notice. The build reads the version from there. Raise the last number for fixes, the middle one for new things to play or use.
 2. Build and check.
-3. Run `bash tools/release.sh`. It commits, tags the version and pushes to `main`.
+3. Run `bash tools/release.sh`. It makes one commit named after the version, with its changelog entry, and pushes it to `main`.
 4. GitHub Pages rebuilds in a minute or two. Run `node tests/livecheck.js` to check the real page.
 
-To go back to an earlier version, revert the release commit, or build from its tag.
+To go back to an earlier version, revert its commit, which is named `Release` and the version.
 
 ## Saved data
 

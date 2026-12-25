@@ -107,3 +107,5 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 @media(max-height:620px) and (max-width:599px){.twin #say{left:12px;transform:none;width:calc(100% - 170px);font-size:13px}.twin.left #say{left:auto;right:12px}}
 /* version and the report link in Settings */
 .ver{font-size:14px;color:#c9c5b4}.ver a{display:inline-block;padding:12px 8px;color:#ffd257;touch-action:manipulation}
+/* the help pages */
+#ov .maps.three{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,360px)}.three button{font-size:14px!important;padding:0 2px}

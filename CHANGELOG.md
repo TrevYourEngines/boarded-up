@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.1.1 - 2026-12-25
+
+- How to play is shorter, with a page for each mode and one for the controls.
+
 ## 1.1.0 - 2026-12-25
 
 - The version number and a link to report a problem are in Settings.

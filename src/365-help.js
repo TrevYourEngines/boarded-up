@@ -1,0 +1,21 @@
+/* ===== 8b. How to play, one short page for each mode and one for the controls ===== */
+let helpOn='';
+const HELP={classic:()=>['Classic',[
+  ['Move','by dragging anywhere. Your gun aims, fires and reloads by itself.'],
+  ['Windows','are the only way in. Stand by a broken one to board it up again and earn points.'],
+  ['Points','buy guns, doors, perks and the mystery box. Walk up to one and tap the gold button.'],
+  ['Power',`is ${MAPS[CFG.map].power}. Perks and the upgrade bench need it.`],
+  ['Keep moving.',MAPS[CFG.map].loop+' Every fifth round is hounds.']]],
+ night:()=>['Night shift',[
+  ['Go down.','Clear a floor, take one card, then find the way out. Cards are your only upgrades.'],
+  ['Health','doesn\'t come back by itself. Kills pay cash, and a machine on every second floor sells healing and armor.'],
+  ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new, and you can start there next time.'],
+  ['Rings','on the floor: stand in a glowing one to do its job. Get out of one that zombies spit at.'],
+  ['Boards','go up only while your gun is quiet.'],
+  ['Records','count only for runs from the top.']]],
+ keys:()=>['Controls',[
+  ['Touch:','drag to move. Buttons at the bottom throw, swap and use.'],
+  ['Twin sticks:','turn them on in Settings to aim with your other thumb.'],
+  ['Keyboard:','WASD to move, E use, G grenade, Q swap, P pause. Arrows also move, or aim with twin sticks.'],
+  ['Controller:','left stick to move. On Xbox, A use, X throw, Y swap, Menu pause.']]]};
+const helpScreen=()=>{const h=HELP[helpOn||=CFG.mode]();return`<h1>How to play</h1><div class="maps three" role="group" aria-label="Topic">${Object.keys(HELP).map(k=>`<button data-h="${k}" aria-pressed="${k===helpOn}">${HELP[k]()[0]}</button>`).join('')}</div><ul>${h[1].map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul>${btn('back','Got it')}`};
