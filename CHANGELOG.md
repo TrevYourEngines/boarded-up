@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.1.2 - 2026-12-25
+
+- Hospital and hotel beds, the garage car and the ballroom piano are now close to real size next to a person.
+- With smaller furniture, those rooms in Classic have more open floor and less to circle around. The ballroom stage is the same size and now holds a whole band.
+
 ## 1.1.1 - 2026-12-25
 
 - How to play is shorter, with a page for each mode and one for the controls.
