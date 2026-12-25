@@ -5,7 +5,7 @@
 | Path | What it holds |
 | --- | --- |
 | `src/` | The game. `build.py` joins the `.js` files in name order into one script. The numbers go up in tens, so a new file fits between two others, for example `105-map-road.js`. `page.html` and `style.css` are the page around the script. |
-| `data/` | Tile maps and floor data. Don't edit them. Change `tools/plans.py` and run `tools/gen_floors.py`, or change `tools/gen_hotel.py` and run it. |
+| `data/` | Tile maps and floor data. Don't edit them. Change `tools/plans.py` and run `tools/gen_floors.py`, or change `tools/gen_hotel.py` or `tools/gen_holdout.py` and run it. The last one makes Holdout's other four maps, and stops if a room can't be reached or is a dead end. `--show` prints them. |
 | `tests/` | `check.py` runs the ones that pass or fail. `*sim.js` compares balance with bots, and `*shots.js` takes pictures. |
 | `tools/` | Map generators, picture sheets, the link preview, and `release.sh`. |
 | `index.html` | The built game, which GitHub Pages serves. |
@@ -30,7 +30,7 @@ To go back to an earlier version, revert its commit, which is named `Release` an
 
 ## Saved data
 
-The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` and `bu_deep` (best rounds and floors), `bu_biome` (places reached), `bu_runs` (the last 40 runs, for balance work), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds.
+The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached), `bu_runs` (the last 40 runs, for balance work), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
 
 ## Tuning from real play
 

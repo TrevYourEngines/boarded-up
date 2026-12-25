@@ -12,5 +12,6 @@ function hud(){
 function miniMap(){const k=7,c=mkc(COLS*k,ROWS*k),m=c.getContext('2d');for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const h=at(x,y);m.fillStyle=h===','?'#18221c':h==='o'||h==='O'?'#5a4632':h==='W'?'#6fb0ff':h==='s'?(y+x&1?'#e8dcc0':'#8a7a60'):isDoor(h)?(S.open[h]?MP.deep?'#5dff8a':'#4a4f5a':'#c98a3a'):isFloor(h)?MP.mini[roomOf(x,y)]:'#23202a';m.fillRect(x*k,y*k,k,k)}
  m.font='700 9px monospace';m.textAlign='center';for(const i of ITEMS){if(i.c==='X'&&i!==BOXES[S.box.spot])continue;m.fillStyle='#000';m.fillRect(i.x*k-2,i.y*k-2,11,11);m.fillStyle=PERK[i.c]?'#ffb0a0':WALLGUN[i.c]?'#fff2b0':'#a0ffd0';m.fillText(i.c,i.x*k+3.5,i.y*k+7)}
  if(S.mach){const x=S.mach.x/TS*k,y=S.mach.y/TS*k-4;m.fillStyle='#000';m.fillRect(x-6,y-6,12,12);m.fillStyle='#ff5a5a';m.fillRect(x-1,y-4,3,9);m.fillRect(x-4,y-1,9,3)}
- if(MP.floors.length>1){m.fillStyle='#e8dcc0';m.fillText('DOWNSTAIRS',COLS*k/2,9);m.fillText('UPSTAIRS',COLS*k/2,MP.floors[1][0]*k+9)}
+ if(S.bench){m.fillStyle='#000';m.fillRect(S.bench.x/TS*k-6,S.bench.y/TS*k-10,12,12);m.fillStyle='#ffb14a';m.fillText('A',S.bench.x/TS*k,S.bench.y/TS*k-1)}
+ if(MP.floors.length>1){m.fillStyle='#e8dcc0';MP.floors.forEach((f,i)=>m.fillText((MP.storeys||['DOWNSTAIRS','UPSTAIRS'])[i],COLS*k/2,f[0]*k+9))}
  m.fillStyle='#fff';m.fillRect(S.p.x/TS*k-2,S.p.y/TS*k-2,5,5);return c}

@@ -5,7 +5,6 @@ const hall=(k,q)=>{MAPS[k]=q},biggest=(a,k)=>a.filter(q=>q[0]===k).sort((p,q)=>q
 const cutOf=c=>{const q=FLOORS[c.of],of=a=>c.r.map(k=>a[k]);return{...q,...c,walls:of(q.walls),mini:of(q.mini),pins:of(q.pins),floor:(K,k,...a)=>q.floor(K,c.r[k],...a),wall:(K,k,...a)=>q.wall(K,c.r[k],...a)}};
 [...FLOORS,...CUTS.map(cutOf),...WOODS,...TRAIN,...TOWER].forEach((q,i)=>{const D=PLAN[i],rows=DEEP[i],W=rows[0].length,m={...BASE,...q,rows,runs:D.runs,blood:D.blood,lamps:D.lamps,areas:D.areas,rooms:D.rooms.map((n,k)=>[n,...biggest(D.areas,k)]),floors:[[0,rows.length]]},flat=q.flat;if(m.under){m.ground=dirt;m.flat=function(K){flat.call(this,K);hatch(K,...D.P)}}if(q.key){hall(q.key,m);return}if(q.r){hall('d'+q.of+'s',m);return}hall('d'+i,m);
  hall('d'+i+'m',{...m,flip:true,rows:rows.map(s=>[...s].reverse().join('')),rooms:m.rooms.map(([n,x,y,w,h])=>[n,W-x-w,y,w,h]),areas:D.areas.map(([r,x,y,w,h])=>[r,W-x-w,y,w,h]),lamps:D.lamps.map(([x,y,b])=>[W-x,y,b]),glows:(q.glows||[]).map(([c,x,y,r,a])=>[c,W-x,y,r,a]),tree:q.tree?[W-q.tree[0],q.tree[1]]:BASE.tree})});
-for(const k of['hospital','hotel'])MAPS[k].pick=true;
 /* the way down: a steel shutter with a red light until the floor is clear, then lit steps */
 function drawExit(d,ox,oy){
  if(MP.yard){const X=d.t[0].x*TS-ox,Y=d.t[0].y*TS-oy,o=S.open.a,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(X+x|0,Y+y|0,w,h)};if(X>VW+20||Y>VH+20||X<-92||Y<-60)return;

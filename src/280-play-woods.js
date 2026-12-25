@@ -2,7 +2,7 @@
 /* how far you can see, in pixels. S.clear runs from 0 in the fog to 1 once the fires are lit */
 const FOGR=6.2*24;
 const sight=()=>MP.woods?FOGR*(1+.9*(S.clear||0)):1e9;
-function stepWoods(dt){if(!MP.woods)return;const J=S.job,lit=J&&J.k==='fires'&&J.done||S.phase==='exit';S.clear=clamp((S.clear||0)+(lit?dt:-dt)*.7,0,1)}
+function stepWoods(dt){if(!MP.woods)return;const J=S.job,lit=S.M.deep?J&&J.k==='fires'&&J.done||S.phase==='exit':S.power;S.clear=clamp((S.clear||0)+(lit?dt:-dt)*.7,0,1)}
 let FOG=null;
 function drawFog(ox,oy,T){
  if(!MP.woods)return;if(!FOG){FOG=mkc(128,128);const q=FOG.getContext('2d'),d=q.createRadialGradient(64,64,26,64,64,64);d.addColorStop(0,'rgba(38,50,62,0)');d.addColorStop(.45,'rgba(38,50,62,.34)');d.addColorStop(1,'rgba(38,50,62,1)');q.fillStyle=d;q.fillRect(0,0,128,128)}

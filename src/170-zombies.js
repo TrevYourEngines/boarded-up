@@ -12,7 +12,7 @@ function placeAt(z,w){
  z.x=w.cx-w.nx*40-w.ny*lat;z.y=w.cy-w.ny*40+(w.nx?lat:0)+(w.nx?8:0);if(w.ny>0)z.y=w.cy-24;if(w.ny<0)z.y=w.cy+44;z.stuck=0;z.unseen=0;z.kx=z.ky=0;burst(z.x,z.y,0,8,['#3a3026','#4a3d30'],35);
 }
 function spawnZ(){
- if(S.flood&&rnd()<.45&&drainZ())return true;
+ if(S.M.deep&&S.flood&&rnd()<.45&&drainZ())return true;
  const w=pickWindow();if(!w)return false;w.used=(w.used||0)+1;
  const sp=S.M.speed(S.round,rnd())*(has('keys')?1.12:1);
  const z={k:MP.types[ri(MP.types.length)],v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);
@@ -65,7 +65,7 @@ function stepZ(z,dt){
  /* hunting. Take the stairs when that is the shorter way */
  {const i=tile(z.x,z.y),j=LINK[i];if(j>=0&&FLOW[j]>=0&&FLOW[j]<FLOW[i]){travel(z,i);z.stuck=0;z.kx=z.ky=0;resolve(z);return}}
  if(z.loot)return runAway(z,dt);
- const dx=p.x-z.x,dy=p.y-z.y,d=hyp(dx,dy)||1,sp=S.M.cards?z.sp*pace(z,dt):z.sp;if(z.dead)return;
+ const dx=p.x-z.x,dy=p.y-z.y,d=hyp(dx,dy)||1,sp=S.M.cards?z.sp*pace(z,dt):isWet(z)?z.sp*.8:z.sp;if(z.dead)return;
  if(z.k==='boss'&&z.b===3)return creature(z,dt);
  if(z.k==='boss'&&(z.b===5?conductor(z,dt):z.b===6&&watchman(z,dt))){z.atk=0;return}
  if(z.k==='boss'&&z.b===4){stag(z,dt);if(stagBusy(z))return}

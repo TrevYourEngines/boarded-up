@@ -80,6 +80,7 @@ function buildMap(power){
    R(X+4,Y+5,10,11,shade(C,.6));for(let i=0;i<3;i++)R(X+5+i*3,Y+7,2,7,on?'#e8f6ff':'#6a6f76');R(X+16,Y+6,4,5,'#1a1a20');if(on)R(X+17,Y+7,2,1,'#7dffa0');R(X+4,Y+18,16,3,'#15131a')}
   else if(it.c==='G'){B(X+2,Y-4,20,28,'#6b7078');R(X+5,Y,14,3,'#d8b03a');R(X+7,Y,3,3,'#1a1a20');R(X+13,Y,3,3,'#1a1a20');R(X+10,Y+6,4,13,'#1c1f26');R(X+9,power?Y+5:Y+14,6,5,power?'#5dff8a':'#d23a2c')}
   else if(it.c==='U'){B(X-2,Y-2,28,26,'#4a3a6b',1.5);R(X,Y+1,24,8,power?'#7a4fd0':'#352a4d');if(power){R(X+3,Y+3,4,4,'#ffd257');R(X+17,Y+3,4,4,'#6bffd8')}R(X+2,Y+12,20,3,'#9aa3b2');R(X+9,Y+9,6,3,'#c9cfd8');R(X+4,Y+17,4,5,'#2a2140');R(X+16,Y+17,4,5,'#2a2140')}
+ else if(it.c==='A')benchArt((x,y,w,h,q)=>R(X-1+x,Y-9+y,w,h,q));
  }
  return c;
 }

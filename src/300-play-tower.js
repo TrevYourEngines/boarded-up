@@ -9,8 +9,9 @@ const liftXY=i=>[MP.lifts[i][0]*TS+24,MP.lifts[i][1]*TS+38];
 function stepTower(dt){
  const L=S.lift;if(L){if(L.o>0&&L.i<0)L.o=Math.max(0,L.o-dt*1.2);
   if(S.phase==='fight'&&!S.hounds&&S.left>0||L.i>=0){L.t-=dt;
-   if(L.i<0&&L.t<=0){L.i=ri(MP.lifts.length);L.at=L.i;L.t=1.9;sfx('bell');const[x,y]=liftXY(L.i);float(x,y-34,'DING','#ffd257',1)}
-   else if(L.i>=0){L.o=clamp(1-(L.t-.25)*2.5,0,1);if(L.t<=0){const[x,y]=liftXY(L.i),n=Math.min(S.left,3+ri(2));for(let k=0;k<n;k++){callZ(x+(k%3-1)*13,y+(k/3|0)*12);const z=S.z[S.z.length-1];z.t=.15+k*.12;maybeSpit(z)}S.left-=n;L.i=-1;L.t=8+rnd()*4;L.o=1;if(n)sfx('groan')}}}}
+   const l=L.i<0?liftsOn():0;if(L.i<0&&L.t<=0&&!l.length)L.t=0;
+   else if(L.i<0&&L.t<=0){L.i=l[ri(l.length)];L.at=L.i;L.t=1.9;sfx('bell');const[x,y]=liftXY(L.i);float(x,y-34,'DING','#ffd257',1)}
+   else if(L.i>=0){L.o=clamp(1-(L.t-.25)*2.5,0,1);if(L.t<=0){const[x,y]=liftXY(L.i),n=Math.min(S.left,3+ri(2));for(let k=0;k<n;k++){callZ(x+(k%3-1)*13,y+(k/3|0)*12);const z=S.z[S.z.length-1];z.t=.15+k*.12;maybeSpit(z)}S.left-=n;L.i=-1;L.t=(S.M.deep?8:14)+rnd()*4;L.o=1;if(n)sfx('groan')}}}}
  const m=S.mic;if(m){m.t+=dt;if(S.phase==='exit'&&!m.done&&hyp(m.x-S.p.x,m.y-S.p.y)<34){mode='end';dealtAt=performance.now();joyEnd();for(const k in keys)keys[k]=false;screen('end')}}
 }
 function drawTower(ox,oy){

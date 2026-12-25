@@ -4,7 +4,7 @@ const dark=()=>!!S.job&&S.job.k==='power'&&!S.job.done;
 /* how far a gun fires, in pixels. With the lights out you only aim at what your own light reaches */
 const rangeOf=G=>Math.min(sight()*(mod(S.guns[S.cur],'sight')?1.25:1),TS*(dark()?Math.min(5,G.rng):G.rng*(mod(S.guns[S.cur],'sight')?1.3:1)));
 const spreadOf=G=>(G.spread||0)*(mod(S.guns[S.cur],'grip')?.5:1);
-/* one roll for each zombie a shot hits. Classic has the small base chance and nothing that raises it */
+/* one roll for each zombie a shot hits. In Holdout only bought attachments raise it */
 function headshot(z){
  if(rnd()>=critChance())return 1;burst(z.x,z.y,22,6,['#ffe36b','#fff6c8'],70);
  if(S.t-(S.headT||-9)>.5){S.headT=S.t;float(z.x,z.y-34,'HEADSHOT','#ffe36b')}return mod(S.guns[S.cur],'sight')&&mod(S.guns[S.cur],'crit')?3:2;

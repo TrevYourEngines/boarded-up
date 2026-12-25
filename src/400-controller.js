@@ -25,7 +25,7 @@ const padList=()=>[...$('ov').querySelectorAll('button:not(:disabled),input,a')]
 function padFocus(e){if(!e)return;e.focus({preventScroll:true});pad.key=padKey(e);if(!e.closest('.take'))e.scrollIntoView({block:'center'})}
 function padHome(){
  const l=padList(),q=s=>l.find(e=>e.matches(s));
- return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(scr==='cards'&&sel?q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':scr==='cards'?'[data-c]':scr==='settings'?'input':scr==='help'?'[data-a=back]':'[data-a=start]')||l[0];
+ return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(picking()&&sel?q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':picking()?'[data-c]':scr==='settings'?'input':scr==='help'?'[data-a=back]':'[data-a=start]')||l[0];
 }
 function padMove(d){
  const cur=document.activeElement,o=$('ov');
@@ -41,7 +41,8 @@ function padMove(d){
 function padBack(){
  if(scr==='look'||scr==='settings'||scr==='help')$('ov').querySelector('[data-a=back]').click();
  else if(scr==='pause')pause();
- else if(scr==='cards'&&sel){const k=sel;sel=null;selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
+ else if(picking()&&sel){const k=sel;sel=null;selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
+ else closeShop();
 }
 function padTick(now){
  let l=[];try{l=navigator.getGamepads?[...navigator.getGamepads()].filter(p=>p&&p.connected!==false):[]}catch(e){}
@@ -66,6 +67,6 @@ function padTick(now){
  const ry=p.axes[3]||0;if(Math.abs(ry)>.25)$('ov').scrollTop+=ry*14;
  /* half a second before a new screen takes a press, so a button from the fight can't choose a card */
  if(now-pad.since<500)return;
- if(hit(0)){const e=document.activeElement,k=e.dataset.c;if($('ov').contains(e)&&e.tagName==='BUTTON'){e.click();if(k&&scr==='cards'&&sel)padFocus($('ov').querySelector('.guns button:not(:disabled)')||$('ov').querySelector('[data-a=take]'));else if(e.dataset.w)padFocus($('ov').querySelector('[data-a=take]'))}}
- else if(hit(1))padBack();else if(hit(9)){if(mode==='pause')pause();else if(scr==='title')$('ov').querySelector('[data-a=start]').click()}
+ if(hit(0)){const e=document.activeElement,k=e.dataset.c;if($('ov').contains(e)&&e.tagName==='BUTTON'){e.click();if(k&&picking()&&sel)padFocus($('ov').querySelector('.guns button:not(:disabled)')||$('ov').querySelector('[data-a=take]'));else if(e.dataset.w)padFocus($('ov').querySelector('[data-a=take]'))}}
+ else if(hit(1))padBack();else if(hit(9)){if(mode==='pause'||mode==='shop')pause();else if(scr==='title')$('ov').querySelector('[data-a=start]').click()}
 }

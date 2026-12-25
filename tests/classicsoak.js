@@ -1,10 +1,10 @@
-// Classic on both maps: a bot that can't die buys, opens and throws at random while every step is checked. node classicsoak.js [seconds]
+// Holdout on its five maps, and the hospital it started with: a bot that can't die buys, opens and throws at random while every step is checked. node classicsoak.js [seconds]
 const {GAME,chromium}=require('./lib');
-(async()=>{const b=await chromium.launch(),er=[],SEC=+process.argv[2]||40;
-const o=await Promise.all(['hospital','hotel','hospital','hotel'].map(async map=>{const c=await b.newContext({viewport:{width:393,height:739}});await c.addInitScript(m=>localStorage.setItem('bu_cfg',JSON.stringify({mode:'classic',map:m,holiday:true})),map);const p=await c.newPage();p.on('pageerror',e=>er.push(map+' '+e.stack.slice(0,400)));await p.goto(GAME);await p.waitForTimeout(300);
-return p.evaluate(([map,SEC])=>{const G=__game;G.manual(true);const bad={},seen={};let rounds=0,runs=0;const say=(k,d)=>{const q=bad[k]||(bad[k]={n:0,ex:[]});q.n++;if(q.ex.length<3)q.ex.push(d)},t0=performance.now();
+(async()=>{const b=await chromium.launch(),er=[],SEC=+process.argv[2]||45;
+const o=await Promise.all(['hotel','water','woods','yard','tower','hospital'].map(async map=>{const c=await b.newContext({viewport:{width:393,height:739}});await c.addInitScript(m=>localStorage.setItem('bu_cfg',JSON.stringify({mode:'classic',map:m,holiday:true})),map);const p=await c.newPage();p.on('pageerror',e=>er.push(map+' '+e.stack.slice(0,400)));await p.goto(GAME);await p.waitForTimeout(300);
+return p.evaluate(([map,SEC])=>{const G=__game;G.manual(true);G.loadMap(map);const bad={},seen={};let rounds=0,runs=0;const say=(k,d)=>{const q=bad[k]||(bad[k]={n:0,ex:[]});q.n++;if(q.ex.length<3)q.ex.push(d)},t0=performance.now();
  while(performance.now()-t0<SEC*1000){runs++;G.play();const S=G.S,W=G.MP.rows[0].length;let r=0,fr=0,dir=[1,0],F=null;
-  for(let i=0;performance.now()-t0<SEC*1000&&S.round<30;i++){const p=S.p;if(G.mode!=='play'){say('mode '+G.mode,S.round);break}
+  for(let i=0;performance.now()-t0<SEC*1000&&S.round<30;i++){const p=S.p;if(G.mode==='shop'){const k=['ext','grip','sight','crit'][Math.random()*4|0];if(S.points>=G.modCost(k))G.buyMod(k);G.closeShop();continue}if(G.mode!=='play'){say('mode '+G.mode,S.round);break}
    if(S.round!==r){r=S.round;rounds++;fr=0}fr++;if(i%400===0)S.points+=3000;
    if(i%240===0){const c=[];for(let k=0;k<G.FLOW.length;k++)if(G.FLOW[k]>=0)c.push(k);const t=c[Math.random()*c.length|0];F=new Int16Array(G.WALK.length).fill(-1);const q=[t];F[t]=0;const L={};for(const l of G.LINKS)0;while(q.length){const c=q.shift();for(const d of[1,-1,W,-W])if(F[c+d]<0&&!G.WALK[c+d]){F[c+d]=F[c]+1;q.push(c+d)}}}
    const at=(p.y/24|0)*W+(p.x/24|0);let n=at,v=F[at]<0?999:F[at];for(const d of[1,-1,W,-W])if(F[at+d]>=0&&F[at+d]<v){v=F[at+d];n=at+d}

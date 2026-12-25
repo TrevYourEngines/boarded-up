@@ -36,12 +36,12 @@ function sendCarts(n){if(!MP.yard)return;
  for(const i of o)S.carts.push({x:MP.yard[i]*TS,y:-60,t:1.35,hit:false});sfx('whistle')
 }
 function stepCarts(dt){
- const p=S.p;for(const c of S.carts){if(c.t>0){c.t-=dt;if(c.t<=0)sfx('boom');else sfx('tick',160);continue}
-  c.y+=23*TS*dt;S.shake=Math.max(S.shake,4);sfx('hoof',90);
-  if(!c.hit&&Math.abs(p.x-c.x)<30&&Math.abs(p.y-c.y)<50){c.hit=true;hurtP(48,Math.atan2(1,0),'wagon');const s=p.x<c.x?-1:1;for(let i=0;i<7;i++){p.x+=s*5;resolve(p)}}
-  for(const z of S.z){if(z.dead||z.st!=='hunt'||Math.abs(z.x-c.x)>30||Math.abs(z.y-c.y)>50)continue;
+ const p=S.p;for(const c of S.carts){if(c.t>0){c.t-=dt;if(inYard(p)){if(c.t<=0)sfx('boom');else sfx('tick',160)}continue}
+  c.y+=23*TS*dt;if(inYard(p)){S.shake=Math.max(S.shake,4);sfx('hoof',90)}
+  if(!c.hit&&inYard(p)&&Math.abs(p.x-c.x)<30&&Math.abs(p.y-c.y)<50){c.hit=true;hurtP(48,Math.atan2(1,0),'wagon');const s=p.x<c.x?-1:1;for(let i=0;i<7;i++){p.x+=s*5;resolve(p)}}
+  for(const z of S.z){if(z.dead||z.st!=='hunt'||!inYard(z)||Math.abs(z.x-c.x)>30||Math.abs(z.y-c.y)>50)continue;
    if(z.k==='boss'){if(c.boss)continue;c.boss=true;z.mode='';z.wt=3;z.stun=z.daze=2.4;S.shake=12;float(z.x,z.y-56,'HIT BY HIS OWN TRAIN','#ffd257',1);hurtZ(z,z.max*.09,{arc:9})}else hurtZ(z,z.max,{arc:9,pay:true})}}
- keep(S.carts,c=>c.y<MH+80);
+ keep(S.carts,c=>c.y<(MP.track?MP.track[2]*TS+50:MH+80));
 }
 function conductor(z,dt){
  const p=S.p,hot=z.hp<z.max/2,q=Math.pow(.88,z.lap),dx=p.x-z.x,dy=p.y-z.y,d=hyp(dx,dy)||1;z.tt-=dt;if(z.wt===undefined){z.wt=2.4;z.ft=4;z.sl=0}
@@ -55,9 +55,11 @@ function conductor(z,dt){
  return false;
 }
 function drawCarts(ox,oy){
- for(const c of S.carts)if(c.t>0){const q=1-c.t/1.35;g.globalAlpha=(c.t*9|0)&1?.5:.26;g.fillStyle='#ff4a3a';g.fillRect(c.x-26-ox|0,4*TS-oy,52,16*TS);g.globalAlpha=.9;for(let i=0;i<8;i++){const y=(i*70+q*140)%(16*TS)+4*TS-oy|0,x=c.x-ox|0;g.fillRect(x-10,y,20,4);g.fillRect(x-6,y+4,12,4);g.fillRect(x-2,y+8,4,4)}g.globalAlpha=1}
+ const top=(MP.track?MP.track[1]:4)*TS,len=(MP.track?MP.track[2]-MP.track[1]:16)*TS;
+ for(const c of S.carts)if(c.t>0){const q=1-c.t/(c.T||1.35);g.globalAlpha=(c.t*9|0)&1?.5:.26;g.fillStyle='#ff4a3a';g.fillRect(c.x-26-ox|0,top-oy,52,len);g.globalAlpha=.9;for(let i=0;i<8;i++){const y=(i*70+q*140)%len+top-oy|0,x=c.x-ox|0;g.fillRect(x-10,y,20,4);g.fillRect(x-6,y+4,12,4);g.fillRect(x-2,y+8,4,4)}g.globalAlpha=1}
  const z=S.boss;if(z&&z.b===5&&z.mode==='slam'){g.strokeStyle='#ff5a4a';g.lineWidth=2;g.globalAlpha=.75;g.beginPath();g.ellipse(z.x-ox,z.y-oy,68,60,0,0,TAU);g.stroke();g.globalAlpha=1}}
-const drawCartsAir=(ox,oy)=>{for(const c of S.carts)if(c.t<=0)g.drawImage(cartArt(),c.x-25-ox|0,c.y-46-oy|0)};
+/* on Holdout's track it comes out of one shed door and goes in at the other */
+const drawCartsAir=(ox,oy)=>{g.save();if(MP.track){g.beginPath();g.rect(0,MP.track[1]*TS-8-oy,VW,(MP.track[2]-MP.track[1])*TS+8);g.clip()}for(const c of S.carts)if(c.t<=0)g.drawImage(cartArt(),c.x-25-ox|0,c.y-46-oy|0);g.restore()};
 /* a railway coat down to the ankles, a peaked cap, a watch on a chain and a green lamp */
 BART.push((R,s)=>{
  R(15,42-s,8,8+s,'#0f1114');R(26,42+s,8,8-s,'#0f1114');R(13,48,11,4,'#0d0b10');R(25,48,11,4,'#0d0b10');

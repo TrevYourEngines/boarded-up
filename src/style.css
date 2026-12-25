@@ -109,3 +109,10 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 .ver{font-size:14px;color:#c9c5b4}.ver a{display:inline-block;padding:12px 8px;color:#ffd257;touch-action:manipulation}
 /* the help pages */
 #ov .maps.three{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,360px)}.three button{font-size:14px!important;padding:0 2px}
+/* the attachment shop: four short cards that fit on a small phone together with the confirm bar */
+#ov.shop{gap:7px}#ov.shop .card{padding:7px 10px 10px 13px;font-size:14px;line-height:1.3;grid-template-columns:34px 1fr;gap:10px}#ov.shop .card svg{width:32px;height:32px}#ov.shop .card b{display:flex;justify-content:space-between;font-size:16px}.shop i{font-style:normal;color:#ffd257}#ov.shop .card:disabled{opacity:.55}#ov.shop>.go{min-height:44px;font-size:16px;width:min(100%,370px)}
+@media(max-height:460px) and (min-width:600px){#ov.shop>.card{flex:none;width:calc(50% - 8px);max-width:none}#ov.shop>h1{display:none}#ov.shop>p.have{flex:none;width:100%;text-align:center}#ov.shop>.go{width:200px}#ov.shop .take{padding-top:6px;gap:5px}#ov.shop .take p{display:none}}
+/* Holdout's maps: two rows of three, or three of two beside Play on a phone held sideways */
+#ov .five{grid-template-columns:repeat(3,minmax(0,1fr))}#ov .five button{font-size:15px;padding:0 2px}
+@media(max-height:460px) and (min-width:600px){#ov .five{grid-template-columns:1fr 1fr}#ov .five button{min-height:46px}}
+@media(max-width:350px){#ov .five button{font-size:14px}}

@@ -1,5 +1,5 @@
 /* ===== 1a. Maps. Tiles: # wall, . floor, o furniture (stops people, not bullets), W window, a-k doors, s stairs,
-   P start, , outside, 1-6 wall guns, H Q D F R perks, G power, U upgrades, X mystery box.
+   P start, , outside, 1-6 wall guns, H Q D F R perks, G power, U upgrades, A attachments, X mystery box.
    rooms: name, x, y, w, h. links: stair tiles x, y, how many, where they lead x, y, and which way is off them (1 down, -1 up).
    floors: first and last+1 row of each storey, when a map has more than one. ===== */
 const isDoor=c=>c>='a'&&c<='k';

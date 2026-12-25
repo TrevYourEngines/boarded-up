@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.2.0 - 2026-12-25
+
+- Classic is now called Holdout, and Night shift comes first on the start screen. Your best rounds are kept.
+- Holdout has five maps, one for each place in Night shift: Hotel, Waterworks, Woods, Rail yard and Tower. The Tower has three floors joined by stairs.
+- Each new map has one hazard: rising water, fog, a loose wagon, or elevators full of zombies. Turning on the power tames it.
+- You can buy attachments at a workbench: a bigger magazine, a steady grip, a sight, and better headshots. Holdout takes points on any map, with no power needed. Night shift takes cash, near the healing machine.
+- An attachment stays on its gun and goes when that gun goes. The game tells you before you swap one away.
+- The hospital map is put away. Its best round stays saved.
+
 ## 1.1.2 - 2026-12-25
 
 - Hospital and hotel beds, the garage car and the ballroom piano are now close to real size next to a person.

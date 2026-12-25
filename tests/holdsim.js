@@ -1,0 +1,8 @@
+// how long a simple bot lasts on each Holdout map, doors open, from round 5 with an upgraded SMG and pump. The hospital is there to compare with. node holdsim.js [seconds]
+const {GAME,chromium}=require('./lib'),BOT=require('./bot.js'),SEC=+process.argv[2]||45;
+(async()=>{const b=await chromium.launch();const l=[];for(const m of['hospital','hotel','water','woods','yard','tower'])for(const pow of['hospital','hotel'].includes(m)?[1]:[0,1])l.push([m,pow]);
+const go=async([map,pow])=>{const p=await b.newPage({viewport:{width:393,height:739}});await p.addInitScript(()=>localStorage.setItem('bu_cfg','{"mode":"classic"}'));await p.goto(GAME);await p.waitForTimeout(200);await p.evaluate(BOT);
+const r=await p.evaluate(([map,pow,SEC])=>{const G=__game,o=[],hurt={};G.manual(true);G.loadMap(map);const t0=performance.now();while(performance.now()-t0<SEC*1000){G.play();const S=G.S;S.power=!!pow;for(const k in G.DOORS)S.open[k]=true;S.rooms=S.rooms.map(()=>true);G.grid();G.flow(true);S.round=4;S.guns=[{id:'smg',mag:45,up:true},{id:'pump',mag:9,up:true}];let i=0;
+ for(;i<60*1200&&G.mode==='play';i++){const[a,b]=BOT.move(i);G.joy.on=true;G.joy.dx=a;G.joy.dy=b;G.step();if(i%240===0&&S.z.length>4)G.throwNade();if(i%300===0)G.swap()}if(G.mode==='play')break;o.push([S.round,S.kills,i/60]);for(const k in S.log.hurt)hurt[k]=(hurt[k]||0)+S.log.hurt[k]}
+ const m=j=>(o.reduce((a,q)=>a+q[j],0)/o.length).toFixed(1);return{runs:o.length,round:m(0),kills:m(1),secs:m(2),hurt}},[map,pow,SEC]);console.log(map.padEnd(9),pow?'power':'dark ',JSON.stringify(r));await p.close()};
+for(let i=0;i<l.length;i+=5)await Promise.all(l.slice(i,i+5).map(go));await b.close()})().catch(e=>{console.error(e);process.exit(1)})

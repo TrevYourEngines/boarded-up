@@ -4,11 +4,11 @@ let acc=0,prev=performance.now(),manual=false,ticks=0;
 function frame(now){requestAnimationFrame(frame);if(!document.hidden)padTick(now);const d=Math.min(.1,(now-prev)/1000);prev=now;if(document.hidden||manual||CW<2)return;
  if(mode==='play'){acc+=d;let n=0;while(acc>=DT&&n++<6&&mode==='play'){step();acc-=DT}if(n>6)acc=0;if(!(ticks++%4)||mode!=='play')hud();render();return}
  if(mode==='dead'){if(now-deadAt<1000){if(now-deadAt<300){S.shake=Math.max(0,S.shake-d*22)}render()}else if(dirty){dirty=false;render()}return}
- if((mode==='pause'||mode==='cards'||mode==='end')&&dirty){dirty=false;render();return}
+ if((mode==='pause'||mode==='cards'||mode==='shop'||mode==='end')&&dirty){dirty=false;render();return}
  if(now-artT>83){artT=now;if(scr==='title')drawArt(now);else if(scr==='look')drawPrev(now)}}
 /* build the two room pictures while the start screen is up, so Play is instant */
 function warm(){setTimeout(()=>{light(0);bg(0)},250);setTimeout(()=>{light(1);bg(1)},700)}
 document.body.classList.toggle('left',CFG.left);document.body.classList.toggle('twin',CFG.twin);newGame();screen('title');resize();hud();warm();requestAnimationFrame(frame);
 window.__game={get S(){return S},get mode(){return mode},get scr(){return scr},pad,aim,reroll,healCost,placeMachine,step,render,hud,joy,keys,use,useInfo,throwNade,swap,takePU,startRound,spawnZ,hurtP,get FLOW(){return FLOW},get WALK(){return WALK},get WINS(){return WINS},get ITEMS(){return ITEMS},get DOORS(){return DOORS},get BOXES(){return BOXES},get LINKS(){return LINKS},get MP(){return MP},floorAt,loadMap,descend,nextFloor,enterBoss,BOSS,mkZ,maybeSpit,callZ,endLog,shotPower,headshot,ignite,takes,planJob,give,JOBS,timeToReload,rangeOf,wallSpots,get RUNS(){return RUNS},CARDS,PAIRS,card,takeCard,pickCard,grid,dealCards,explode,flow,tile,GUNS,PERK,CFG,MODES,apply,chr,bg,FXP,killZ,screen,
- play(at=0){startAt=at;if(at>seenPlace)seenPlace=at;newGame();mode='play';screen();if(S.skip)catchUp()},get RANK(){return RANK},BIOMES,ROUTE,reached,isWet,lineFor,nextOf:nextFloor,STORY,settleRescue,armorCost,rollCost,sendCarts,record,crackGlass,sees,startFlood,startPush,manual(v){manual=v}};
+ play(at=0){startAt=at;if(at>seenPlace)seenPlace=at;newGame();mode='play';screen();if(S.skip)catchUp()},get RANK(){return RANK},BIOMES,ROUTE,reached,isWet,lineFor,nextOf:nextFloor,STORY,settleRescue,armorCost,rollCost,modCost,openShop,closeShop,buyMod,placeBench,sendCarts,record,crackGlass,sees,startFlood,startPush,manual(v){manual=v}};
 }

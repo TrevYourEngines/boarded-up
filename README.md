@@ -6,8 +6,8 @@ A top-down pixel art zombie survival game. Board the windows, buy guns and see h
 
 ![The start screen](preview.png)
 
-- **Classic:** hold a hospital or a hotel, round after round. Points buy guns, doors and perks.
 - **Night shift:** go down through the hotel basement, one floor at a time. Take a card after each floor, and see what lies beyond the boss.
+- **Holdout:** hold one of five places, round after round: a hotel, a waterworks, the woods, a rail yard or a tower. Points buy guns, attachments, doors and perks.
 
 Scores and settings are kept in your browser, on the device you play on.
 

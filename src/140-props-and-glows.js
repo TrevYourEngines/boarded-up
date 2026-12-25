@@ -20,7 +20,7 @@ const glow=(()=>{const c=mkc(64,64),g=c.getContext('2d'),q=g.createRadialGradien
 const light=p=>LIGHTS[p]||(LIGHTS[p]=(()=>{const c=mkc(MW/4,MH/4),g=c.getContext('2d');const L=(x,y,r,a,q=LAMPC())=>{g.globalAlpha=a;if(CFG.fx)g.drawImage(lampArt(x,y,r,q),(x-r)/4,(y-r)/4);else g.drawImage(tint(q),(x-r)/4,(y-r)/4,r/2,r/2)};g.globalCompositeOperation='lighter';if(CFG.fx)for(const[q,x,y,r,a]of MP.glows)L(x*TS,y*TS,r*1.7,Math.min(.8,a*2),q);
  for(const w of WINS)L(w.cx+w.nx*20,w.cy+w.ny*20,70,MP.under?.25:.55,'#a9c8f4');
  for(const [x,y,bad] of LAMPS)if(!bad)L(x*TS,y*TS,150,p?.52:MP.lit.includes(roomOf(x|0,y|0))?.3:.12);
- for(const it of ITEMS)if(p||it.c==='R'||WALLGUN[it.c]||it.c==='G')L(it.cx,it.cy,WALLGUN[it.c]?30:46,.6,PERK[it.c]?pale(PERK[it.c].c):undefined);return c})());
+ for(const it of ITEMS)if(p||it.c==='R'||WALLGUN[it.c]||it.c==='G'||it.c==='A')L(it.cx,it.cy,WALLGUN[it.c]?30:46,.6,PERK[it.c]?pale(PERK[it.c].c):undefined);return c})());
 /* colored glows, tinted once per color */
 const TINT={};const tint=q=>TINT[q]||(TINT[q]=(()=>{const c=mkc(64,64),g=c.getContext('2d');g.drawImage(glow,0,0);g.globalCompositeOperation='source-in';g.fillStyle=q;g.fillRect(0,0,64,64);return c})());
 /* the hurt frame, drawn once and faded in as health drops */

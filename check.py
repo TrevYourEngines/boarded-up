@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOTS = os.path.join(HERE, 'out', 'shots')
 os.makedirs(SHOTS, exist_ok=True)
-JOBS = 'uitest dtest breach padtest itest ptest mtest ntest etest ctest btest jtest r3 sizes htest still fcheck bugsoak classicsoak pagestest help'.split()
+JOBS = 'uitest dtest breach padtest itest ptest mtest ntest etest ctest btest jtest r3 sizes htest holdout still fcheck bugsoak classicsoak pagestest help'.split()
 if os.path.isdir(os.path.join(os.environ.get('ARCADE', '/home/user/arcade'), 'games')): JOBS += ['det', 'copytest']  # these compare with Model Arcade
 if len(sys.argv) > 1: JOBS = sys.argv[1:]
 

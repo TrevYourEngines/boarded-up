@@ -22,7 +22,7 @@ function step(){
  /* windows repair themselves near the player */
  for(const q of WINS){if(q.boards<6&&hyp(q.cx-p.x,q.cy-p.y)<(1.5*TS+10)*(has('reach')?2:1)){if(S.M.deep&&(S.target||S.t-S.shotT<.45))continue;q.fix+=dt*(S.perks.Q?2:1)*(has('quick')?2:1);if(q.fix>=.7){q.fix=0;q.boards++;if(S.log&&row())row()[7]++;if(has('nurse'))heal(2);sfx('board');burst(q.cx,q.cy,8,3,'#c9a06a',30);if(S.fixPay<100){S.fixPay+=10;pay(10,q.cx,q.cy+10)}}}else q.fix=0}
  if(S.M.cards){stepCards(dt);if(mode!=='play')return;if(S.deal>0&&(S.deal-=dt)<=0){S.hand=dealCards();mode='cards';joyEnd();for(const k in keys)keys[k]=false;screen('cards');sfx('up');return}}
- else{S.still=p.moving?0:S.still+dt;const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!p.moving)q[3]+=dt}}
+ else{stepPlace(dt);if(mode!=='play')return;S.still=p.moving?0:S.still+dt;const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!p.moving)q[3]+=dt}}
  /* rounds */
  if(S.phase==='calm'){S.calm-=dt;if(S.calm<=0)startRound()}
  else if(S.phase==='fight'){S.spawnT-=dt;

@@ -11,6 +11,18 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Decoration never blocks movement.
 - Rooms should differ from each other in shape. Avoid levels that feel like one big square.
 
+## Holdout
+
+- Night shift is the standard mode. Holdout is the other one: one place, round after round, with nothing in between.
+- It has one map for each place Night shift goes through. All five work the same way: loops, doors you buy as you go, and no dead ends. A map gets more than one floor only where the place calls for it, so the hotel has two and the tower three.
+- Each map after the hotel has one mild hazard, and the power tames it. The hazard must not make a map harder than the hotel: check with `tests/holdsim.js`.
+- Leave out what only makes it harder: no spitters, no bosses, and boards go up even while you shoot.
+
+## Attachments
+
+- They are Night shift's four gun mods, for sale at a workbench in both modes. One goes on one gun, stays there, and is lost with that gun. Say so before a swap.
+- The game waits while the shop is open. Buying needs a Confirm tap, like cards.
+
 ## Night shift
 
 - It has no last floor. One floor is one round, and doors lock behind you.

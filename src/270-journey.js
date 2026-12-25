@@ -51,9 +51,9 @@ let RANK=new Float32Array(1),WIMG=null,WSEEN=-9;
 const isWet=e=>!!S.flood&&RANK[tile(e.x,e.y)]<S.flood.l;
 function startFlood(){
  S.flood=null;WSEEN=-9;if(!MP.wet)return;const n=COLS*ROWS,floor=[],r=S.round+1,boss=bossFloor(r)&&bossAt(r)===3;
- for(let i=0;i<n;i++)if(!WALK[i])floor.push(i);
+ for(let i=0;i<n;i++)if(MP.drains?isFloor(at(i%COLS,i/COLS|0)):!WALK[i])floor.push(i);
  /* drains: open floor, apart from each other, the windows, the stairs and where you start */
- const X=i=>i%COLS,Y=i=>i/COLS|0,E=DOORS.a.t[1],D=[];
+ const X=i=>i%COLS,Y=i=>i/COLS|0,E=DOORS.a.t[1],D=MP.drains?MP.drains.map(([x,y])=>y*COLS+x):[];
  const ok=floor.filter(i=>FLOW[i]>4&&at(X(i),Y(i))==='.'&&![1,-1,COLS,-COLS].some(d=>at(X(i+d),Y(i+d))===':')&&hyp(X(i)-E.x,Y(i)-E.y)>4&&!WINS.some(w=>hyp(w.x-X(i),w.y-Y(i))<2.5));
  for(let gap=9;gap>2&&D.length<3;gap--)for(let k=0;k<20&&D.length<3&&ok.length;k++){const i=ok[ri(ok.length)];if(D.every(j=>hyp(X(i)-X(j),Y(i)-Y(j))>=gap))D.push(i)}
  RANK=new Float32Array(n).fill(2);const src=MP.tank?[]:D.slice();if(MP.tank)for(let i=0;i<n;i++)if(at(X(i),Y(i))==='o')src.push(i);
@@ -66,7 +66,7 @@ function startFlood(){
 }
 function stepFlood(dt){
  if(S.sayT>0){S.sayT-=dt;if(S.crackle){S.crackle=false;sfx('radio')}}
- const F=S.flood;if(!F)return;const to=S.phase==='fight'?F.max:S.phase==='exit'?.05:.06;F.l+=clamp(to-F.l,-dt*.25,dt*F.max*F.rate);
+ const F=S.flood;if(!F)return;if(MP.drains)F.max=waterTop();const to=S.phase==='fight'?F.max:S.phase==='exit'?.05:.06;F.l+=clamp(to-F.l,-dt*.25,dt*F.max*F.rate);
  for(const d of F.D)if(d.t>0){if(rnd()<.3)burst(d.x+ri(14)-7,d.y+ri(8)-4,2,1,['#bfe6ea','#6fb0b8'],18);d.t-=dt;if(d.t<=0){F.n--;callZ(d.x,d.y);maybeSpit(S.z[S.z.length-1]);burst(d.x,d.y,4,9,['#8fd0d8','#2f6a74'],80)}}
 }
 /* true when a drain takes this zombie. Nothing comes up right beside you */

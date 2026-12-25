@@ -10,7 +10,7 @@ function placeMachine(){
  for(const d of[3,2.2,1.5])for(const n of[6,4,3,2,1,1,1]){const a=wallSpots(n).map(([x,y])=>({x:x*TS+12,y:y*TS+12,n:0})).filter(q=>!S.job||S.job.spots.every(s=>hyp(s.x-q.x,s.y-q.y)>d*TS));if(a.length){S.mach=a[ri(a.length)];return}}
 }
 function machineInfo(){
- const m=S.mach,p=S.p;if(!m)return null;const e=hyp(m.x-p.x,m.y-p.y),f=m.ax?hyp(m.ax-p.x,m.y-p.y):99;if(Math.min(e,f)>1.5*TS)return null;if(m.ax?f<e:p.hp>=p.maxHp)return armorInfo();const hurt=p.maxHp-p.hp>=1,c=healCost(),can=S.points>=c;
+ const m=S.mach,p=S.p;if(!m)return null;const e=hyp(m.x-p.x,m.y-p.y),f=m.ax?hyp(m.ax-p.x,m.y-p.y):99,b=S.bench?hyp(S.bench.x-p.x,S.bench.y-p.y):99;if(Math.min(e,f,b)>1.5*TS)return null;if(b<Math.min(e,f))return benchInfo();if(m.ax?f<e:p.hp>=p.maxHp)return armorInfo();const hurt=p.maxHp-p.hp>=1,c=healCost(),can=S.points>=c;
  return{t:'Heal '+AID,cost:c,sub:!hurt?'Your health is full':can?'You have $'+S.points:'You only have $'+S.points,ok:hurt&&can,go(){if(S.log){S.log.buy[0]++;S.log.buy[1]+=c}m.n++;heal(AID);sfx('up')}};
 }
 function drawMachine(ox,oy){

@@ -17,14 +17,14 @@ const gore=c=>CFG.blood?c:['#8f8a7a','#6d6a5e'];
 function newGame(M=MODES[CFG.mode]||MODES.classic){endLog('quit');const from=M.deep?Math.min(startAt,reached()):0,first=ROUTE[from*5];if(M.deep)loadMap(first);else if(MP.deep)loadMap(CFG.map);const B=M.start;
  for(const k in FXP)for(const o of FXP[k])o.on=false;
  for(const w of WINS){w.boards=6;w.fix=0;w.trap=0}
- S={M,clear:0,from,skip:from?from*5:0,flood:null,line:'',place:'',sayT:0,crackle:false,mach:null,fire:[],armor:0,rolls:1,ban:[],dealt:'',job:null,jobs:[],idleFloors:0,extra:0,haz:[],pud:[],pudT:0,still:0,boss:null,bossIn:0,bossN:0,moreT:0,trailT:0,noGun:0,won:false,shotT:-9,why:'',log:newLog(),bag:[],at:first,c:{},ramT:0,hand:null,deal:0,run:0,idleT:0,shoveT:0,magT:0,first:false,inDoor:false,seen:{},oil:[],oilT:0,pinT:0,packs:0,packT:0,record:false,t:0,round:from*5,phase:'calm',calm:B.calm,left:0,spawnT:0,hounds:false,roundN:0,points:B.points,earned:0,kills:0,fixPay:0,drops:0,
+ S={M,clear:0,from,skip:from?from*5:0,flood:null,line:'',place:'',sayT:0,crackle:false,mach:null,bench:null,fire:[],armor:0,rolls:1,ban:[],dealt:'',job:null,jobs:[],idleFloors:0,extra:0,haz:[],pud:[],pudT:0,still:0,boss:null,bossIn:0,bossN:0,moreT:0,trailT:0,noGun:0,won:false,shotT:-9,why:'',log:newLog(),bag:[],at:first,c:{},ramT:0,hand:null,deal:0,run:0,idleT:0,shoveT:0,magT:0,first:false,inDoor:false,seen:{},oil:[],oilT:0,pinT:0,packs:0,packT:0,record:false,t:0,round:from*5,phase:'calm',calm:B.calm,left:0,spawnT:0,hounds:false,roundN:0,points:B.points,earned:0,kills:0,fixPay:0,drops:0,
   power:!!M.deep,powT:0,open:{},rooms:[],warp:0,perks:{},windsLeft:3,insta:0,dbl:0,flash:0,shake:0,flow:-1,
   p:{x:START.x,y:START.y,r:8,hp:100,maxHp:100,face:0,anim:0,ang:0,inv:0,hurtT:9,hurtA:0,hurtShow:0,moving:false},
   guns:B.guns.map(mkGun),cur:0,cd:0,reload:0,relMax:1,idle:0,gren:B.gren,nades:[],z:[],pu:[],target:null,muz:0,
   box:{spot:0,state:'idle',t:0,uses:0,max:4+ri(4),gun:null},cam:{x:0,y:0},boom:[],warn:[]};
- openRooms();if(M.deep)S.rooms=MP.rooms.map(()=>true);grid();flow(true);if(M.deep){if(from){S.points=200*from;placeMachine();placeLocker()}startFlood();startPush();startTower();speak()}
+ openRooms();if(M.deep)S.rooms=MP.rooms.map(()=>true);grid();flow(true);if(M.deep){if(from){S.points=200*from;placeMachine();placeLocker();placeBench()}}startFlood();startPush();startTower();if(M.deep)speak()
 }
-function grid(){for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=at(x,y),i=y*COLS+x,door=isDoor(c)&&!S.open[c];
+function grid(){WSEEN=-9;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=at(x,y),i=y*COLS+x,door=isDoor(c)&&!S.open[c];
  WALK[i]=isFloor(c)&&!door?0:1;SHOT[i]=door||!(isFloor(c)||c==='o'||c==='W'||c===',')?1:0}
  if(MP.glass&&S.glass)for(const c of S.glass)if(!c.on)for(let y=0;y<c.h;y++)for(let x=0;x<c.w;x++)WALK[(c.y+y)*COLS+c.x+x]=0;
  /* no bullets between floors */

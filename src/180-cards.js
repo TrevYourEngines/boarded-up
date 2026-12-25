@@ -1,5 +1,5 @@
 /* ===== 5b. Night shift: clear a floor, take a card, go down, for as long as you last. =====
-   A card is an entry in CARDS plus a check of has(key) where it acts. Classic never holds a card, so none of this touches it.
+   A card is an entry in CARDS plus a check of has(key) where it acts. Holdout never holds a card, so none of this touches it.
    Types: w weapon, p perk, h health, x cursed (a strong gain with a price). A hand holds one w, one p and one h;
    a cursed card may take one of their places. Cards marked 1 can come back: they act at once or stack. */
 const FAM={w:['Weapon','#ffb14a'],p:['Perk','#69c3e8'],h:['Health','#7de08a'],x:['Cursed','#c79aff']};

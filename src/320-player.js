@@ -52,14 +52,15 @@ function useInfo(){if(S.M.deep)return machineInfo();
  if(b.door){const c=MP.cost[b.door];return{t:'Open door',cost:c,ok:can(c),go(){S.open[b.door]=true;grid();flow(true);openRooms();for(const t of DOORS[b.door].t)burst(t.cx,t.cy,8,14,['#8f6a42','#5a4632'],80);sfx('rip');S.shake=4}}}
  const c=b.it.c;
  if(WALLGUN[c]){const id=WALLGUN[c],G=GUNS[id];if(S.guns.some(g=>g.id===id))return{t:G.n,sub:'already carrying',ok:false};
-  return{t:G.n,cost:G.cost,sub:S.guns.length>1?'replaces '+gname(S.guns[S.cur]):'',ok:can(G.cost),go(){give(id)}}}
+  return{t:G.n,cost:G.cost,sub:S.guns.length>1?'replaces '+lose(S.guns[S.cur]):'',ok:can(G.cost),go(){give(id)}}}
  if(PERK[c]){const P=PERK[c];if(S.perks[c])return{t:P.n,sub:'already owned',ok:false};if(!S.power&&c!=='R')return{t:P.n,sub:'needs power',ok:false};if(c==='H'&&has('glass'))return{t:P.n,sub:'Glass jaw caps your health',ok:false};if(c==='R'&&!S.windsLeft)return{t:P.n,sub:'sold out',ok:false};
   return{t:P.n,cost:P.cost,sub:P.d,ok:can(P.cost),go(){S.perks[c]=true;if(c==='R')S.windsLeft--;if(c==='H'){p.maxHp=full();p.hp=p.maxHp}sfx('up')}}}
- if(c==='G')return S.power?null:{t:'Turn on power',cost:0,ok:true,go(){S.power=true;S.powT=1.2;sfx('hum');S.shake=4}};
+ if(c==='G')return S.power?null:{t:'Turn on power',cost:0,ok:true,go(){S.power=true;S.powT=1.2;sfx('hum');S.shake=4;if(MP.on)float(p.x,p.y-34,MP.on,'#7dffa0',1)}};
+ if(c==='A')return benchInfo();
  if(c==='U'){const w=S.guns[S.cur];if(!S.power)return{t:'Upgrade bench',sub:'needs power',ok:false};if(w.up)return{t:'Upgrade bench',sub:'already upgraded',ok:false};
   return{t:'Upgrade gun',cost:5000,sub:gname(w),ok:can(5000),go(){w.up=true;w.mag=maxMag(w);S.reload=0;sfx('up');float(p.x,p.y-34,GUNS[w.id].up.toUpperCase(),'#ff8adf',1)}}}
  const B=S.box;if(B.state==='roll')return{t:'Rolling...',ok:false};
- if(B.state==='offer')return{t:'Take gun',sub:GUNS[B.gun].n+(S.guns.length>1?', replaces '+gname(S.guns[S.cur]):''),cost:0,ok:true,go(){give(B.gun);endBox()}};
+ if(B.state==='offer')return{t:'Take gun',sub:GUNS[B.gun].n+(S.guns.length>1?', replaces '+lose(S.guns[S.cur]):''),cost:0,ok:true,go(){give(B.gun);endBox()}};
  return{t:'Mystery box',cost:boxCost(),ok:can(boxCost()),go(){B.state='roll';B.t=3;B.uses++;B.gun=rollGun()}};
 }
 function endBox(){const B=S.box;B.state='idle';if(B.uses>=B.max){B.spot=1-B.spot;B.uses=0;B.max=4+ri(4);float(S.p.x,S.p.y-40,'THE BOX MOVED','#9fd0ff',1)}}

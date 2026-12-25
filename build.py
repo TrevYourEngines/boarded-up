@@ -37,7 +37,7 @@ SITE_HEAD = f'''<meta name="description" content="{ABOUT}">
 <meta property="og:image" content="{SITE}preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A survivor with a shotgun stands in front of a boarded-up hospital at night, with zombies on both sides">
+<meta property="og:image:alt" content="A survivor with a shotgun stands in front of a boarded-up hotel at night, with zombies on both sides">
 <meta name="twitter:card" content="summary_large_image">'''
 # nothing in the arcade copy may point at the web, so it has no link to report a problem
 KINDS = {'index.html': (SITE_HEAD, {'version': version, 'issues': ISSUES}),
