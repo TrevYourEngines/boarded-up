@@ -1,0 +1,7 @@
+// what every test shares: the browser, and where the game is. GAME=/path/to/other.html tests another build
+const path=require('path'),fs=require('fs'),root=path.join(__dirname,'..');
+let pw;try{pw=require('playwright')}catch(e){pw=require(process.env.PLAYWRIGHT||'/opt/node22/lib/node_modules/playwright')}
+const GAMEFILE=process.env.GAME||path.join(root,'index.html');
+// a few tests compare with the arcade that also hosts the game. check.py leaves them out where it isn't there
+const ARCADEDIR=process.env.ARCADE||'/home/user/arcade';
+module.exports={...pw,GAMEFILE,GAME:'file://'+GAMEFILE,ARCADEDIR,ARCADE:'file://'+ARCADEDIR,ROOT:root};

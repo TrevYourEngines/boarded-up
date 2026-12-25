@@ -2,8 +2,27 @@
 
 A top-down pixel art zombie survival game. Board the windows, buy guns and see how many rounds you last.
 
-It runs in any modern browser, on a phone or a computer, with touch, a keyboard or a game controller. There is nothing to install and no account.
+**[Play it in your browser](https://trevyourengines.github.io/boarded-up/)** on a phone or a computer, with touch, a keyboard or a game controller. There is nothing to install and no account.
 
-Scores, settings and run history are kept in your browser on the device you play on. Nothing is sent anywhere.
+![The start screen](preview.png)
 
-`index.html` is the whole game. It is made by a build step, so changes made to it by hand are lost at the next update.
+- **Classic:** hold a hospital or a hotel, round after round. Points buy guns, doors and perks.
+- **Night shift:** go down through the hotel basement, one floor at a time. Take a card after each floor, and see what lies beyond the boss.
+
+Scores and settings are kept in your browser, on the device you play on.
+
+Found a problem? [Report it](https://github.com/TrevYourEngines/boarded-up/issues/new). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+
+## Work on the game
+
+You need Python 3, and Node with npm. The tests also need Playwright (`npm install playwright`, then `npx playwright install chromium`).
+
+```
+python3 build.py     # makes index.html from src/ and data/
+python3 check.py     # runs every check, about 2 minutes
+```
+
+Never edit `index.html` by hand, because the next build replaces it.
+
+- [docs/developing.md](docs/developing.md): what is where, how to test, how to release
+- [docs/design.md](docs/design.md): the rules the game follows and why

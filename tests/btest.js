@@ -1,0 +1,13 @@
+const {GAME,chromium}=require('./lib'),BOT=require('./bot.js');
+(async()=>{const b=await chromium.launch(),er=[];const c=await b.newContext({viewport:{width:393,height:739}});await c.addInitScript(()=>localStorage.getItem('bu_cfg')||localStorage.setItem('bu_cfg','{"mode":"night"}'));const p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,400)));await p.goto(GAME);await p.waitForTimeout(400);await p.evaluate(BOT);
+// pictures: each boss walking and acting, plus spitters
+for(const[i,r]of[[0,5],[1,10],[2,15]])for(const act of[0,1]){await p.evaluate(([r,act])=>{const G=__game;G.manual(true);if(!act){G.play();const S=G.S;S.round=r-1;S.guns=[{id:'ar',mag:30,up:true}];G.descend();S.calm=0}
+ const S=G.S;for(let i=0;i<(act?600:235);i++){S.p.hp=100;S.guns[0].mag=0;S.reload=9;if(S.boss)S.boss.hp=S.boss.max*.7;const[a,b]=BOT.move(i);if(act){G.joy.on=true;G.joy.dx=a;G.joy.dy=b}G.step();if(act&&S.boss&&(S.boss.mode==='tell'&&S.boss.tt<.3||S.pud.length>2&&S.haz.length||S.boss.b===2&&S.boss.mode==='cast'&&S.boss.tt<.2)&&Math.abs(S.boss.x-S.p.x)<90&&Math.abs(S.boss.y-S.p.y)<130)break}S.warp=0;G.joy.on=false;G.render();G.hud()},[r,act]);await p.screenshot({path:`k${i}${act}.png`})}
+await p.evaluate(()=>{const G=__game;G.play();const S=G.S;S.round=2;G.descend();S.calm=0;S.phase='fight';S.round=3;S.left=0;S.p.y-=80;for(let i=0;i<3;i++){const z=G.mkZ();Object.assign(z,{st:'hunt',x:S.p.x-70+i*70,y:S.p.y+90,kx:0,ky:0,stuck:0,unseen:0,spit:i!==1,sc:.1,hp:9999,max:9999,sp:4});S.z.push(z)}for(let i=0;i<70;i++){S.p.hp=100;G.step()}S.roundN=0;G.render();G.hud()});await p.screenshot({path:'k3.png'});
+// rules
+console.log(await p.evaluate(()=>{const G=__game,o={};const mk=(r,...c)=>{G.play();const S=G.S;S.round=r-1;G.descend();S.calm=0;G.step();S.round=r;S.left=0;for(const k of c)G.takeCard(k);return S};
+ for(const r of[5,10,15,20]){const S=mk(r);S.left=0;S.bossIn=.01;G.step();G.step();const z=S.boss;o['b'+r]=[z.b,z.lap,Math.round(z.max)];S.p.hp=30;G.killZ(z);G.step();o['b'+r].push(S.p.hp,S.won,S.phase);S.deal=.01;G.step();G.step();o['b'+r].push(S.hand&&S.hand.length)}
+ {const S=mk(4,'glass','mark','point');const z={hp:100,max:100,x:S.p.x+20,y:S.p.y};o.add=G.shotPower(z,false)}
+ {const S=mk(2);const w=G.WINS[0];w.boards=2;S.p.x=w.cx+w.nx*24;S.p.y=w.cy+w.ny*24;G.spawnZ();const z=S.z[0];Object.assign(z,{st:'hunt',x:S.p.x+60*w.nx,y:S.p.y+60*w.ny,sp:0,hp:1e9,max:1e9});for(let i=0;i<120;i++){S.p.hp=100;G.step()}const a=w.boards;S.z.length=0;S.left=1;S.spawnT=99;for(let i=0;i<120;i++)G.step();o.fix=[a,w.boards]}
+ {const S=mk(4);G.play();o.runs=G.RUNS.length;o.last=JSON.stringify(G.RUNS[G.RUNS.length-1])}
+ return JSON.stringify(o)}));console.log('errors',er);await b.close()})().catch(e=>{console.error(e);process.exit(1)})

@@ -1,0 +1,24 @@
+// buttons and screens: ending a run asks first, no stray taps on the death screen, misses near buttons, dimmed and DROP labels, nothing overlaps
+const {GAME,chromium}=require('./lib');
+(async()=>{const b=await chromium.launch(),er=[];const ok=(k,v,x='')=>console.log(v?'ok ':'BAD',k,x);
+const mk=async(w,h,cfg={})=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true});await c.addInitScript(m=>localStorage.getItem('bu_cfg')||localStorage.setItem('bu_cfg',JSON.stringify(m)),{mode:'night',...cfg});const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto(GAME);await p.waitForTimeout(300);await p.evaluate(()=>{__game.play();__game.S.p.inv=1e9;__game.hud()});await p.waitForTimeout(200);return p};
+const p=await mk(393,739),mode=()=>p.evaluate(()=>__game.mode);
+await p.tap('#bpause');for(const a of['quit','start']){await p.tap(`[data-a=${a}]`);ok(a+' asks first',await mode()==='pause',await p.textContent(`[data-a=${a}]`));await p.tap(`[data-a=${a}]`);ok(a+' quick double tap does nothing',await mode()==='pause')}
+ok('only one asks at a time',await p.$$eval('.sure',e=>e.length)===1);
+await p.waitForTimeout(4200);ok('the question goes away',await p.textContent('[data-a=start]')==='Restart');
+await p.tap('[data-a=resume]');ok('resume is one tap',await mode()==='play');await p.tap('#bpause');await p.tap('[data-a=quit]');await p.waitForTimeout(350);await p.tap('[data-a=quit]');ok('second tap ends it',await mode()==='title');
+await p.evaluate(()=>{const G=__game;G.play();G.S.round=2;G.S.phase='fight';G.S.p.inv=0;G.S.p.hp=1;G.hurtP(500,0)});ok('dead',await mode()==='dead');
+await p.waitForSelector('#ov.dead');ok('tap as the menu appears is ignored',await p.evaluate(()=>new Promise(r=>{const o=()=>{document.querySelector('#ov [data-a=start]').click();r(__game.mode==='dead')};o()})));await p.waitForTimeout(650);await p.tap('[data-a=start]');ok('then Play again works',await mode()==='play');
+await p.evaluate(()=>{const G=__game;G.S.p.inv=1e9;G.S.gren=0;G.S.guns.length=1;G.hud()});ok('dimmed when useless',await p.evaluate(()=>['bgren','bswap'].every(k=>document.getElementById(k).className.includes('idle'))));
+await p.evaluate(()=>{const S=__game.S;S.guns=[S.guns[0]];S.job={k:'fuse',hold:true,spots:[{x:S.p.x,y:S.p.y,t:0,on:true},{x:0,y:0,t:0}]};__game.hud()});ok('fuse label',await p.$eval('#bswap',e=>e.innerText.replace(/\s/g,' ')+e.className)==='DROP FUSE');
+const at=(x,y)=>p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);return e.closest('button')?.id||e.id},[x,y]);
+const s=await p.$eval('#bswap',e=>{const r=e.getBoundingClientRect();return[r.left,r.right,r.top]});ok('gap counts as a button',/^b/.test(await at(s[1]+3,s[2]+30)));ok('space above moves you',await at(s[0]+20,s[2]-30)==='cv');
+/* every message and button at once, every size, both control styles, either hand */
+for(const[w,h]of[[375,553],[393,739],[430,840],[667,331],[844,390]])for(const twin of[false,true])for(const left of[false,true]){const q=await mk(w,h,{twin,left});
+ const l=await q.evaluate(()=>{const G=__game,S=G.S;G.manual(true);S.points=3140;S.perks={H:1,Q:1,D:1,F:1,R:1};S.guns=[S.guns[0],{...S.guns[0],id:'auto'}];S.job={k:'rescue',spots:[{x:0,y:0,t:0}],who:{hp:100}};S.mach={x:S.p.x,y:S.p.y,n:0,k:0,ax:S.p.x};S.p.hp=S.p.maxHp=100;G.MP.name='Sunken ballroom';S.phase='fight';S.sayT=5;const o=[];
+  for(const boss of[null,{b:Object.keys(G.BOSS)[0],hp:1,max:1}]){S.boss=boss;G.hud();const R=['use','bswap','bgren','perks','gun','mag','say','fx'].map(k=>[k,document.getElementById(k)]).filter(e=>e[1].offsetParent).map(([k,e])=>{const c=document.createRange();c.selectNodeContents(e);return[k,/^b|use|say/.test(k)?e.getBoundingClientRect():c.getBoundingClientRect()]});
+   const t=document.getElementById('pts'),n=t.querySelector('span'),c=t.querySelector('.ln b');if(n.scrollWidth>n.clientWidth+1)o.push('floor name cut');if(c.getBoundingClientRect().right>t.getBoundingClientRect().right+1)o.push('cash cut');if(t.querySelector('.hp').textContent!=='100 / 100')o.push('health');
+   if(boss)R.push(['bossbar',{left:innerWidth/2-Math.min(150,innerWidth/2-20),right:innerWidth/2+Math.min(150,innerWidth/2-20),top:document.getElementById('stage').getBoundingClientRect().top+8,bottom:document.getElementById('stage').getBoundingClientRect().top+42}]);
+   for(let i=0;i<R.length;i++){const a=R[i][1];if(a.left<0||a.right>innerWidth||a.bottom>innerHeight)o.push('off '+R[i][0]);for(let j=0;j<i;j++){const b=R[j][1],x=Math.min(a.right,b.right)-Math.max(a.left,b.left),y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(x>2&&y>3)o.push((boss?'boss ':'')+R[j][0]+'/'+R[i][0]+' '+(x|0)+'x'+(y|0))}}}return o});
+ ok(`${w}x${h}${twin?' twin':''}${left?' left':''}`,!l.length,l.join(', '));await q.context().close()}
+console.log('errors',er);await b.close()})().catch(e=>{console.error(e);process.exit(1)})

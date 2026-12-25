@@ -1,0 +1,109 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;background:#0b0d12;color:#ece6d4;
+ font:15px/1.35 ui-monospace,Menlo,Consolas,monospace;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;touch-action:none;cursor:pointer}
+button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
+#top{flex:none;display:flex;align-items:center;gap:14px;padding:6px 10px;background:#11141b;border-bottom:3px solid #000}
+#rd{font-size:30px;font-weight:700;color:#e0483a;line-height:1;min-width:34px}
+#pts{font-size:22px;font-weight:700;color:#ffd257;flex:1}
+.sq{width:44px;height:44px;background:#252b38;border:2px solid #000;box-shadow:inset 0 -4px #1a1f29;font-weight:700;font-size:15px}
+#stage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:#0b0d12}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated}
+#bl{position:absolute;left:10px;bottom:12px;pointer-events:none;text-shadow:0 2px 0 #000,0 0 4px #000}
+#gun{font-weight:700;font-size:15px}#mag{font-size:26px;font-weight:700;line-height:1.1}
+#perks,#fx{display:flex;gap:4px;min-height:26px}
+#perks b,#fx b{display:grid;place-items:center;height:26px;min-width:26px;padding:0 5px;border:2px solid #000;font-size:13px;color:#fff;text-shadow:none}
+#fx{position:absolute;top:8px;left:0;right:0;justify-content:center;pointer-events:none}
+#br{position:absolute;right:10px;bottom:12px;display:grid;grid-template-columns:repeat(2,64px);gap:8px;justify-content:end}
+#br button{height:64px;background:#2b3344e6;border:3px solid #000;box-shadow:inset 0 -5px #1b2130;font-size:13px;font-weight:700;line-height:1.15}
+#br button:active{transform:translateY(2px)}
+#br #use{grid-column:1/3;height:auto;min-height:60px;width:170px;justify-self:end;padding:6px 8px;background:#b8862bf2;box-shadow:inset 0 -5px #7d5817;color:#fff}
+#br #use.no{background:#3a3d45e6;box-shadow:inset 0 -5px #26282e;color:#a9abb2}
+#use small{display:block;font-weight:400;font-size:12px}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.menu #top,.menu #bl,.menu #br,.menu #fx{display:none}
+.left #br{right:auto;left:10px;justify-content:start}.left #br #use{justify-self:start}.left #bl{left:auto;right:10px;text-align:right}.left #perks{justify-content:end}
+#ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:12px;padding:20px 16px;overflow:auto;background:#0a0c11d9;text-align:center;touch-action:pan-y}
+#ov.on{display:flex}#ov>*{flex:none}#ov>:first-child{margin-top:auto}#ov>:last-child{margin-bottom:auto}
+.menu #ov{background:#12151d}
+#ov h1{font-size:34px;line-height:1.05;color:#e8584a;text-shadow:0 3px 0 #000}
+#ov p,#ov ul{max-width:34em}
+#ov ul{list-style:none;text-align:left;display:grid;gap:10px}#ov li b{color:#ffd257}
+#ov .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#ov .go{min-height:52px;padding:0 24px;background:#b8862b;border:3px solid #000;box-shadow:inset 0 -5px #7d5817;font-size:17px;font-weight:700;color:#fff;touch-action:manipulation}
+#ov .go.alt{background:#2b3344;box-shadow:inset 0 -5px #1b2130}#ov .go:active{transform:translateY(2px)}
+#ov.title{padding:0;overflow:hidden}#ov.title #art{position:absolute;inset:0;width:100%;height:100%;border:0;max-width:none;margin:0}
+#ov.title .menu{position:relative;margin:auto 0 0;width:100%;padding:44px 12px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:center;background:linear-gradient(#0a0c1100,#0a0c11b0 30%,#0a0c11e0)}
+#ov.title .menu p{font-weight:700;text-shadow:0 2px 0 #000}#ov.title .menu>.go{width:min(100%,340px);min-height:60px;font-size:22px}
+#ov.title .row{width:min(100%,340px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#ov.title .row .go{padding:0 2px;font-size:13px;min-height:50px}
+#ov .maps{width:min(100%,340px);display:grid;grid-template-columns:1fr 1fr;gap:8px}.maps button{min-height:50px;background:#1c212ce6;border:3px solid #000;font-weight:700;font-size:16px;line-height:1.2;touch-action:manipulation}.maps small{display:block;font-size:13px;font-weight:400;color:#c9c5b4}.maps button[aria-pressed=true]{outline:3px solid #ffd257;background:#3a3120}
+#ov canvas{image-rendering:pixelated;max-width:100%;border:3px solid #000}
+.pv{display:block;touch-action:manipulation}.pv canvas{display:block;width:176px;height:184px}
+.opt{width:min(100%,360px);text-align:left}.opt b{display:block;margin-bottom:5px}.opt div{display:flex;flex-wrap:wrap;gap:7px}
+.opt button{min-height:44px;padding:0 11px;background:#2b3344;border:3px solid #000;font-size:14px;font-weight:700;touch-action:manipulation}.opt .sw{width:44px;padding:0;box-shadow:inset 0 -5px #0003}
+.opt button[aria-pressed=true]{outline:3px solid #ffd257;outline-offset:0}
+.set{width:min(100%,360px);min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;font-weight:700;font-size:16px;background:#1c212c;border:3px solid #000;padding:8px 12px;touch-action:manipulation}
+.set small{display:block;font-weight:400;font-size:13px;color:#b9b5a4}.set i{flex:none;width:52px;height:28px;background:#3a3d45;border:3px solid #000;position:relative}.set i::after{content:"";position:absolute;top:0;left:0;width:22px;height:22px;background:#a9abb2}
+.set[aria-checked=true] i{background:#3f8a4a}.set[aria-checked=true] i::after{left:auto;right:0;background:#f4f0e0}
+.set input{width:160px;height:40px;accent-color:#ffd257;touch-action:pan-x}
+#ov .rec{color:#ffd257;font-weight:700;font-size:18px}
+#ov table{border-collapse:collapse;font-size:13px;text-align:left}#ov td{padding:2px 8px}
+#ov .st{display:grid;grid-template-columns:auto auto;gap:2px 18px;text-align:left;font-size:17px}
+
+#ov .pick{width:min(100%,340px);display:grid;gap:8px}#ov .pick .maps{width:100%}.pick .maps:first-child button{min-height:44px}
+#ov.cards{justify-content:flex-start;gap:9px}#ov .card{width:min(100%,370px);display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;text-align:left;background:#1c212c;border:3px solid #000;box-shadow:inset 5px 0 0 var(--c),inset 0 -4px #0005;padding:9px 10px 12px 14px;font-size:15px;line-height:1.35;touch-action:manipulation}
+.card svg{width:40px;height:40px;fill:var(--c)}.card b{display:block;font-size:18px}.card small{font-size:13px;color:var(--c);font-weight:700}.card em{display:block;font-style:normal;font-size:13px;font-weight:700;color:#ffd257}#ov .card:active{transform:translateY(2px)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:370px}.chips span{border:2px solid #000;background:#1c212c;color:var(--c);font-size:13px;font-weight:700;padding:1px 7px}#ov .pair{font-size:13px;margin:0}.pair b{color:#ffd257}
+
+@media(max-height:460px) and (min-width:600px){#ov.title .menu{grid-template-columns:260px 160px 300px;justify-content:center;align-items:center;padding-top:12px}#ov.title .menu p{display:none}#ov.title .menu>.go{width:160px;min-height:50px}#ov.title .row{margin:0}}
+.maps[hidden]{display:none!important}#ov .best{color:#ffd257;font-size:15px;padding:8px 0}
+#ov.cards{padding-bottom:0}#ov [data-c][aria-pressed=true]{outline:3px solid #ffd257;outline-offset:0;background:#2b3344}
+#ov .take{position:sticky;bottom:0;width:calc(100% + 32px);margin:0 -16px auto;padding:10px 16px 14px;background:linear-gradient(#0a0c1100,#0a0c11 14px);display:flex;flex-direction:column;align-items:center;gap:8px}#ov .take .go{width:min(100%,370px)}#ov .go:disabled{background:#2a2d35;box-shadow:none;color:#a9a694}
+#ov .take p{font-size:15px}#ov .guns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,370px)}#ov .guns button{min-height:58px;padding:6px 8px 9px;background:#1c212c;border:3px solid #000;box-shadow:inset 0 -4px #0005;font-size:15px;line-height:1.25;touch-action:manipulation}#ov .guns b,#ov .guns small{display:block}#ov .guns small{font-size:13px;color:#c9c4b4}#ov .guns [aria-pressed=true]{outline:3px solid #ffd257;background:#2b3344}#ov .guns :disabled{opacity:.5}
+#gun svg{width:14px;height:14px;fill:#ffb14a;margin-left:6px;vertical-align:-2px}#br #bgren.hot{background:#6a3418e6;box-shadow:inset 0 -5px #3a1a0c}
+@media (max-width:350px){#ov .take .go{font-size:15px;min-height:52px}}
+#padmsg{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:7px 14px;background:#11141b;border:3px solid #000;outline:2px solid #ffd257;font-weight:700;text-align:center;pointer-events:none}#padmsg[hidden]{display:none}
+.pad #ov :focus{outline:4px solid #fff!important;outline-offset:2px}
+.pad #br button{position:relative}.pad #br button::before{content:attr(data-k);position:absolute;top:-13px;left:-13px;min-width:26px;height:26px;display:grid;place-items:center;background:#f4f0e0;color:#11141b;border:3px solid #000;border-radius:50%;font-size:14px;line-height:1}
+@media(max-height:460px) and (min-width:600px){#ov.cards{flex-flow:row wrap;justify-content:center;align-content:flex-start;padding-top:10px}#ov.cards>h1{width:100%;font-size:24px}#ov.cards>p{width:100%;max-width:none}#ov.cards>.card{flex:1 1 0;min-width:180px;max-width:290px;grid-template-columns:32px 1fr;gap:9px;align-self:stretch;font-size:14px}#ov.cards .card svg{width:32px;height:32px}#ov.cards>.go{margin:0 calc(50% - 90px)}#ov.cards>.chips{max-width:none;width:100%}#ov .take{flex-flow:row wrap;justify-content:center}#ov .take p{width:100%}#ov .take .go{width:auto;min-width:220px}#ov .guns{width:min(100%,380px)}}
+.pad #br{gap:14px 16px}
+#ov .duo{display:flex;gap:9px;width:min(100%,370px)}#ov .duo .go{flex:1;padding:0 6px;font-size:15px}
+/* twin sticks: both thumbs rest in the bottom corners, so everything else moves out of them */
+.twin #br{bottom:min(200px,34%)}.twin #bl{bottom:auto;top:10px}
+@media(max-height:460px) and (min-width:600px){.twin #br{bottom:auto;top:16px;grid-template-columns:repeat(2,64px)}.twin #br #use{grid-row:2}#ov.cards>.duo{width:100%;justify-content:center}#ov.cards>.duo .go{flex:none;min-width:200px}}
+#vit{font-size:20px;font-weight:700;color:#7dffa0}#vit small{font-size:13px;font-weight:400;color:#c9c5b4}#vit .low{color:#ff6a5a}#vit i{font-style:normal;color:#ffd257;margin-left:6px}#ov .have{font-weight:700;color:#ffd257}
+#say{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(350px,calc(100% - 24px));padding:8px 12px;background:#0b0f14d9;border-left:4px solid #8fd0d8;color:#e8f0ee;font-size:15px;line-height:1.35;pointer-events:none}#say[hidden]{display:none}#ov .tale{max-width:350px;text-align:left;line-height:1.45;margin:0}#ov .card.say{display:block;--c:#8fd0d8}#ov.end{justify-content:safe center;gap:9px}#say b{color:#8fd0d8;font-size:12px;letter-spacing:.08em}.menu #say{display:none}
+@media(max-height:460px) and (min-width:600px){#say{top:auto;bottom:10px;width:min(360px,calc(100% - 420px))}.twin #say{bottom:auto;top:44px}}
+.heard{color:#8fd0d8!important;font-size:15px}
+
+/* ---- buttons and screens ---- */
+/* a menu hides the play buttons and readouts, so they don't show through it */
+.over #bl,.over #br,.over #say,.over #fx{visibility:hidden}
+/* a near miss between two buttons still counts, and the empty space around them moves you */
+#br{pointer-events:none}#br button{pointer-events:auto;position:relative}#br button::after{content:"";position:absolute;inset:-7px}
+#br .idle{opacity:.45}
+#bpause{width:60px}
+/* twin sticks upright: what you have is top left, so the activity goes top right and the radio under both */
+@media not all and (max-height:460px) and (min-width:600px){.twin #fx{left:auto;right:10px;justify-content:end}.twin.left #fx{right:auto;left:10px}.twin #say{top:124px}}
+#ov.cards>h1{font-size:24px}
+#ov.settings>.go[data-a=back],#ov.help>.go[data-a=back]{position:sticky;bottom:0;z-index:1;width:min(100%,360px);box-shadow:inset 0 -5px #7d5817,0 0 0 8px #0a0c11}
+#ov.dead>.go{width:min(100%,280px)}
+#ov.pause .ends{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr}#ov.pause .ends .go{padding:0 4px;line-height:1.15}#ov.pause .sure{background:#8f2f26;box-shadow:inset 0 -5px #5c1c16}
+@media(max-height:620px) and (max-width:599px){#ov.title .menu{padding-top:20px;gap:8px}#ov.title .menu>p{display:none}#ov .starts{grid-template-columns:repeat(3,minmax(0,1fr))}#ov .starts button{font-size:14px}
+ #ov.cards{padding-top:10px;gap:7px}#ov.cards .card{font-size:14px;line-height:1.25;padding:6px 8px 9px 13px;gap:9px;grid-template-columns:36px 1fr}#ov.cards .card svg{width:34px;height:34px}#ov.cards .card b{font-size:16px}#ov .take{padding:8px 16px 10px}}
+@media(max-height:460px) and (min-width:600px) and (max-width:759px){#ov.title .menu{grid-template-columns:minmax(0,250px) 120px minmax(0,1fr);gap:8px}#ov.title .menu>.go{width:120px}#ov .starts button{font-size:14px;min-height:44px}#ov.title .row .go{font-size:12px}}
+/* the floor's name stays on one line, so the play area never changes size in the middle of a run */
+#pts{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:400px){#pts{font-size:19px}}
+/* the boss's name and health sit at the top middle, so everything else up there moves below them */
+.boss #fx{top:44px}.boss #say{top:78px}.twin.boss #bl{top:44px}
+@media not all and (max-height:460px) and (min-width:600px){.twin.boss #say{top:158px}.twin #br #use{width:136px}}
+@media(max-height:460px) and (min-width:600px){.boss #say{top:auto}.twin #bl,.twin.boss #bl{top:10px}.twin.boss #say{top:78px}#ov.cards>p{flex:1 1 40%;width:auto;text-align:right}#ov.cards>p.have{text-align:left}}
+/* health and cash in the top bar */
+#pts .ln{display:flex;gap:8px;justify-content:space-between;max-width:420px;font-size:14px;line-height:18px}#pts span{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#ece6d4}
+#pts .hp{position:relative;height:22px;max-width:420px;margin-top:3px;background:#1c2620;border:2px solid #000;font-size:14px;line-height:18px}#pts .hp i{position:absolute;left:0;top:0;bottom:0;background:#2f8a48}#pts .hp b{position:absolute;inset:0;text-align:center;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000}#pts .low{background:#3a1418}#pts .low i{background:#c8402f}
+@media not all and (max-height:460px) and (min-width:600px){.twin #say{top:100px}.twin.boss #say{top:134px}}
+/* short screens with twin sticks: the radio stays beside the buttons instead of behind them */
+@media(max-height:620px) and (max-width:599px){.twin #say{left:12px;transform:none;width:calc(100% - 170px);font-size:13px}.twin.left #say{left:auto;right:12px}}
+/* version and the report link in Settings */
+.ver{font-size:14px;color:#c9c5b4}.ver a{display:inline-block;padding:12px 8px;color:#ffd257;touch-action:manipulation}

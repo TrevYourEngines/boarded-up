@@ -1,0 +1,7 @@
+// lights out, holiday, simple lighting, settings, landscape
+const {GAME,chromium}=require('./lib');
+(async()=>{const b=await chromium.launch(),er=[];const go=async(n,cfg,r,f,w=393,h=739)=>{const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(x=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;localStorage.setItem('bu_cfg',JSON.stringify(x))},cfg);const p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto(GAME);await p.waitForTimeout(1300);if(r)await p.evaluate(([r,f])=>{const G=__game;G.manual(true);G.play();const S=G.S;S.round=r-1;S.at=G.ROUTE[r-1];G.descend();S.calm=0;for(let i=0;i<200;i++){S.p.inv=1;G.step()}for(let i=0;i<5;i++){G.spawnZ();const z=S.z[S.z.length-1],a=i*1.25+.4;z.st='hunt';z.w=null;z.x=S.p.x+Math.cos(a)*64;z.y=S.p.y+Math.sin(a)*70}new Function('G','S',f)(G,S);G.step();S.warp=S.sayT=S.roundN=0;G.render();G.hud()},[r,f||'']);else await p.click('[data-a=settings]');await p.waitForTimeout(100);if(r)await p.evaluate(()=>__game.render());await p.screenshot({path:n+'.png'});await c.close()};
+await go('e1',{mode:'night'},8,"S.power=false;S.job={k:'power',spots:[{x:S.p.x+70,y:S.p.y-90,t:0}],done:false}");
+await go('e2',{mode:'night',holiday:true},1);await go('e3',{mode:'night',fx:false},3);await go('e4',{mode:'night'},0);
+await go('e5',{mode:'night'},2,"G.explode(S.p.x+60,S.p.y-60);G.ignite(S.p.x-60,S.p.y-50)");await go('e6',{mode:'night'},22,'',844,390);
+require('fs').writeFileSync('e.list','e1.png e2.png e3.png e4.png e5.png');console.log(er);await b.close()})()
