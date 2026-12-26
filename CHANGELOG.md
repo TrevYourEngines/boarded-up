@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.15.1 - 2026-12-26
+
+- The Assault Rifle and the Pistol are redrawn with olive furniture. The rifle has a railed front and a curved magazine, and the Pistol a dark slide.
+- The red dot sight is slimmer, a low base with a lens standing at the front. Every gun has it now except the Bolt Rifle, Semi-Auto Rifle, Assault Rifle and Light Machine Gun, which take the scope.
+
 ## 1.15.0 - 2026-12-26
 
 - Attachments show on your gun: a scope or red dot sight, a longer magazine, a grip or taped handle, and a laser with one red band for each Headhunter.
