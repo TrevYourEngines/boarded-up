@@ -65,7 +65,9 @@ function inDeck(k){
  if(!CARDS[k][4])return!S.c[k]&&!(k==='swap'&&has('dice'))&&!(k==='dice'&&(has('swap')||S.guns.length<2))&&!(k==='glass'&&(S.c.hearty||0)>1);
  if(k==='gun')return!!S.roll.gun&&!has('dice');if(k==='up')return false; /* the bench after each boss does this now, see 317-upgrades.js. Old runs still name the card */
  if(k==='free')return!!S.roll.perk;if(k==='wind')return S.round>2&&!S.perks.R;if(k==='sharp')return S.round>4;if(k==='armor')return S.round>1&&S.armor<2;if(k==='deal')return S.round>1&&S.rolls<2;if(k==='pack')return true;if(k==='pad')return S.round>2;return!has('glass')}
-function dealCards(){
+/* the daily run deals the same hand to everyone: one luck for each hand and each reroll of it */
+function dealCards(){return dealt('cards'+S.round+'.'+S.dealt.split(' / ').length,deal)}
+function deal(){
  const own=S.guns.map(q=>q.id),any=a=>a[ri(a.length)];
  S.roll={gun:any(GUNPOOL[S.round<3?0:S.round<7?1:2].filter(q=>!own.includes(q)&&q!==S.banGun)),perk:any(['H','Q','D','F'].filter(q=>!S.perks[q]&&!(q==='H'&&has('glass'))))};
  const strong=S.guns.some(q=>['ar','auto','lmg','arc'].includes(q.id)||q.up&&q.id!=='pistol');
@@ -99,7 +101,7 @@ const handText=()=>S.hand.map(c=>c==='gun'?'gun-'+S.roll.gun:c==='free'?'free-'+
 function reroll(){
  const c=rollCost();if(mode!=='cards'||S.points<c)return;if(S.rolls>0)S.rolls--;else{S.points-=c;S.bought=(S.bought||0)+1;if(S.log){S.log.buy[2]++;S.log.buy[1]+=c}}S.dealt+=handText()+' / ';S.ban=S.hand.filter(k=>k!=='gun');S.banGun=S.hand.includes('gun')?S.roll.gun:'';const n=S.noGun;S.hand=dealCards();if(!S.hand.includes('gun'))S.noGun=n;S.ban=[];S.banGun='';screen('cards');
 }
-function pickCard(k,i){if(mode!=='cards')return;{const q=row();if(q){if(!q[8]||S.dealt)q[8]=(q[8]?q[8]+' + ':'')+S.dealt+handText();S.dealt='';const n=(k||'none')+(k&&S.guns.length>1&&(forGun(k)||k==='gun')?'>'+S.guns[i===undefined?anyGun(k):i].id:'');q[9]=q[9]?q[9]+'+'+n:n}}S.won=false;if(k)takeCard(k,i);if(k&&S.extra>0){S.extra=0;S.hand=S.hand.filter(c=>c!==k&&(['sharp','pack','pad'].includes(c)||inDeck(c)));if(S.hand.length){screen('cards');hud();return}}S.extra=0;S.hand=null;mode='play';screen();acc=0;if(S.phase!=='calm')openExit();hud()}
+function pickCard(k,i){if(mode!=='cards')return;{const q=row();if(q){if(!q[8]||S.dealt)q[8]=(q[8]?q[8]+' + ':'')+S.dealt+handText();S.dealt='';const n=(k||'none')+(k&&S.guns.length>1&&(forGun(k)||k==='gun')?'>'+S.guns[i===undefined?anyGun(k):i].id:'');q[9]=q[9]?q[9]+'+'+n:n}}S.won=false;if(k)dealt('take'+S.round,()=>takeCard(k,i));if(k&&S.extra>0){S.extra=0;S.hand=S.hand.filter(c=>c!==k&&(['sharp','pack','pad'].includes(c)||inDeck(c)));if(S.hand.length){screen('cards');hud();return}}S.extra=0;S.hand=null;mode='play';screen();acc=0;if(S.phase!=='calm')openExit();hud()}
 /* damage of one shot against one zombie */
 const racing=()=>has('slip')&&S.run>=5;
 function shotPower(z,ammo){

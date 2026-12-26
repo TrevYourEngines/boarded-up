@@ -24,7 +24,7 @@ function spawnHound(){
 }
 const alive=()=>S.z.length+S.warn.length+(S.flood?S.flood.n:0);
 function startRound(){
- if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep&&!S.hounds?MP.crowd:1)*(S.risk&&RISKS[S.risk].more||1));startRisk();S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.packs=2;S.packT=6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;if(S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}sfx('round');hud();
+ if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep&&!S.hounds?MP.crowd:1)*(S.risk&&RISKS[S.risk].more||1));startRisk();S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.packs=2;S.packT=6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}sfx('round');hud();
 }
 const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear');
 const BLOOD1=['#7a1f1c','#5a7a3a'],BLOOD2=['#7a1f1c','#5a7a3a','#8a2a24'],EMBER=['#ff8a2a','#ffd86b'];

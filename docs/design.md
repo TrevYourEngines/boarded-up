@@ -34,6 +34,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - The first floor after each boss has a bench that upgrades one gun for cash. It is the only way to upgrade a gun apart from Loaded dice, so it is earned and never luck.
 - Loaded dice, the random gun, is meant to be this strong.
 - Some stairs offer a danger: a harder floor for a named prize. Saying no is always free. Every danger must cost bots more than a plain floor: check with `tests/risksim.js`.
+- The daily run deals the same floors, offers and gift to everyone on a date, from the date alone, with no server. Anything new that is dealt at random goes through `dealt` in `src/212-daily.js`. It has its own score, only the first try counts, and it never touches the deepest floor.
 - Every fifth floor has a boss. Beating it leads somewhere new. Every run starts at the top.
 - Standing still must not win. Boards go up only while the gun is quiet, zombies spread over all the windows, and some of them spit.
 - Early floors are small and later ones grow with the crowd.
@@ -44,4 +45,5 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Menus hide the play readouts. Health and cash sit in the top bar, clear of the moving thumb.
 - Buttons that would do nothing are dimmed.
 - The use button pops up in the corner across from the other buttons, and ammo sits at the top. With twin sticks it stays above the others, because a thumb rests in each corner. It works when a short tap ends, and a finger that slides from it steers.
+- Background sound stays well under guns and tearing boards, because those tell you where the danger is. `tests/ambience.js` measures it.
 - Wider view only changes what is drawn. Aiming and spitting go by the normal view (`S.eye`), so it can't help a score.

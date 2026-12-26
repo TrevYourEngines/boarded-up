@@ -1,4 +1,4 @@
-/* ===== 5e2. Saved runs, one for each kind of run. =====
+/* ===== 5e2. Saved runs, one for each mode and one for the daily run, which is good only on its day. =====
    Night shift saves as you arrive on a floor and Holdout as a round ends and as the next begins, so a run
    always continues from the start of a fight. Everything in S is kept except what a new floor or round makes
    again, so a new counter in S is saved without a change here. Dying or restarting drops the save.
@@ -6,10 +6,10 @@
 const UNSAVED=new Set('M eye z nades pu oil warn boom haz pud fire boss target job mach bench smith flood glass lift mic carts hand roll risks cam rooms line place paid sayT crackle p vel px py phase calm reload cd relMax idle muz inv shake flash warp roundN'.split(' '));
 let SAVES={};
 const goodSave=q=>!!q&&q.v===1&&!!q.s&&!!q.p&&Number.isInteger(q.s.round)&&q.s.round>0&&q.s.round<1e4&&Array.isArray(q.s.guns)&&q.s.guns.length>0&&q.s.guns.every(w=>w&&GUNS[w.id])&&!!q.s.log&&Array.isArray(q.s.log.f)&&(q.map?!!MAPS[q.map]&&!MAPS[q.map].deep:!!MAPS[q.s.at]);
-const readSaves=t=>{const o={};try{const a=JSON.parse(t)||{};for(const k of['night','classic'])if(goodSave(a[k]))o[k]=a[k]}catch(e){}return o};
+const readSaves=t=>{const o={};try{const a=JSON.parse(t)||{};for(const k of['night','classic','daily'])if(goodSave(a[k])&&(k!=='daily'||a[k].s.daily===today()))o[k]=a[k]}catch(e){}return o};
 try{SAVES=readSaves(localStorage.getItem('bu_save'))}catch(e){}
 const writeSaves=()=>{try{localStorage.setItem('bu_save',JSON.stringify(SAVES))}catch(e){}};
-const slotOf=()=>S.M.deep?'night':'classic';
+const slotOf=()=>S.daily?'daily':S.M.deep?'night':'classic';
 /* the save that belongs to the run being played. A new run leaves an older save alone until it makes its own */
 const mySave=()=>{const q=SAVES[slotOf()];return q&&q.s.log.id===S.log.id?q:null};
 function saveRun(){

@@ -12,7 +12,7 @@ function runCard(l){
  const night=nightRun(l),on=l.id===runOn,held=Object.values(SAVES).some(q=>q.s.log.id===l.id),kills=l.f.reduce((n,q)=>n+(+q[6]||0),0),d=new Date(+l.at||0),place=night?'':MAPS[l.f[0][1]]?', '+MAPS[l.f[0][1]].name:'';
  const by=l.why==='boss'&&night?BOSS[bossAt(l.r-l.r%5||5)].n:CAUSE[l.why],end=held?'Saved, not over yet':l.end==='died'?'Killed by '+(by||'a zombie'):'Left early',worst=Object.entries(l.hurt||{}).filter(q=>CAUSE[q[0]]||q[0]==='boss').sort((a,b)=>b[1]-a[1])[0];
  const line=(a,b)=>b?`<em><b>${a}</b> ${esc(b)}</em>`:'';
- return`<button class="run" data-run="${esc(l.id)}" aria-expanded="${on}"><b>${night?'Night shift, floor '+(+l.r|0):'Holdout'+place+', round '+(+l.r|0)}</b><small>${esc(d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}, ${Math.max(1,Math.round((+l.secs||0)/60))} min. ${esc(end)}</small>${on?line('Kills',kills||'none')+line('Guns',gunText(l.guns))+line('Cards',cardText(l.cards))+line('Hurt most by',worst&&(CAUSE[worst[0]]||'a boss')+', '+Math.round(worst[1])+' health'):''}</button>`}
+ return`<button class="run" data-run="${esc(l.id)}" aria-expanded="${on}"><b>${night?(l.day?'Daily run':'Night shift')+', floor '+(+l.r|0):'Holdout'+place+', round '+(+l.r|0)}</b><small>${esc(d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}, ${Math.max(1,Math.round((+l.secs||0)/60))} min. ${esc(end)}</small>${on?line('Kills',kills||'none')+line('Guns',gunText(l.guns))+line('Cards',cardText(l.cards))+line('Hurt most by',worst&&(CAUSE[worst[0]]||'a boss')+', '+Math.round(worst[1])+' health'):''}</button>`}
 function runsScreen(){
  const l=RUNS.filter(goodRun).reverse();
  return`<h1>Your runs</h1>${l.length?`<p>The last ${l.length===1?'run':l.length+' runs'} on this device. Tap one for more.</p>`:'<p>Nothing yet. Every run you play shows up here.</p>'}${l.map(runCard).join('')}<div class="row">${btn('backup','Back up scores',1)}${btn('back','Done')}</div>`}
@@ -21,7 +21,7 @@ const BEST=/^bu_(best(_[a-z]+)?|deep|biome|story|msg)$/;
 const b64=a=>{let t='';for(let i=0;i<a.length;i+=8192)t+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(t)},un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const squeeze=async(a,S_)=>new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(new S_('deflate-raw'))).arrayBuffer());
 async function makeCode(){
- const o={};try{for(const k of Object.keys(localStorage))if(BEST.test(k)||['bu_cfg','bu_mute','bu_runs','bu_save'].includes(k))o[k]=localStorage.getItem(k)}catch(e){}
+ const o={};try{for(const k of Object.keys(localStorage))if(BEST.test(k)||['bu_cfg','bu_mute','bu_runs','bu_save','bu_daily'].includes(k))o[k]=localStorage.getItem(k)}catch(e){}
  const a=new TextEncoder().encode(JSON.stringify(o));try{return'BU2.'+b64(await squeeze(a,CompressionStream))}catch(e){return'BU1.'+b64(a)}
 }
 /* puts a code's saves in beside what is here: the better score wins, and runs from both are kept. Returns false for anything that isn't a code */
@@ -31,6 +31,7 @@ async function useCode(t){
  for(const k in o)if(BEST.test(k)&&isNum(+o[k])&&+o[k]>(+own(k)||0))put(k,String(Math.floor(+o[k])));
  const r=read(o.bu_runs);if(Array.isArray(r)){const m=new Map();for(const l of[...r,...RUNS])if(goodRun(l))m.set(l.id,l);RUNS=[...m.values()].sort((a,b)=>a.at-b.at).slice(-40);put('bu_runs',JSON.stringify(RUNS))}
  const s=readSaves(o.bu_save);for(const k in s)if(!SAVES[k])SAVES[k]=s[k];writeSaves();
+ DAYS=readDays(JSON.stringify({...readDays(o.bu_daily),...DAYS}));writeDays();
  const c=read(o.bu_cfg);if(c){readCfg(c);if(MODES[CFG.mode0])CFG.mode=CFG.mode0;if(MAPS[CFG.map0]&&MAPS[CFG.map0].pick)CFG.map=CFG.map0;delete CFG.mode0;delete CFG.map0;for(const k of['look','holiday','fx'])apply(k)}
  mode='title';loadMap(CFG.map);newGame();warm();return true;
 }

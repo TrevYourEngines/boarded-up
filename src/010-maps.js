@@ -76,7 +76,9 @@ function loadMap(k){
 function via(x,y){const f=floorAt(S.p.y);if(floorAt(y)===f)return[x,y];let b=1e9,q=[x,y];for(const l of LINKS)if(l.f===f){const d=hyp(l.x-S.p.x,l.y-S.p.y)+hyp(l.X-x,l.Y-y);if(d<b){b=d;q=[l.x,l.y]}}return q}
 /* carry someone across the stairs, keeping their place across the width */
 function travel(e,i){const j=LINK[i];e.x+=(j%COLS-i%COLS)*TS;e.y=(j/COLS|0)*TS+12}
-const clamp=(v,a,b)=>v<a?a:v>b?b:v, rnd=Math.random, ri=n=>rnd()*n|0, hyp=Math.hypot;
+/* where chance comes from. The daily run swaps it for a moment, see dealt */
+let luck=Math.random;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, rnd=()=>luck(), ri=n=>rnd()*n|0, hyp=Math.hypot;
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* every upgrade is 2.2 times the damage and half again the magazine. upRate and upPierce are what one gun's upgrade adds to that, and upSay is how it says so */
 const GUNS={

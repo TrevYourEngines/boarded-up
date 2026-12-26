@@ -9,8 +9,8 @@ const OPT={
  hat:['None','Cap','Beanie','Hard hat','Cowboy','Santa']};
 const LABEL={skin:'Skin',style:'Hair style',hair:'Hair color',hat:'Hat',top:'Jacket',pants:'Pants',pack:'Backpack'};
 const NAMES={skin:['Porcelain','Tan','Amber','Brown','Umber','Deep brown'],hair:['Brown','Black','Blonde','Red','Gray','Blue','Pink'],top:['Red','Blue','Green','Black','Mustard','Purple','Teal','Cream'],pants:['Denim','Charcoal','Khaki','Olive','Rust'],pack:['Olive','Tan','Red','Blue','Mustard','None']};
-const CFG={look:{skin:1,hair:0,style:0,top:0,pants:0,pack:0,hat:0},vol:7,shake:true,fx:true,blood:true,left:false,holiday:false,twin:false,wide:false,map:'hotel',mode:'night'};
+const CFG={look:{skin:1,hair:0,style:0,top:0,pants:0,pack:0,hat:0},vol:7,shake:true,fx:true,blood:true,left:false,holiday:false,twin:false,wide:false,air:true,map:'hotel',mode:'night'};
 function readCfg(o){for(const k in CFG.look){const v=o.look&&o.look[k];if(Number.isInteger(v)&&v>=0&&v<OPT[k].length)CFG.look[k]=v}
- for(const k of['shake','fx','blood','left','holiday','twin','wide'])if(typeof o[k]==='boolean')CFG[k]=o[k];if(typeof o.map==='string')CFG.map0=o.map;if(typeof o.mode==='string')CFG.mode0=o.mode;if(o.vol>=0&&o.vol<=10)CFG.vol=+o.vol}
+ for(const k of['shake','fx','blood','left','holiday','twin','wide','air'])if(typeof o[k]==='boolean')CFG[k]=o[k];if(typeof o.map==='string')CFG.map0=o.map;if(typeof o.mode==='string')CFG.mode0=o.mode;if(o.vol>=0&&o.vol<=10)CFG.vol=+o.vol}
 try{readCfg(JSON.parse(localStorage.getItem('bu_cfg'))||{})}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem('bu_cfg',JSON.stringify({...CFG,at:Date.now()}))}catch(e){}};

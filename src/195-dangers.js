@@ -18,7 +18,7 @@ function riskHand(){
 }
 /* on the stairs. Asks once, then goes down */
 function takeStairs(){
- settleRescue();S.risk='';const l=riskHand();if(!l)return goDown();
+ settleRescue();S.risk='';const l=dealt('risk'+S.round,riskHand);if(!l)return goDown();
  S.risks=l;mode='risk';joyEnd();for(const k in keys)keys[k]=false;screen('risk');sfx('radio');
 }
 function goDown(){descend();if(S.paid){float(S.p.x,S.p.y-34,S.paid,'#7dffa0',1);S.paid=''}}

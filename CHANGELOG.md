@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.8.0 - 2026-12-26
+
+- Daily run. One Night shift a day that is the same for everyone: the same floors, the same offers and the same starting gift. Only your first try each day counts, and you can keep playing it for practice.
+- After a daily run you can copy your result as a line of text to send to a friend.
+- Each place has its own quiet background sound: wind, dripping water, creaking boards and an owl among them. Turn it off with Background sound in Settings.
+
 ## 1.7.0 - 2026-12-26
 
 - Night shift: the first floor after each boss has an upgrade bench, marked U on the pause map. It upgrades one gun for cash: $250 after the first boss, then $500, $750, and $1,000 from then on. It replaces the Gunsmith card, so an upgrade no longer depends on luck.

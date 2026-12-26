@@ -38,7 +38,7 @@ const RADIO=[
 /* later nights: nobody is left to send anything new */
 const LOOPED=['The tape is still turning somewhere. You know every word.','You left the light on. You can see it from here.','Someone else is on this frequency. They\'re not talking. They\'re listening.','Forty names, and there\'s room at the bottom of the page.','If anyone can hear this, keep going up.'];
 const lineFor=r=>RADIO[r-1]||LOOPED[(r-RADIO.length-1)%LOOPED.length];
-function speak(){const r=S.round+1,b=(r-1)%5===0?BIOMES[(r-1)%25/5]:null,t=r%LAST===1&&tape();S.own=!!t;S.line=t?t[1]:lineFor(r);S.place=b?b.n:'';if(r%LAST===1&&r>1)float(S.p.x,S.p.y-44,'NIGHT '+(nightOf(r)+1),'#ff8a7a',1);S.sayT=8;S.crackle=true}
+function speak(){const r=S.round+1,b=(r-1)%5===0?BIOMES[(r-1)%25/5]:null,t=r%LAST===1&&tape();S.own=!!t;S.line=t?t[1]:lineFor(r);S.place=b?b.n:'';if(r%LAST===1&&r>1)float(S.p.x,S.p.y-44,'NIGHT '+(nightOf(r)+1),'#ff8a7a',1);S.sayT=8;S.crackle=true;/* the day's order isn't the story's, so only the lines about a place or its boss fit */if(S.daily&&r%5>1){S.line='';S.sayT=0;S.crackle=false}}
 /* ----- water ----- */
 /* RANK: how early each tile floods, 0 first to 1 last. Water spreads from the drains, or from the pool */
 let RANK=new Float32Array(1),WIMG=null,WSEEN=-9;
