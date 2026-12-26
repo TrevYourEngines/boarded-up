@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.10.1 - 2026-12-26
+
+- The strips across doorways are gone. One room's floor now runs through each doorway and meets the next at the wall, so no tile or plank is cut.
+- The small tiles in kitchens, the laundry and washrooms now alternate all the way across, with no doubled rows.
+- Three painted lines in or near doorways are gone too, one in Holdout's Waterworks and two in the Rail yard.
+
 ## 1.10.0 - 2026-12-26
 
 - Rooms look more like real places. Doorways have a frame and a strip where two floors meet, and the tiles line up through them.

@@ -5,7 +5,7 @@ const FLOORS=[
   floor(K,rm,X,Y){tiles(K,X,Y,12,'#b7a487','#80594a','#5c4337')},wall(K,rb,X,Y,W){wallpaper(K,X,Y,W)},
   front:[8,18],
   /* one carpet from the stairs to the two doorways, one from the street to the desk. Neither runs into a wall */
-  flat(K){runner(K,[[168,72,72,76],[122,106,164,42],[122,106,44,71],[242,106,44,71]]);runner(K,[[172,288,64,144],[144,288,120,40]])}},
+  flat(K){runner(K,[[168,72,72,76],[122,106,164,42],[122,106,44,86],[242,106,44,86]]);runner(K,[[172,288,64,144],[144,288,120,40]])}},
  {name:'Laundry',crowd:0.96,under:1,walls:['#8b9793','#6f8f94','#7f8a94','#6f8f94','#94897a'],mini:['#8f9a92','#7f9a9c','#7a8a96','#7f9a9c','#9a8f7f'],types:['maid','bell','punk'],dark:.5,pins:[['cloth','notice'],['~','gauge'],['cloth'],['cloth','towel'],['towel']],pipe:'#8a9aa0',
   f:[['fold',6,5,4,1],['wash',17,5,2,2],['wash',17,7,2,2],['cart',5,13,2,3],['wash',10,19,5,2]],glows:[['#8fd4e8',12.5,20.4,56,.14],['#8fd4e8',18,7,40,.14]],
   floor(K,rm,X,Y){rm===4?plank(K,X,Y,['#7a6a54','#75654f','#80705a'],'#4a3f30'):tiles(K,X,Y,8,'#b4bfba','#8fa09e','#6f7f7e')},wall(K,rb,X,Y,W){wtile(K,X,Y,W)},

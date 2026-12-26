@@ -1,14 +1,12 @@
 /* ===== Doorways, and walls as you see them from above ===== */
 const gap=(x,y)=>at(x,y)===':'||isDoor(at(x,y));
-/* the frame round a doorway and the strip under it: wood indoors, steel in a tower or on a train, stone below ground */
+/* the frame round a doorway: wood indoors, steel in a tower or on a train */
 const trimOf=()=>MP.trim||(MP.tower||MP.rail?'#7d858e':MP.woods?'#7a5a3e':'#7a5236');
-/* each half of a doorway carries on the floor of the room it opens into, and a strip covers the join */
+/* a doorway carries on the floor of one of its two rooms right through the wall, so the floors meet at the wall's edge and no tile or plank is cut.
+   Of the two it takes the hut's in the woods, the carriage you stand in on a train, and otherwise the room above or to the left */
 function doorway(K,x,y,X,Y){
- const{g,R}=K,side=gap(x,y-1)||gap(x,y+1)||(!gap(x-1,y)&&!gap(x+1,y)&&walk(at(x-1,y))),t=trimOf(),
-  half=(rm,a,b,w,h)=>{g.save();g.beginPath();g.rect(X+a,Y+b,w,h);g.clip();MP.floor(K,rm,X,Y,x,y);g.restore()};
- if(side){half(roomOf(x-1,y),0,0,12,TS);half(roomOf(x+1,y),12,0,12,TS)}else{half(roomOf(x,y-1),0,0,TS,12);half(roomOf(x,y+1),0,12,TS,12)}
- if(MP.woods&&!MP.hut.some(q=>side?q===roomOf(x-1,y)||q===roomOf(x+1,y):q===roomOf(x,y-1)||q===roomOf(x,y+1)))return;
- side?(R(X+9,Y,6,TS,'#0d0b10'),R(X+10,Y,4,TS,t),R(X+10,Y,1,TS,shade(t,1.4))):(R(X,Y+9,TS,6,'#0d0b10'),R(X,Y+10,TS,4,t),R(X,Y+10,TS,1,shade(t,1.4)));
+ const side=gap(x,y-1)||gap(x,y+1)||(!gap(x-1,y)&&!gap(x+1,y)&&walk(at(x-1,y))),a=side?roomOf(x-1,y):roomOf(x,y-1),b=side?roomOf(x+1,y):roomOf(x,y+1);
+ MP.floor(K,MP.rail||(MP.hut||[]).includes(b)?b:a,X,Y,x,y);
 }
 /* the outside of a building, on the wall nearest to you */
 function outer(K,X,Y,x){

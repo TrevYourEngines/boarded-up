@@ -8,7 +8,7 @@ ground({R,pick,r,X_},X,Y,x,y){
  return true},
 floor({R,pick,r},rm,X,Y,x,y){
  const carpet=(c,f)=>{R(X,Y,TS,TS,c);for(let i=0;i<9;i++)R(X+(r()*23|0),Y+(r()*23|0),1,1,shade(c,r()<.5?.86:1.14));f()};
- const check=(n,a,b,line)=>{for(let j=0;j<TS/n;j++)for(let i=0;i<TS/n;i++){const q=shade((i+j)&1?a:b,.96+r()*.08);R(X+i*n,Y+j*n,n,n,q);R(X+i*n,Y+j*n,n,1,shade(q,1.12));R(X+i*n+n-1,Y+j*n,1,n,line)}};
+ const check=(n,a,b,line)=>{for(let j=0;j<TS/n;j++)for(let i=0;i<TS/n;i++){const q=shade((i+j+(X+Y)/n)&1?a:b,.96+r()*.08);R(X+i*n,Y+j*n,n,n,q);R(X+i*n,Y+j*n,n,1,shade(q,1.12));R(X+i*n+n-1,Y+j*n,1,n,line)}};
  if(rm===0){check(12,'#b7a487','#80594a','#5c4337');if(r()<.4){const a=X+(r()*14|0),b=Y+(r()*18|0);R(a,b,5,1,'#d2c3a8');R(a+4,b+1,4,1,'#d2c3a8')}}
  else if(rm===1){for(let i=0;i<4;i++){const v=pick(['#50372a','#4a3226','#563c2d']);R(X,Y+i*6,TS,6,v);R(X,Y+i*6,TS,1,shade(v,1.16));R(X,Y+i*6+5,TS,1,'#33221a');R(X+(x*7+i*11+y*5)%20,Y+i*6,1,5,'#33221a')}}
  else if(rm===2)check(8,'#a9b3b0','#59666b','#4a5558');

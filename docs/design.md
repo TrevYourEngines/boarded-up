@@ -13,7 +13,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - The Arc Blaster is far ahead of the other guns. It is the rare prize.
 - You board up a window only from right beside it. A zombie there claws through once a board is missing, and its arm reaches as far as you do, so boarding up in its face costs health. It swings for less than a zombie in the room does, and it isn't tearing while it swings.
 - Decoration never blocks movement.
-- A room should make sense as a place. Carpets, tracks and creeks lead somewhere: they line up with the doors and stairs they serve, end at a doorway, and never run into a wall. A place people walk into from the street has a front door, set with `front` on its map. The far wall shows its inside, the side walls a panelled strip, and the wall nearest to you its outside.
+- A room should make sense as a place. Carpets, tracks and creeks lead somewhere: they line up with the doors and stairs they serve, end at a doorway, and never run into a wall. Two floors meet at the wall's edge, with no strip or line across the doorway. A place people walk into from the street has a front door, set with `front` on its map. The far wall shows its inside, the side walls a panelled strip, and the wall nearest to you its outside.
 - Rooms should differ from each other in shape. Avoid levels that feel like one big square.
 
 ## Holdout

@@ -7,7 +7,8 @@ const dirt=({R,pick,r},X,Y,x,y)=>{
  let near=false;for(const w of WINS)for(let i=1;i<3;i++)if(Math.abs(w.x-w.nx*i-x)+Math.abs(w.y-w.ny*i-y)<1||(i===2&&Math.abs(w.x-w.nx*2-x)<=1&&Math.abs(w.y-w.ny*2-y)<=1&&at(x,y)===','))near=true;
  if(near){R(X,Y,TS,TS,pick(['#2b2119','#2f241b','#281e17']));for(let i=0;i<7;i++)R(X+(r()*21|0),Y+(r()*21|0),2,1,pick(['#3f3024','#1c1510','#4a3a2b']));return true}
  R(X,Y,TS,TS,pick(['#131118','#15131a','#121017']));for(let i=0;i<4;i++){const a=X+(r()*18|0),b=Y+(r()*18|0);R(a,b,5,3,'#1b1821');R(a,b,5,1,'#23202a')}return true};
-const tiles=({R,r},X,Y,n,a,b,line)=>{for(let j=0;j<TS/n;j++)for(let i=0;i<TS/n;i++){const q=shade((i+j)&1?a:b,.95+r()*.1);R(X+i*n,Y+j*n,n,n,q);R(X+i*n,Y+j*n,n,1,shade(q,1.12));R(X+i*n+n-1,Y+j*n,1,n,line)}};
+/* small tiles go three to a square, so the pattern counts from the corner of the map, or two of a color would meet at every square's edge */
+const tiles=({R,r},X,Y,n,a,b,line)=>{const o=n===8?(X+Y)/n:0;for(let j=0;j<TS/n;j++)for(let i=0;i<TS/n;i++){const q=shade((i+j+o)&1?a:b,.95+r()*.1);R(X+i*n,Y+j*n,n,n,q);R(X+i*n,Y+j*n,n,1,shade(q,1.12));R(X+i*n+n-1,Y+j*n,1,n,line)}};
 const slab=({R,pick,r},X,Y,a,line)=>{R(X,Y,TS,TS,pick(a));R(X,Y+23,TS,1,line);R(X+23,Y,1,TS,line);for(let i=0;i<5;i++)R(X+(r()*22|0),Y+(r()*22|0),1,1,shade(a[0],r()<.5?.8:1.25))};
 const flag=({R,pick,r},X,Y,a,line)=>{R(X,Y,TS,TS,line);const k=6+(r()*9|0);for(const[x,y,w,h]of[[0,0,k,11],[k+1,0,22-k,11],[0,12,22-k,11],[23-k,12,k,11]]){const q=pick(a);R(X+x,Y+y,w,h,q);R(X+x,Y+y,w,1,shade(q,1.18));R(X+x,Y+y+h-1,w,1,shade(q,.8))}};
 const brick=({R},X,Y,W)=>{for(let j=0;j<3;j++)for(let i=0;i<3;i++){const a=X+i*9-(j&1?4:0),l=Math.max(X,a),w=Math.min(X+TS,a+8)-l;if(w>0)R(l,Y+10+j*4,w,3,shade(W,(i*7+j*5+X)%3?1.14:.86))}};

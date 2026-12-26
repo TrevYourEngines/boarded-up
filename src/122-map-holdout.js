@@ -33,7 +33,7 @@ const HOLD={
    R(4*TS,5*TS+6,28*TS,12,'#1f2a2c');R(4*TS,5*TS+8,28*TS,3,'#2f5a5e');for(let i=0;i<14;i++)R((4.4+i*2)*TS,5*TS+6,3,12,'#6a5e54');
    for(const y of[11,16,20]){R(6*TS-6,y*TS-6,60,3,'#c79a2c');R(6*TS-6,y*TS+51,60,3,'#c79a2c')}
    for(const y of[10,16])for(let i=0;i<9;i++)R(28.4*TS+i*10,y*TS-9,6,3,'#c8c4b0');for(let i=0;i<10;i++)R(16.2*TS+i*14,12*TS+14,8,3,'#8a9a80');
-   hatch(K,9,28);R(16*TS+12,25*TS+10,3,4*TS,'#c79a2c');puddle(K,20,21,30,'#2f4a48');puddle(K,12.4,26.2,22,'#2f3f42');puddle(K,30,24.6,22,'#4a5c60')}},
+   hatch(K,9,28);puddle(K,20,21,30,'#2f4a48');puddle(K,12.4,26.2,22,'#2f3f42');puddle(K,30,24.6,22,'#4a5c60')}},
  woods:{...WILD,name:'Woods',sfx:'_woods',on:'FLOODLIGHTS ON',power:'in the Ranger cabin',
   loop:'The Campfire clearing joins every path, so circle it.',hazard:['Fog','hides anything more than a few steps away. Power turns on the floodlights and thins it.'],
   dark:.6,tree:[14,20.8],path:[1],creek:[[29,2,0,99]],hut:[2,6],
@@ -55,9 +55,9 @@ const HOLD={
    if(rm===6&&(x===29||x===30)){sleepers(R,X,Y);steel(R,X+(x===29?6:14),Y);return}
    rm===0?tiles(K,X,Y,12,'#a89a80','#8a6a54','#5f4a3c'):rm===1?tiles(K,X,Y,24,'#a49a88','#94897a','#6a6256'):rm===2||rm===7?plank(K,X,Y,['#6b4a34','#664630','#724f38'],'#3a281c'):rm===3?flag(K,X,Y,['#77736a','#716d64','#7e7a70'],'#4c4943'):rm===4?carpet(K,X,Y,'#3a4a5c','#56687c','#2c3a4a'):rm===5?carpet(K,X,Y,'#6a2a30','#a8803c','#54202a'):gravel(K,X,Y,rm===8?'#413c36':'#4a453e',GRIT)},
   wall(K,rb,X,Y,W){rb===4||rb===5||rb===7?wood(K,X,Y,W):rb<2?wallpaper(K,X,Y,W):brick(K,X,Y,W)},
-  flat(K){const{R}=K;/* the platform's edge */R(17.6*TS,3*TS,3,37*TS,'#d8b04a');R(14*TS+6,3*TS,2,37*TS,'#5a564e');
+  flat(K){const{R}=K;/* the platform's edge */R(17.6*TS,3*TS,3,37*TS,'#d8b04a');
    for(const x of[19,25])for(let y=8;y<36;y++)if(at(x,y)==='.')R(x*TS,y*TS,3,TS,'#0003');
-   R(5*TS,29*TS,96,40,'#54202a');R(5*TS+4,29*TS+4,88,32,'#7a323a');R(27*TS,33*TS+6,7*TS,3,'#c79a2c');for(let i=0;i<14;i++)R(27*TS+i*12,38*TS,6,8,i&1?'#26282e':'#c8902c');puddle(K,28,8,18,'#2a2624');puddle(K,32,17,14,'#2a2624')},
+   R(5*TS,29*TS,96,40,'#54202a');R(5*TS+4,29*TS+4,88,32,'#7a323a');for(let i=0;i<14;i++)R(27*TS+i*12,38*TS,6,8,i&1?'#26282e':'#c8902c');puddle(K,28,8,18,'#2a2624');puddle(K,32,17,14,'#2a2624')},
   /* nothing hangs where the shed doors are */
   hang(K){const[c]=this.track,l=this.runs.flatMap(([m,x,y,n])=>c>x-1&&c<=x+n+1?[[m,x,y,c-2-x],[m,c+2,y,x+n-c-2]].filter(q=>q[3]>0):[[m,x,y,n]]);BASE.hang.call({...this,runs:l,pins:this.pins},K)},
   furn(K){const{R}=K,[c,a,b]=this.track;BASE.furn.call(this,K);/* the shed doors the wagon comes and goes through */
