@@ -30,6 +30,8 @@ function drawWindow(g,w,ox,oy){
  const X=w.x*TS-ox,Y=w.y*TS-oy,v=w.nx!==0,far=v?w.nx<0:w.ny<0;
  const R=(a,b,l,h,q)=>{g.fillStyle=q;v?g.fillRect(X+a,Y+b,h,l):g.fillRect(X+b,Y+a,l,h)}; // a: across the planks, b: along them
  const plank=(i,len)=>{const a=(far?i:5-i)*4,c=i&1?'#94704a':'#866340';R(a,0,len,4,'#1a120c');R(a,0,len,3,c);R(a,0,len,1,shade(c,1.25));if(len>=24){R(a+1,3,1,1,'#e0dccb');R(a+1,20,1,1,'#e0dccb')}};
+ /* a lane's pit is three tiles wide, so its boards are too */
+ if(isPit(w)){const f=(i,len)=>{const c=i&1?'#94704a':'#866340',a=(5-i)*4;R(a,-23,len,4,'#1a120c');R(a,-23,len,3,c);R(a,-23,len,1,shade(c,1.25));if(len>69)for(const b of[-20,11,43])R(a+1,b,1,1,'#e0dccb')};for(let i=0;i<w.boards;i++)f(i,70);if(w.boards<6&&w.fix>0)f(w.boards,Math.round(70*Math.min(1,w.fix/.7)));return}
  for(let i=0;i<w.boards;i++)plank(i,24);
  if(w.boards<6&&w.fix>0)plank(w.boards,Math.round(24*Math.min(1,w.fix/.7)));
 }

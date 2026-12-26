@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.12.0 - 2026-12-26
+
+- The bowling alley looks like one. It has full lanes with gutters, arrows and a foul line, racks of balls where you pick one up, and a counter for rental shoes.
+- Zombies there now climb in through the far end of each lane, where the pins stand, instead of through the side wall. Walk into the pins, or let a zombie do it, and they go flying.
+- The rooms around the lanes moved to fit: a service aisle with the stairs runs beside them, and the lounge opens onto the lanes.
+
 ## 1.11.0 - 2026-12-26
 
 - New gun: the Magnum. Six heavy shots that go through two zombies, and one in four is a headshot. Night shift offers it from the start.

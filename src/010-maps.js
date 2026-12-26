@@ -47,7 +47,7 @@ const MAPS={
 const $=id=>document.getElementById(id);
 const TS=24,PI=Math.PI,TAU=PI*2;
 /* everything below belongs to the map in play and is filled in by loadMap */
-let MP,MAP,COLS,ROWS,MW,MH,START,WINS,ITEMS,DOORS,BOXES,LINKS,ROOM,JOIN,LINK,BACK,WALK,SHOT,FLOW,QUEUE,BULBS,TREEAT,LAMPS,BGS=[],LIGHTS=[];
+let MP,MAP,COLS,ROWS,MW,MH,START,WINS,ITEMS,DOORS,BOXES,LINKS,ROOM,JOIN,LINK,BACK,WALK,SHOT,FLOW,QUEUE,BULBS,TREEAT,LAMPS,PINS=[],BGS=[],LIGHTS=[];
 const at=(x,y)=>y<0||x<0||y>=ROWS||x>=COLS?'#':MAP[y][x];
 const roomOf=(x,y)=>x<0||y<0||x>=COLS||y>=ROWS?0:ROOM[y*COLS+x];
 const isFloor=c=>c==='.'||c===':'||c==='P'||c==='s'||isDoor(c);
@@ -70,7 +70,7 @@ function loadMap(k){
  /* which rooms each door and each staircase joins */
  JOIN=Object.values(DOORS).map(d=>{const s=new Set();for(const t of d.t)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const c=at(t.x+a,t.y+b);if(isFloor(c)&&!isDoor(c))s.add(roomOf(t.x+a,t.y+b))}return[d.k,...s]});
  LINKS=MP.links.map(([x,y,w,X,Y,d])=>{for(let i=0;i<w;i++){const a=y*COLS+x+i,b=Y*COLS+X+i;LINK[a]=b;(BACK[b]=BACK[b]||[]).push(a)}JOIN.push(['',roomOf(x,y),roomOf(X,Y)]);return{x:(x+w/2)*TS,y:y*TS+12,X:(X+w/2)*TS,Y:Y*TS+12,d,f:floorAt(y*TS)}});
- TREEAT={x:MP.tree[0]*TS,y:MP.tree[1]*TS,tree:1};
+ TREEAT={x:MP.tree[0]*TS,y:MP.tree[1]*TS,tree:1};rackPins();
 }
 /* where to look for something: the thing itself, or the best stairs when it is on another floor */
 function via(x,y){const f=floorAt(S.p.y);if(floorAt(y)===f)return[x,y];let b=1e9,q=[x,y];for(const l of LINKS)if(l.f===f){const d=hyp(l.x-S.p.x,l.y-S.p.y)+hyp(l.X-x,l.Y-y);if(d<b){b=d;q=[l.x,l.y]}}return q}

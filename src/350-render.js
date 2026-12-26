@@ -82,6 +82,7 @@ function render(){
  if(S.flood)drawWater(ox,oy);
  for(const o of FXP.st)if(o.on){g.globalAlpha=Math.min(.6,o.t/8);g.fillStyle=o.c;const x=o.x-ox,y=o.y-oy,s=o.s;const q=splat(o.c,s,(o.x*7+o.y)%4);g.drawImage(q,x-(q.width>>1),y-(q.height>>1))}g.globalAlpha=1;
  if(S.oil.length)drawOil(ox,oy);drawHazFloor(ox,oy);drawCreatureFloor(ox,oy);drawFire(ox,oy);
+ for(const q of PINS)if(q.down)drawPin(q,ox,oy);
  for(const o of FXP.co)if(o.on)drawFall(o,ox,oy);
  if(MP.tower)drawTower(ox,oy);if(MP.rail){drawGates(ox,oy);drawCarts(ox,oy)}if(MP.track)drawCarts(ox,oy);if(MP.deep)drawExit(DOORS.a,ox,oy);else for(const k in DOORS)if(!S.open[k])drawDoor(g,DOORS[k],ox,oy);
  drawJob(ox,oy);drawMachine(ox,oy);drawLocker(ox,oy);drawBench(ox,oy);drawSmith(ox,oy);
@@ -91,8 +92,8 @@ function render(){
  for(const z of S.z)if(z.st==='tear'&&z.atk>0)drawArms(g,z,ox,oy);
  const B=S.box,bs=BOXES[B.spot]||NOBOX,bx=bs.cx-ox,by=bs.cy-oy;g.drawImage(BOX[CFG.holiday?1:0][B.state==='idle'?0:1],bx-17,by-14);if(B.state==='idle')num(g,boxCost(),bx,by+12);
  for(const z of S.z)if(z.stun>0){const a=S.t*8,x=z.x-ox,y=z.y-oy-36;g.fillStyle='#ffe36b';for(let i=0;i<3;i++)g.fillRect(x+Math.cos(a+i*2.1)*8|0,y+Math.sin(a+i*2.1)*3|0,2,2)}
- castShadows(ox,oy);SORT.length=0;for(const z of S.z)if(z.st==='hunt'||z.st==='climb')SORT.push(z);SORT.push(S.p);if(CFG.holiday)SORT.push(TREEAT);SORT.sort((a,b)=>a.y-b.y);
- for(const e of SORT)e.tree?g.drawImage(TREE,e.x-20-ox|0,e.y-60-oy|0):e===S.p?mode==='dead'?deadP(ox,oy):(drawP(ox,oy),drawFolk(ox,oy),wade(e,ox,oy)):(drawZ(e,ox,oy),wade(e,ox,oy));
+ castShadows(ox,oy);SORT.length=0;for(const z of S.z)if(z.st==='hunt'||z.st==='climb')SORT.push(z);SORT.push(S.p);for(const q of PINS)if(!q.down)SORT.push(q);if(CFG.holiday)SORT.push(TREEAT);SORT.sort((a,b)=>a.y-b.y);
+ for(const e of SORT)e.pin?drawPin(e,ox,oy):e.tree?g.drawImage(TREE,e.x-20-ox|0,e.y-60-oy|0):e===S.p?mode==='dead'?deadP(ox,oy):(drawP(ox,oy),drawFolk(ox,oy),wade(e,ox,oy)):(drawZ(e,ox,oy),wade(e,ox,oy));
  for(const z of S.z)if(z.fire>0&&!z.dead){const x=z.x-ox|0,y=z.y-oy|0;flame(x-5,y-4,11,1);flame(x+5,y-9,13,2);flame(x,y-19,9,3)}
  for(const n of S.nades){const x=n.x-ox|0,y=n.y-oy-(n.z||0)|0;if(n.m){const k=(S.t*16|0)&1;g.fillStyle='#0d0b10';g.fillRect(x-4,y-9,8,12);g.fillStyle='#3f7a4a';g.fillRect(x-3,y-5,6,7);g.fillRect(x-1,y-8,2,3);g.fillStyle='#ff8a2a';g.fillRect(x-2,y-13-k,4,5+k);g.fillStyle='#ffd86b';g.fillRect(x-1,y-11,2,3);continue}g.fillStyle='#0006';g.fillRect(x-3,(n.y-oy|0)-1,6,2);g.fillStyle='#0d0b10';g.fillRect(x-4,y-7,8,9);g.fillStyle=n.t>.6&&(n.t*20|0)&1?'#ff6b5e':'#6f8a45';g.fillRect(x-3,y-5,6,6);g.fillStyle='#c9cfd8';g.fillRect(x-1,y-7,3,2)}
  drawCrowns(ox,oy);if(MP.yard||MP.track)drawCartsAir(ox,oy);drawHazAir(ox,oy);

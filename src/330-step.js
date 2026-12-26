@@ -31,7 +31,7 @@ function step(){
  for(const q of S.warn){q.t-=dt;if(q.t<=0){const z={k:'hound',hp:S.M.hp(S.round)*.55,r:7,sp:3.3*TS,face:2,anim:0,hit:0,atk:0,cd:.3,st:'hunt',x:q.x,y:q.y,kx:0,ky:0,stuck:0,unseen:0};z.max=z.hp;S.z.push(z);burst(q.x,q.y,8,14,['#ff8a2a','#ffd86b'],80);sfx('s4',100)}}
  keep(S.warn,running);
  for(const z of S.z)if(!z.dead){stepZ(z,dt);if(mode!=='play')break}
- keep(S.z,living);
+ keep(S.z,living);if(PINS.length)stepPins(dt);
  /* grenades: 0.55 s flight, 1 s fuse */
  for(const n of S.nades){n.t+=dt;const q=Math.min(1,n.t/.55);n.x=n.x0+(n.tx-n.x0)*q;n.y=n.y0+(n.ty-n.y0)*q;n.z=Math.sin(q*PI)*30;if(n.m){if(n.t>=.55){n.t=1;ignite(n.x,n.y)}}else if(n.t>=1)explode(n.x,n.y)}
  keep(S.nades,flying);keep(S.z,living);

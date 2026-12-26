@@ -26,10 +26,10 @@ const FLOORS=[
   f:[['rack',6,4,2,6],['rack',11,4,2,6],['taste',20,6,3,2],['casks',9,15,3,1],['casks',15,15,3,1]],glows:[['#ffb45a',21.5,7,50,.26]],
   floor(K,rm,X,Y){if(rm===1)plank(K,X,Y,['#6a4630','#65422d','#704a33'],'#472c1c');else flag(K,X,Y,rm===3?['#403c36','#3b3732','#46423b']:['#5a524c','#544c47','#615850'],'#2f2a26')},wall(K,rb,X,Y,W){brick(K,X,Y,W)},
   flat({R}){R(18.6*TS,5*TS,5.8*TS,5*TS,'#3f1a22');R(18.6*TS+3,5*TS+3,5.8*TS-6,5*TS-6,'#5f2630');puddle({R},9.4,10.6,14,'#5a1a26');puddle({R},14,14,16,'#5a1a26')}},
- {name:'Bowling alley',crowd:1,under:1,walls:['#3a3548','#4a3a5c','#3f4450','#6a3a4c','#4a3a5c'],mini:['#5a5470','#8a6a48','#565c6a','#8a4a60','#6a4f80'],types:['punk','office','bell'],dark:.52,pins:[['pins'],['pins','star'],['~'],['star','photo'],['star','notice']],pipe:'#6a7080',bulb:'#ffb0e0',
-  f:[['rail',5,9,1,10],['rail',9,9,1,10],['shoes',19,12,4,1],['billiard',17,21,4,2]],glows:[['#ff5ab0',7.5,8,60,.2],['#5ad0ff',21,10.5,56,.18],['#ff5ab0',19,22,60,.2]],
-  floor(K,rm,X,Y,x,y){if(rm===1)plank(K,X,Y,y<21?['#b98a52','#b3844c','#c09258']:['#8a6038','#855b34','#90663c'],'#7a5630',true);else if(rm===3||rm===4)carpet(K,X,Y,'#33284a','#d8508a','#4ab0c8');else slab(K,X,Y,['#4a4852','#46444e','#4e4c56'],'#302e38')},wall(K,rb,X,Y,W){wood(K,X,Y,W)},
-  flat({R}){R(3*TS,20.8*TS,9*TS,3,'#1c1420');for(const x of[4,7.5,11])for(let i=0;i<3;i++){const X=x*TS,Y=(17-i)*TS;R(X-7+i*7-1,Y+Math.abs(i-1)*8,3,8,'#c8302c')}for(let i=0;i<10;i++){const x=7+(i%4)*.7,y=7.6+(i>>2)*.6;R(x*TS,y*TS,5,8,'#1c1420');R(x*TS+1,y*TS+1,3,6,'#f0ece0');R(x*TS+1,y*TS+2,3,1,'#c8302c')}}},
+ {name:'Bowling alley',crowd:1.05,under:1,walls:['#3f3a58','#3f4450','#6a3a4c','#4a3a5c'],mini:['#8a6a48','#565c6a','#8a4a60','#6a4f80'],types:['punk','office','bell'],dark:.52,pins:[[],['~'],['cubby'],['balls','star','notice']],pipe:'#6a7080',bulb:'#ffb0e0',
+  alley:{foul:16,lanes:[3,7,11]},f:[['rail',6,7,1,11],['rail',10,7,1,11],['shoes',22,8,3,1],['couch',19,13,2,1],['billiard',19,16,4,2]],glows:[['#ffe6b0',4.5,4.6,44,.24],['#ffe6b0',8.5,4.6,44,.24],['#ffe6b0',12.5,4.6,44,.24],['#5ad0ff',23.5,8,50,.18],['#ff5ab0',21,16.6,60,.2]],
+  floor(K,rm,X,Y){if(rm===0)plank(K,X,Y,['#a87a48','#a27343','#b0824f'],'#7a5630',true);else if(rm===1)slab(K,X,Y,['#4a4852','#46444e','#4e4c56'],'#302e38');else carpet(K,X,Y,'#33284a','#d8508a','#4ab0c8')},wall(K,rb,X,Y,W){wood(K,X,Y,W)},
+  flat:laneHall,hang(K){BASE.hang.call({...this,runs:this.runs.filter(q=>q[0]!==0),pins:this.pins},K)}},
  {name:'The pool',crowd:1,roomy:1,under:1,walls:['#6fa0a0','#7a5a3c','#8fa8a8'],mini:['#7fb0b0','#9a7048','#9ab4b4'],types:['patient','maid','office'],dark:.5,pins:[['ring','towel'],['towel'],['~','towel']],pipe:'#b08a5a',
   f:[['tank',8,9,8,7]],glows:[['#5ad0c8',12,12.5,96,.2],['#ff9a4a',25,9.5,50,.22]],
   floor(K,rm,X,Y){rm===1?plank(K,X,Y,['#a87848','#a07042','#b0804e'],'#6a4628'):tiles(K,X,Y,12,rm?'#b0b8b4':'#c4d0ca','#9ab4b0','#7a9490')},wall(K,rb,X,Y,W){rb===1?wood(K,X,Y,W):wtile(K,X,Y,W)},
@@ -55,5 +55,4 @@ const CUTS=[
   flat({R,r}){for(let i=0;i<12;i++)R(9*TS+i*8,13*TS+7,5,3,'#c79a2c');puddle({R},9,17,18,'#1f1a1a');puddle({R},5,10,14,'#1f1a1a');for(let i=0;i<36;i++)R(16*TS+(r()*88|0),3*TS+(r()*88|0),3+(r()*4|0),3,i%3?'#1a181b':'#2c2a2e')}},
  {of:5,r:[0,1,2,3],crowd:1,f:[['rack',5,4,2,5],['rack',10,4,2,5],['taste',17,6,3,2],['casks',8,13,3,1],['casks',14,13,3,1]],glows:[['#ffb45a',18.5,7,46,.26]],
   flat({R}){R(16.2*TS,5*TS,4.6*TS,4.4*TS,'#3f1a22');R(16.2*TS+3,5*TS+3,4.6*TS-6,4.4*TS-6,'#5f2630');puddle({R},8.4,9.6,14,'#5a1a26');puddle({R},12.6,14.6,14,'#5a1a26')}},
- {of:6,r:[0,1,2,3,4],crowd:1,f:[['rail',6,9,1,7],['shoes',18,11,3,1],['billiard',13,18,4,2]],glows:[['#ff5ab0',6.5,8,56,.2],['#5ad0ff',18,10,50,.18],['#ff5ab0',15,19,56,.2]],
-  flat({R}){R(3*TS,17.2*TS,7*TS,3,'#1c1420');for(const x of[4.5,8.5])for(let i=0;i<3;i++){const X=x*TS,Y=(16-i)*TS;R(X-7+i*7-1,Y+Math.abs(i-1)*8,3,8,'#c8302c')}}}];
+ {of:6,r:[0,1,2,3],crowd:1.05,alley:{foul:13,lanes:[3,7]},f:[['rail',6,7,1,8],['shoes',18,7,2,1],['billiard',15,13,4,2]],glows:[['#ffe6b0',4.5,4.6,44,.24],['#ffe6b0',8.5,4.6,44,.24],['#5ad0ff',19,7,46,.18],['#ff5ab0',17,14,56,.2]]}];
