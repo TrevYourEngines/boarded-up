@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.12.1 - 2026-12-26
+
+- Fences in the woods run as one line. They have upright pickets on rails, posts at every opening, and diagonals where they turn a corner or curve round a clearing.
+- Sideways and upright stretches of fence no longer get mixed up, in Night shift's woods and in Holdout's.
+- The Tunnels have a proper service railway. It comes in through a hole in one wall, bends through the doorways and leaves through a hole in another. Floor drains keep off the rails.
+- The channel in Holdout's Waterworks looked like more track. It is now a drain with running water and gratings where you cross.
+
 ## 1.12.0 - 2026-12-26
 
 - The bowling alley looks like one. It has full lanes with gutters, arrows and a foul line, racks of balls where you pick one up, and a counter for rental shoes.

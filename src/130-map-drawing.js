@@ -40,8 +40,8 @@ function buildMap(power){
  });
  /* soft shade where floors meet walls and furniture */
  const solid=(x,y)=>!isFloor(at(x,y))&&!(MP.glass&&at(x,y)==='o'); // glass that can break leaves no shade behind
- /* outdoors, only a hut's walls throw this shade. A tent or a rock has its own shadow, not a square one */
- const shady=MP.woods?(x,y)=>solid(x,y)&&!'oO'.includes(at(x,y)):solid;
+ /* outdoors, only a hut's walls throw this shade. A fence, a tent or a rock has its own shadow, not a square one */
+ const shady=MP.woods?(x,y)=>solid(x,y)&&!'oO'.includes(at(x,y))&&hutWall(x,y):solid;
  inside(()=>softShade(g,shady));
  if(!MP.woods)for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++){if(solid(x,y))continue;const X=x*TS,Y=y*TS;
   for(const[w,a]of[[2,.22]]){g.fillStyle=`rgba(5,4,12,${a})`;if(solid(x,y-1))g.fillRect(X,Y,TS,w);if(solid(x,y+1))g.fillRect(X,Y+TS-w,TS,w);if(solid(x-1,y))g.fillRect(X,Y,w,TS);if(solid(x+1,y))g.fillRect(X+TS-w,Y,w,TS)}}
@@ -67,7 +67,8 @@ function buildMap(power){
   let px=null;for(const[x,y]of BULBS){if(px&&x-px[0]<=9){R(px[0]+1,Math.max(y,px[1])-2,8,1,'#1d3a26')}R(x,y-2,1,1,'#1d3a26');px=[x,y]}
  }
  /* window frames */
- pits(K,WINS);for(const w of WINS){if(isPit(w))continue;const X=w.x*TS,Y=w.y*TS;if(MP.front&&w.x===MP.front[0]&&w.y===MP.front[1]){entrance(K,...MP.front);continue}if(MP.woods&&!MP.hut.includes(w.room)){const v=w.nx!==0;turf(K,X,Y);for(const q of[0,19])v?(R(X+5,Y+q-3,8,12,'#17110c'),R(X+6,Y+q-2,6,8,'#86694a')):(R(X+q-1,Y+1,8,22,'#17110c'),R(X+q,Y+2,6,19,'#5f4a34'),R(X+q,Y+2,6,2,'#86694a'));continue}if(MP.under){R(X,Y,TS,TS,'#3a322c');for(let i=0;i<6;i++){R(X+(i*9)%20,Y+(i%2?0:20),6,4,shade('#5a4a40',.8+i*.07));R(X+(i%2?0:20),Y+(i*7)%20,4,5,shade('#5a4a40',.75+i*.06))}R(X+3,Y+3,18,18,'#0b080a');R(X+5,Y+4,13,3,'#1c1412');continue}windowArt(K,w)}
+ pits(K,WINS);for(const w of WINS){if(isPit(w))continue;const X=w.x*TS,Y=w.y*TS;if(MP.front&&w.x===MP.front[0]&&w.y===MP.front[1]){entrance(K,...MP.front);continue}if(MP.woods&&!MP.hut.includes(w.room))continue;if(MP.under){R(X,Y,TS,TS,'#3a322c');for(let i=0;i<6;i++){R(X+(i*9)%20,Y+(i%2?0:20),6,4,shade('#5a4a40',.8+i*.07));R(X+(i%2?0:20),Y+(i*7)%20,4,5,shade('#5a4a40',.75+i*.06))}R(X+3,Y+3,18,18,'#0b080a');R(X+5,Y+4,13,3,'#1c1412');continue}windowArt(K,w)}
+ if(MP.holes)turned(()=>MP.holes(K));
  /* wall items */
  for(const it of ITEMS){const X=it.x*TS,Y=it.y*TS;
   if(WALLGUN[it.c]){R(X-2,Y+3,28,20,'#1c1a20');R(X-1,Y+4,26,18,'#2b2830');g.drawImage(chalk[WALLGUN[it.c]],0,0,28,16,X-2,Y+2,28,16);num(g,GUNS[WALLGUN[it.c]].cost,it.cx,Y+17)}

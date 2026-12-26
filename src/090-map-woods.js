@@ -5,12 +5,6 @@ const turf=({R,pick,r,X_},X,Y,dim=1)=>{R(X,Y,TS,TS,shade(pick(X_?SNOW:GRASS),dim
 const dirtway=(K,X,Y)=>{const{R,pick,r,X_}=K;R(X,Y,TS,TS,pick(X_?['#8f9aa4','#98a3ac','#8a95a0']:['#4a3b2a','#503f2d','#453726']));for(let i=0;i<6;i++)R(X+(r()*21|0),Y+(r()*21|0),3,1,pick(X_?['#b4c5d4','#74808a']:['#5f4c37','#382c1f']));if(r()<.25)R(X+(r()*18|0),Y+(r()*18|0),4,3,'#6a665e')};
 /* a pine, its foot at x,y. tall is false where a full-grown one would hide a gap in the fence behind it */
 const pine=({R,r,X_},x,y,n,tall)=>{const h=(tall?62:28)+r()*(tall?34:14)|0,q=n?'#13221a':'#182c20';R(x-10,y-3,22,6,'#0006');R(x-2,y-8,5,9,'#2c2018');for(let k=0;k<4;k++){const w=(tall?19:13)-k*(tall?4:3),t=y-8-k*(h/4)|0;for(let i=0;i<h/3;i++){const s=Math.max(1,w-i*w/(h/3)|0);R(x-s,t-i,s*2+1,1,i<2?shade(q,.65):i%4===1?shade(q,1.3):q);if(X_&&i>h/6)R(x-s,t-i,s,1,'#7f97ac')}}};
-const fence=({R,r},X,Y,x,y)=>{
- const F=(a,b)=>isFloor(at(a,b))||'oO'.includes(at(a,b)),run=F(x,y+1)||F(x,y-1),side=F(x-1,y)||F(x+1,y),q='#5f4a34',l='#86694a';
- if(run){const b=F(x,y+1)?Y+4:Y+2;R(X,b+18,TS,3,'#0006');for(const a of[6,12]){R(X,b+a-1,TS,5,'#17110c');R(X,b+a,TS,3,q);R(X,b+a,TS,1,l)}for(const a of[2,14]){R(X+a-1,b-1,7,20,'#17110c');R(X+a,b,5,18,q);R(X+a,b,1,18,l);R(X+a+1,b-2,3,2,l)}}
- else if(side){R(X+8,Y,9,TS,'#0004');R(X+8,Y,6,TS,'#17110c');R(X+9,Y,4,TS,q);R(X+9,Y,1,TS,l);for(const a of[1,13]){R(X+7,Y+a-1,8,10,'#17110c');R(X+8,Y+a,6,7,q);R(X+8,Y+a,6,2,l)}}
- else{R(X+7,Y+4,9,17,'#17110c');R(X+8,Y+5,7,14,q);R(X+8,Y+5,7,2,l)}
-};
 Object.assign(FURN,{
  tent({R,X_},X,Y,w,h){const q=X>10*TS?['#3f6a5a','#5a8a76','#28463b']:['#a8602c','#c97f42','#6f3d1a'];R(X+2,Y+h-4,w,7,'#0006');for(let i=0;i<h;i++){const s=8+i*(w/2-8)/h|0;R(X+w/2-s-1,Y-6+i,s*2+2,1,'#0d0b10');R(X+w/2-s,Y-6+i,s,1,q[i%9===8?2:1]);R(X+w/2,Y-6+i,s,1,q[i%9===8?2:0])}for(let i=0;i<24;i++){const s=1+i*.42|0;R(X+w/2-s,Y+h-30+i,s*2,1,'#120d10')}if(X_)R(X+w/2-10,Y-6,20,4,'#dfeaf3');R(X,Y+h-3,3,5,'#8a8f98');R(X+w-3,Y+h-3,3,5,'#8a8f98')},
  hearth({R},X,Y,w,h){R(X+3,Y+h-6,w-4,8,'#0006');for(let i=0;i<10;i++){const u=i*Math.PI/5,a=X+w/2+Math.cos(u)*18-5|0,b=Y+h/2+Math.sin(u)*14-4|0;R(a,b,11,9,'#0d0b10');R(a+1,b+1,9,7,i&1?'#6a6e76':'#7c818a');R(a+1,b+1,9,2,'#9aa0a8')}R(X+12,Y+14,24,18,'#1a1412');R(X+13,Y+24,22,4,'#4a2f1e');R(X+18,Y+16,5,14,'#5f3c26');for(const[a,b,s,q]of[[15,12,8,'#c8401a'],[22,6,9,'#ff8a2a'],[29,13,6,'#c8401a'],[21,14,7,'#ffd86b']])R(X+a,Y+b,s,30-b,q)},
@@ -31,13 +25,13 @@ const WILD={...BASE,woods:true,way:'trail',dark:.62,pins:[],crowd:1,types:['camp
  ground(K,X,Y){turf(K,X,Y,.72);water(K,X,Y);return true},
  floor(K,rm,X,Y){this.hut.includes(rm)?plank(K,X,Y,['#6a4a32','#65462e','#714f36'],'#3a281a'):this.path.includes(rm)?dirtway(K,X,Y):turf(K,X,Y);if(!this.hut.includes(rm))water(K,X,Y)},
  wall({R},rb,X,Y,W){for(let i=0;i<3;i++){R(X,Y+9+i*4,TS,4,shade('#7a5636',1.1-i*.12));R(X,Y+12+i*4,TS,1,'#3a2618')}},
- /* true when this wall tile is a fence, not part of a hut */
- edge(K,x,y,X,Y){for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(isFloor(at(x+a,y+b))&&this.hut.includes(roomOf(x+a,y+b)))return false;turf(K,X,Y,.86);water(K,X,Y);fence(K,X,Y,x,y);return true},
+ /* true when this wall tile is a fence, not part of a hut. The fence itself comes later, in furn(), with the trees */
+ edge(K,x,y,X,Y){if(hutWall(x,y))return false;turf(K,X,Y,.86);water(K,X,Y);return true},
  hang(){},festive(){},
  furn(K){
   /* forest, back to front. Trees keep off the ways to the gaps in the fence, and their tops keep off the clearings */
-  const open=(x,y)=>isFloor(at(x,y))||'oOa'.includes(at(x,y)||',');
-  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(at(x,y)!==','||(this.creek||[]).some(q=>x>q[0]-1.6&&x<q[0]+q[1]+.6&&y>=q[2]-1)||WINS.some(w=>Math.abs(w.x-x)<=1.5+Math.abs(w.nx)*2&&Math.abs(w.y-y)<=1.5+Math.abs(w.ny)*2))continue;let bad=0;for(let a=-1;a<2;a++)for(let b=-2;b<1;b++)if(open(x+a,y+b))bad=1;if(!bad&&K.r()<.72){let tall=true;for(let b=2;b<6;b++)for(let a=-1;a<2;a++)if(at(x+a,y-b)!==',')tall=y-b<0;pine(K,x*TS+4+(K.r()*16|0),y*TS+20,y&1,tall)}}
+  const open=(x,y)=>isFloor(at(x,y))||'oOa'.includes(at(x,y)||','),F=fences(K);let n=0;
+  for(let y=0;y<=ROWS;y++){while(n<F.length&&F[n][0]<y*TS+20)F[n++][1]();for(let x=0;x<COLS;x++){if(at(x,y)!==','||(this.creek||[]).some(q=>x>q[0]-1.6&&x<q[0]+q[1]+.6&&y>=q[2]-1)||WINS.some(w=>Math.abs(w.x-x)<=1.5+Math.abs(w.nx)*2&&Math.abs(w.y-y)<=1.5+Math.abs(w.ny)*2))continue;let bad=0;for(let a=-1;a<2;a++)for(let b=-2;b<1;b++)if(open(x+a,y+b))bad=1;if(!bad&&K.r()<.72){let tall=true;for(let b=2;b<6;b++)for(let a=-1;a<2;a++)if(at(x+a,y-b)!==',')tall=y-b<0;pine(K,x*TS+4+(K.r()*16|0),y*TS+20,y&1,tall)}}}
   for(const[k,x,y,w,h]of this.f)FURN[k](K,x*TS,y*TS,w*TS,h*TS)}};
 const WOODS=[
  {...WILD,key:'w1',name:'Storm pipe',crowd:.9,walls:['#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#3a5648'],f:[['rock',10,13,2,2],['pipe2',14,6,1,2]],

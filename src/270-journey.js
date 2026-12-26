@@ -46,9 +46,9 @@ const isWet=e=>!!S.flood&&RANK[tile(e.x,e.y)]<S.flood.l;
 function startFlood(){
  S.flood=null;WSEEN=-9;if(!MP.wet)return;const n=COLS*ROWS,floor=[],r=S.round+1,boss=bossFloor(r)&&bossAt(r)===3;
  for(let i=0;i<n;i++)if(MP.drains?isFloor(at(i%COLS,i/COLS|0)):!WALK[i])floor.push(i);
- /* drains: open floor, apart from each other, the windows, the stairs and where you start */
+ /* drains: open floor, apart from each other, the windows, the stairs, the railway and where you start */
  const X=i=>i%COLS,Y=i=>i/COLS|0,E=DOORS.a.t[1],D=MP.drains?MP.drains.map(([x,y])=>y*COLS+x):[];
- const ok=floor.filter(i=>FLOW[i]>4&&at(X(i),Y(i))==='.'&&![1,-1,COLS,-COLS].some(d=>at(X(i+d),Y(i+d))===':')&&hyp(X(i)-E.x,Y(i)-E.y)>4&&!WINS.some(w=>hyp(w.x-X(i),w.y-Y(i))<2.5));
+ const ok=floor.filter(i=>FLOW[i]>4&&at(X(i),Y(i))==='.'&&!onRails(X(i),Y(i))&&![1,-1,COLS,-COLS].some(d=>at(X(i+d),Y(i+d))===':')&&hyp(X(i)-E.x,Y(i)-E.y)>4&&!WINS.some(w=>hyp(w.x-X(i),w.y-Y(i))<2.5));
  for(let gap=9;gap>2&&D.length<3;gap--)for(let k=0;k<20&&D.length<3&&ok.length;k++){const i=ok[ri(ok.length)];if(D.every(j=>hyp(X(i)-X(j),Y(i)-Y(j))>=gap))D.push(i)}
  RANK=new Float32Array(n).fill(2);const src=MP.tank?[]:D.slice();if(MP.tank)for(let i=0;i<n;i++)if(at(X(i),Y(i))==='o')src.push(i);
  const a=rnd()*9,b=rnd()*9,h=i=>{let m=99;for(const j of src)m=Math.min(m,hyp(X(i)-X(j),Y(i)-Y(j)));return m+Math.sin(X(i)*.9+a)*1.1+Math.sin(Y(i)*.8+b)*1.1};

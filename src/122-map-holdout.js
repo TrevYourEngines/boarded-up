@@ -29,8 +29,8 @@ const HOLD={
   pins:[['~','grate'],['gauge','notice'],['~','grate','moss'],['moss'],['gauge','towel'],['~','shovel']],glows:[['#ff9a3a',20,26.4,30,.1]],
   floor(K,rm,X,Y){rm===1?tiles(K,X,Y,12,'#8fa8a2','#6f8a86','#4f6662'):rm===4?slab(K,X,Y,['#6a767a','#657074','#707c80'],'#4a5458'):rm===3?flag(K,X,Y,['#46584f','#415249','#4d6056'],'#28352f'):rm===2?flag(K,X,Y,['#5a5048','#544a43','#61564d'],'#2f2924'):slab(K,X,Y,['#524c48','#4d4743','#58524d'],'#35302d')},
   wall(K,rb,X,Y,W){rb===1||rb===4?wtile(K,X,Y,W):brick(K,X,Y,W)},
-  flat(K){const{R}=K;/* a channel down the tunnel, walkways round the basins and paint round the pumps */
-   R(4*TS,5*TS+6,28*TS,12,'#1f2a2c');R(4*TS,5*TS+8,28*TS,3,'#2f5a5e');for(let i=0;i<14;i++)R((4.4+i*2)*TS,5*TS+6,3,12,'#6a5e54');
+  flat(K){const{R}=K;/* a drain down the whole tunnel, fed from the hole in its east wall, walkways round the basins and paint round the pumps */
+   gutter(K,3,5.5,31,[4,9,24,30]);
    for(const y of[11,16,20]){R(6*TS-6,y*TS-6,60,3,'#c79a2c');R(6*TS-6,y*TS+51,60,3,'#c79a2c')}
    for(const y of[10,16])for(let i=0;i<9;i++)R(28.4*TS+i*10,y*TS-9,6,3,'#c8c4b0');for(let i=0;i<10;i++)R(16.2*TS+i*14,12*TS+14,8,3,'#8a9a80');
    hatch(K,9,28);puddle(K,20,21,30,'#2f4a48');puddle(K,12.4,26.2,22,'#2f3f42');puddle(K,30,24.6,22,'#4a5c60')}},

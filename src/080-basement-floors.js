@@ -37,7 +37,11 @@ const FLOORS=[
  {name:'Tunnels',crowd:1.05,under:1,walls:['#4c5048','#4c5048','#3f545a','#4c5048','#4c5048','#54504a'],mini:['#4a4f48','#4a4f48','#2f5a60','#4a4f48','#4a4f48','#5a5548'],types:['patient','punk','soldier'],dark:.66,pins:[['grate','moss'],['moss'],['moss','grate'],['grate'],['moss','grate'],['~','gauge']],pipe:'#5f7a80',bulb:'#9fd8c0',
   f:[['pool',11,11,3,3]],glows:[['#4ad0c8',12.5,12.5,84,.26]],
   floor(K,rm,X,Y){flag(K,X,Y,rm===2?['#46565a','#415155','#4c5d61']:['#4a4a44','#454540','#50504a'],'#282a27')},wall(K,rb,X,Y,W){brick(K,X,Y,W);if((X/TS*7+Y)%5<2)K.R(X+4,Y+17,9,3,'#4a6a3c')},
-  flat({R}){for(const[x,y,n]of[[3,3.7,15],[7,19.7,20]]){for(let i=0;i<n*2;i++)R(x*TS+i*12,y*TS-2,4,18,'#2f2620');for(const a of[0,13]){R(x*TS,y*TS+a,n*TS,2,'#6a5a50');R(x*TS,y*TS+a,n*TS,1,'#8a7668')}}puddle({R},4.5,14,16,'#2f4a4c');puddle({R},20.5,10,16,'#2f4a4c')}},
+  /* in at the west hole, down the east tunnel and out at the far end. The bit outside runs on down the dug tunnels */
+  line:[[0,4.5],[20,4.5],[20,20.5],[30,20.5]],bend:2,
+  flat(K){const{R}=K;railway(K,this.line,this.bend);puddle({R},4.5,14,16,'#2f4a4c');puddle({R},25,14.4,18,'#2f4a4c')},
+  furn(K){const{g}=K;g.save();g.beginPath();g.rect(0,4*TS,2*TS,TS);g.rect(28*TS,20*TS,2*TS,TS);g.clip();railway(K,this.line,this.bend);g.restore();BASE.furn.call(this,K)},
+  holes(K){railHole(K,2,4,-1);railHole(K,27,20,1)}},
  {name:'Sunken ballroom',crowd:0.86,roomy:1,under:1,walls:['#6a2f48','#3a3038','#5a3a28'],mini:['#8a5070','#54464f','#7a5038'],types:['office','bell','maid','soldier'],dark:.52,pins:[['drape','mirror'],['rope'],['mirror','photo']],bulb:'#ffe0b0',
   f:[['lustre',12,10,3,3],['bar',11,22,5,1]],glows:[['#ffe0a0',13.5,11.5,90,.24],['#ffb45a',13.5,22.4,60,.24]],
   floor(K,rm,X,Y,x,y){if(rm===0)parquet(K,X,Y,x,y);else plank(K,X,Y,rm===1?['#3f342e','#3a302a','#453a33']:['#6a4630','#65422d','#704a33'],rm===1?'#241c18':'#472c1c')},wall(K,rb,X,Y,W){rb===1?brick(K,X,Y,W):wood(K,X,Y,W)},
