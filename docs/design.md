@@ -7,6 +7,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - One thumb is enough. The gun aims and fires by itself, and twin sticks are an option.
 - Character looks and settings never change the rules, so scores stay comparable. There are no difficulty levels.
 - A reload that has started is never cancelled.
+- An unfinished run is kept from the start of its floor or round, never from the middle of a fight. Death ends it for good.
 - When a new gun replaces one, the player chooses which.
 - Decoration never blocks movement.
 - Rooms should differ from each other in shape. Avoid levels that feel like one big square.

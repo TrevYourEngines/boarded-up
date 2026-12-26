@@ -69,16 +69,20 @@ function takeBar(){
  $('take').innerHTML=(ask?`<p>${swapping?'Which gun do you give up? Its mods go with it.':'Which gun gets it? It stays on that gun.'}</p><div class="guns" role="group" aria-label="Guns">`+S.guns.map((q,i)=>{const can=swapping||takes(q,sel),l=modNames(q);return`<button data-w="${i}" aria-pressed="${i===selGun}"${can?'':' disabled'}><b>${gname(q)}</b><small>${can?l.join(', ')||'No mods':sel==='grip'&&!GUNS[q.id].spread?'Already accurate':'Already has it'}</small></button>`}).join('')+'</div>':'')+
   `${ask?'<div class="duo"><button class="go alt" data-a="unpick">Back</button>':''}<button class="go" data-a="take"${ok?'':' disabled'}>${!sel?'Pick a card':sel==='none'?'Confirm: take nothing':sel==='reroll'?'Confirm: deal new cards'+(S.rolls>0?'':' for $'+rollCost()):!ok?'Pick a gun':w?swapping?'Confirm: give up '+gname(w):'Confirm: put it on '+gname(w):'Confirm: '+card(sel)[1]}</button>${ask?'</div>':''}`;
 }
+/* a saved run comes first. Starting a new one leaves it alone until the new run has something to save */
+const playButtons=()=>{const k=slotOf();return SAVES[k]?`<div class="plays">${btn('resumerun','Continue<small>'+saveName(k)+'</small>')}${btn('start','New run',1)}</div>`:btn('start','Play')};
 function screen(k){
  const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'?'cards shop':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
  const B=bestOf(S.M);
- if(k==='title')add(`<canvas id="art" aria-hidden="true"></canvas><h1 class="hid">Boarded Up</h1><div class="menu"><p>${S.M.deep?'Take a card, go deeper':'How many rounds can you last?'}</p><div class="pick"><div class="maps" role="group" aria-label="Mode">${['night','classic'].map(m=>`<button data-g="${m}" aria-pressed="${CFG.mode===m}">${MODES[m].name}</button>`).join('')}</div>${S.M.deep?`<p class="best">${B?'Deepest floor: '+B:'How deep can you get?'}</p>`:''}<div class="maps five" role="group" aria-label="Map"${S.M.deep?' hidden':''}>${Object.keys(MAPS).filter(m=>MAPS[m].pick).map(m=>{const b=bestOf(S.M,MAPS[m]);return`<button data-m="${m}" aria-pressed="${CFG.map===m}">${MAPS[m].name}<small>${b?'Best '+b:'Not played'}</small></button>`}).join('')}</div></div>${btn('start','Play')}<div class="row">${btn('look','Character',1)}${btn('settings','Settings',1)}${btn('help','How to play',1)}</div></div>`);
+ if(k==='title')add(`<canvas id="art" aria-hidden="true"></canvas><h1 class="hid">Boarded Up</h1><div class="menu"><p>${S.M.deep?'Take a card, go deeper':'How many rounds can you last?'}</p><div class="pick"><div class="maps" role="group" aria-label="Mode">${['night','classic'].map(m=>`<button data-g="${m}" aria-pressed="${CFG.mode===m}">${MODES[m].name}</button>`).join('')}</div>${S.M.deep?`<p class="best">${B?'Deepest floor: '+B:'How deep can you get?'}</p>`:''}<div class="maps five" role="group" aria-label="Map"${S.M.deep?' hidden':''}>${Object.keys(MAPS).filter(m=>MAPS[m].pick).map(m=>{const b=bestOf(S.M,MAPS[m]);return`<button data-m="${m}" aria-pressed="${CFG.map===m}">${MAPS[m].name}<small>${b?'Best '+b:'Not played'}</small></button>`}).join('')}</div></div>${playButtons()}<div class="row">${btn('runs','Runs',1)}${btn('look','Your look',1)}${btn('settings','Settings',1)}${btn('help','How to play',1)}</div></div>`);
  if(k==='look'){
   add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+
   Object.keys(LABEL).map(q=>`<div class="opt"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}">`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="${CFG.look[q]===i}"${v[0]==='#'?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:'>'+(v||'None')}</button>`).join('')+'</div></div>').join(''))}
  if(k==='settings')add(`<h1>Settings</h1><label class="set" for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="10" step="1" value="${CFG.vol}"></label>`+
   TOG.map(([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+btn('back','Done')),padLine(),WEB&&offLine();
  if(k==='help')add(helpScreen());
+ if(k==='runs')add(runsScreen());
+ if(k==='backup'){add(backupScreen());showCode()}
  if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?'The safe pays out: take two':dark()?'Take one, then reset the breaker':'Take one, then find the '+(MP.way||'stairs')}</p><p class="have">Health ${Math.ceil(S.p.hp)} of ${S.p.maxHp}. Cash $${S.points}.</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go alt" data-c="none" aria-pressed="false">Take nothing</button><button class="go alt" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
  if(k==='shop')add(shopScreen()),takeBar()
  if(k==='end')add(endScreen());
@@ -103,11 +107,14 @@ $('ov').addEventListener('click',e=>{
  if(b.dataset.m){if(b.dataset.m!==CFG.map){CFG.map=b.dataset.m;loadMap(CFG.map);art=null;newGame();apply('map');warm();screen('title')}return}
  if(a==='turn'){turn++;return}
  if(a==='random'){for(const k in CFG.look)CFG.look[k]=ri(OPT[k].length);apply('look');document.querySelectorAll('[data-o]').forEach(q=>q.setAttribute('aria-pressed',CFG.look[q.dataset.o]===+q.dataset.i));return}
- if(a==='help')helpOn='';if(a==='look'||a==='settings'||a==='help')return screen(a);
+ if(a==='help')helpOn='';if(a==='look'||a==='settings'||a==='help'||a==='runs'||a==='backup'){if(a==='runs')runOn='';return screen(a)}
+ if(b.dataset.run){runOn=runOn===b.dataset.run?'':b.dataset.run;const y=$('ov').scrollTop;screen('runs');$('ov').scrollTop=y;return}
+ if(a==='copy')return copyCode();if(a==='restore')return void restoreCode();
+ if(a==='resumerun'){loadRun(slotOf());mode='play';screen();acc=0;hud();return}
  if(b.dataset.h){helpOn=b.dataset.h;screen('help');pad.on&&padFocus(document.querySelector(`[data-h=${helpOn}]`));return}
  if(a==='back')return screen(mode==='pause'?'pause':'title');
  if(a==='quit'){mode='title';newGame();return screen('title')}
- if(a==='start')newGame();mode='play';screen();acc=0;hud()});
+ if(a==='start'){dropSave();newGame()}mode='play';screen();acc=0;hud()});
 $('ov').addEventListener('input',e=>{if(e.target.id==='vol'){CFG.vol=+e.target.value;apply('vol')}});
 $('ov').addEventListener('change',e=>{if(e.target.id==='vol')sfx('buy')});
 /* the first tap asks, the second one does it. The question goes away after 4 seconds */
@@ -115,6 +122,6 @@ let sureT=0;
 function sure(b){
  if(b.dataset.sure)return performance.now()-b.dataset.sure>300;
  const reset=()=>{for(const q of document.querySelectorAll('#ov .sure')){q.textContent=q.dataset.was;delete q.dataset.sure;q.classList.remove('sure')}};
- reset();b.dataset.was=b.textContent;b.dataset.sure=performance.now();b.classList.add('sure');b.textContent='End this run? Tap again';sfx('step');clearTimeout(sureT);sureT=setTimeout(reset,4000);return false;
+ reset();b.dataset.was=b.textContent;b.dataset.sure=performance.now();b.classList.add('sure');b.textContent=b.dataset.a==='quit'&&mySave()?'Saved: '+saveName(slotOf()).toLowerCase()+'. Tap again':'End this run? Tap again';sfx('step');clearTimeout(sureT);sureT=setTimeout(reset,4000);return false;
 }
 function pause(){if(mode==='shop')return closeShop();if(mode==='play'){mode='pause';joyEnd();for(const k in keys)keys[k]=false;screen('pause')}else if(mode==='pause'){mode='play';screen();acc=0}}

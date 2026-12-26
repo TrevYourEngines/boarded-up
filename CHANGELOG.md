@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.5.0 - 2026-12-26
+
+- Continue a run. If you leave or the phone closes the game, Continue on the start screen picks the run up from the start of that floor or round. Each mode keeps one run. Dying or restarting ends it.
+- Runs, a new button on the start screen, lists your last 40 runs: how far you got, what killed you, and which guns and cards you had.
+- Back up scores, under Runs, gives you a code with your scores, runs and settings. Paste it into the game after you replace the Home Screen icon or change phones, and everything comes back.
+- The Character button is now called Your look.
+
 ## 1.4.0 - 2026-12-26
 
 - New setting: Wider view shows about a third more of the room, drawn smaller. Guns reach no farther, so scores stay comparable.

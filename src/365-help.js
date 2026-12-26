@@ -13,7 +13,8 @@ const HELP={classic:()=>['Holdout',[
   ['Health','doesn\'t come back by itself. Kills pay cash, and a machine on every second floor sells healing and armor. The workbench beside it sells gun attachments.'],
   ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new.'],
   ['Rings','on the floor: stand in a glowing one to do its job. Get out of one that zombies spit at.'],
-  ['Boards','go up only while your gun is quiet.']]],
+  ['Boards','go up only while your gun is quiet.'],
+  ['Leaving?','Continue on the start screen takes you back to the start of the floor you were on.']]],
  keys:()=>['Controls',[
   ['Touch:','drag to move. Buttons at the bottom throw and swap. A gold one shows up in the other corner when there is something to use: tap it, because dragging from it only moves you.'],
   ['Twin sticks:','turn them on in Settings to aim with your other thumb.'],

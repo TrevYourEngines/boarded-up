@@ -27,7 +27,7 @@ function step(){
  if(S.phase==='calm'){S.calm-=dt;if(S.calm<=0)startRound()}
  else if(S.phase==='fight'){S.spawnT-=dt;
   if(S.left>0&&S.spawnT<=0&&alive()<S.M.alive(S.hounds)){if(S.hounds?spawnHound():spawnZ())S.left--;S.spawnT=S.M.gap(S.round,S.hounds)*(S.hounds&&MP.rail?.4:1)}
-  if(S.left<=0&&alive()===0&&!(S.M.deep&&pushOn())){S.phase='calm';S.calm=S.M.calm;if(S.M.roundEnd)S.M.roundEnd(S)}}
+  if(S.left<=0&&alive()===0&&!(S.M.deep&&pushOn())){S.phase='calm';S.calm=S.M.calm;if(S.M.roundEnd)S.M.roundEnd(S);else saveRun()}}
  for(const q of S.warn){q.t-=dt;if(q.t<=0){const z={k:'hound',hp:S.M.hp(S.round)*.55,r:7,sp:3.3*TS,face:2,anim:0,hit:0,atk:0,cd:.3,st:'hunt',x:q.x,y:q.y,kx:0,ky:0,stuck:0,unseen:0};z.max=z.hp;S.z.push(z);burst(q.x,q.y,8,14,['#ff8a2a','#ffd86b'],80);sfx('s4',100)}}
  keep(S.warn,running);
  for(const z of S.z)if(!z.dead){stepZ(z,dt);if(mode!=='play')break}

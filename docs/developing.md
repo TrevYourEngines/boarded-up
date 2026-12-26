@@ -37,7 +37,7 @@ Don't add `viewport-fit=cover` or a see-through status bar without trying them o
 
 ## Saved data
 
-The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
+The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_story`, `bu_msg` and `bu_mute`. The backup code in `src/366-history.js` holds all of them, so add a new key there too. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
 
 ## Tuning from real play
 

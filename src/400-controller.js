@@ -25,7 +25,7 @@ const padList=()=>[...$('ov').querySelectorAll('button:not(:disabled),input,a')]
 function padFocus(e){if(!e)return;e.focus({preventScroll:true});pad.key=padKey(e);if(!e.closest('.take'))e.scrollIntoView({block:'center'})}
 function padHome(){
  const l=padList(),q=s=>l.find(e=>e.matches(s));
- return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(picking()&&sel?mode==='cards'&&q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':picking()?'[data-c]':scr==='settings'?'input':scr==='help'?'[data-a=back]':'[data-a=start]')||l[0];
+ return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(picking()&&sel?mode==='cards'&&q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':picking()?'[data-c]':scr==='settings'?'input':scr==='help'||scr==='runs'?'[data-a=back]':scr==='backup'?'[data-a=copy]':'[data-a=resumerun]')||q('[data-a=start]')||l[0];
 }
 function padMove(d){
  const cur=document.activeElement,o=$('ov');
@@ -39,7 +39,8 @@ function padMove(d){
  if(best){padFocus(best);sfx('step')}else if(d==='u'||d==='d')o.scrollTop+=d==='u'?-90:90;
 }
 function padBack(){
- if(scr==='look'||scr==='settings'||scr==='help')$('ov').querySelector('[data-a=back]').click();
+ if(scr==='look'||scr==='settings'||scr==='help'||scr==='runs')$('ov').querySelector('[data-a=back]').click();
+ else if(scr==='backup')$('ov').querySelector('[data-a=runs]').click();
  else if(scr==='pause')pause();
  else if(picking()&&sel){const k=sel;sel=null;if(mode==='cards')selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
  else closeShop();
@@ -68,5 +69,5 @@ function padTick(now){
  /* half a second before a new screen takes a press, so a button from the fight can't choose a card */
  if(now-pad.since<500)return;
  if(hit(0)){const e=document.activeElement,k=e.dataset.c;if($('ov').contains(e)&&e.tagName==='BUTTON'){e.click();if(k&&picking()&&sel)padFocus(mode==='cards'&&$('ov').querySelector('.guns button:not(:disabled)')||$('ov').querySelector('[data-a=take]'));else if(e.dataset.w&&mode==='cards')padFocus($('ov').querySelector('[data-a=take]'))}}
- else if(hit(1))padBack();else if(hit(9)){if(mode==='pause'||mode==='shop')pause();else if(scr==='title')$('ov').querySelector('[data-a=start]').click()}
+ else if(hit(1))padBack();else if(hit(9)){if(mode==='pause'||mode==='shop')pause();else if(scr==='title')padHome().click()}
 }
