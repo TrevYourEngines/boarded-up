@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.18.1 - 2026-12-26
+
+- The floors are clear again. The pipes, ducts, cables and heaps of coal that lay between machines and walls are gone in both modes, because they looked like something you couldn't walk over. You always could, so nothing about moving around has changed.
+
 ## 1.18.0 - 2026-12-26
 
 - New start screen. The big button starts Night shift, or continues your saved run, in one tap. Holdout, Daily run, Runs and Settings are the only other buttons.

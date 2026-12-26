@@ -25,7 +25,3 @@ function ledgeGap({R},w){
  else{const b=w.ny>0?12:0;R(X,Y+b,TS,w.ny>0?12:8,'#2c3138');for(const a of[-1,20]){R(X+a,Y+(w.ny>0?6:0),5,w.ny>0?18:9,STEEL[0]);R(X+a+1,Y+(w.ny>0?7:1),3,w.ny>0?16:6,STEEL[1])}}
  for(const[a,b,s]of bits){const x=v?X+(w.nx>0?b-2:b-8):X+a,y=v?Y+a:Y+(w.ny>0?b:b-13);R(x,y,s,3,'#747c85');R(x,y,s,1,'#a3acb4')}
 }
-/* a duct or a cable laid across the roof, through its corners in tiles */
-const duct=({R},l)=>{for(const[o,w,q]of[[0,14,'#0d0b10'],[1,12,'#7a838c']])for(let i=1;i<l.length;i++){const[a,b]=l[i-1],[c,d]=l[i];R(Math.min(a,c)*TS-7+o,Math.min(b,d)*TS-7+o,Math.abs(a-c)*TS+w,Math.abs(b-d)*TS+w,q)}
- for(let i=1;i<l.length;i++){const[a,b]=l[i-1],[c,d]=l[i],x=Math.min(a,c)*TS,y=Math.min(b,d)*TS,n=Math.abs(a-c)*TS+Math.abs(b-d)*TS;if(b===d){R(x-5,y-6,n+10,2,'#a9b2ba');for(let k=10;k<n;k+=20)R(x+k,y-6,2,12,'#4d555e')}else{R(x-6,y-5,2,n+10,'#a9b2ba');for(let k=10;k<n;k+=20)R(x-6,y+k,12,2,'#4d555e')}}};
-const cable=({R},l,q='#15161a',hi='#4a4d55')=>{for(let i=1;i<l.length;i++){const[a,b]=l[i-1],[c,d]=l[i],x=Math.min(a,c)*TS|0,y=Math.min(b,d)*TS|0,w=Math.abs(a-c)*TS|0,h=Math.abs(b-d)*TS|0;R(x-1,y-1,w+3,h+3,q);h?R(x,y,1,h+1,hi):R(x,y,w+1,1,hi)}};
