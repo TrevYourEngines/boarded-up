@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.7.0 - 2026-12-26
+
+- Night shift: the first floor after each boss has an upgrade bench, marked U on the pause map. It upgrades one gun for cash: $250 after the first boss, then $500, $750, and $1,000 from then on. It replaces the Gunsmith card, so an upgrade no longer depends on luck.
+- The Bolt Rifle's upgrade is now worth saving for. In both modes, it also doubles the fire rate and shoots through everything.
+- The SMG hits harder, 38 damage instead of 32.
+- The Light Machine Gun reloads in 3.2 seconds instead of 4.
+
 ## 1.6.0 - 2026-12-26
 
 - Choose your danger. At some stairs in Night shift you can take a harder floor for a prize, or say no. The prize is named before you choose.

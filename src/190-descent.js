@@ -14,7 +14,7 @@ function descend(){
 function settleFloor(){
  const p=S.p;loadMap(S.at);bare();for(const k in FXP)for(const o of FXP[k])o.on=false;
  S.z.length=S.nades.length=S.pu.length=S.oil.length=S.warn.length=S.boom.length=S.haz.length=S.pud.length=S.fire.length=0;S.boss=null;S.still=0;S.open={};S.seen={};S.inDoor=false;S.target=null;S.shake=0;S.rooms=MP.rooms.map(()=>true);
- p.x=START.x;p.y=START.y;S.phase='calm';S.calm=S.M.calm;S.warp=.55;if(has('dice'))rollDice();grid();flow(true);S.power=true;if(S.risk)S.job=null;else planJob();settleRisk();placeMachine();placeLocker();placeBench();startFlood();startPush();startTower();speak();S.clear=0;camera();hud();
+ p.x=START.x;p.y=START.y;S.phase='calm';S.calm=S.M.calm;S.warp=.55;if(has('dice'))rollDice();grid();flow(true);S.power=true;if(S.risk)S.job=null;else planJob();settleRisk();placeMachine();placeLocker();placeBench();placeSmith();startFlood();startPush();startTower();speak();S.clear=0;camera();hud();
 }
 function openExit(){if(theEnd()&&!(S.mic&&S.mic.done)){if(!S.mic)putMic();return}if(dark()){S.job.wait=true;float(S.p.x,S.p.y-34,'STAIRS NEED POWER','#ffd257',1);return}S.open.a=true;grid();flow(true);sfx('rip');S.shake=5;float(S.p.x,S.p.y-34,MP.woods?'THE TRAIL IS OPEN':MP.yard?'THE LINE IS CLEAR':MP.rail?'LAST DOOR IS OPEN':MP.roof?'THE NIGHT GOES ON':MP.tower?'STAIRS UP ARE OPEN':'STAIRS OPEN','#7dffa0',1)}
 function rollDice(){const old=S.guns[S.cur]||S.guns[0],own=old.id,l=Object.keys(GUNS).filter(k=>k!=='pistol'&&k!==own),w=mkGun(l[ri(l.length)]);w.m=old.m;w.up=true;w.mag=maxMag(w);S.guns=[w];S.cur=0;S.reload=0}

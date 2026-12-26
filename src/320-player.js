@@ -12,12 +12,12 @@ function hurtP(n,a,why='claw'){
 function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=GUNS[w.id].rel*(S.perks.Q?.5:1);sfx('rel')}
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
 function shoot(){
- const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/(G.rate*(S.perks.D?1.33:1));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
+ const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(S.perks.D?1.33:1));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
  const mx=p.x+Math.cos(p.ang)*18,my=p.y+Math.sin(p.ang)*18,hits=new Map();if(G.pel||w.id==='bolt')S.shake=Math.max(S.shake,2);
  part(p.x,p.y,14,-Math.sin(p.ang)*40+rnd()*14,Math.cos(p.ang)*40,50,.5,'#d8b04a',1);
  for(let i=0;i<(G.pel||1);i++){
   const a=p.ang+(G.pel?((i+.5)/G.pel-.5)*2*spreadOf(G)+(rnd()-.5)*.06:(rnd()-.5)*2*spreadOf(G));
-  let len=ray(p.x,p.y,a,rangeOf(G)+10),pr=G.pierce||1;const c=Math.cos(a),s=Math.sin(a),L=[];
+  let len=ray(p.x,p.y,a,rangeOf(G)+10),pr=w.up&&G.upPierce||G.pierce||1;const c=Math.cos(a),s=Math.sin(a),L=[];
   for(const z of S.z){if(z.dead||!targetable(z))continue;const X=z.x-p.x,Y=z.y-p.y,al=X*c+Y*s;if(al<-4||al>len+6)continue;if(Math.abs(X*s-Y*c)<11)L.push([al,z])}
   L.sort((q,r)=>q[0]-r[0]);
   for(const [al,z] of L){hits.set(z,(hits.get(z)||0)+G.dmg*m);if(--pr<=0){len=Math.max(4,al);break}}
@@ -44,7 +44,7 @@ function rollGun(){const own=S.guns.map(g=>g.id),q=rnd();if(q<.12&&!own.includes
  const l=['bolt','semi','pump','smg','ar','auto'].filter(k=>!own.includes(k));return l[ri(l.length)]}
 function give(id,i=S.cur){if(S.box.gun===id&&S.box.state!=='idle')S.box.gun=['bolt','semi','pump','smg','ar','auto'].find(k=>k!==id&&!S.guns.some(q=>q.id===k));const g=mkGun(id);if(has('dice')){g.m=S.guns[S.cur].m;g.up=true;g.mag=maxMag(g);S.guns=[g];S.cur=0;S.reload=0;S.cd=.25;return}if(S.guns.length<2){S.guns.push(g);S.cur=S.guns.length-1}else{S.cur=i;S.guns[i]=g}S.reload=0;S.cd=.25}
 /* what the Use button would do right now: {t,sub,cost,ok,go} */
-function useInfo(){if(S.M.deep)return machineInfo();
+function useInfo(){if(S.M.deep)return smithInfo()||machineInfo();
  const p=S.p;let bd=1.6*TS,b=null;const near=(x,y,o)=>{const d=hyp(x-p.x,y-p.y);if(d<bd){bd=d;b=o}};
  for(const k in DOORS)if(!S.open[k])for(const t of DOORS[k].t)near(t.cx,t.cy,{door:k});
  for(const i of ITEMS)if(i.c!=='X'||i===BOXES[S.box.spot])near(i.cx,i.cy,{it:i});
@@ -58,7 +58,7 @@ function useInfo(){if(S.M.deep)return machineInfo();
  if(c==='G')return S.power?null:{t:'Turn on power',cost:0,ok:true,go(){S.power=true;S.powT=1.2;sfx('hum');S.shake=4;if(MP.on)float(p.x,p.y-34,MP.on,'#7dffa0',1)}};
  if(c==='A')return benchInfo();
  if(c==='U'){const w=S.guns[S.cur];if(!S.power)return{t:'Upgrade bench',sub:'needs power',ok:false};if(w.up)return{t:'Upgrade bench',sub:'already upgraded',ok:false};
-  return{t:'Upgrade gun',cost:5000,sub:gname(w),ok:can(5000),go(){w.up=true;w.mag=maxMag(w);S.reload=0;sfx('up');float(p.x,p.y-34,GUNS[w.id].up.toUpperCase(),'#ff8adf',1)}}}
+  return{t:'Upgrade gun',cost:5000,sub:gname(w)+(GUNS[w.id].upSay?'. '+GUNS[w.id].upSay:''),ok:can(5000),go(){w.up=true;w.mag=maxMag(w);S.reload=0;sfx('up');float(p.x,p.y-34,GUNS[w.id].up.toUpperCase(),'#ff8adf',1)}}}
  const B=S.box;if(B.state==='roll')return{t:'Rolling...',ok:false};
  if(B.state==='offer')return{t:'Take gun',sub:GUNS[B.gun].n+(S.guns.length>1?', replaces '+lose(S.guns[S.cur]):''),cost:0,ok:true,go(){give(B.gun);endBox()}};
  return{t:'Mystery box',cost:boxCost(),ok:can(boxCost()),go(){B.state='roll';B.t=3;B.uses++;B.gun=rollGun()}};

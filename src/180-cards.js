@@ -63,7 +63,8 @@ const outSlot=()=>{const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<
 function inDeck(k){
  if(forGun(k)&&!S.guns.some(w=>takes(w,k)))return false;if(MODS.includes(k))return true;if(k==='molo')return!has(k);
  if(!CARDS[k][4])return!S.c[k]&&!(k==='swap'&&has('dice'))&&!(k==='dice'&&(has('swap')||S.guns.length<2))&&!(k==='glass'&&(S.c.hearty||0)>1);
- if(k==='gun')return!!S.roll.gun&&!has('dice');if(k==='up')return S.round>3;if(k==='free')return!!S.roll.perk;if(k==='wind')return S.round>2&&!S.perks.R;if(k==='sharp')return S.round>4;if(k==='armor')return S.round>1&&S.armor<2;if(k==='deal')return S.round>1&&S.rolls<2;if(k==='pack')return true;if(k==='pad')return S.round>2;return!has('glass')}
+ if(k==='gun')return!!S.roll.gun&&!has('dice');if(k==='up')return false; /* the bench after each boss does this now, see 317-upgrades.js. Old runs still name the card */
+ if(k==='free')return!!S.roll.perk;if(k==='wind')return S.round>2&&!S.perks.R;if(k==='sharp')return S.round>4;if(k==='armor')return S.round>1&&S.armor<2;if(k==='deal')return S.round>1&&S.rolls<2;if(k==='pack')return true;if(k==='pad')return S.round>2;return!has('glass')}
 function dealCards(){
  const own=S.guns.map(q=>q.id),any=a=>a[ri(a.length)];
  S.roll={gun:any(GUNPOOL[S.round<3?0:S.round<7?1:2].filter(q=>!own.includes(q)&&q!==S.banGun)),perk:any(['H','Q','D','F'].filter(q=>!S.perks[q]&&!(q==='H'&&has('glass'))))};

@@ -78,15 +78,16 @@ function via(x,y){const f=floorAt(S.p.y);if(floorAt(y)===f)return[x,y];let b=1e9
 function travel(e,i){const j=LINK[i];e.x+=(j%COLS-i%COLS)*TS;e.y=(j/COLS|0)*TS+12}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, rnd=Math.random, ri=n=>rnd()*n|0, hyp=Math.hypot;
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* every upgrade is 2.2 times the damage and half again the magazine. upRate and upPierce are what one gun's upgrade adds to that, and upSay is how it says so */
 const GUNS={
  pistol:{n:'Pistol',up:'Judge and Jury',dmg:30,rate:4,mag:12,rel:1.2,rng:6,snd:0},
- bolt:{n:'Bolt Rifle',up:'The Long Goodbye',cost:500,dmg:220,rate:.9,mag:5,rel:2.2,rng:10,pierce:3,snd:2},
+ bolt:{n:'Bolt Rifle',up:'The Long Goodbye',cost:500,dmg:220,rate:.9,mag:5,rel:2.2,rng:10,pierce:3,snd:2,upRate:1.8,upPierce:99,upSay:'Fires twice as fast and shoots through everything.'},
  semi:{n:'Semi-Auto Rifle',up:'Paper Puncher',cost:600,dmg:75,rate:3.2,mag:10,rel:1.8,rng:9,pierce:2,snd:1},
  pump:{n:'Pump Shotgun',up:'Door Knocker',cost:1000,dmg:35,pel:8,rate:1.1,mag:6,rel:2.4,rng:4,spread:.26,kb:150,snd:3},
- smg:{n:'SMG',up:'Hornet Nest',cost:1200,dmg:32,rate:12,mag:30,rel:1.7,rng:6,spread:.05,snd:0},
+ smg:{n:'SMG',up:'Hornet Nest',cost:1200,dmg:38,rate:12,mag:30,rel:1.7,rng:6,spread:.05,snd:0},
  ar:{n:'Assault Rifle',up:'Night Shift',cost:1600,dmg:48,rate:9,mag:30,rel:2,rng:8,spread:.03,snd:1},
  auto:{n:'Auto Shotgun',up:'Crowd Pleaser',cost:2500,dmg:30,pel:8,rate:3.5,mag:10,rel:2.8,rng:4,spread:.26,kb:90,slow:.9,snd:3},
- lmg:{n:'Light Machine Gun',up:'The Lawn Mower',dmg:55,rate:11,mag:80,rel:4,rng:8,spread:.05,slow:.85,snd:1},
+ lmg:{n:'Light Machine Gun',up:'The Lawn Mower',dmg:55,rate:11,mag:80,rel:3.2,rng:8,spread:.05,slow:.85,snd:1},
  arc:{n:'Arc Blaster',up:'Storm Drain',dmg:300,rate:2,mag:16,rel:2.5,rng:8,splash:1.2,snd:4}};
 const PERK={
  H:{n:'Thick Skin',d:'Health 100 to 200',cost:2500,c:'#c8402f'},

@@ -9,9 +9,9 @@ const HELP={classic:()=>['Holdout',[
   ['Attachments','for your guns are on the workbench, marked A on the pause map.'],
   ['Keep moving.',MAPS[CFG.map].loop+' Every fifth round is hounds.']]],
  night:()=>['Night shift',[
-  ['Go down.','Clear a floor, take one card, then find the way out. Cards are your only upgrades.'],
+  ['Go down.','Clear a floor, take one card, then find the way out. Cards make you stronger, one floor at a time.'],
   ['Health','doesn\'t come back by itself. Kills pay cash, and a machine on every second floor sells healing and armor. The workbench beside it sells gun attachments.'],
-  ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new.'],
+  ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new. The next floor has a bench that upgrades one gun for cash, marked U on the pause map.'],
   ['Dangers','are offered at some stairs: a harder floor for a prize. You can always say no.'],
   ['Rings','on the floor: stand in a glowing one to do its job. Get out of one that zombies spit at.'],
   ['Boards','go up only while your gun is quiet.'],

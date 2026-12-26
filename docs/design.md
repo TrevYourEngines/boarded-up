@@ -9,6 +9,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - A reload that has started is never cancelled.
 - An unfinished run is kept from the start of its floor or round, never from the middle of a fight. Death ends it for good.
 - When a new gun replaces one, the player chooses which.
+- Every gun's upgrade is the same, except the Bolt Rifle's, which also doubles its pace and shoots through everything. It is slow on purpose until then.
+- The Arc Blaster is far ahead of the other guns. It is the rare prize.
 - Decoration never blocks movement.
 - Rooms should differ from each other in shape. Avoid levels that feel like one big square.
 
@@ -28,7 +30,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 - It has no last floor. One floor is one round, and doors lock behind you.
 - Lost health stays lost. Cash buys healing and armor from a machine that asks more each time.
-- Cards are the upgrades. A card needs a Confirm tap, because stray taps used to pick them. A gun mod goes on one gun and stays there.
+- Cards are the main way to get stronger. A card needs a Confirm tap, because stray taps used to pick them. A gun mod goes on one gun and stays there.
+- The first floor after each boss has a bench that upgrades one gun for cash. It is the only way to upgrade a gun apart from Loaded dice, so it is earned and never luck.
 - Loaded dice, the random gun, is meant to be this strong.
 - Some stairs offer a danger: a harder floor for a named prize. Saying no is always free. Every danger must cost bots more than a plain floor: check with `tests/risksim.js`.
 - Every fifth floor has a boss. Beating it leads somewhere new. Every run starts at the top.

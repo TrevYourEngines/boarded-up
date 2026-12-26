@@ -13,5 +13,6 @@ function miniMap(){const k=7,c=mkc(COLS*k,ROWS*k),m=c.getContext('2d');for(let y
  m.font='700 9px monospace';m.textAlign='center';for(const i of ITEMS){if(i.c==='X'&&i!==BOXES[S.box.spot])continue;m.fillStyle='#000';m.fillRect(i.x*k-2,i.y*k-2,11,11);m.fillStyle=PERK[i.c]?'#ffb0a0':WALLGUN[i.c]?'#fff2b0':'#a0ffd0';m.fillText(i.c,i.x*k+3.5,i.y*k+7)}
  if(S.mach){const x=S.mach.x/TS*k,y=S.mach.y/TS*k-4;m.fillStyle='#000';m.fillRect(x-6,y-6,12,12);m.fillStyle='#ff5a5a';m.fillRect(x-1,y-4,3,9);m.fillRect(x-4,y-1,9,3)}
  if(S.bench){m.fillStyle='#000';m.fillRect(S.bench.x/TS*k-6,S.bench.y/TS*k-10,12,12);m.fillStyle='#ffb14a';m.fillText('A',S.bench.x/TS*k,S.bench.y/TS*k-1)}
+ if(S.smith){m.fillStyle='#000';m.fillRect(S.smith.x/TS*k-6,S.smith.y/TS*k-10,12,12);m.fillStyle='#c8a8ff';m.fillText('U',S.smith.x/TS*k,S.smith.y/TS*k-1)}
  if(MP.floors.length>1){m.fillStyle='#e8dcc0';MP.floors.forEach((f,i)=>m.fillText((MP.storeys||['DOWNSTAIRS','UPSTAIRS'])[i],COLS*k/2,f[0]*k+9))}
  m.fillStyle='#fff';m.fillRect(S.p.x/TS*k-2,S.p.y/TS*k-2,5,5);return c}
