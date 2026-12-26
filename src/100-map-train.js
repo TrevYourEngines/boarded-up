@@ -1,6 +1,5 @@
 /* ===== The stalled train, floors 16 to 20. push: rooms are carriages, cleared one after another =====
    A door (tiles b, c, d) unlocks when a carriage is clear and you lock it behind you. Zombies break in through the windows from the trackside */
-const sleepers=(R,X,Y)=>{R(X,Y,TS,TS,'#3b3733');for(const a of[2,14]){R(X,Y+a,TS,6,'#4a3626');R(X,Y+a,TS,1,'#664a34')}},steel=(R,x,Y)=>{R(x,Y,4,TS,'#0d0b10');R(x+1,Y,2,TS,'#a8b0b8');R(x+1,Y,1,TS,'#dfe6ea')};
 Object.assign(FURN,{
  seats({R},X,Y,w,h,k){const c=k||['#8a2f38','#2f5f7a'][Y/TS/13&1];for(const a of[0,TS]){R(X+1,Y+a+20,w-2,5,'#0006');R(X,Y+a-3,w,24,'#0d0b10');for(let i=0;i<w/TS;i++){const x=X+i*TS+1;R(x,Y+a-2,TS-2,a?11:8,shade(c,a?1.12:.95));R(x,Y+a-2,TS-2,2,shade(c,1.45));R(x+4,Y+a-1,TS-10,5,'#e4dcc8');R(x,Y+a+(a?9:6),TS-2,a?10:13,shade(c,.78));R(x,Y+a+(a?9:6),TS-2,1,shade(c,1.2))}}},
  bags({R,r},X,Y,w,h){R(X+2,Y+h-3,w-2,6,'#0006');for(let j=0;j<h/TS;j++)for(let i=0;i<w/TS;i++){const x=X+i*TS,y=Y+j*TS,q=['#7a4a2c','#3f5f4a','#8a6a34','#5a3a5e'][(i*3+j*5+X/TS)%4],t=(i+j)%3===1?6:0;R(x+1,y-4+t,22,25-t,'#0d0b10');R(x+2,y-3+t,20,22-t,q);R(x+2,y-3+t,20,2,shade(q,1.45));R(x+2,y+8,20,2,shade(q,.6));R(x+5,y-3+t,2,22-t,shade(q,.65));R(x+17,y-3+t,2,22-t,shade(q,.65));R(x+10,y+7,4,4,'#d8b04a')}},
@@ -17,11 +16,17 @@ Object.assign(FURN,{
  drums({R},X,Y){for(const[a,b,q]of[[0,-3,'#3f6a8a'],[11,3,'#a8602c']]){R(X+a,Y+b,12,18,'#0d0b10');R(X+a+1,Y+b+1,10,16,q);R(X+a+1,Y+b+1,10,4,shade(q,1.4));R(X+a+1,Y+b+9,10,1,shade(q,.6))}}});
 const hold=y=>[['seats',5,y+1,2,2],['seats',12,y+1,2,2],['seats',5,y+6,2,2],['seats',12,y+6,2,2]];
 const RAIL={...BASE,rail:true,push:1,crowd:.9,dark:.5,pins:[],types:['office','bell','maid','office','punk'],bulb:'#ffe0a0',mini:['#7a5a3c','#6a4a34','#7a5a3c','#6a4a34'],
- ground({R,r},X,Y,x,y){if(y>4&&y<ROWS-2&&Math.abs(x-9)<4){sleepers(R,X,Y);if(x===7)steel(R,X+4,Y);if(x===11)steel(R,X+16,Y);return true}
+ ground({R,r},X,Y,x,y){
   const d=Math.abs(x-9);if(d<8){R(X,Y,TS,TS,'#34312e');for(let i=0;i<11;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#45413c','#28262a','#524d46'][r()*3|0]);return true}return false},
  floor(K,rm,X,Y,x,y){if(this.gang&&this.gang.some(g=>y===g||y===g+1)){const{R}=K;R(X,Y,TS,TS,'#4a4f57');for(let i=0;i<4;i++)R(X,Y+i*6,TS,1,'#6a717c');R(X,Y,1,TS,'#33373e');return}
   const c=this.cars_[rm];if(c==='galley')tiles(K,X,Y,8,'#c4c4b4','#8a9290','#7a7e78');else if(c==='bags')plank(K,X,Y,['#6a4c30','#64472c','#705234'],'#38281a',true);else{plank(K,X,Y,['#5e3f2a','#593b27','#64442e'],'#35241a',true);if(x>7&&x<11){const q=c==='bunk'?'#33506a':c==='table'?'#5a2430':'#6a2a30';K.R(X,Y,TS,TS,q);if(K.r()<.5)K.R(X+(K.r()*20|0),Y+(K.r()*20|0),2,1,shade(q,1.2));if(x===8)K.R(X+2,Y,2,TS,'#c09a54');if(x===10)K.R(X+20,Y,2,TS,'#c09a54')}}},
  wall(K,rb,X,Y,W){wood(K,X,Y,W)},hang(K){const{R}=K;for(const[m,x,y,n]of this.runs)if(n>1)lamp(K,x<8?x+1:x+n-2,y,this.bulb)},festive(){},
+ /* the line the train stands on, both ways out of the picture, with buffers and a coupling at its tail */
+ outside(K){const{R}=K,c=9.5*TS,Y=(ROWS-2)*TS;trackUp(K,c,0,ROWS,56,76);
+  for(const x of[c-46,c+46]){R(x-4,Y-1,8,9,'#0d0b10');R(x-3,Y-1,6,8,'#5b636c');R(x-9,Y+7,18,8,'#0d0b10');R(x-8,Y+8,16,5,'#8d969f');R(x-8,Y+8,16,1,'#c2c9d0')}
+  R(c-6,Y-1,12,15,'#0d0b10');R(c-5,Y-1,10,13,'#4d555e');R(c-3,Y+4,6,12,'#0d0b10');R(c-2,Y+5,4,9,'#8d969f');for(const x of[c-94,c+88]){R(x-1,Y-7,9,9,'#0d0b10');R(x,Y-6,7,7,'#ff4a3a');R(x+1,Y-5,2,2,'#ffc0b0')}
+  /* between two carriages the buffers touch, and a brake hose hangs beside them */
+  for(const q of this.gang||[])for(const x of[c-62,c+62]){const y=(q+1)*TS;R(x-4,y-1,8,26,'#0d0b10');R(x-3,y-1,6,26,'#5b636c');for(const k of[6,12]){R(x-9,y+k,18,6,'#0d0b10');R(x-8,y+k+1,16,4,'#8d969f')}const h=x<c?x-16:x+13;R(h-1,y-1,5,26,'#0d0b10');R(h,y-1,3,26,'#2a2c33');R(h-1,y+10,5,4,'#a83038')}},
  /* the painted outside of the carriage, and the concertina between two of them */
  furn(K){const{R}=K,c=this.paint;for(let y=1;y<ROWS-1;y++)for(const[x,s]of[[4,0],[14,1]]){if(at(x,y)!=='#')continue;const X=x*TS+(s?14:0),Y=y*TS;R(X,Y,10,TS,'#0d0b10');R(X+1,Y,8,TS,c);R(X+(s?6:2),Y,2,TS,'#e4d8b4');R(X+(s?8:1),Y,1,TS,shade(c,1.5))}
   for(const g of this.gang||[])for(const x of[7,11]){const X=x*TS+(x<9?12:0);for(let i=0;i<4;i++){R(X,(g+1)*TS+i*6,12,6,'#0d0b10');R(X+1,(g+1)*TS+i*6+1,10,4,i&1?'#2c2f36':'#3f434c')}}
@@ -33,8 +38,9 @@ const TRAIN=[
   f:[['bar',5,33,2,5],['table',12,33,2,1],['table',12,37,2,1],['table',5,19,2,1],['table',12,19,2,1],['table',5,23,2,1],['table',12,23,2,1],['table',5,26,2,1],['galley',5,7,2,2],['galley',12,6,2,2],['galley',12,11,2,2]],more:1,flat({R}){R(12*TS+3,24*TS+8,13,4,'#c8302c');R(12*TS+3,24*TS+12,4,8,'#c8302c');R(12*TS+12,24*TS+11,3,5,'#e85a4c')}},
  {...RAIL,key:'t4',name:'Sleeper',crowd:.85,paint:'#26415f',walls:['#6a4a34','#6a4a34','#6a4a34','#6a4a34'],cars_:['bunk','bunk','bunk','bunk'],gang:[14,26,38],f:[40,28,16,5].flatMap(y=>[['bunk',5,y+2,3,1],['bunk',11,y+2,3,1],['bunk',5,y+6,3,1],['bunk',11,y+6,3,1]])},
  {...RAIL,key:'t5',name:'The switchyard',push:0,yard:[7,12,17],roomy:1,crowd:.6,types:['mech','bell','office','punk'],walls:['#6a4438'],mini:['#5a5048'],cars_:['yard'],f:[['hut',9,13,2,2],['hut',14,8,2,2],['drums',9,7,1,1],['drums',15,16,1,1]],
-  ground({R,r},X,Y,x,y){if([6,7,11,12,16,17].includes(x)){sleepers(R,X,Y);steel(R,X+(x%5===1?8:12),Y);return true}R(X,Y,TS,TS,'#34312e');for(let i=0;i<11;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#45413c','#28262a','#524d46'][r()*3|0]);return true},
-  floor({R,r},rm,X,Y,x){if([6,7,11,12,16,17].includes(x)){sleepers(R,X,Y);steel(R,X+(x%5===1?8:12),Y);return}R(X,Y,TS,TS,'#4a453e');for(let i=0;i<9;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#5c564c','#3a3631','#6a6358'][r()*3|0])},
+  ground({R,r},X,Y){R(X,Y,TS,TS,'#34312e');for(let i=0;i<11;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#45413c','#28262a','#524d46'][r()*3|0]);return true},
+  outside(K){for(const x of this.yard)trackUp(K,x*TS,0,ROWS,14,22)},flat(K){this.outside(K);puddle(K,10,17.6,16,'#2a2624');puddle(K,14.6,11.6,14,'#2a2624')},
+  floor({R,r},rm,X,Y){R(X,Y,TS,TS,'#4a453e');for(let i=0;i<9;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#5c564c','#3a3631','#6a6358'][r()*3|0])},
   wall(K,rb,X,Y,W){brick(K,X,Y,W)},
   furn(K){const{R}=K;for(const y of[4,20])for(const c of this.yard){const X=(c-1)*TS,Y=y*TS;R(X-2,Y-6,52,30,'#0d0b10');for(let i=0;i<8;i++)R(X+i*6,Y-4,6,26,i&1?'#26282e':'#c8902c');R(X-2,Y+6,52,4,'#0d0b10');R(X-2,Y+7,52,2,'#8a9298')}
    for(const[k,x,y,w,h]of this.f)FURN[k](K,x*TS,y*TS,w*TS,h*TS)}}];

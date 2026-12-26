@@ -3,9 +3,7 @@
    The tiles come from plans.py by way of gen_floors.py. f: furniture as kind, x, y, w, h in tiles; it must sit on the map's o and O tiles. Below the first floor nothing opens to the sky,
    so windows are holes in the wall with a dug tunnel behind them. Every floor also exists mirrored. */
 const DEEP=`@@deep.txt@@`.split('\n\n').map(q=>q.split('\n'));
-const dirt=({R,pick,r},X,Y,x,y)=>{
- let near=false;for(const w of WINS)for(let i=1;i<3;i++)if(Math.abs(w.x-w.nx*i-x)+Math.abs(w.y-w.ny*i-y)<1||(i===2&&Math.abs(w.x-w.nx*2-x)<=1&&Math.abs(w.y-w.ny*2-y)<=1&&at(x,y)===','))near=true;
- if(near){R(X,Y,TS,TS,pick(['#2b2119','#2f241b','#281e17']));for(let i=0;i<7;i++)R(X+(r()*21|0),Y+(r()*21|0),2,1,pick(['#3f3024','#1c1510','#4a3a2b']));return true}
+const dirt=({R,pick,r},X,Y)=>{
  R(X,Y,TS,TS,pick(['#131118','#15131a','#121017']));for(let i=0;i<4;i++){const a=X+(r()*18|0),b=Y+(r()*18|0);R(a,b,5,3,'#1b1821');R(a,b,5,1,'#23202a')}return true};
 /* small tiles go three to a square, so the pattern counts from the corner of the map, or two of a color would meet at every square's edge */
 const tiles=({R,r},X,Y,n,a,b,line)=>{const o=n===8?(X+Y)/n:0;for(let j=0;j<TS/n;j++)for(let i=0;i<TS/n;i++){const q=shade((i+j+o)&1?a:b,.95+r()*.1);R(X+i*n,Y+j*n,n,n,q);R(X+i*n,Y+j*n,n,1,shade(q,1.12));R(X+i*n+n-1,Y+j*n,1,n,line)}};

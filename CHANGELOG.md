@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.14.0 - 2026-12-26
+
+- Machines are hooked up. Washers and basins have hot and cold pipes, ranges have gas lines, boilers and stoves have flues, and desks and servers have cables to a wall. In Holdout's Waterworks the pumps draw from the drain. Coal lies in the boiler room's coal store. You walk over all of it as before.
+- The train stands on a railway you can see at both ends, with buffers and a coupling at its tail and between carriages. The switchyard and Holdout's Rail yard have the same kind of track.
+- The tunnels zombies dig into the cellars are ragged earth held up by timbers, not brown squares.
+
 ## 1.13.0 - 2026-12-26
 
 - Round rooms have diagonal walls instead of steps: the pool, the ballroom, the Tunnels' cistern, the tasting room, and the cistern and helipad in Holdout.

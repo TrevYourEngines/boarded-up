@@ -30,7 +30,9 @@ const HOLD={
   floor(K,rm,X,Y){rm===1?tiles(K,X,Y,12,'#8fa8a2','#6f8a86','#4f6662'):rm===4?slab(K,X,Y,['#6a767a','#657074','#707c80'],'#4a5458'):rm===3?flag(K,X,Y,['#46584f','#415249','#4d6056'],'#28352f'):rm===2?flag(K,X,Y,['#5a5048','#544a43','#61564d'],'#2f2924'):slab(K,X,Y,['#524c48','#4d4743','#58524d'],'#35302d')},
   wall(K,rb,X,Y,W){rb===1||rb===4?wtile(K,X,Y,W):brick(K,X,Y,W)},
   flat(K){const{R}=K;/* a drain down the whole tunnel, fed from the hole in its east wall, walkways round the basins and paint round the pumps */
-   gutter(K,3,5.5,31,[4,9,24,30]);
+   gutter(K,3,5.5,31,[9,24]);
+   /* the pumps lift water out of the drain, and the filter beds pass it on to the sluice */
+   pipeRun(K,[[4.6,5.7],[4.6,21],[6,21]],'#4f7a6c',12);for(const y of[12,17])pipeRun(K,[[4.6,y],[6,y]],'#4f7a6c',10);pipeRun(K,[[31,5.7],[31,10]],'#5f7f8a',12);pipeRun(K,[[31,14],[31,16]],'#5f7f8a',12);pipeRun(K,[[31,20],[31,30]],'#5f7f8a',12);
    for(const y of[11,16,20]){R(6*TS-6,y*TS-6,60,3,'#c79a2c');R(6*TS-6,y*TS+51,60,3,'#c79a2c')}
    for(const y of[10,16])for(let i=0;i<9;i++)R(28.4*TS+i*10,y*TS-9,6,3,'#c8c4b0');for(let i=0;i<10;i++)R(16.2*TS+i*14,12*TS+14,8,3,'#8a9a80');
    hatch(K,9,28);puddle(K,20,21,30,'#2f4a48');puddle(K,12.4,26.2,22,'#2f3f42');puddle(K,30,24.6,22,'#4a5c60')}},
@@ -51,11 +53,11 @@ const HOLD={
   walls:['#7a5648','#8a6a4a','#6a5a4a','#6a4438','#8a5e3c','#7a3f3a','#6a4438','#5f6a58','#6a4438'],mini:['#7a6250','#8a7256','#6f5c48','#6a665e','#7a5a3c','#7a4040','#5a5048','#66705c','#544c44'],
   pins:[['photo','notice'],['notice'],['coat'],['notice'],['photo'],['mirror'],['~','gauge'],['notice','keys'],['shovel']],glows:[['#ffd98a',8,22.8,60,.2],['#ffd98a',20.5,24.4,30,.2],['#ffd98a',24.5,24.4,30,.2]],
   ground(K,X,Y){if(K.X_)return false;gravel(K,X,Y,'#2b2927',['#39352f','#211f1e','#454039']);return true},
-  floor(K,rm,X,Y,x,y){const{R}=K;
-   if(rm===6&&(x===29||x===30)){sleepers(R,X,Y);steel(R,X+(x===29?6:14),Y);return}
+  outside(K){trackUp(K,30*TS,0,3,16,24)},
+  floor(K,rm,X,Y,x,y){
    rm===0?tiles(K,X,Y,12,'#a89a80','#8a6a54','#5f4a3c'):rm===1?tiles(K,X,Y,24,'#a49a88','#94897a','#6a6256'):rm===2||rm===7?plank(K,X,Y,['#6b4a34','#664630','#724f38'],'#3a281c'):rm===3?flag(K,X,Y,['#77736a','#716d64','#7e7a70'],'#4c4943'):rm===4?carpet(K,X,Y,'#3a4a5c','#56687c','#2c3a4a'):rm===5?carpet(K,X,Y,'#6a2a30','#a8803c','#54202a'):gravel(K,X,Y,rm===8?'#413c36':'#4a453e',GRIT)},
   wall(K,rb,X,Y,W){rb===4||rb===5||rb===7?wood(K,X,Y,W):rb<2?wallpaper(K,X,Y,W):brick(K,X,Y,W)},
-  flat(K){const{R}=K;/* the platform's edge */R(17.6*TS,3*TS,3,37*TS,'#d8b04a');
+  flat(K){const{R}=K;trackUp(K,this.track[0]*TS,this.track[1],this.track[2],16,24);/* the platform's edge */R(17.6*TS,3*TS,3,37*TS,'#d8b04a');
    for(const x of[19,25])for(let y=8;y<36;y++)if(at(x,y)==='.')R(x*TS,y*TS,3,TS,'#0003');
    R(5*TS,29*TS,96,40,'#54202a');R(5*TS+4,29*TS+4,88,32,'#7a323a');for(let i=0;i<14;i++)R(27*TS+i*12,38*TS,6,8,i&1?'#26282e':'#c8902c');puddle(K,28,8,18,'#2a2624');puddle(K,32,17,14,'#2a2624')},
   /* nothing hangs where the shed doors are */
@@ -72,6 +74,7 @@ const HOLD={
   wall(K,rb,X,Y,W){rb===3||rb>7?brick(K,X,Y,W):rb===1||rb===5?wood(K,X,Y,W):HIGH.wall(K,rb,X,Y,W)},
   hang(K){BASE.hang.call({...this,runs:this.runs.filter(q=>q[0]!==8&&q[0]!==9&&!this.lifts.some(l=>l[1]===q[2]&&l[0]>=q[1]-1&&l[0]<=q[1]+q[3])),pins:this.pins},K)},
   flat(K){const{R}=K;R(7*TS,11*TS+12,5*TS,4*TS,'#4a5a6a');R(7*TS+4,11*TS+16,5*TS-8,4*TS-8,'#5f7284');for(let i=0;i<13;i++)R(25*TS+6+i*11,8*TS,6,5,i&1?'#26282e':'#c8902c');
+   for(const x of[6.5,12.5])wires(K,[[x,22],[x,24]]);wires(K,[[3,31.5],[5.3,31.5]]);wires(K,[[21,26],[21,24.6],[24,24.6]]);duct(K,[[23.5,51],[23.5,53]]);
    cable(K,[[25.5,46.8],[25.5,48.2],[22.5,48.2],[22.5,50]]);puddle(K,28.6,48,16,'#2c3a48');
    /* the helipad: a ring and an H */
    for(let i=0;i<150;i++){const u=i*TAU/150;for(const d of[126,130])R(11.5*TS+Math.cos(u)*d-2|0,50.5*TS+Math.sin(u)*d-2|0,5,5,'#c8b45a')}for(const a of[-46,30])R(11.5*TS+a,50.5*TS-54,16,108,'#d8d4c4');R(11.5*TS-34,50.5*TS-8,68,16,'#d8d4c4');
