@@ -29,7 +29,7 @@ version = re.search(r'^## (\d+\.\d+\.\d+)', read('CHANGELOG.md'), re.M)[1]
 SITE_HEAD = f'''<meta name="description" content="{ABOUT}">
 <meta name="theme-color" content="#14161f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?{version}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="{SITE}">
 <meta property="og:type" content="website">

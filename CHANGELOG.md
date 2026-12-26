@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.3.1 - 2026-12-26
+
+- New icon: the survivor in the hotel doorway. A phone keeps the old icon until you remove the game from the Home Screen and add it again, and on an iPhone that also erases the scores saved in it.
+
 ## 1.3.0 - 2026-12-26
 
 - You can play with no signal. Open the website once with internet, and it keeps a copy of the game. Settings says when it is ready.
