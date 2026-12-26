@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.17.1 - 2026-12-26
+
+- The Pump Shotgun does 45 damage with each pellet instead of 35, and its pellets spread 30% less.
+- The Bolt Rifle does 280 damage a shot instead of 220. A zombie in Holdout's round 10 falls to two shots instead of three.
+- The Semi-Auto Rifle does 85 damage a shot instead of 75.
+- The Light Machine Gun does 48 damage a shot instead of 55. It is still one of the strongest guns.
+
 ## 1.17.0 - 2026-12-26
 
 - The gold button for healing, attachments, doors and guns no longer relies on a browser feature that can fail on iPhones and leave a tap doing nothing. A slow or slightly shaky tap opens a shop too.
