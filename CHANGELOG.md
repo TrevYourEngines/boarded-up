@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.15.2 - 2026-12-26
+
+- The SMG is redrawn: black, with a shoulder stock, a curved magazine and small red accents.
+- Steady grip looks cleaner. On the Pistol, Magnum, Bolt Rifle, Semi-Auto Rifle and Nail Gun the handle or stock turns plain olive green instead of striped tape. The other guns get a black front grip as before.
+
 ## 1.15.1 - 2026-12-26
 
 - The Assault Rifle and the Pistol are redrawn with olive furniture. The rifle has a railed front and a curved magazine, and the Pistol a dark slide.
