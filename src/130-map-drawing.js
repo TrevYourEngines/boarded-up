@@ -18,15 +18,11 @@ function buildMap(power){
    continue}
   const rm=roomOf(x,y);
   if(isFloor(ch)||ch==='o'||ch==='O'){
-   MP.floor(K,rm,X,Y,x,y);
-   if(ch===':'){for(const q of[0,20]){at(x-1,y)===':'||at(x+1,y)===':'?R(X,Y+q,TS,4,'#0006'):R(X+q,Y,4,TS,'#0006')}}
-   if(isDoor(ch)){R(X,Y,TS,TS,'#3b332c');for(let i=0;i<4;i++)R(X+2,Y+3+i*6,20,1,'#544a40')}
+   if(ch===':'||(isDoor(ch)&&!(MP.deep&&ch==='a')))doorway(K,x,y,X,Y);else MP.floor(K,rm,X,Y,x,y);
+   if(MP.deep&&ch==='a'){R(X,Y,TS,TS,'#3b332c');for(let i=0;i<4;i++)R(X+2,Y+3+i*6,20,1,'#544a40')}
   }else if(MP.edge&&MP.edge(K,x,y,X,Y)){}else{
-   const below=at(x,y+1),face=below!=='#'&&(isFloor(below)||below===','||below==='o'||below==='O'),W=WC[roomOf(x,isFloor(below)?y+1:y)],WR=WC[roomOf(x+1,y)],WL=WC[roomOf(x-1,y)];
-   R(X,Y,TS,TS,'#26232b');R(X,Y,TS,1,'#3a3642');for(let i=0;i<3;i++)R(X+(i*9+y*5)%TS,Y+4+i*7,6,1,'#2f2b35');
-   if(isFloor(at(x+1,y))){R(X+19,Y,5,TS,shade(WR,.62));R(X+19,Y,1,TS,shade(WR,1.05));R(X+23,Y,1,TS,shade(WR,.35))}
-   if(isFloor(at(x-1,y))){R(X,Y,5,TS,shade(WL,.5));R(X+4,Y,1,TS,shade(WL,.85));R(X,Y,1,TS,shade(WL,.3))}
-   if(isFloor(at(x,y-1))){R(X,Y,TS,3,shade(W,.8));R(X,Y+3,TS,1,'#15131a')}
+   const below=at(x,y+1),face=below!=='#'&&(isFloor(below)||below==='o'||below==='O'),W=WC[roomOf(x,face?y+1:y)];
+   wallTop(K,x,y,X,Y);
    if(face)faces.push([x,y,X,Y,W]);
   }
  }
@@ -53,7 +49,9 @@ function buildMap(power){
  for(const[x,y,X,Y,W]of faces){const up=riseAt(x,y),T=Y+8-up;R(X,T-1,TS,1,'#0d0b10');R(X,T,TS,up+16,W);
   g.save();g.beginPath();g.rect(X,T+4,TS,up+4);g.clip();if(MP.plain)MP.plain(K,roomOf(x,y+1),X,T,W,up+4);else for(const o of[10,20])MP.wall(K,roomOf(x,y+1),X,Y-o,W,x);R(X,T,TS,up+8,'#0b091426');g.restore();
   R(X,T,TS,3,shade(W,1.4));R(X,T+3,TS,1,shade(W,.55));
-  MP.wall(K,roomOf(x,y+1),X,Y,W,x);R(X,Y+20,TS,4,shade(W,.5));R(X,Y+20,TS,1,shade(W,.85))}
+  MP.wall(K,roomOf(x,y+1),X,Y,W,x);R(X,Y+20,TS,4,shade(W,.5));R(X,Y+20,TS,1,shade(W,.85));
+  /* a frame where the wall stops at a doorway */
+  for(const[a,b]of[[-1,0],[1,20]])if(gap(x+a,y)){R(X+b,T,4,up+16,'#0d0b10');R(X+b+(a<0?0:1),T,3,up+16,trimOf());R(X+b+(a<0?0:1),T,1,up+16,shade(trimOf(),1.4))}}
  /* furniture */
  const B=(x,y,w,h,col,k=1.25)=>{R(x,y,w,h,'#0d0b10');R(x+1,y+1,w-2,h-2,col);R(x+1,y+1,w-2,1,shade(col,k));R(x+1,y+h-3,w-2,2,shade(col,.6))};
  const gift=(x,y,w,h,a,b)=>{B(x,y,w,h,a,1.4);R(x+(w>>1)-1,y+1,2,h-2,b);R(x+1,y+(h>>1)-1,w-2,2,b);R(x+(w>>1)-4,y-2,3,3,b);R(x+(w>>1)+1,y-2,3,3,b)};
@@ -69,7 +67,7 @@ function buildMap(power){
   let px=null;for(const[x,y]of BULBS){if(px&&x-px[0]<=9){R(px[0]+1,Math.max(y,px[1])-2,8,1,'#1d3a26')}R(x,y-2,1,1,'#1d3a26');px=[x,y]}
  }
  /* window frames */
- for(const w of WINS){const X=w.x*TS,Y=w.y*TS;if(MP.woods&&!MP.hut.includes(w.room)){const v=w.nx!==0;turf(K,X,Y);for(const q of[0,19])v?(R(X+5,Y+q-3,8,12,'#17110c'),R(X+6,Y+q-2,6,8,'#86694a')):(R(X+q-1,Y+1,8,22,'#17110c'),R(X+q,Y+2,6,19,'#5f4a34'),R(X+q,Y+2,6,2,'#86694a'));continue}if(MP.under){R(X,Y,TS,TS,'#3a322c');for(let i=0;i<6;i++){R(X+(i*9)%20,Y+(i%2?0:20),6,4,shade('#5a4a40',.8+i*.07));R(X+(i%2?0:20),Y+(i*7)%20,4,5,shade('#5a4a40',.75+i*.06))}R(X+3,Y+3,18,18,'#0b080a');R(X+5,Y+4,13,3,'#1c1412');continue}windowArt(K,w)}
+ for(const w of WINS){const X=w.x*TS,Y=w.y*TS;if(MP.front&&w.x===MP.front[0]&&w.y===MP.front[1]){entrance(K,...MP.front);continue}if(MP.woods&&!MP.hut.includes(w.room)){const v=w.nx!==0;turf(K,X,Y);for(const q of[0,19])v?(R(X+5,Y+q-3,8,12,'#17110c'),R(X+6,Y+q-2,6,8,'#86694a')):(R(X+q-1,Y+1,8,22,'#17110c'),R(X+q,Y+2,6,19,'#5f4a34'),R(X+q,Y+2,6,2,'#86694a'));continue}if(MP.under){R(X,Y,TS,TS,'#3a322c');for(let i=0;i<6;i++){R(X+(i*9)%20,Y+(i%2?0:20),6,4,shade('#5a4a40',.8+i*.07));R(X+(i%2?0:20),Y+(i*7)%20,4,5,shade('#5a4a40',.75+i*.06))}R(X+3,Y+3,18,18,'#0b080a');R(X+5,Y+4,13,3,'#1c1412');continue}windowArt(K,w)}
  /* wall items */
  for(const it of ITEMS){const X=it.x*TS,Y=it.y*TS;
   if(WALLGUN[it.c]){R(X-2,Y+3,28,20,'#1c1a20');R(X-1,Y+4,26,18,'#2b2830');g.drawImage(chalk[WALLGUN[it.c]],0,0,28,16,X-2,Y+2,28,16);num(g,GUNS[WALLGUN[it.c]].cost,it.cx,Y+17)}

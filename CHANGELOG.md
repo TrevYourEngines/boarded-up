@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.10.0 - 2026-12-26
+
+- Rooms look more like real places. Doorways have a frame and a strip where two floors meet, and the tiles line up through them.
+- Side walls are panelled in the room's color instead of black, and the wall nearest to you shows the outside of the building.
+- The hotel lobby has a front door on the street, carpets that lead to the stairs and the desk, and a desk with a proper bell, phone and lamp. The hotel, rail station and tower have front doors too.
+- Creeks run on under the fences, the dining car's bar is stocked, and the staff bunk room has beds.
+- The lobby's stairs and doorways moved a little, so they line up. In Holdout's hotel, Second Wind moved a few steps left to make room for the door.
+
 ## 1.9.0 - 2026-12-26
 
 - You stand right beside a window to board it up now. It used to work from about two steps away.

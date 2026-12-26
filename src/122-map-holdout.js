@@ -33,19 +33,19 @@ const HOLD={
    R(4*TS,5*TS+6,28*TS,12,'#1f2a2c');R(4*TS,5*TS+8,28*TS,3,'#2f5a5e');for(let i=0;i<14;i++)R((4.4+i*2)*TS,5*TS+6,3,12,'#6a5e54');
    for(const y of[11,16,20]){R(6*TS-6,y*TS-6,60,3,'#c79a2c');R(6*TS-6,y*TS+51,60,3,'#c79a2c')}
    for(const y of[10,16])for(let i=0;i<9;i++)R(28.4*TS+i*10,y*TS-9,6,3,'#c8c4b0');for(let i=0;i<10;i++)R(16.2*TS+i*14,12*TS+14,8,3,'#8a9a80');
-   R(16*TS+12,25*TS+10,3,4*TS,'#c79a2c');puddle(K,20,21,30,'#2f4a48');puddle(K,8,28.4,24,'#2f3f42');puddle(K,30,24.6,22,'#4a5c60')}},
+   hatch(K,9,28);R(16*TS+12,25*TS+10,3,4*TS,'#c79a2c');puddle(K,20,21,30,'#2f4a48');puddle(K,12.4,26.2,22,'#2f3f42');puddle(K,30,24.6,22,'#4a5c60')}},
  woods:{...WILD,name:'Woods',sfx:'_woods',on:'FLOODLIGHTS ON',power:'in the Ranger cabin',
   loop:'The Campfire clearing joins every path, so circle it.',hazard:['Fog','hides anything more than a few steps away. Power turns on the floodlights and thins it.'],
-  dark:.6,tree:[14,20.8],path:[1],hut:[2,6],
+  dark:.6,tree:[14,20.8],path:[1],creek:[[29,2,0,99]],hut:[2,6],
   walls:['#4a4a3c','#4a4a3c','#6b4a30','#4a4a3c','#4a4a3c','#4a4a3c','#5f5238'],mini:['#3f5a3a','#5a4a34','#7a5a3c','#46603a','#4a5a34','#2f5560','#6a5a3c'],
   pins:[0,0,['coat','notice','shovel'],0,0,0,['rope','shovel']],glows:[['#ff9a3a',18,16.8,110,.4],['#ff9a3a',10.5,4.6,60,.34],['#ffd98a',15,5.6,70,.18],['#ffd98a',20.5,28,80,.18]],
   hang(K){BASE.hang.call({...this,runs:this.runs.filter(q=>this.hut.includes(q[0])),pins:this.pins},K)},
-  flat(K){const{R,r}=K;mouth(K);water(K,29,3,2,33);
+  flat(K){const{R,r}=K;mouth(K);
    /* planks where the trail crosses the creek */
    for(const y of[13,29])for(let i=0;i<13;i++){R(28.2*TS+i*6,(y+.6)*TS,6,40,i&1?'#6f5238':'#7a5a3e');R(28.2*TS+i*6,(y+.6)*TS,1,40,'#3a2a1c')}
    for(let i=0;i<70;i++){const u=r()*TAU,d=30+r()*34;R(18*TS+Math.cos(u)*d|0,17*TS+Math.sin(u)*d|0,4,2,'#4a3b2a')}
    R(12.6*TS,6.9*TS,3.2*TS,2*TS,'#5a2f28');R(12.6*TS+4,6.9*TS+4,3.2*TS-8,2*TS-8,'#7a463a')}},
- yard:{name:'Rail yard',sfx:'_yard',on:'SIGNALS ARE WORKING',power:'on the north wall of the Freight yard',
+ yard:{name:'Rail yard',front:[9,38],sfx:'_yard',on:'SIGNALS ARE WORKING',power:'on the north wall of the Freight yard',
   loop:'Go out along the Platform and back through the carriages.',hazard:['A loose wagon','runs down the Freight yard track. It hits you and them. Power gives you twice the warning.'],
   types:['mech','office','bell','punk','maid'],dark:.5,tree:[8,22.8],bulb:'#ffe0a0',
   walls:['#7a5648','#8a6a4a','#6a5a4a','#6a4438','#8a5e3c','#7a3f3a','#6a4438','#5f6a58','#6a4438'],mini:['#7a6250','#8a7256','#6f5c48','#6a665e','#7a5a3c','#7a4040','#5a5048','#66705c','#544c44'],
@@ -58,9 +58,11 @@ const HOLD={
   flat(K){const{R}=K;/* the platform's edge */R(17.6*TS,3*TS,3,37*TS,'#d8b04a');R(14*TS+6,3*TS,2,37*TS,'#5a564e');
    for(const x of[19,25])for(let y=8;y<36;y++)if(at(x,y)==='.')R(x*TS,y*TS,3,TS,'#0003');
    R(5*TS,29*TS,96,40,'#54202a');R(5*TS+4,29*TS+4,88,32,'#7a323a');R(27*TS,33*TS+6,7*TS,3,'#c79a2c');for(let i=0;i<14;i++)R(27*TS+i*12,38*TS,6,8,i&1?'#26282e':'#c8902c');puddle(K,28,8,18,'#2a2624');puddle(K,32,17,14,'#2a2624')},
+  /* nothing hangs where the shed doors are */
+  hang(K){const[c]=this.track,l=this.runs.flatMap(([m,x,y,n])=>c>x-1&&c<=x+n+1?[[m,x,y,c-2-x],[m,c+2,y,x+n-c-2]].filter(q=>q[3]>0):[[m,x,y,n]]);BASE.hang.call({...this,runs:l,pins:this.pins},K)},
   furn(K){const{R}=K,[c,a,b]=this.track;BASE.furn.call(this,K);/* the shed doors the wagon comes and goes through */
    for(const y of[a-1,b])for(const Y of[y*TS]){R(c*TS-28,Y-8,56,32,'#0d0b10');for(let i=0;i<9;i++)R(c*TS-26+i*6,Y-6,Math.min(6,52-i*6),24,i&1?'#26282e':'#c8902c');R(c*TS-26,Y+6,52,3,'#0d0b10');R(c*TS-28,Y+18,56,5,'#8a9298')}}},
- tower:{name:'Tower',sfx:'_tower',tower:true,on:'ELEVATORS LOCKED',power:'on the roof, at the Antenna deck',
+ tower:{name:'Tower',front:[6,16,1],sfx:'_tower',tower:true,on:'ELEVATORS LOCKED',power:'on the roof, at the Antenna deck',
   loop:'Two staircases join every floor, so go up one and down the other.',hazard:['Elevators','bring up to four zombies at a time and ring first. Power locks them. Glass breaks after four shots.'],
   types:['office','bell','cop','office'],dark:.5,tree:[7.2,10.4],bulb:'#dff0ff',
   walls:['#8f8a84','#8a7a64','#5f6c7a','#6a6e74','#8a94a0','#7a6a5a','#5a6a7a','#8a94a0','#5a6068','#5a6068','#6a6660'],mini:['#7f7a72','#7a6c58','#54606c','#5a5e64','#5f6c7a','#6f5c4a','#4a5a6a','#647282','#4a525c','#424a54','#5a5650'],

@@ -24,27 +24,29 @@ Object.assign(FURN,{
  pipe2({R},X,Y,w,h){R(X+2,Y+h-3,w,5,'#0006');R(X+1,Y,w-2,h-1,'#0d0b10');R(X+3,Y+2,w-6,h-6,'#7a7e84');R(X+3,Y+2,4,h-6,'#a0a4aa');for(let i=0;i<3;i++)R(X+3,Y+10+i*13,w-6,2,'#565a60')}});
 /* the outlet the run comes out of, or a worn patch where the trail comes in */
 const mouth=({R})=>{const X=START.x,Y=START.y+4;for(let i=0;i<9;i++)R(X-22+i,Y-8+i,44-i*2,1,'#3a2e2055')};
-const water=({R,r},x,y,w,h)=>{const X=x*TS,Y=y*TS;for(let i=0;i<h*TS;i+=2){const a=Math.sin(i*.07)*7+Math.sin(i*.19)*3|0;R(X+a-3,Y+i,w*TS+6,2,'#3a3a30');R(X+a,Y+i,w*TS,2,'#1f4450');if(r()<.4)R(X+a+4+(r()*(w*TS-18)|0),Y+i,9,1,'#5f98a4')}};
+/* a creek runs on under the fences and off into the trees, so it is drawn with the ground, one tile at a time */
+const water=({g,R},X,Y)=>{for(const[x,w,a,b]of MP.creek||[]){const X0=x*TS,W=w*TS;if(X+TS<X0-12||X>X0+W+12)continue;g.save();g.beginPath();g.rect(X,Y,TS,TS);g.clip();
+ for(let i=Math.max(0,a*TS-Y);i<TS&&Y+i<b*TS;i+=2){const y=Y+i,o=Math.sin(y*.07)*7+Math.sin(y*.19)*3|0,k=(y*37%101)/101;R(X0+o-3,y,W+6,2,'#3a3a30');R(X0+o,y,W,2,'#1f4450');if(k<.4)R(X0+o+4+(k*2.5*(W-18)|0),y,9,1,'#5f98a4')}g.restore()}};
 const WILD={...BASE,woods:true,way:'trail',dark:.62,pins:[],crowd:1,types:['camper','ranger','camper','ranger','punk'],bulb:'#ffd98a',path:[],hut:[],
- ground(K,X,Y){turf(K,X,Y,.72);return true},
- floor(K,rm,X,Y){this.hut.includes(rm)?plank(K,X,Y,['#6a4a32','#65462e','#714f36'],'#3a281a'):this.path.includes(rm)?dirtway(K,X,Y):turf(K,X,Y)},
+ ground(K,X,Y){turf(K,X,Y,.72);water(K,X,Y);return true},
+ floor(K,rm,X,Y){this.hut.includes(rm)?plank(K,X,Y,['#6a4a32','#65462e','#714f36'],'#3a281a'):this.path.includes(rm)?dirtway(K,X,Y):turf(K,X,Y);if(!this.hut.includes(rm))water(K,X,Y)},
  wall({R},rb,X,Y,W){for(let i=0;i<3;i++){R(X,Y+9+i*4,TS,4,shade('#7a5636',1.1-i*.12));R(X,Y+12+i*4,TS,1,'#3a2618')}},
  /* true when this wall tile is a fence, not part of a hut */
- edge(K,x,y,X,Y){for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(isFloor(at(x+a,y+b))&&this.hut.includes(roomOf(x+a,y+b)))return false;turf(K,X,Y,.86);fence(K,X,Y,x,y);return true},
+ edge(K,x,y,X,Y){for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(isFloor(at(x+a,y+b))&&this.hut.includes(roomOf(x+a,y+b)))return false;turf(K,X,Y,.86);water(K,X,Y);fence(K,X,Y,x,y);return true},
  hang(){},festive(){},
  furn(K){
   /* forest, back to front. Trees keep off the ways to the gaps in the fence, and their tops keep off the clearings */
   const open=(x,y)=>isFloor(at(x,y))||'oOa'.includes(at(x,y)||',');
-  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(at(x,y)!==','||WINS.some(w=>Math.abs(w.x-x)<=1.5+Math.abs(w.nx)*2&&Math.abs(w.y-y)<=1.5+Math.abs(w.ny)*2))continue;let bad=0;for(let a=-1;a<2;a++)for(let b=-2;b<1;b++)if(open(x+a,y+b))bad=1;if(!bad&&K.r()<.72){let tall=true;for(let b=2;b<6;b++)for(let a=-1;a<2;a++)if(at(x+a,y-b)!==',')tall=y-b<0;pine(K,x*TS+4+(K.r()*16|0),y*TS+20,y&1,tall)}}
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(at(x,y)!==','||(this.creek||[]).some(q=>x>q[0]-1.6&&x<q[0]+q[1]+.6&&y>=q[2]-1)||WINS.some(w=>Math.abs(w.x-x)<=1.5+Math.abs(w.nx)*2&&Math.abs(w.y-y)<=1.5+Math.abs(w.ny)*2))continue;let bad=0;for(let a=-1;a<2;a++)for(let b=-2;b<1;b++)if(open(x+a,y+b))bad=1;if(!bad&&K.r()<.72){let tall=true;for(let b=2;b<6;b++)for(let a=-1;a<2;a++)if(at(x+a,y-b)!==',')tall=y-b<0;pine(K,x*TS+4+(K.r()*16|0),y*TS+20,y&1,tall)}}
   for(const[k,x,y,w,h]of this.f)FURN[k](K,x*TS,y*TS,w*TS,h*TS)}};
 const WOODS=[
  {...WILD,key:'w1',name:'Storm pipe',crowd:.9,walls:['#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#3a5648'],f:[['rock',10,13,2,2],['pipe2',14,6,1,2]],
-  flat(K){water(K,7.2,10.6,1.6,8);mouth(K);for(let i=0;i<34;i++){const s=Math.sin((i+3)/40*PI)*26|0;K.R(5*TS,15*TS+i,s+6,1,'#80848a');K.R(5*TS,15*TS+i,s,1,i<5||i>29?'#5a5d62':'#0a0c10')}K.R(5*TS,15*TS+24,TS*2.6,4,'#1f4450')}},
+  creek:[[7.2,1.6,15,99]],flat(K){mouth(K);for(let i=0;i<34;i++){const s=Math.sin((i+3)/40*PI)*26|0;K.R(5*TS,15*TS+i,s+6,1,'#80848a');K.R(5*TS,15*TS+i,s,1,i<5||i>29?'#5a5d62':'#0a0c10')}K.R(5*TS,15*TS+24,TS*2.6,4,'#1f4450')}},
  {...WILD,key:'w2',name:'Campsite',path:[2],walls:['#4a4a3c','#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#4a5a34','#5a4a34'],f:[['tent',6,7,3,2],['tent',12,7,3,2],['hearth',11,16,2,2],['log',8,19,3,1],['log',19,12,2,1]],glows:[['#ff9a3a',12,16.8,96,.4]],
   flat(K){mouth(K);const{R,r}=K;for(let i=0;i<50;i++){const u=r()*TAU,d=30+r()*26;R(12*TS+Math.cos(u)*d|0,17*TS+Math.sin(u)*d|0,4,2,'#4a3b2a')}}},
  {...WILD,key:'w3',name:'Ranger station',crowd:.78,hut:[1],path:[3],walls:['#4a4a3c','#6b4a30','#4a4a3c','#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#7a5a3c','#3f5a3a','#5a4a34','#3f5a3a'],f:[['truck',18,12,2,4],['stove',10,10,1,1],['cot',14,13,2,1],['log',10,18,3,1]],glows:[['#ff9a3a',10.5,10.4,60,.34],['#ffd98a',13,11.6,70,.2],['#ffe9a0',19,11.4,34,.24]],
   flat(K){mouth(K);const{R}=K;R(11.4*TS,10.8*TS,3.4*TS,2*TS,'#5a2f28');R(11.4*TS+4,10.8*TS+4,3.4*TS-8,2*TS-8,'#7a463a')}},
  {...WILD,key:'w4',name:'Deer trail',path:[3],crowd:.84,walls:['#4a4a3c','#4a4a3c','#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#2f5560','#4a5a34','#5a4a34'],f:[['oak',8,8,2,2],['oak',14,7,2,2],['rock',22,10,2,2],['bench',8,18,3,2],['bench',13,18,3,2],['canoe',21,18,3,1],['log',13,25,4,1]],
-  flat(K){water(K,21.4,4.6,2.6,19);mouth(K)}},
+  creek:[[21.4,2.6,0,99]],flat(K){mouth(K);/* planks where the trail crosses it */for(let i=0;i<14;i++){K.R(20.9*TS+i*6,24.6*TS,6,44,i&1?'#6f5238':'#7a5a3e');K.R(20.9*TS+i*6,24.6*TS,1,44,'#3a2a1c')}}},
  {...WILD,key:'w5',name:'The hollow',roomy:1,crowd:.9,path:[1],walls:['#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#5a4a34'],f:[['rock',11,11,2,2],['oak',19,17,2,2]],glows:[['#9fc4ff',16,15,120,.14]],
   flat(K){mouth(K);const{R,r}=K;for(let i=0;i<26;i++){const u=r()*TAU,d=(1.5+r()*5)*TS,a=16.5*TS+Math.cos(u)*d|0,b=15.5*TS+Math.sin(u)*d|0;R(a,b,9,2,'#c9c2ae');R(a-1,b-1,3,4,'#d8d2c0');R(a+7,b-1,3,4,'#d8d2c0')}}}];

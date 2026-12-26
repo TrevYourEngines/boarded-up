@@ -1,5 +1,5 @@
 /* ===== The hotel ===== */
-Object.assign(MAPS.hotel,{walls:['#7d2f38','#35523f','#8b9793','#a88a52','#666c69','#587a5e','#546a92','#74506f','#7d2f38','#8a6334'],
+Object.assign(MAPS.hotel,{front:[14,23],walls:['#7d2f38','#35523f','#8b9793','#a88a52','#666c69','#587a5e','#546a92','#74506f','#7d2f38','#8a6334'],
 blood:[[26,14.8],[8,8.6],[20,41.4],[9.4,35.4],[27,36.6]],
 /* the upstairs windows open onto the roof */
 ground({R,pick,r,X_},X,Y,x,y){
@@ -32,8 +32,8 @@ flat({g,R,B,pick,r,X_}){
  const ring=(x,y,w,h,q,n=2)=>{R(x,y,w,n,q);R(x,y+h-n,w,n,q);R(x,y,n,h,q);R(x+w-n,y,n,h,q)};
  const rug=(x,y,w,h,a,b)=>{R(x,y,w,h,shade(a,.6));R(x+1,y+1,w-2,h-2,a);ring(x+4,y+4,w-8,h-8,b,1);ring(x+7,y+7,w-14,h-14,shade(a,1.25),1);for(let i=2;i<h-2;i+=4){R(x-2,y+i,2,2,b);R(x+w,y+i,2,2,b)}};
  const red=X_?'#8e2b2a':'#7a262e',gold=X_?'#e8dcc0':'#c09a54';
- /* lobby: a carpet from the stairs to the front desk side, and the hotel's crest */
- R(13*TS+8,14*TS,56,8.6*TS,shade(red,.6));R(13*TS+10,14*TS,52,8.5*TS,red);R(13*TS+14,14*TS,2,8.3*TS,gold);R(13*TS+56,14*TS,2,8.3*TS,gold);for(let i=0;i<8;i++){const a=13*TS+36,b=14*TS+14+i*25;for(let k=0;k<4;k++){R(a-k,b+k,k*2+1,1,gold);R(a-k,b+7-k,k*2+1,1,gold)}}
+ /* lobby: a carpet from the stairs to the front door, and the hotel's crest */
+ R(13*TS+8,14*TS,56,9*TS,shade(red,.6));R(13*TS+10,14*TS,52,9*TS,red);R(13*TS+14,14*TS,2,9*TS,gold);R(13*TS+56,14*TS,2,9*TS,gold);for(let i=0;i<8;i++){const a=13*TS+36,b=14*TS+14+i*25;for(let k=0;k<4;k++){R(a-k,b+k,k*2+1,1,gold);R(a-k,b+7-k,k*2+1,1,gold)}}
  rug(3.6*TS,18.9*TS,150,62,red,gold);{const a=3.6*TS+66,b=18.9*TS+20;R(a,b,5,22,gold);R(a+13,b,5,22,gold);R(a,b+9,18,4,gold)}
  /* bar: spills and a worn mat */
  R(6.4*TS,4*TS,16,4*TS,'#3a2620');for(let i=0;i<12;i++)R(6.4*TS+2,4*TS+4+i*8,12,1,'#54382c');rug(8.3*TS,8.2*TS,72,50,'#40583f','#b89a5c');
@@ -53,12 +53,7 @@ flat({g,R,B,pick,r,X_}){
   for(const a of[0,67]){R(X+a,Y,5,48,'#0d0b10');R(X+a+1,Y,3,48,'#8a5a34');for(let i=0;i<6;i++)R(X+a+1,Y+i*8,3,2,'#b98050');const b=up?42:0;R(X+a-1,Y+b,7,7,'#0d0b10');R(X+a,Y+b+1,5,5,'#d0a857')}};
  steps(13,12,1);steps(32,19,1);steps(9,45,0);steps(32,42,0)},
 furn({g,R,B,gift,r,X_}){
- {const X=8*TS,Y=16*TS; /* front desk */
-  R(X+2,Y+44,94,5,'#0005');B(X,Y+4,96,42,'#7a4a2c');R(X+1,Y+30,94,15,'#552f1c');for(let i=0;i<4;i++){R(X+5+i*23,Y+33,17,9,'#6b3f26');R(X+5+i*23,Y+33,17,1,'#c9a04e')}
-  R(X+3,Y+7,90,20,'#a87444');R(X+1,Y+28,94,2,'#c9a04e');
-  B(X+8,Y+1,13,5,'#d0a857');R(X+13,Y+6,3,8,'#8a6a34');R(X+10,Y+14,9,3,'#8a6a34');R(X+9,Y+2,11,3,'#ffe9a0'); /* lamp */
-  R(X+27,Y+10,26,13,'#e8e2cf');R(X+39,Y+10,2,13,'#b8b09a');for(let i=0;i<3;i++){R(X+29,Y+13+i*3,8,1,'#8a8577');R(X+43,Y+13+i*3,7,1,'#8a8577')}R(X+59,Y+17,10,3,'#8a6a34');R(X+61,Y+13,6,4,'#ffd257');R(X+63,Y+11,2,2,'#ffd257');
-  if(!X_){B(X+75,Y+9,16,10,'#26262c');R(X+73,Y+6,20,4,'#15141a');R(X+80,Y+12,6,4,'#d8d4c4')}else{R(X+3,Y+30,90,2,'#2f6b3c');for(let i=0;i<11;i++)R(X+6+i*8,Y+31,2,2,XC[i%5])}}
+ frontDesk({R,B,X_},8*TS,16*TS,96,46,true);
  {const X=4*TS,Y=4*TS; /* bar counter */
   R(X+3,Y+94,45,5,'#0005');B(X,Y,46,95,'#6b3f26');R(X+3,Y+3,40,84,'#8f5a34');R(X+38,Y+3,3,84,'#c9a04e');
   for(const[a,b,q]of[[8,8,'#2f7a48'],[15,11,'#8a3a2c'],[9,26,'#c9962c'],[17,38,'#2f7a48'],[8,54,'#5f9ac0'],[15,70,'#8a3a2c']]){R(X+a,Y+b,5,10,shade(q,.6));R(X+a+1,Y+b+1,3,8,q);R(X+a+1,Y+b-3,2,4,shade(q,.8));R(X+a+1,Y+b+4,3,2,'#e8dcc0')}

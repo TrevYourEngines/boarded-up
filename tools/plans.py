@@ -2,8 +2,8 @@
 # room: name, rects, corner cut, circle(cx,cy,r). doors: two-tile gaps. b: blocks (o shoot over, O solid)
 def R(n,*rects,cut=0,circ=None):return dict(n=n,rects=rects,cut=cut,circ=circ)
 P={}
-P['Lobby']=dict(new=0,was=0,rooms=[R('Front hall',(3,3,8,4)),R('Lobby',(3,8,12,7),(5,15,7,3))],
- doors=[((4,7),(5,7)),((9,7),(10,7))],b=[('o',6,10,5,2)],wins=[(11,4),(2,12),(15,10),(8,18)],exit=(6,2),P=(8,16),loop=[0,1],shape='A small T',gain='Few zombies, so little room: every window is close.')
+P['Lobby']=dict(new=0,was=0,rooms=[R('Front hall',(4,3,9,4)),R('Lobby',(3,8,12,7),(5,15,7,3))],
+ doors=[((5,7),(6,7)),((10,7),(11,7))],b=[('o',6,10,5,2)],wins=[(13,4),(2,12),(15,10),(8,18)],exit=(7,2),P=(8,16),loop=[0,1],shape='A small T',gain='Few zombies, so little room: every window is close.')
 P['Laundry']=dict(new=0,was=1,rooms=[R('Folding',(3,3,11,5)),R('Dryers',(15,3,6,9)),R('Drying',(15,13,5,3)),R('Wash room',(3,9,6,14),(3,17,17,6)),R('Linen',(10,10,4,5))],
  doors=[((4,8),(5,8)),((14,5),(14,6)),((17,12),(18,12)),((17,16),(18,16)),((9,12),(9,13)),((14,13),(14,14))],b=[('o',6,5,4,1),('o',17,5,2,4),('o',5,13,2,3),('o',10,19,5,2)],wins=[(2,6),(21,6),(2,12),(2,20),(20,20),(12,23)],exit=(8,2),P=(6,20),loop=[0,1,2,3],shape='An L around a linen closet',gain='The closet is a tight shortcut through the middle of the loop.')
 P['Boiler room']=dict(new=0,was=2,rooms=[R('Boiler hall',(7,3,9,20),(3,9,17,8)),R('Coal store',(17,3,5,5)),R('Ash pit',(3,18,3,5))],
