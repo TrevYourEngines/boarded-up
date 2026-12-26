@@ -78,6 +78,10 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 @media(max-height:460px) and (min-width:600px){#say{top:auto;bottom:10px;width:min(360px,calc(100% - 420px))}.twin #say{bottom:auto;top:44px}}
 .heard{color:#8fd0d8!important;font-size:15px}
 
+/* opened from an iPhone's Home Screen: iOS blurs the first 33px or so of the page under its status bar, and a page can't turn that off, so the readouts start below it.
+   Sideways there is no status bar. src/367-offline.js sets the class */
+@media(orientation:portrait){.ios #top{padding-top:34px}.ios.menu #ov:not(.title){padding-top:48px}}
+
 /* ---- buttons and screens ---- */
 /* a menu hides the play buttons and readouts, so they don't show through it */
 .over #bl,.over #br,.over #use,.over #say,.over #fx{visibility:hidden}

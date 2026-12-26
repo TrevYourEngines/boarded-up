@@ -42,6 +42,14 @@ function killZ(z,o={}){
  if(S.hounds&&S.left===0&&!S.warn.length&&!S.z.some(q=>!q.dead)){const px=inside?z:S.p;S.pu.push({k:'gren',x:px.x,y:px.y,t:20})}
  else if(inside&&S.drops<S.M.maxDrops&&rnd()<S.M.dropRate){S.drops++;const k=Object.keys(PUPS);S.pu.push({k:k[ri(k.length)],x:z.x,y:z.y,t:20})}
 }
+/* how close you stand to a window's middle to board it up. A zombie's arm reaches just as far through a gap */
+const REACH=32,byWindow=(w,r)=>hyp(w.cx-S.p.x,w.cy-S.p.y)<r;
+/* a zombie at a window with a board missing claws at you if you stand by it. True while it is busy, so it isn't tearing */
+function clawThrough(z,dt){
+ const p=S.p,w=z.w;if(z.stun>0){z.stun-=dt;z.atk=0;return true}
+ if(z.atk>0){z.atk-=dt;if(z.atk<=0){z.cd=1;if(byWindow(w,REACH+4))hurtP(20,Math.atan2(w.cy-p.y,w.cx-p.x),'window');else if(has('miss'))z.stun=1.6}return true}
+ if(w.boards===6||z.cd>0||!byWindow(w,REACH))return false;z.atk=.4;return true;
+}
 function stepZ(z,dt){
  const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;
  const on=Math.abs(z.x-S.eye.x-EW/2)<EW/2+20&&Math.abs(z.y-S.eye.y-EH/2)<EH/2+30;z.unseen=on?0:z.unseen+dt;
@@ -59,7 +67,8 @@ function stepZ(z,dt){
    return}
   const v=Math.max(z.sp,40)*dt;z.x+=(tx-z.x)/d*Math.min(v,d);z.y+=(ty-z.y)/d*Math.min(v,d);z.anim+=dt*7;return}
  if(z.st==='tear'){z.anim+=dt*5;
-  if(w.boards<=0){z.st='climb';z.t=.8;z.ox=z.x;z.oy=z.y;return}
+  if(w.boards<=0){z.atk=0;z.st='climb';z.t=.8;z.ox=z.x;z.oy=z.y;return}
+  if(clawThrough(z,dt))return;
   z.t-=dt;if(z.t<=0){z.t=1;if(w.boards===6&&has('wire')){burst(z.x,z.y,14,8,['#9fe8ff','#ffffff'],70);hurtZ(z,z.max/2,{arc:9,pay:true})}w.boards--;w.fix=0;sfx('rip',90);if(w.boards===0&&has('nail'))windowBlast(w);burst(w.cx,w.cy,8,5,['#8f6a42','#5a4632'],50)}return}
  if(z.st==='climb'){z.t-=dt;const q=1-Math.max(0,z.t)/.8;z.anim+=dt*6;z.x=z.ox+(w.cx+w.nx*TS-z.ox)*q;z.y=z.oy+(w.cy+w.ny*TS-z.oy)*q;if(z.t<=0){z.st='hunt';z.hop=0;if(S.job&&S.job.live){burst(z.x,z.y,14,8,['#9fe8ff','#ffffff'],70);z.stun=.8;hurtZ(z,z.max/2,{arc:9,pay:true})}if(has('cut'))z.limp=6}else z.hop=Math.sin(q*PI)*7;return}
  /* hunting. Take the stairs when that is the shorter way */

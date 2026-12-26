@@ -23,7 +23,7 @@ console.log(await p.evaluate(()=>{const G=__game,o={};window.FW=null;G.manual(tr
  {const S=fresh('pins');S.pinT=11.99;run(2,1,0);const n=S.nades.length;run(60);o.pins=[n,S.nades.length]}
  Object.defineProperty(window,'w',{get:()=>FW});const tear=(c,bd)=>{const S=fresh(...c);for(const q of G.WINS)q.boards=bd;const z=zed(S,0,0,1000);Object.assign(z,{st:'tear',w,slot:0,t:.01,x:w.cx-w.nx*13,y:w.cy-w.ny*6});S.p.x=20*24;S.p.y=18*24;run(3);const r=[z.hp,w.boards];return r};
  o.wire=tear(['wire'],6);o.nail=tear(['nail'],1);o.nailwire=tear(['nail','wire'],1);
- {const S=fresh('reach');w.boards=2;S.p.x=w.cx+w.nx*70;S.p.y=w.cy+w.ny*70;run(50);o.reach=w.boards}
+ {const S=fresh('reach');w.boards=2;S.p.x=w.cx+w.nx*60;S.p.y=w.cy+w.ny*60;run(50);o.reach=w.boards}
  {const S=fresh('nurse');w.boards=2;S.p.hp=50;S.p.hurtT=0;S.p.x=w.cx+w.nx*24;S.p.y=w.cy+w.ny*24;run(50);o.nurse=S.p.hp}
  {const f=(...c)=>{const S=fresh(...c);w.boards=2;S.p.x=w.cx+w.nx*24;S.p.y=w.cy+w.ny*24;run(90);return w.boards};o.quick=[f(),f('quick')]}
  {const S=fresh('pad','pad');S.p.inv=0;G.hurtP(40,0);o.pad=S.p.hp}

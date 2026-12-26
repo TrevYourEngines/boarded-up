@@ -11,6 +11,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - When a new gun replaces one, the player chooses which.
 - Every gun's upgrade is the same, except the Bolt Rifle's, which also doubles its pace and shoots through everything. It is slow on purpose until then.
 - The Arc Blaster is far ahead of the other guns. It is the rare prize.
+- You board up a window only from right beside it. A zombie there claws through once a board is missing, and its arm reaches as far as you do, so boarding up in its face costs health. It swings for less than a zombie in the room does, and it isn't tearing while it swings.
 - Decoration never blocks movement.
 - Rooms should differ from each other in shape. Avoid levels that feel like one big square.
 

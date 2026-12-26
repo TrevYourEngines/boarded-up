@@ -14,7 +14,7 @@ const CARDS={
  nail:['p','Nail bombs','When the last board comes off a window, it explodes outward.','061c3c7e7e7e3c00'],
  quick:['p','Nail gun','You board up windows twice as fast.','3c7e5bdfdb5b7e3c'],
  wire:['p','Live wire','The first zombie to tear at a fully boarded window loses half its health.','0c18307e0c183060'],
- reach:['p','Long reach','You board up windows from twice as far away.','f0f0600c0e070301'],
+ reach:['p','Long reach','You board up windows from twice as far away, out of a zombie\'s reach.','f0f0600c0e070301'],
  cut:['p','Broken glass','Zombies that climb in limp for 6 seconds.','8844221188442211'],
  safe:['h','Safe room','During a fight, you slowly heal while every window in your room is fully boarded.','183c7effe7e7e7ff'],
  last:['w','Last bullet','The final shot in every magazine does triple damage.','183c3c3c3c003c3c'],

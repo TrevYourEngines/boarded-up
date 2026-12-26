@@ -1,6 +1,6 @@
 /* ===== 8d. Past runs, read from the run log, and a backup code for everything the game saves in this browser ===== */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CAUSE={claw:'a zombie',hound:'a hound',acid:'a spitter',steam:'a burst of steam',coal:'fire',charge:BOSS[0].n,brine:'The Thing Below',lunge:'The Thing Below',lash:'The Thing Below',stag:'The Old Stag',wagon:'a loose wagon',signal:'The Watchman'};
+const CAUSE={claw:'a zombie',window:'a zombie at a window',hound:'a hound',acid:'a spitter',steam:'a burst of steam',coal:'fire',charge:BOSS[0].n,brine:'The Thing Below',lunge:'The Thing Below',lash:'The Thing Below',stag:'The Old Stag',wagon:'a loose wagon',signal:'The Watchman'};
 /* Night shift's floors have short keys such as w3. Holdout logs the name of its map */
 const nightRun=l=>/^[dwtx]\d/.test(l.f[0][1]);
 const goodRun=l=>!!l&&typeof l.id==='string'&&Array.isArray(l.f)&&l.f.length>0&&l.f.every(Array.isArray)&&l.r>0;

@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.9.0 - 2026-12-26
+
+- You stand right beside a window to board it up now. It used to work from about two steps away.
+- Zombies can claw you through a window. If at least one board is missing and you stand beside it, the zombie outside swings. You see its arms come through first, so there is time to step back. All six boards keep you safe.
+- Long reach, the Night shift card, boards up windows from outside a zombie's reach.
+- In the iPhone Home Screen app, the top row sits a little lower, clear of the blur under the status bar.
+
 ## 1.8.0 - 2026-12-26
 
 - Daily run. One Night shift a day that is the same for everyone: the same floors, the same offers and the same starting gift. Only your first try each day counts, and you can keep playing it for practice.

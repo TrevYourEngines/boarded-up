@@ -6,3 +6,5 @@ if(WEB){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWork
 /* the line in Settings that says if the game will open with no signal */
 async function offLine(){let ok=false;try{ok=!!await caches.match(new URL('./',location).href)}catch(e){}
  const e=document.getElementById('offst');if(e)e.textContent=ok?'Ready to play offline':'Not saved for offline play yet'}
+/* only Safari on an iPhone or iPad has navigator.standalone, and it is true only for the Home Screen app */
+if(navigator.standalone===true)document.body.classList.add('ios');

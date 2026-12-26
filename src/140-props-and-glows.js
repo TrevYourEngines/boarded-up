@@ -33,6 +33,11 @@ function drawWindow(g,w,ox,oy){
  for(let i=0;i<w.boards;i++)plank(i,24);
  if(w.boards<6&&w.fix>0)plank(w.boards,Math.round(24*Math.min(1,w.fix/.7)));
 }
+/* the arms of a zombie that swings at you through a gap in the boards */
+function drawArms(g,z,ox,oy){
+ const w=z.w,q=Math.sin(clamp(1-z.atk/.4,0,1)*PI*.75),a=Math.atan2(S.p.y-w.cy,S.p.x-w.cx),u=Math.cos(a),v=Math.sin(a);
+ const n=8+q*14;for(const line of[1,0])for(const s of[-4,4])for(let i=0;i<n;i+=2){const x=Math.round(w.cx-ox+u*i-v*s),y=Math.round(w.cy-oy+v*i+u*s);g.fillStyle=line?'#17130f':i+4>n?'#c8d69a':'#7d9455';line?g.fillRect(x-2,y-2,5,5):g.fillRect(x-1,y-1,3,3)}
+}
 function drawDoor(g,d,ox,oy){
  for(const t of d.t){const X=t.x*TS-ox,Y=t.y*TS-oy;if(CFG.holiday){g.fillStyle='#0d0b10';g.fillRect(X,Y,TS,TS);g.fillStyle='#a82e2a';g.fillRect(X+1,Y+1,22,22);g.fillStyle='#d0534a';g.fillRect(X+1,Y+1,22,2);g.fillStyle='#f0e2b8';g.fillRect(X+10,Y+1,4,22);g.fillRect(X+1,Y+15,22,3);continue}g.fillStyle='#0d0b10';g.fillRect(X,Y,TS,TS);g.fillStyle='#6d4a2c';g.fillRect(X+1,Y+1,22,22);g.fillStyle='#8a6240';g.fillRect(X+1,Y+1,22,2);
   g.fillStyle='#4a311c';for(let i=0;i<3;i++)g.fillRect(X+7+i*6,Y+3,1,20);g.fillStyle='#8f6a42';for(let i=0;i<8;i++)g.fillRect(X+i*3,Y+4+i*2,4,4);g.fillStyle='#b9b3a2';g.fillRect(X+2,Y+6,1,1);g.fillRect(X+21,Y+20,1,1)}

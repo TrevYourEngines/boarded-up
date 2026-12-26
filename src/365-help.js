@@ -2,7 +2,7 @@
 let helpOn='';
 const HELP={classic:()=>['Holdout',[
   ['Move','by dragging anywhere. Your gun aims, fires and reloads by itself.'],
-  ['Windows','are the only way in. Stand by a broken one to board it up again and earn points.'],
+  ['Windows','are the only way in. Stand right beside a broken one to board it up again and earn points. If a board is missing, a zombie outside can claw you.'],
   ['Points','buy guns, doors, perks and the mystery box. Walk up to one and tap the gold button.'],
   ['Power',`is ${MAPS[CFG.map].power}. Perks and the upgrade bench need it.`],
   ...MAPS[CFG.map].hazard?[MAPS[CFG.map].hazard]:[],
@@ -15,7 +15,7 @@ const HELP={classic:()=>['Holdout',[
   ['Daily run:','the same floors and luck for everyone that day, and a card to start with. The first try counts.'],
   ['Dangers','are offered at some stairs: a harder floor for a prize. You can always say no.'],
   ['Rings','on the floor: stand in a glowing one to do its job. Get out of one that zombies spit at.'],
-  ['Boards','go up only while your gun is quiet.'],
+  ['Boards','go up while you stand right beside a window and your gun is quiet. If one is missing, a zombie outside can claw you.'],
   ['Leaving?','Continue on the start screen takes you back to the start of the floor you were on.']]],
  keys:()=>['Controls',[
   ['Touch:','drag to move. Buttons at the bottom throw and swap. A gold one shows up in the other corner when there is something to use: tap it, because dragging from it only moves you.'],
