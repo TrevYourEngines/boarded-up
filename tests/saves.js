@@ -1,6 +1,6 @@
 // saved runs in both modes, past runs, and the backup code. Everything survives a reload, as when a phone closes the app
-const {GAME,chromium}=require('./lib'),BOT=require('./bot.js');
-(async()=>{const b=await chromium.launch(),er=[],bad=[];const ok=(n,v,x='')=>{if(!v)bad.push(n+' '+JSON.stringify(x))};
+const {serve,chromium}=require('./lib'),BOT=require('./bot.js');
+(async()=>{const GAME=await serve(),b=await chromium.launch(),er=[],bad=[];const ok=(n,v,x='')=>{if(!v)bad.push(n+' '+JSON.stringify(x))};
 const ctx=async(vp={width:393,height:739})=>{const c=await b.newContext({viewport:vp,hasTouch:true});c.open=async()=>{const p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto(GAME);await p.waitForTimeout(250);await p.evaluate(()=>__game.manual(true));return p};return c};
 const c=await ctx();let p=await c.open();
 ok('no Continue at first',!await p.$('[data-a=resumerun]'));

@@ -61,9 +61,9 @@ function apply(kind){
 const btn=(a,t,alt)=>`<button class="go${alt?' alt':''}" data-a="${a}">${t}</button>`;
 const TOG=[['wide','Wider view','Shows about a third more of the room, drawn smaller. Guns reach no farther.'],['twin','Twin sticks','One thumb moves, the other aims and fires. Buttons move up out of the way.'],['holiday','Holiday decor','Lights, a tree, snow and festive zombies'],['fx','Detailed lighting','Torch beam, shadows and glow. Turn off if the game stutters.'],['shake','Screen shake',''],['blood','Blood',''],['left','Left-handed buttons','Puts the action buttons under your left thumb']];
 /* the bar under the cards. Nothing is taken until its button is pressed */
-const picking=()=>mode==='cards'||mode==='shop';
+const picking=()=>mode==='cards'||mode==='shop'||mode==='risk';
 function takeBar(){
- if(mode==='shop')return shopBar();
+ if(mode==='shop')return shopBar();if(mode==='risk')return riskBar();
  for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);
  const ask=sel&&sel!=='none'&&asksGun(sel),swapping=sel==='gun',ok=sel&&(!ask||selGun>=0),w=ask&&selGun>=0?S.guns[selGun]:null;
  $('take').innerHTML=(ask?`<p>${swapping?'Which gun do you give up? Its mods go with it.':'Which gun gets it? It stays on that gun.'}</p><div class="guns" role="group" aria-label="Guns">`+S.guns.map((q,i)=>{const can=swapping||takes(q,sel),l=modNames(q);return`<button data-w="${i}" aria-pressed="${i===selGun}"${can?'':' disabled'}><b>${gname(q)}</b><small>${can?l.join(', ')||'No mods':sel==='grip'&&!GUNS[q.id].spread?'Already accurate':'Already has it'}</small></button>`}).join('')+'</div>':'')+
@@ -72,7 +72,7 @@ function takeBar(){
 /* a saved run comes first. Starting a new one leaves it alone until the new run has something to save */
 const playButtons=()=>{const k=slotOf();return SAVES[k]?`<div class="plays">${btn('resumerun','Continue<small>'+saveName(k)+'</small>')}${btn('start','New run',1)}</div>`:btn('start','Play')};
 function screen(k){
- const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'?'cards shop':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
+ const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'||k==='risk'?'cards '+k:k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
  const B=bestOf(S.M);
  if(k==='title')add(`<canvas id="art" aria-hidden="true"></canvas><h1 class="hid">Boarded Up</h1><div class="menu"><p>${S.M.deep?'Take a card, go deeper':'How many rounds can you last?'}</p><div class="pick"><div class="maps" role="group" aria-label="Mode">${['night','classic'].map(m=>`<button data-g="${m}" aria-pressed="${CFG.mode===m}">${MODES[m].name}</button>`).join('')}</div>${S.M.deep?`<p class="best">${B?'Deepest floor: '+B:'How deep can you get?'}</p>`:''}<div class="maps five" role="group" aria-label="Map"${S.M.deep?' hidden':''}>${Object.keys(MAPS).filter(m=>MAPS[m].pick).map(m=>{const b=bestOf(S.M,MAPS[m]);return`<button data-m="${m}" aria-pressed="${CFG.map===m}">${MAPS[m].name}<small>${b?'Best '+b:'Not played'}</small></button>`}).join('')}</div></div>${playButtons()}<div class="row">${btn('runs','Runs',1)}${btn('look','Your look',1)}${btn('settings','Settings',1)}${btn('help','How to play',1)}</div></div>`);
  if(k==='look'){
@@ -83,7 +83,8 @@ function screen(k){
  if(k==='help')add(helpScreen());
  if(k==='runs')add(runsScreen());
  if(k==='backup'){add(backupScreen());showCode()}
- if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?'The safe pays out: take two':dark()?'Take one, then reset the breaker':'Take one, then find the '+(MP.way||'stairs')}</p><p class="have">Health ${Math.ceil(S.p.hp)} of ${S.p.maxHp}. Cash $${S.points}.</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go alt" data-c="none" aria-pressed="false">Take nothing</button><button class="go alt" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
+ if(k==='risk'){dealtAt=performance.now();add(riskScreen());sel=null;riskBar()}
+ if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?(S.risk?'You made it in the dark':'The safe pays out')+': take two':dark()?'Take one, then reset the breaker':'Take one, then find the '+(MP.way||'stairs')}</p><p class="have">Health ${Math.ceil(S.p.hp)} of ${S.p.maxHp}. Cash $${S.points}.</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go alt" data-c="none" aria-pressed="false">Take nothing</button><button class="go alt" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
  if(k==='shop')add(shopScreen()),takeBar()
  if(k==='end')add(endScreen());
  if(k==='pause'){add('<h1>Paused</h1><p>'+(S.M.deep?'Floor '+(S.phase==='calm'?S.round+1:S.round)+', ':'')+MP.name+': '+MP.rooms[roomOf(S.p.x/TS|0,S.p.y/TS|0)][0]+'</p>'+(S.M.cards?chips():'')+'<div class="row">'+btn('resume','Resume')+btn('settings','Settings',1)+'</div>'+(S.M.deep&&S.line?'<p class="heard">Radio: '+S.line+'</p>':''));o.append(miniMap());
@@ -103,7 +104,7 @@ $('ov').addEventListener('click',e=>{
  if(b.dataset.w){sfx('step');selGun=+b.dataset.w;if(mode==='shop'){if(!canBuy(sel))sel=null;screen('shop');pad.on&&padFocus(document.querySelector(`[data-w="${selGun}"]`))}else takeBar();return}
  if(a==='unpick'){sel=null;selGun=-1;takeBar();return}
  if(a==='leave'){if(performance.now()-dealtAt>350)closeShop();return}
- if(a==='take'){if(!sel||!picking())return;const k=sel,i=selGun;if(mode==='shop'){buyMod(k,i);return}if(k!=='none'&&asksGun(k)&&i<0)return;sel=null;sfx('buy');if(k==='reroll'){reroll();return}pickCard(k==='none'?undefined:k,i<0?undefined:i);return}
+ if(a==='take'){if(!sel||!picking())return;const k=sel,i=selGun;if(mode==='shop'){buyMod(k,i);return}if(mode==='risk'){sel=null;sfx('step');takeRisk(k);return}if(k!=='none'&&asksGun(k)&&i<0)return;sel=null;sfx('buy');if(k==='reroll'){reroll();return}pickCard(k==='none'?undefined:k,i<0?undefined:i);return}
  if(b.dataset.m){if(b.dataset.m!==CFG.map){CFG.map=b.dataset.m;loadMap(CFG.map);art=null;newGame();apply('map');warm();screen('title')}return}
  if(a==='turn'){turn++;return}
  if(a==='random'){for(const k in CFG.look)CFG.look[k]=ri(OPT[k].length);apply('look');document.querySelectorAll('[data-o]').forEach(q=>q.setAttribute('aria-pressed',CFG.look[q.dataset.o]===+q.dataset.i));return}

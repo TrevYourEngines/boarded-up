@@ -2,7 +2,7 @@
 const critChance=(w=S.guns[S.cur])=>.05+(mod(w,'sight')?.05:0)+.1*mod(w,'crit');
 const dark=()=>!!S.job&&S.job.k==='power'&&!S.job.done;
 /* how far a gun fires, in pixels. With the lights out you only aim at what your own light reaches */
-const rangeOf=G=>Math.min(sight()*(mod(S.guns[S.cur],'sight')?1.25:1),TS*(dark()?Math.min(5,G.rng):G.rng*(mod(S.guns[S.cur],'sight')?1.3:1)));
+const rangeOf=G=>Math.min(sight()*(mod(S.guns[S.cur],'sight')?1.25:1),TS*(dark()||lightsOut()?Math.min(dark()?5:4,G.rng):G.rng*(mod(S.guns[S.cur],'sight')?1.3:1)));
 const spreadOf=G=>(G.spread||0)*(mod(S.guns[S.cur],'grip')?.5:1);
 /* one roll for each zombie a shot hits. In Holdout only bought attachments raise it */
 function headshot(z){

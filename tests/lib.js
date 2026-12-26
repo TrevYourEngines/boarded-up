@@ -4,4 +4,6 @@ let pw;try{pw=require('playwright')}catch(e){pw=require(process.env.PLAYWRIGHT||
 const GAMEFILE=process.env.GAME||path.join(root,'index.html');
 // a few tests compare with the arcade that also hosts the game. check.py leaves them out where it isn't there
 const ARCADEDIR=process.env.ARCADE||'/home/user/arcade';
-module.exports={...pw,GAMEFILE,GAME:'file://'+GAMEFILE,ARCADEDIR,ARCADE:'file://'+ARCADEDIR,ROOT:root};
+// the game at a web address, on a port of its own. Chrome sometimes drops a save when a file:// page reloads, and never does it for http
+const serve=()=>new Promise(r=>{const s=require('http').createServer((q,o)=>{o.writeHead(200,{'content-type':'text/html; charset=utf-8'});o.end(fs.readFileSync(GAMEFILE))}).listen(0,'127.0.0.1',()=>{s.unref();r('http://127.0.0.1:'+s.address().port+'/')})});
+module.exports={...pw,serve,GAMEFILE,GAME:'file://'+GAMEFILE,ARCADEDIR,ARCADE:'file://'+ARCADEDIR,ROOT:root};

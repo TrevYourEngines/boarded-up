@@ -30,6 +30,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Lost health stays lost. Cash buys healing and armor from a machine that asks more each time.
 - Cards are the upgrades. A card needs a Confirm tap, because stray taps used to pick them. A gun mod goes on one gun and stays there.
 - Loaded dice, the random gun, is meant to be this strong.
+- Some stairs offer a danger: a harder floor for a named prize. Saying no is always free. Every danger must cost bots more than a plain floor: check with `tests/risksim.js`.
 - Every fifth floor has a boss. Beating it leads somewhere new. Every run starts at the top.
 - Standing still must not win. Boards go up only while the gun is quiet, zombies spread over all the windows, and some of them spit.
 - Early floors are small and later ones grow with the crowd.

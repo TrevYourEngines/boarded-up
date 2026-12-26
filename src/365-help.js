@@ -12,6 +12,7 @@ const HELP={classic:()=>['Holdout',[
   ['Go down.','Clear a floor, take one card, then find the way out. Cards are your only upgrades.'],
   ['Health','doesn\'t come back by itself. Kills pay cash, and a machine on every second floor sells healing and armor. The workbench beside it sells gun attachments.'],
   ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new.'],
+  ['Dangers','are offered at some stairs: a harder floor for a prize. You can always say no.'],
   ['Rings','on the floor: stand in a glowing one to do its job. Get out of one that zombies spit at.'],
   ['Boards','go up only while your gun is quiet.'],
   ['Leaving?','Continue on the start screen takes you back to the start of the floor you were on.']]],

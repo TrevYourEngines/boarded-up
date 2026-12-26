@@ -40,7 +40,7 @@ function stepJob(dt){
   else if((J.jet-=dt)<=0){J.jet=2;const s=J.spots.find(q=>!q.on);lob('steam',s.x,s.y-18,p.x,p.y,.9);const a=rnd()*TAU,x=p.x+Math.cos(a)*62,y=p.y+Math.sin(a)*62;if(!WALK[tile(x,y)])lob('steam',s.x,s.y-18,x,y,1.05)}}
 }
 /* the line at the top of the screen while there is something to do */
-function jobText(){if(MP.push&&S.phase==='fight')return pushText();const J=S.job;if(!J||J.done||J.over)return'';if(J.k==='power')return'POWER OUT';{const t=extraText(J);if(t!==null)return t}if(J.k==='safe')return'SAFE '+Math.round(100*J.spots[0].t/JOBS.safe.need)+'%';
+function jobText(){if(MP.push&&S.phase==='fight')return pushText();if(S.risk&&S.phase!=='exit')return RISKS[S.risk].n.toUpperCase();const J=S.job;if(!J||J.done||J.over)return'';if(J.k==='power')return'POWER OUT';{const t=extraText(J);if(t!==null)return t}if(J.k==='safe')return'SAFE '+Math.round(100*J.spots[0].t/JOBS.safe.need)+'%';
  if(J.k==='fires')return'FIRES '+J.spots.filter(q=>q.on).length+'/3';
  return'VALVES '+J.spots.filter(q=>q.on).length+'/3 '+(J.left>0?Math.ceil(J.left)+'s':'STEAM')}
 function drawJob(ox,oy){

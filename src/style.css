@@ -123,3 +123,5 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #ov textarea{width:min(100%,360px);font:16px/1.3 ui-monospace,Menlo,Consolas,monospace;padding:8px;background:#0b0f14;color:#ece6d4;border:3px solid #000;resize:none;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:pan-y}#codest{min-height:1.4em;color:#ffd257;font-weight:700}
 @media(max-height:460px) and (min-width:600px){#ov.title .row{grid-template-columns:1fr 1fr}#ov.title .row .go{min-height:46px}.plays{width:160px;grid-template-columns:1fr}#ov .plays .go{min-height:44px;font-size:15px}}
 @media(max-height:460px) and (min-width:600px) and (max-width:759px){.plays{width:120px}}
+/* the way down: three cards side by side on a phone held sideways, where the top bar already shows health and cash */
+@media(max-height:460px) and (min-width:600px){#ov.risk>p.have{display:none}#ov.risk>.card{min-width:0}#ov.risk .card b{font-size:15px}#ov.risk>.card{font-size:13px;line-height:1.25;padding:6px 8px 9px 12px}#ov.risk .card em{font-size:13px}}

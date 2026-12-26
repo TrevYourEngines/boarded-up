@@ -49,7 +49,7 @@ const CARDS={
 const PAIRS=[['oil','arc','Slick fire','sparks set your oil alight'],['nail','wire','Booby trap','once a floor, each blast window gets three boards back'],
  ['last','swap','Two triggers','the first shot after a swap also does triple damage'],['slip','shove','Freight train','at full speed you knock a zombie down every 1.5 seconds'],
  ['glass','fresh','Second skin','fresh air heals twice as much'],['miss','point','Counterpunch','stunned zombies take triple damage up close'],['pins','bang','Carpet bomb','grenades drop twice as often']];
-const has=k=>S.c[k]>0,both=(a,b)=>has(a)&&has(b);
+const has=k=>S.c[k]>0,haste=()=>(has('keys')?1.12:1)*(S.risk==='fast'?1.2:1),both=(a,b)=>has(a)&&has(b);
 const owned=()=>Object.keys(S.c),pairOf=k=>PAIRS.filter(q=>q[0]===k||q[1]===k);
 const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.hearty||0);
 /* the gun crate, the gunsmith and the free perk say what they hold */
@@ -119,8 +119,8 @@ function windowBlast(w){
  for(const z of S.z)if(!z.dead&&targetable(z)&&hyp(z.x-x,z.y-y)<58)hurtZ(z,120+70*S.round,{pay:true});if(has('wire')&&w.trap!==S.round){w.trap=S.round;w.boards=3}
 }
 /* everything cards do over time. Runs once a step, only when the run has cards */
-function stepCards(dt){stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')return}stepFlood(dt);stepWoods(dt);stepFire(dt);stepHaz(dt);stepJob(dt);if(mode!=='play')return;{const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!S.p.moving)q[3]+=dt}}
- if(S.phase==='exit'&&S.open.a&&at(S.p.x/TS|0,S.p.y/TS|0)==='a'){settleRescue();descend();if(S.paid){float(S.p.x,S.p.y-34,S.paid,'#7dffa0',1);S.paid=''}return}
+function stepCards(dt){stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')return}stepFlood(dt);stepWoods(dt);stepFire(dt);stepHaz(dt);stepRisk(dt);stepJob(dt);if(mode!=='play')return;{const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!S.p.moving)q[3]+=dt}}
+ if(S.phase==='exit'&&S.open.a&&at(S.p.x/TS|0,S.p.y/TS|0)==='a'){takeStairs();return}
  const p=S.p,c=at(p.x/TS|0,p.y/TS|0),room=roomOf(p.x/TS|0,p.y/TS|0);
  if(p.moving){S.run+=dt;S.idleT=0}else if((S.idleT+=dt)>.25)S.run=0;S.shoveT-=dt;S.magT-=dt;
  if(has('shove')){const d=c===':';if(d&&!S.inDoor)shoveAll();S.inDoor=d}
@@ -142,5 +142,5 @@ function pace(z,dt){
 function hurtBurn(z,dt){z.burn=(z.burn||0)+dt;if(z.burn>=.25){z.burn=0;hurtZ(z,(z.k==='boss'?S.M.hp(S.round):z.max)*.09+10,{arc:9,pay:false})}}
 function drawOil(ox,oy){for(const s of S.oil){const x=s.x-ox|0,y=s.y-oy|0;if(x<-16||x>VW+16||y<-16||y>VH+16)continue;g.globalAlpha=Math.min(.75,s.t*.6);g.fillStyle='#14121c';g.fillRect(x-11,y-5,22,10);g.fillRect(x-7,y-8,14,16);g.fillStyle='#4a4f78';g.fillRect(x-6,y-4,6,2);
   if(s.f>0){g.globalAlpha=1;const k=(S.t*12+s.x|0)&3;g.fillStyle='#ff8a2a';g.fillRect(x-7,y-7-k,5,9+k);g.fillRect(x+1,y-10+k,5,12-k);g.fillStyle='#ffd86b';g.fillRect(x-5,y-3-k,2,5+k);g.fillRect(x+3,y-5+k,2,7-k)}}g.globalAlpha=1}
-const icon=k=>{const h=CARDS[k][3];let o='';for(let y=0;y<8;y++){const v=parseInt(h.substr(y*2,2),16);for(let x=0;x<8;x++)if(v>>(7-x)&1)o+=`M${x} ${y}h1v1h-1z`}return`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${o}"/></svg>`};
+const icon=k=>glyph(CARDS[k][3]),glyph=h=>{let o='';for(let y=0;y<8;y++){const v=parseInt(h.substr(y*2,2),16);for(let x=0;x<8;x++)if(v>>(7-x)&1)o+=`M${x} ${y}h1v1h-1z`}return`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${o}"/></svg>`};
 const chips=()=>S.guns.filter(w=>modNames(w).length).map(w=>`<p class="pair"><b>${gname(w)}:</b> ${modNames(w).join(', ')}</p>`).join('')+`<div class="chips">${owned().map(k=>`<span style="--c:${FAM[CARDS[k][0]][1]}">${CARDS[k][1]}${S.c[k]>1?' x'+S.c[k]:''}</span>`).join('')}</div>`+PAIRS.filter(q=>both(q[0],q[1])).map(q=>`<p class="pair"><b>${q[2]}:</b> ${q[3]}</p>`).join('');

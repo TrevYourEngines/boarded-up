@@ -64,7 +64,7 @@ function bossAct(z,dt){
   if(z.b===2){z.mode='cast';z.tt=1.1;sfx('bell');return true}}
  return false;
 }
-const mkZ=()=>{const sp=S.M.speed(S.round,rnd())*(has('keys')?1.12:1),z={k:MP.types[ri(MP.types.length)],v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);return z};
+const mkZ=()=>{const sp=S.M.speed(S.round,rnd())*haste(),z={k:MP.types[ri(MP.types.length)],v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);return z};
 /* a zombie the bellhop calls comes up through the floor */
 function callZ(x,y){const z=mkZ();Object.assign(z,{x,y,w:{nx:0,ny:1},slot:9,st:'rise',t:.8,call:true,stuck:0,unseen:0,kx:0,ky:0});S.z.push(z);burst(x,y,0,8,['#3a3026','#4a3d30'],35)}
 /* from the third floor, some zombies spit at where you stand. Standing still makes them spit sooner */

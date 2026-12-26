@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.6.0 - 2026-12-26
+
+- Choose your danger. At some stairs in Night shift you can take a harder floor for a prize, or say no. The prize is named before you choose.
+- Lights out pays with a second card, Full house with cash, Hound night with 40 health, and Wide awake with body armor and two rerolls.
+- A floor with a danger has no other activity, and there is never one before a boss.
+
 ## 1.5.0 - 2026-12-26
 
 - Continue a run. If you leave or the phone closes the game, Continue on the start screen picks the run up from the start of that floor or round. Each mode keeps one run. Dying or restarting ends it.
