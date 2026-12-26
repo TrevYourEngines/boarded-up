@@ -7,7 +7,7 @@ const price=n=>(S.M.deep?'$':'')+n,fits=k=>S.guns.some(w=>takes(w,k));
 const lose=w=>gname(w)+(modNames(w).length?' and its attachments':'');
 function benchInfo(){const l=MODS.filter(fits),c=Math.min(...l.map(modCost));return{t:'Attachments',sub:!l.length?'Nothing left that fits your guns':S.points>=c?'From '+price(c):'From '+price(c)+', you have '+price(S.points),ok:l.length>0,go:openShop}}
 /* the game waits while you shop */
-function enterShop(){mode='shop';joyEnd();for(const k in keys)keys[k]=false;dealtAt=performance.now();sfx('step')}
+function enterShop(){mode='shop';looting=false;joyEnd();for(const k in keys)keys[k]=false;dealtAt=performance.now();sfx('step')}
 function openShop(){smithing=false;enterShop();sel=null;selGun=MODS.some(k=>takes(S.guns[S.cur],k))?S.cur:Math.max(0,S.guns.findIndex(w=>MODS.some(k=>takes(w,k))));screen('shop')}
 function closeShop(){if(mode!=='shop')return;mode='play';screen();acc=0;hud()}
 function buyMod(k,i){
@@ -19,11 +19,11 @@ const PITCH={ext:'Holds 50% more bullets',grip:'Spread -50%',sight:'Range +30%, 
 /* you choose the gun first, so an attachment that doesn't suit it can't push you into paying for the other one.
    The price is beside the name, and a line under it says why you can't have one */
 const whyNot=(w,k)=>takes(w,k)?'':mod(w,k)&&k!=='crit'?'Already fitted':k==='grip'?'Doesn\'t fit this gun':k==='ext'?'This gun can\'t hold more than six':k==='crit'?'Has three already':'Already fitted';
-const canBuy=k=>!!k&&takes(S.guns[selGun],k)&&S.points>=modCost(k);
-const shopScreen=()=>{if(smithing)return smithScreen();const w=S.guns[selGun];return`<h1>Attachments</h1><p class="have">You have ${price(S.points)}. Stays on the gun.</p>`+(S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"><b>${gname(q)}</b><small>${modNames(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+MODS.map(k=>{const n=modCost(k),no=whyNot(w,k)||(S.points<n?'You need '+price(n-S.points)+' more':'');
+const canBuy=k=>!!k&&(looting?canLoot(k):takes(S.guns[selGun],k)&&S.points>=modCost(k));
+const shopScreen=()=>{if(looting)return lootScreen();if(smithing)return smithScreen();const w=S.guns[selGun];return`<h1>Attachments</h1><p class="have">You have ${price(S.points)}. Stays on the gun.</p>`+(S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"><b>${gname(q)}</b><small>${modNames(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+MODS.map(k=>{const n=modCost(k),no=whyNot(w,k)||(S.points<n?'You need '+price(n-S.points)+' more':'');
  return`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${FAM.w[1]}"${no?' disabled':''}>${icon(k)}<span><b>${CARDS[k][1]} <i>${price(n)}</i></b>${no||(k==='grip'&&GUNS[w.id].steady?'Fires 15% faster':PITCH[k])+aimShort(k)+'.'}</span></button>`}).join('')+'<div class="take" id="take"></div>'};
 /* Leave stays beside the buy button the whole time */
-function shopBar(){for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);$('take').innerHTML=`<div class="duo"><button class="go f-steel" data-a="leave">Leave</button><button class="go f-wood" data-a="take"${sel?'':' disabled'}>${sel?(smithing?'Upgrade for ':'Buy for ')+price(modCost(sel)):smithing?'You need '+price(smithCost()-S.points)+' more':'Pick an attachment'}</button></div>`}
+function shopBar(){for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);$('take').innerHTML=looting?lootBar():`<div class="duo"><button class="go f-steel" data-a="leave">Leave</button><button class="go f-wood" data-a="take"${sel?'':' disabled'}>${sel?(smithing?'Upgrade for ':'Buy for ')+price(modCost(sel)):smithing?'You need '+price(smithCost()-S.points)+' more':'Pick an attachment'}</button></div>`}
 /* Night shift's bench, on the floors that sell attachments */
 function placeBench(){S.bench=null;const q=sells('bench')&&stallSpot(taken());if(q)S.bench={...q,k:0}}
 /* a pegboard with a scope and a magazine on it, over a bench with a vice. 26 by 34 pixels, the same in both modes */

@@ -17,13 +17,13 @@ function stallSpot(taken){
  const a=[];for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&FLOW[y*COLS+x]>=0&&at(x-1,y)!==':'&&at(x+1,y)!==':'&&!DOORS.a.t.some(e=>Math.abs(e.x-x)<2&&Math.abs(e.y-y)<3)&&!(MP.lifts||[]).some(l=>y===l[1]+1&&x>=l[0]&&x<l[0]+2)&&!WINS.some(w=>hyp(w.x-x,w.y-y)<1.5))a.push([x,y]);return put(a);
 }
 /* everything on the floor a stall has to keep clear of */
-const taken=()=>{const m=S.mach;return[...S.job?S.job.spots:[],...S.bench?[S.bench]:[],...m?[m]:[],...m&&m.ax?[{x:m.ax,y:m.y}]:[]]};
+const taken=()=>{const m=S.mach;return[...S.job?S.job.spots:[],...S.vault?[S.vault]:[],...S.bench?[S.bench]:[],...m?[m]:[],...m&&m.ax?[{x:m.ax,y:m.y}]:[]]};
 /* the machine stands against a wall, clear of whatever else there is to do on the floor */
 function placeMachine(){
  S.mach=null;if(!sells('heal'))return;
  /* on the train it stands in the last carriage, because there is no going back */
  if(MP.push){const n=MP.rooms.length-1,E=DOORS.a.t[1],a=[];for(let y=1;y<ROWS;y++)for(let x=0;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&roomOf(x,y)===n&&Math.abs(x-E.x)>1&&!WINS.some(w=>hyp(w.x-x,w.y-y)<2))a.push([x,y]);if(a.length){const[x,y]=a[ri(a.length)];S.mach={x:x*TS+12,y:y*TS+12,n:0}}return}
- for(const d of[3,2.2,1.5])for(const n of[6,4,3,2,1,1,1]){const a=wallSpots(n).map(([x,y])=>({x:x*TS+12,y:y*TS+12,n:0})).filter(q=>!S.job||S.job.spots.every(s=>hyp(s.x-q.x,s.y-q.y)>d*TS));if(a.length){S.mach=a[ri(a.length)];return}}
+ for(const d of[3,2.2,1.5])for(const n of[6,4,3,2,1,1,1]){const a=wallSpots(n).map(([x,y])=>({x:x*TS+12,y:y*TS+12,n:0})).filter(q=>[...S.job?S.job.spots:[],...S.vault?[S.vault]:[]].every(s=>hyp(s.x-q.x,s.y-q.y)>d*TS));if(a.length){S.mach=a[ri(a.length)];return}}
 }
 function machineInfo(){
  const m=S.mach,p=S.p,e=m?hyp(m.x-p.x,m.y-p.y):99,f=m&&m.ax?hyp(m.ax-p.x,m.y-p.y):99,b=S.bench?hyp(S.bench.x-p.x,S.bench.y-p.y):99;if(Math.min(e,f,b)>1.5*TS)return null;if(b<Math.min(e,f))return benchInfo();if(m.ax?f<e:sells('armor',floorNo())&&p.hp>=p.maxHp)return armorInfo();const hurt=p.maxHp-p.hp>=1,c=healCost(),can=S.points>=c;

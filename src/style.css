@@ -14,6 +14,7 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #gun{font-weight:700;font-size:15px}#mag{font-size:26px;font-weight:700;line-height:1.1}
 #perks{order:1;margin-top:4px}#perks,#fx{display:flex;gap:4px;min-height:26px}
 #perks b,#fx b{display:grid;place-items:center;height:26px;min-width:26px;padding:0 5px;border:2px solid #000;font-size:13px;color:#fff;text-shadow:none}
+#perks .key{background:#4a3a18}#perks .key svg{width:18px;height:18px;fill:#ffd257;display:block}
 #fx{position:absolute;top:8px;left:0;right:0;justify-content:center;pointer-events:none}
 #br{position:absolute;right:10px;bottom:12px;display:grid;grid-template-columns:repeat(2,64px);gap:8px;justify-content:end}
 #br button,#use{background:#2b3344e6;border:3px solid #000;box-shadow:inset 0 -5px #1b2130;font-size:13px;font-weight:700;line-height:1.15}
@@ -133,3 +134,7 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 @media(max-height:460px) and (min-width:600px){#ov .home{grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:10px;padding:30px 12px 10px}#ov.pick .home{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr)}#ov .home .main{min-height:62px;font-size:20px;padding:0 6px}#ov .again .main{font-size:17px}#ov .again .go{font-size:14px;min-height:62px}#ov .home h2{font-size:22px}#ov .home p{font-size:14px}#ov .low .go{min-height:52px}}
 @media(max-height:460px) and (min-width:600px) and (max-width:759px){#ov .home{gap:6px;padding-inline:6px}#ov .home .two{gap:6px}#ov .home .two .go{font-size:14px;padding:0}#ov .home .low .go{font-size:13px}#ov .home .two .go small{font-size:12px}#ov .home .main{font-size:18px}}
 @media(max-width:350px){#ov .take .go{padding:0 6px;line-height:1.1;min-height:46px}#ov .take{padding-block:6px 8px}}
+/* behind the locked door: five cards where the shop has four */
+@media(max-height:620px) and (max-width:599px){#ov.loot{gap:4px;padding-top:6px}#ov.loot>h1{font-size:20px}#ov.loot>p.have{display:none}#ov.loot .card{padding:3px 8px 6px 12px;line-height:1.2;font-size:13px;grid-template-columns:26px 1fr}#ov.loot .card svg{width:26px;height:26px}#ov.loot .card b{font-size:15px}#ov.loot .guns button{min-height:42px;line-height:1.15}}
+@media(max-height:460px) and (min-width:600px){#ov.loot>.guns{order:-1}#ov.loot>.card{width:calc(33.3% - 8px);padding:4px 8px 7px 12px;font-size:13px;line-height:1.2;grid-template-columns:26px 1fr}#ov.loot .card svg{width:26px;height:26px}#ov.loot .card b{font-size:15px}}
+@media(max-height:460px) and (min-width:600px) and (max-width:760px){#ov.loot .card{grid-template-columns:1fr}#ov.loot .card svg{display:none}}

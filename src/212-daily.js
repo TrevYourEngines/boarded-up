@@ -12,7 +12,7 @@ let DAYS={};try{DAYS=readDays(localStorage.getItem('bu_daily'))}catch(e){}
 const writeDays=()=>{try{localStorage.setItem('bu_daily',JSON.stringify(DAYS))}catch(e){}};
 /* the card of the day: any that isn't cursed, can't stack, and is some use with a pistol */
 const giftOf=day=>{const l=Object.keys(CARDS).filter(k=>!CARDS[k][4]&&CARDS[k][0]!=='x'&&k!=='swap');return l[(hashOf(day+' gift')>>>0)%l.length]};
-function startDaily(){CFG.mode='night';newGame(MODES.night);S.daily=S.log.day=today();S.scored=!DAYS[S.daily];takeCard(giftOf(S.daily))}
+function startDaily(){CFG.mode='night';newGame(MODES.night);S.daily=S.log.day=today();S.scored=!DAYS[S.daily];S.keyFor=-1;hideKey();placeKey();takeCard(giftOf(S.daily))}
 /* leaving on the first floor doesn't use up the day's try */
 function scoreDaily(over){
  if(!S.daily||!S.scored||S.round<2&&!over)return;const q=DAYS[S.daily];if(q&&q.id!==S.log.id){S.scored=false;return}

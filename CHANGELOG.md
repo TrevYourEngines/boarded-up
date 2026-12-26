@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.19.0 - 2026-12-26
+
+- Night shift hides a key in every place, somewhere out of the way on one of the four floors before the boss. It barely glints, and only when you are close, so you have to look for it.
+- Every boss's floor has a locked door that the key opens once the floor is clear. Take one thing for free: an attachment for one of your guns, or 25 more full health for the rest of the run.
+- If you miss the key, the door stays shut. The next place has a new key and a new door.
+- A small key under your ammo shows that you carry one.
+
 ## 1.18.2 - 2026-12-26
 
 - The Nail Gun is redrawn as a framing nailer: a yellow body, a slim nose and a straight strip of nails that runs from the nose back to the handle. The round coil is gone.

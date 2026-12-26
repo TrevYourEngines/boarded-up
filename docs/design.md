@@ -42,6 +42,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - It has no last floor. One floor is one round, and doors lock behind you.
 - Lost health stays lost. Cash buys healing and armor from machines that ask more each time.
 - A floor sells one or two things, and only a boss's floor has healing, armor and attachments together. Stalls stand apart and never overlap. Which floor sells what is `STALLS` in `src/260-healing.js`, and `tests/stalls.js` checks it.
+- Each place hides one key, and its boss's floor has a door only that key opens (`src/318-keys.js`). The key is hard to notice on purpose: dull, off the direct way, with a brief glint only from close by. The game never says which floor it is on, and it isn't on the pause map. The door opens after the fight, so it can't make its own boss easier, and gives one attachment or 25 full health. If keys make runs too easy, cut the prize, not the hiding. `tests/keys.js` checks that no spot is ever covered.
 - Cards are the main way to get stronger. A card needs a Confirm tap, because stray taps used to pick them. A gun mod goes on one gun and stays there.
 - The first floor after each boss has a bench that upgrades one gun for cash. It is the only way to upgrade a gun apart from Loaded dice, so it is earned and never luck.
 - Loaded dice, the random gun, is meant to be this strong.
