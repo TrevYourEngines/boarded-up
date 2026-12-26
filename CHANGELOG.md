@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.15.0 - 2026-12-26
+
+- Attachments show on your gun: a scope or red dot sight, a longer magazine, a grip or taped handle, and a laser with one red band for each Headhunter.
+- New looks for nine guns. The Pistol, Magnum, Bolt Rifle, Semi-Auto Rifle, Pump Shotgun, Assault Rifle, Light Machine Gun, Arc Blaster and Nail Gun are redrawn. The Assault Rifle has a flat top with a rail.
+- Steady grip fits the Pistol, Magnum, Bolt Rifle and Semi-Auto Rifle too. They are accurate already, so it makes them fire 15% faster.
+- The Magnum can't take an extended magazine any more.
+
 ## 1.14.0 - 2026-12-26
 
 - Machines are hooked up. Washers and basins have hot and cold pipes, ranges have gas lines, boilers and stoves have flues, and desks and servers have cables to a wall. In Holdout's Waterworks the pumps draw from the drain. Coal lies in the boiler room's coal store. You walk over all of it as before.

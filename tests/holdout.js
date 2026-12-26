@@ -38,7 +38,7 @@ p=await open({bu_cfg:{mode:'classic',map:'water'}});await p.evaluate(()=>{const 
 ok('use offers it',(await p.textContent('#use')).startsWith('Attachments'));await p.click('#use');ok('shop opens',await p.evaluate(()=>__game.mode)==='shop');await p.waitForTimeout(450);
 const off=k=>p.$eval(`[data-c=${k}]`,e=>e.disabled),shopAt=()=>p.evaluate(()=>[__game.mode,__game.S.points,JSON.stringify(__game.S.guns.map(w=>w.m||0))].join());
 ok('opens on the gun in hand',await p.getAttribute('[data-w="0"]','aria-pressed')==='true');ok('too dear is off',await off('crit')&&!await off('grip'));ok('nothing before a pick',await p.$eval('[data-a=take]',e=>e.disabled));
-await p.click('[data-w="1"]');ok('an accurate gun is offered no grip, and says why',await off('grip')&&(await p.textContent('[data-c=grip]')).includes('already accurate'));
+await p.click('[data-w="1"]');ok('an accurate gun is offered a grip, and says what it does there',!await off('grip')&&(await p.textContent('[data-c=grip]')).includes('15% faster'));await p.evaluate(()=>{__game.S.guns[1]={id:'arc',mag:5}});
 await p.click('[data-c=ext]');await p.click('[data-w="0"]');ok('the pick stays when the other gun takes it too',!await p.$eval('[data-a=take]',e=>e.disabled));await p.click('[data-c=grip]');await p.click('[data-w="1"]');ok('and goes when it does not',await p.$eval('[data-a=take]',e=>e.disabled));
 await p.click('[data-c=ext]');await p.click('[data-a=leave]');ok('Leave after a pick buys nothing',await shopAt()==='play,1600,[0,0]',await shopAt());await p.evaluate(()=>__game.openShop());await p.waitForTimeout(400);
 await p.click('[data-c=grip]');ok('says the price',(await p.textContent('[data-a=take]')).includes('1000'));await p.click('[data-a=take]');

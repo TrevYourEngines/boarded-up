@@ -30,6 +30,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Attachments
 
+- What is fitted shows on the gun, in dark metal with one small spot of color each, at the same pixel size as everything else. A new gun needs its parts placed in `src/042-gun-parts.js`.
+- A grip halves the spread, or makes an accurate gun fire 15% faster. The Arc Blaster takes no grip, and the Magnum no longer magazine.
 - They are Night shift's four gun mods, for sale at a workbench in both modes. One goes on one gun, stays there, and is lost with that gun. Say so before a swap.
 - The game waits while the shop is open. Buying takes a pick and then a Buy tap, like cards. You choose the gun first, and Leave is always beside Buy.
 

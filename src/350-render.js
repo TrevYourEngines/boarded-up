@@ -65,7 +65,7 @@ function edges(hurt){
 function drawP(ox,oy){
  const p=S.p,x=Math.round(p.x-ox),y=Math.round(p.y-oy),w=S.guns[S.cur];if(p.inv>0&&(S.t*12|0)&1)return;
  g.fillStyle='#0007';g.fillRect(x-8,y-2,16,4);g.fillRect(x-6,y-3,12,6);
- const a=((Math.round(p.ang/(TAU/16))%16)+16)%16,G=gunAt(w.id,a),up=a>8,dxg=p.face===2?(p.flip?-4:4):0;
+ const a=((Math.round(p.ang/(TAU/16))%16)+16)%16,G=gunAt(w.id,a,w.m),up=a>8,dxg=p.face===2?(p.flip?-4:4):0;
  const gun=()=>{g.drawImage(G,x-28+dxg,y-10-28);if(S.muz>0&&w.id!=='arc'){const A=a*TAU/16,mx=x+dxg+Math.cos(A)*20|0,my=y-10+Math.sin(A)*20|0;g.fillStyle='#ff9a3a';g.fillRect(mx-4,my-3,8,6);g.fillRect(mx-3,my-4,6,8);g.fillStyle='#fff6c8';g.fillRect(mx-2,my-2,5,4)}};
  if(up)gun();
  const c=chr('player',0,p.face,p.moving?(p.anim|0)&3:0).c;

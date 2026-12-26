@@ -12,7 +12,7 @@ function hurtP(n,a,why='claw'){
 function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=GUNS[w.id].rel*(S.perks.Q?.5:1);sfx('rel')}
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
 function shoot(){
- const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(S.perks.D?1.33:1));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
+ const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(S.perks.D?1.33:1)*steadied(w));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
  const mx=p.x+Math.cos(p.ang)*18,my=p.y+Math.sin(p.ang)*18,hits=new Map();if(G.pel||w.id==='bolt'||w.id==='magnum')S.shake=Math.max(S.shake,2);
  part(p.x,p.y,14,-Math.sin(p.ang)*40+rnd()*14,Math.cos(p.ang)*40,50,.5,'#d8b04a',1);
  for(let i=0;i<(G.pel||1);i++){

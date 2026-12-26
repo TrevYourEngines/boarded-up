@@ -25,7 +25,7 @@ const CARDS={
  bang:['w','Bigger bangs','Grenades reach 50% farther. Kill four with one and you get it back.','9152347e7e345291'],
  mark:['w','First strike','Your first hit on an unhurt zombie does double damage.','187e5adbdb5a7e18'],
  ext:['w','Extended mag','One gun holds 50% more.','3c2c3c2c3c2c3c3c',1],
- grip:['w','Steady grip','One spraying gun or shotgun spreads half as wide.','00ffff3c18383030',1],
+ grip:['w','Steady grip','One gun spreads half as wide. An accurate one fires 15% faster instead.','00ffff3c18383030',1],
  sight:['w','Sight','One gun fires 30% farther and gets 5% more headshots. With Headhunter on it too, headshots do triple.','18183ce7e73c1818',1],
  crit:['w','Headhunter','One gun gets 10% more headshots, which do double damage. You can take this again.','0e1c387e1c387040',1],
  molo:['w','Molotovs','Trades your grenades for Molotovs, for good. What walks through the flames burns. You get two each floor.','0c18183c7e7e7e3c'],
