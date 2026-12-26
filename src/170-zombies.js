@@ -24,7 +24,7 @@ function spawnHound(){
 }
 const alive=()=>S.z.length+S.warn.length+(S.flood?S.flood.n:0);
 function startRound(){
- S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep&&!S.hounds?MP.crowd:1));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.packs=2;S.packT=6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep){arrivePlace();if(bossFloor(S.round))S.bossIn=2.5}if(!S.from&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}sfx('round');hud();
+ S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep&&!S.hounds?MP.crowd:1));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.packs=2;S.packT=6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;if(S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}sfx('round');hud();
 }
 const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear');
 const BLOOD1=['#7a1f1c','#5a7a3a'],BLOOD2=['#7a1f1c','#5a7a3a','#8a2a24'],EMBER=['#ff8a2a','#ffd86b'];
@@ -44,7 +44,7 @@ function killZ(z,o={}){
 }
 function stepZ(z,dt){
  const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;
- const on=Math.abs(z.x-S.cam.x-VW/2)<VW/2+20&&Math.abs(z.y-S.cam.y-VH/2)<VH/2+30;z.unseen=on?0:z.unseen+dt;
+ const on=Math.abs(z.x-S.eye.x-EW/2)<EW/2+20&&Math.abs(z.y-S.eye.y-EH/2)<EH/2+30;z.unseen=on?0:z.unseen+dt;
  if(z.k==='boss'){z.unseen=z.stuck=0;z.daze=(z.daze||0)-dt;if(z.daze<=0&&z.stun>.4)z.stun=.4;z.kx*=.4;z.ky*=.4}
  if(z.loot)z.unseen=z.stuck=0;
  if(z.unseen>20||z.stuck>20){if(z.call)z.call=false;if(z.k==='hound'){z.dead=true;S.left++;return}z.w=null;const n=pickWindow();if(n)placeAt(z,n);else z.w=w,z.unseen=0,z.stuck=0;return}

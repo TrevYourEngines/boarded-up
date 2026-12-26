@@ -96,9 +96,9 @@ function takeCard(k,i=anyGun(k)){
 const maxGren=()=>4+(S.c.pack||0);
 const handText=()=>S.hand.map(c=>c==='gun'?'gun-'+S.roll.gun:c==='free'?'free-'+S.roll.perk:c).join(' ');
 function reroll(){
- const c=rollCost();if(mode!=='cards'||S.points<c)return;if(S.rolls>0)S.rolls--;else{S.points-=c;S.bought=(S.bought||0)+1;if(S.log){S.log.buy[2]++;S.log.buy[1]+=c}}S.dealt+=handText()+' / ';S.ban=S.hand.filter(k=>k!=='gun');S.banGun=S.hand.includes('gun')?S.roll.gun:'';const n=S.noGun,at0=S.round;if(S.skip)S.round=at0-S.skip+1;S.hand=dealCards();S.round=at0;if(!S.hand.includes('gun'))S.noGun=n;S.ban=[];S.banGun='';screen('cards');
+ const c=rollCost();if(mode!=='cards'||S.points<c)return;if(S.rolls>0)S.rolls--;else{S.points-=c;S.bought=(S.bought||0)+1;if(S.log){S.log.buy[2]++;S.log.buy[1]+=c}}S.dealt+=handText()+' / ';S.ban=S.hand.filter(k=>k!=='gun');S.banGun=S.hand.includes('gun')?S.roll.gun:'';const n=S.noGun;S.hand=dealCards();if(!S.hand.includes('gun'))S.noGun=n;S.ban=[];S.banGun='';screen('cards');
 }
-function pickCard(k,i){if(mode!=='cards')return;{const q=row();if(q){if(!q[8]||S.dealt)q[8]=(q[8]?q[8]+' + ':'')+S.dealt+handText();S.dealt='';const n=(k||'none')+(k&&S.guns.length>1&&(forGun(k)||k==='gun')?'>'+S.guns[i===undefined?anyGun(k):i].id:'');q[9]=q[9]?q[9]+'+'+n:n}}S.won=false;if(k)takeCard(k,i);if(k&&S.extra>0){S.extra=0;S.hand=S.hand.filter(c=>c!==k&&(['sharp','pack','pad'].includes(c)||inDeck(c)));if(S.hand.length){screen('cards');hud();return}}S.extra=0;S.hand=null;if(S.skip>0&&--S.skip>0)return catchUp();mode='play';screen();acc=0;if(S.phase!=='calm')openExit();hud()}
+function pickCard(k,i){if(mode!=='cards')return;{const q=row();if(q){if(!q[8]||S.dealt)q[8]=(q[8]?q[8]+' + ':'')+S.dealt+handText();S.dealt='';const n=(k||'none')+(k&&S.guns.length>1&&(forGun(k)||k==='gun')?'>'+S.guns[i===undefined?anyGun(k):i].id:'');q[9]=q[9]?q[9]+'+'+n:n}}S.won=false;if(k)takeCard(k,i);if(k&&S.extra>0){S.extra=0;S.hand=S.hand.filter(c=>c!==k&&(['sharp','pack','pad'].includes(c)||inDeck(c)));if(S.hand.length){screen('cards');hud();return}}S.extra=0;S.hand=null;mode='play';screen();acc=0;if(S.phase!=='calm')openExit();hud()}
 /* damage of one shot against one zombie */
 const racing=()=>has('slip')&&S.run>=5;
 function shotPower(z,ammo){

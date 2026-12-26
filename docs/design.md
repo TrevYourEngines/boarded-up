@@ -21,7 +21,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 ## Attachments
 
 - They are Night shift's four gun mods, for sale at a workbench in both modes. One goes on one gun, stays there, and is lost with that gun. Say so before a swap.
-- The game waits while the shop is open. Buying needs a Confirm tap, like cards.
+- The game waits while the shop is open. Buying takes a pick and then a Buy tap, like cards. You choose the gun first, and Leave is always beside Buy.
 
 ## Night shift
 
@@ -29,7 +29,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Lost health stays lost. Cash buys healing and armor from a machine that asks more each time.
 - Cards are the upgrades. A card needs a Confirm tap, because stray taps used to pick them. A gun mod goes on one gun and stays there.
 - Loaded dice, the random gun, is meant to be this strong.
-- Every fifth floor has a boss. Beating it leads somewhere new, and that place can then be a starting point. Only runs from the top count as a record.
+- Every fifth floor has a boss. Beating it leads somewhere new. Every run starts at the top.
 - Standing still must not win. Boards go up only while the gun is quiet, zombies spread over all the windows, and some of them spit.
 - Early floors are small and later ones grow with the crowd.
 
@@ -38,3 +38,5 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.
 - Menus hide the play readouts. Health and cash sit in the top bar, clear of the moving thumb.
 - Buttons that would do nothing are dimmed.
+- The use button pops up in the corner across from the other buttons, and ammo sits at the top. With twin sticks it stays above the others, because a thumb rests in each corner. It works when a short tap ends, and a finger that slides from it steers.
+- Wider view only changes what is drawn. Aiming and spitting go by the normal view (`S.eye`), so it can't help a score.

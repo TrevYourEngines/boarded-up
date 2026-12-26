@@ -1,9 +1,12 @@
 /* ===== 8. Rendering ===== */
-const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');let CW=0,CH_=0,DPR=1,Z=2,VW=180,VH=300,wc=mkc(8,8),g=wc.getContext('2d'),lc=mkc(8,8),lg=lc.getContext('2d');
-function resize(){const r=stage.getBoundingClientRect();CW=r.width;CH_=r.height;if(CW<2||CH_<2)return;DPR=Math.min(2,window.devicePixelRatio||1);Z=CW>900?3:2;
+const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');let CW=0,CH_=0,DPR=1,Z=2,VW=180,VH=300,EW=180,EH=300,wc=mkc(8,8),g=wc.getContext('2d'),lc=mkc(8,8),lg=lc.getContext('2d');
+function resize(){const r=stage.getBoundingClientRect();CW=r.width;CH_=r.height;if(CW<2||CH_<2)return;DPR=Math.min(2,window.devicePixelRatio||1);{const n=CW>900?3:2;Z=CFG.wide?n===3?2:1.5:n;EW=Math.ceil(CW/n);EH=Math.ceil(CH_/n)}
  cv.width=Math.round(CW*DPR);cv.height=Math.round(CH_*DPR);VW=Math.ceil(CW/Z);VH=Math.ceil(CH_/Z);wc.width=VW;wc.height=VH;lc.width=Math.ceil(VW/4)+2;lc.height=Math.ceil(VH/4)+2;if(S)camera();dirty=true}
 new ResizeObserver(resize).observe(stage);
-function camera(){const p=S.p;S.cam.x=VW>=MW?-(VW-MW>>1):Math.round(clamp(p.x-VW/2,0,MW-VW));const[a,b]=MP.floors[floorAt(p.y)],t=a*TS,h=(b-a)*TS;S.cam.y=VH>=h?t-(VH-h>>1):Math.round(clamp(p.y-12-VH/2,t,t+h-VH))}
+/* cam is what you see, VW by VH. eye is the normal view, EW by EH, whatever the Wider view setting says.
+   Everything that decides who shoots or spits asks eye, so the setting shows more and changes no rule */
+function lookFrom(c,w,h){const p=S.p,[a,b]=MP.floors[floorAt(p.y)],t=a*TS,H=(b-a)*TS;c.x=w>=MW?-(w-MW>>1):Math.round(clamp(p.x-w/2,0,MW-w));c.y=h>=H?t-(h-H>>1):Math.round(clamp(p.y-12-h/2,t,t+H-h))}
+function camera(){lookFrom(S.cam,VW,VH);lookFrom(S.eye,EW,EH)}
 function drawZ(z,ox,oy){
  if(z.k==='boss')return drawBoss(z,ox,oy);
  let x=Math.round(z.x-ox),y=Math.round(z.y-oy-(z.hop||0));if(x<-24||x>VW+24||y<-8||y>VH+44)return;

@@ -39,12 +39,6 @@ const RADIO=[
 const LOOPED=['The tape is still turning somewhere. You know every word.','You left the light on. You can see it from here.','Someone else is on this frequency. They\'re not talking. They\'re listening.','Forty names, and there\'s room at the bottom of the page.','If anyone can hear this, keep going up.'];
 const lineFor=r=>RADIO[r-1]||LOOPED[(r-RADIO.length-1)%LOOPED.length];
 function speak(){const r=S.round+1,b=(r-1)%5===0?BIOMES[(r-1)%25/5]:null,t=r%LAST===1&&tape();S.own=!!t;S.line=t?t[1]:lineFor(r);S.place=b?b.n:'';if(r%LAST===1&&r>1)float(S.p.x,S.p.y-44,'NIGHT '+(nightOf(r)+1),'#ff8a7a',1);S.sayT=8;S.crackle=true}
-/* the furthest place you have walked into. Runs from there start with the cards you would have picked on the way */
-let startAt=0,seenPlace=0;
-const reached=()=>{let q=seenPlace;try{q=Math.max(q,+localStorage.getItem('bu_biome')||0,+localStorage.getItem('bu_deep')>5?1:0)}catch(e){}return Math.min(q,BIOMES.length-1)};
-function arrivePlace(){const q=(S.round-1)/5;if(S.round%5!==1||q<1||q>=BIOMES.length||q<=reached())return;seenPlace=q;try{localStorage.setItem('bu_biome',q)}catch(e){}float(S.p.x,S.p.y-34,'YOU CAN START HERE NOW','#7dffa0',1)}
-/* one hand for every floor you skip, dealt as that floor would have */
-function catchUp(){const r=S.round;S.round=r-S.skip+1;S.hand=dealCards();S.round=r;mode='cards';screen('cards');hud()}
 /* ----- water ----- */
 /* RANK: how early each tile floods, 0 first to 1 last. Water spreads from the drains, or from the pool */
 let RANK=new Float32Array(1),WIMG=null,WSEEN=-9;

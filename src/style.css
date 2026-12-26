@@ -10,20 +10,21 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 .sq{width:44px;height:44px;background:#252b38;border:2px solid #000;box-shadow:inset 0 -4px #1a1f29;font-weight:700;font-size:15px}
 #stage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:#0b0d12}
 #cv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated}
-#bl{position:absolute;left:10px;bottom:12px;pointer-events:none;text-shadow:0 2px 0 #000,0 0 4px #000}
+#bl{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;pointer-events:none;text-shadow:0 2px 0 #000,0 0 4px #000}
 #gun{font-weight:700;font-size:15px}#mag{font-size:26px;font-weight:700;line-height:1.1}
-#perks,#fx{display:flex;gap:4px;min-height:26px}
+#perks{order:1;margin-top:4px}#perks,#fx{display:flex;gap:4px;min-height:26px}
 #perks b,#fx b{display:grid;place-items:center;height:26px;min-width:26px;padding:0 5px;border:2px solid #000;font-size:13px;color:#fff;text-shadow:none}
 #fx{position:absolute;top:8px;left:0;right:0;justify-content:center;pointer-events:none}
 #br{position:absolute;right:10px;bottom:12px;display:grid;grid-template-columns:repeat(2,64px);gap:8px;justify-content:end}
-#br button{height:64px;background:#2b3344e6;border:3px solid #000;box-shadow:inset 0 -5px #1b2130;font-size:13px;font-weight:700;line-height:1.15}
-#br button:active{transform:translateY(2px)}
-#br #use{grid-column:1/3;height:auto;min-height:60px;width:170px;justify-self:end;padding:6px 8px;background:#b8862bf2;box-shadow:inset 0 -5px #7d5817;color:#fff}
-#br #use.no{background:#3a3d45e6;box-shadow:inset 0 -5px #26282e;color:#a9abb2}
+#br button,#use{background:#2b3344e6;border:3px solid #000;box-shadow:inset 0 -5px #1b2130;font-size:13px;font-weight:700;line-height:1.15}
+#br button{height:64px}#br button:active,#use:active{transform:translateY(2px)}
+/* what you can use here goes in the corner across from the other buttons */
+#use{position:absolute;left:10px;bottom:12px;min-height:60px;width:min(170px,calc(100% - 172px));padding:6px 8px;background:#b8862bf2;box-shadow:inset 0 -5px #7d5817;color:#fff}
+#use.no{background:#3a3d45e6;box-shadow:inset 0 -5px #26282e;color:#a9abb2}
 #use small{display:block;font-weight:400;font-size:12px}
 .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.menu #top,.menu #bl,.menu #br,.menu #fx{display:none}
-.left #br{right:auto;left:10px;justify-content:start}.left #br #use{justify-self:start}.left #bl{left:auto;right:10px;text-align:right}.left #perks{justify-content:end}
+.menu #top,.menu #bl,.menu #br,.menu #use,.menu #fx{display:none}
+.left #br{right:auto;left:10px;justify-content:start}.left #use{left:auto;right:10px}.left #bl{left:auto;right:10px;text-align:right;align-items:flex-end}.left #perks{justify-content:end}
 #ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:12px;padding:20px 16px;overflow:auto;background:#0a0c11d9;text-align:center;touch-action:pan-y}
 #ov.on{display:flex}#ov>*{flex:none}#ov>:first-child{margin-top:auto}#ov>:last-child{margin-bottom:auto}
 .menu #ov{background:#12151d}
@@ -65,13 +66,13 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 @media (max-width:350px){#ov .take .go{font-size:15px;min-height:52px}}
 #padmsg{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:7px 14px;background:#11141b;border:3px solid #000;outline:2px solid #ffd257;font-weight:700;text-align:center;pointer-events:none}#padmsg[hidden]{display:none}
 .pad #ov :focus{outline:4px solid #fff!important;outline-offset:2px}
-.pad #br button{position:relative}.pad #br button::before{content:attr(data-k);position:absolute;top:-13px;left:-13px;min-width:26px;height:26px;display:grid;place-items:center;background:#f4f0e0;color:#11141b;border:3px solid #000;border-radius:50%;font-size:14px;line-height:1}
+.pad #br button::before,.pad #use::before{content:attr(data-k);position:absolute;top:-13px;left:-13px;min-width:26px;height:26px;display:grid;place-items:center;background:#f4f0e0;color:#11141b;border:3px solid #000;border-radius:50%;font-size:14px;line-height:1}
 @media(max-height:460px) and (min-width:600px){#ov.cards{flex-flow:row wrap;justify-content:center;align-content:flex-start;padding-top:10px}#ov.cards>h1{width:100%;font-size:24px}#ov.cards>p{width:100%;max-width:none}#ov.cards>.card{flex:1 1 0;min-width:180px;max-width:290px;grid-template-columns:32px 1fr;gap:9px;align-self:stretch;font-size:14px}#ov.cards .card svg{width:32px;height:32px}#ov.cards>.go{margin:0 calc(50% - 90px)}#ov.cards>.chips{max-width:none;width:100%}#ov .take{flex-flow:row wrap;justify-content:center}#ov .take p{width:100%}#ov .take .go{width:auto;min-width:220px}#ov .guns{width:min(100%,380px)}}
 .pad #br{gap:14px 16px}
 #ov .duo{display:flex;gap:9px;width:min(100%,370px)}#ov .duo .go{flex:1;padding:0 6px;font-size:15px}
-/* twin sticks: both thumbs rest in the bottom corners, so everything else moves out of them */
-.twin #br{bottom:min(200px,34%)}.twin #bl{bottom:auto;top:10px}
-@media(max-height:460px) and (min-width:600px){.twin #br{bottom:auto;top:16px;grid-template-columns:repeat(2,64px)}.twin #br #use{grid-row:2}#ov.cards>.duo{width:100%;justify-content:center}#ov.cards>.duo .go{flex:none;min-width:200px}}
+/* twin sticks: both thumbs rest in the bottom corners, so the buttons move out of them, with the use button on top */
+.twin #br{bottom:min(200px,34%)}.twin #use{left:auto;right:10px;bottom:calc(min(200px,34%) + 72px);width:136px}.twin.left #use{right:auto;left:10px}.pad.twin #use{bottom:calc(min(200px,34%) + 78px)}
+@media(max-height:460px) and (min-width:600px){.twin #br{bottom:auto;top:16px;grid-template-columns:repeat(2,64px)}.twin #use,.pad.twin #use{bottom:auto;top:94px;width:170px}#ov.cards>.duo{width:100%;justify-content:center}#ov.cards>.duo .go{flex:none;min-width:200px}}
 #vit{font-size:20px;font-weight:700;color:#7dffa0}#vit small{font-size:13px;font-weight:400;color:#c9c5b4}#vit .low{color:#ff6a5a}#vit i{font-style:normal;color:#ffd257;margin-left:6px}#ov .have{font-weight:700;color:#ffd257}
 #say{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(350px,calc(100% - 24px));padding:8px 12px;background:#0b0f14d9;border-left:4px solid #8fd0d8;color:#e8f0ee;font-size:15px;line-height:1.35;pointer-events:none}#say[hidden]{display:none}#ov .tale{max-width:350px;text-align:left;line-height:1.45;margin:0}#ov .card.say{display:block;--c:#8fd0d8}#ov.end{justify-content:safe center;gap:9px}#say b{color:#8fd0d8;font-size:12px;letter-spacing:.08em}.menu #say{display:none}
 @media(max-height:460px) and (min-width:600px){#say{top:auto;bottom:10px;width:min(360px,calc(100% - 420px))}.twin #say{bottom:auto;top:44px}}
@@ -79,30 +80,29 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 
 /* ---- buttons and screens ---- */
 /* a menu hides the play buttons and readouts, so they don't show through it */
-.over #bl,.over #br,.over #say,.over #fx{visibility:hidden}
+.over #bl,.over #br,.over #use,.over #say,.over #fx{visibility:hidden}
 /* a near miss between two buttons still counts, and the empty space around them moves you */
-#br{pointer-events:none}#br button{pointer-events:auto;position:relative}#br button::after{content:"";position:absolute;inset:-7px}
+#br{pointer-events:none}#br button{pointer-events:auto;position:relative}#br button::after,#use::after{content:"";position:absolute;inset:-7px}
 #br .idle{opacity:.45}
 #bpause{width:60px}
-/* twin sticks upright: what you have is top left, so the activity goes top right and the radio under both */
-@media not all and (max-height:460px) and (min-width:600px){.twin #fx{left:auto;right:10px;justify-content:end}.twin.left #fx{right:auto;left:10px}.twin #say{top:124px}}
+/* upright: what you have is top left, so the activity goes top right and the radio under both */
+@media not all and (max-height:460px) and (min-width:600px){#fx{left:auto;right:10px;justify-content:end}.left #fx{right:auto;left:10px}#say{top:100px}}
 #ov.cards>h1{font-size:24px}
 #ov.settings>.go[data-a=back],#ov.help>.go[data-a=back]{position:sticky;bottom:0;z-index:1;width:min(100%,360px);box-shadow:inset 0 -5px #7d5817,0 0 0 8px #0a0c11}
 #ov.dead>.go{width:min(100%,280px)}
 #ov.pause .ends{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr}#ov.pause .ends .go{padding:0 4px;line-height:1.15}#ov.pause .sure{background:#8f2f26;box-shadow:inset 0 -5px #5c1c16}
-@media(max-height:620px) and (max-width:599px){#ov.title .menu{padding-top:20px;gap:8px}#ov.title .menu>p{display:none}#ov .starts{grid-template-columns:repeat(3,minmax(0,1fr))}#ov .starts button{font-size:14px}
+@media(max-height:620px) and (max-width:599px){#ov.title .menu{padding-top:20px;gap:8px}#ov.title .menu>p{display:none}
  #ov.cards{padding-top:10px;gap:7px}#ov.cards .card{font-size:14px;line-height:1.25;padding:6px 8px 9px 13px;gap:9px;grid-template-columns:36px 1fr}#ov.cards .card svg{width:34px;height:34px}#ov.cards .card b{font-size:16px}#ov .take{padding:8px 16px 10px}}
-@media(max-height:460px) and (min-width:600px) and (max-width:759px){#ov.title .menu{grid-template-columns:minmax(0,250px) 120px minmax(0,1fr);gap:8px}#ov.title .menu>.go{width:120px}#ov .starts button{font-size:14px;min-height:44px}#ov.title .row .go{font-size:12px}}
+@media(max-height:460px) and (min-width:600px) and (max-width:759px){#ov.title .menu{grid-template-columns:minmax(0,250px) 120px minmax(0,1fr);gap:8px}#ov.title .menu>.go{width:120px}#ov.title .row .go{font-size:12px}}
 /* the floor's name stays on one line, so the play area never changes size in the middle of a run */
 #pts{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:400px){#pts{font-size:19px}}
 /* the boss's name and health sit at the top middle, so everything else up there moves below them */
-.boss #fx{top:44px}.boss #say{top:78px}.twin.boss #bl{top:44px}
-@media not all and (max-height:460px) and (min-width:600px){.twin.boss #say{top:158px}.twin #br #use{width:136px}}
-@media(max-height:460px) and (min-width:600px){.boss #say{top:auto}.twin #bl,.twin.boss #bl{top:10px}.twin.boss #say{top:78px}#ov.cards>p{flex:1 1 40%;width:auto;text-align:right}#ov.cards>p.have{text-align:left}}
+.boss #fx,.boss #bl{top:44px}
+@media not all and (max-height:460px) and (min-width:600px){.boss #say{top:134px}}
+@media(max-height:460px) and (min-width:600px){.boss #say{top:auto}.boss #bl{top:10px}.twin.boss #say{top:78px}#ov.cards>p{flex:1 1 40%;width:auto;text-align:right}#ov.cards>p.have{text-align:left}}
 /* health and cash in the top bar */
 #pts .ln{display:flex;gap:8px;justify-content:space-between;max-width:420px;font-size:14px;line-height:18px}#pts span{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#ece6d4}
 #pts .hp{position:relative;height:22px;max-width:420px;margin-top:3px;background:#1c2620;border:2px solid #000;font-size:14px;line-height:18px}#pts .hp i{position:absolute;left:0;top:0;bottom:0;background:#2f8a48}#pts .hp b{position:absolute;inset:0;text-align:center;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000}#pts .low{background:#3a1418}#pts .low i{background:#c8402f}
-@media not all and (max-height:460px) and (min-width:600px){.twin #say{top:100px}.twin.boss #say{top:134px}}
 /* short screens with twin sticks: the radio stays beside the buttons instead of behind them */
 @media(max-height:620px) and (max-width:599px){.twin #say{left:12px;transform:none;width:calc(100% - 170px);font-size:13px}.twin.left #say{left:auto;right:12px}}
 /* version and the report link in Settings */
@@ -110,8 +110,8 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 /* the help pages */
 #ov .maps.three{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,360px)}.three button{font-size:14px!important;padding:0 2px}
 /* the attachment shop: four short cards that fit on a small phone together with the confirm bar */
-#ov.shop{gap:7px}#ov.shop .card{padding:7px 10px 10px 13px;font-size:14px;line-height:1.3;grid-template-columns:34px 1fr;gap:10px}#ov.shop .card svg{width:32px;height:32px}#ov.shop .card b{display:flex;justify-content:space-between;font-size:16px}.shop i{font-style:normal;color:#ffd257}#ov.shop .card:disabled{opacity:.55}#ov.shop>.go{min-height:44px;font-size:16px;width:min(100%,370px)}
-@media(max-height:460px) and (min-width:600px){#ov.shop>.card{flex:none;width:calc(50% - 8px);max-width:none}#ov.shop>h1{display:none}#ov.shop>p.have{flex:none;width:100%;text-align:center}#ov.shop>.go{width:200px}#ov.shop .take{padding-top:6px;gap:5px}#ov.shop .take p{display:none}}
+#ov.shop{gap:7px}#ov.shop .card{padding:7px 10px 10px 13px;font-size:14px;line-height:1.3;grid-template-columns:34px 1fr;gap:10px}#ov.shop .card svg{width:32px;height:32px}#ov.shop .card b{display:flex;justify-content:space-between;font-size:16px}.shop i{font-style:normal;color:#ffd257}#ov.shop .card:disabled{opacity:.55}@media(max-height:620px){#ov.shop .guns button{min-height:46px;padding:3px 8px 6px}#ov.shop .take{padding:4px 16px 8px}}
+@media(max-height:460px) and (min-width:600px){#ov.shop>.card{flex:none;width:calc(50% - 8px);max-width:none}#ov.shop>h1{display:none}#ov.shop{padding-top:6px}#ov.shop>p.have{display:none}#ov.shop .guns{width:100%}#ov.shop .guns button{min-height:44px;padding:3px 8px 6px}#ov.shop .take{padding-top:6px;gap:5px}#ov.shop .take p{display:none}}
 /* Holdout's maps: two rows of three, or three of two beside Play on a phone held sideways */
 #ov .five{grid-template-columns:repeat(3,minmax(0,1fr))}#ov .five button{font-size:15px;padding:0 2px}
 @media(max-height:460px) and (min-width:600px){#ov .five{grid-template-columns:1fr 1fr}#ov .five button{min-height:46px}}

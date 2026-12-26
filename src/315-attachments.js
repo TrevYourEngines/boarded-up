@@ -7,7 +7,7 @@ const price=n=>(S.M.deep?'$':'')+n,fits=k=>S.guns.some(w=>takes(w,k));
 const lose=w=>gname(w)+(modNames(w).length?' and its attachments':'');
 function benchInfo(){const l=MODS.filter(fits),c=Math.min(...l.map(modCost));return{t:'Attachments',sub:!l.length?'Nothing left that fits your guns':S.points>=c?'From '+price(c):'From '+price(c)+', you have '+price(S.points),ok:l.length>0,go:openShop}}
 /* the game waits while you shop */
-function openShop(){mode='shop';joyEnd();for(const k in keys)keys[k]=false;screen('shop');sfx('step')}
+function openShop(){mode='shop';joyEnd();for(const k in keys)keys[k]=false;sel=null;selGun=MODS.some(k=>takes(S.guns[S.cur],k))?S.cur:Math.max(0,S.guns.findIndex(w=>MODS.some(k=>takes(w,k))));dealtAt=performance.now();screen('shop');sfx('step')}
 function closeShop(){if(mode!=='shop')return;mode='play';screen();acc=0;hud()}
 function buyMod(k,i){
  const w=S.guns[i===undefined?anyGun(k):i],c=modCost(k);if(!w||!takes(w,k)||S.points<c)return;
@@ -15,9 +15,14 @@ function buyMod(k,i){
  closeShop();sfx('up');float(S.p.x,S.p.y-34,CARDS[k][1].toUpperCase(),'#ffb14a',1);
 }
 const PITCH={ext:'Holds 50% more.',grip:'Spreads half as wide.',sight:'Fires 30% farther, with 5% more headshots.',crit:'10% more headshots. Buy it up to three times.'};
-/* the price is beside the name, and a line under it says why you can't have one */
-const shopScreen=()=>`<h1>Attachments</h1><p class="have">You have ${price(S.points)}. They stay with the gun.</p>`+MODS.map(k=>{const n=modCost(k),no=!fits(k)?S.guns.some(w=>mod(w,k))?'Already fitted':'Doesn\'t fit the guns you carry':S.points<n?'You need '+price(n-S.points)+' more':'';
- return`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${FAM.w[1]}"${no?' disabled':''}>${icon(k)}<span><b>${CARDS[k][1]} <i>${price(n)}</i></b>${no||PITCH[k]}</span></button>`}).join('')+`<button class="go alt" data-a="leave">Leave</button><div class="take" id="take"></div>`;
+/* you choose the gun first, so an attachment that doesn't suit it can't push you into paying for the other one.
+   The price is beside the name, and a line under it says why you can't have one */
+const whyNot=(w,k)=>takes(w,k)?'':k==='grip'&&!GUNS[w.id].spread?'This gun is already accurate':k==='crit'?'Fitted three times':'Already fitted';
+const canBuy=k=>!!k&&takes(S.guns[selGun],k)&&S.points>=modCost(k);
+const shopScreen=()=>{const w=S.guns[selGun];return`<h1>Attachments</h1><p class="have">You have ${price(S.points)}. Stays on the gun.</p>`+(S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"><b>${gname(q)}</b><small>${modNames(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+MODS.map(k=>{const n=modCost(k),no=whyNot(w,k)||(S.points<n?'You need '+price(n-S.points)+' more':'');
+ return`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${FAM.w[1]}"${no?' disabled':''}>${icon(k)}<span><b>${CARDS[k][1]} <i>${price(n)}</i></b>${no||PITCH[k]}</span></button>`}).join('')+'<div class="take" id="take"></div>'};
+/* Leave stays beside the buy button the whole time */
+function shopBar(){for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);$('take').innerHTML=`<div class="duo"><button class="go alt" data-a="leave">Leave</button><button class="go" data-a="take"${sel?'':' disabled'}>${sel?'Buy for '+price(modCost(sel)):'Pick an attachment'}</button></div>`}
 /* Night shift's bench goes on the free piece of wall nearest the healing machine */
 function placeBench(){
  const m=S.mach,E=DOORS.a.t;S.bench=null;if(!m)return;const X=m.x/TS|0,Y=m.y/TS|0,L=m.ax?m.ax/TS|0:X,rm=roomOf(X,Y);let bd=1e9;

@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.4.0 - 2026-12-26
+
+- New setting: Wider view shows about a third more of the room, drawn smaller. Guns reach no farther, so scores stay comparable.
+- The button for healing, doors and attachments now pops up in the bottom corner across from the grenade and swap buttons, and your ammo is at the top. With twin sticks it stays where it was.
+- That button works when you lift your finger from a short tap. If your thumb lands on it and slides, you move and buy nothing.
+- The attachment shop asks for the gun first, and shows only what that gun can take. Leave is always beside Buy.
+- A card that fits only one of your two guns says so. If a card asks which gun, Back lets you pick something else.
+- Every Night shift run starts at the top. Starting at a later place is gone.
+
 ## 1.3.1 - 2026-12-26
 
 - New icon: the survivor in the hotel doorway. A phone keeps the old icon until you remove the game from the Home Screen and add it again, and on an iPhone that also erases the scores saved in it.

@@ -11,12 +11,11 @@ const HELP={classic:()=>['Holdout',[
  night:()=>['Night shift',[
   ['Go down.','Clear a floor, take one card, then find the way out. Cards are your only upgrades.'],
   ['Health','doesn\'t come back by itself. Kills pay cash, and a machine on every second floor sells healing and armor. The workbench beside it sells gun attachments.'],
-  ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new, and you can start there next time.'],
+  ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new.'],
   ['Rings','on the floor: stand in a glowing one to do its job. Get out of one that zombies spit at.'],
-  ['Boards','go up only while your gun is quiet.'],
-  ['Records','count only for runs from the top.']]],
+  ['Boards','go up only while your gun is quiet.']]],
  keys:()=>['Controls',[
-  ['Touch:','drag to move. Buttons at the bottom throw, swap and use.'],
+  ['Touch:','drag to move. Buttons at the bottom throw and swap. A gold one shows up in the other corner when there is something to use: tap it, because dragging from it only moves you.'],
   ['Twin sticks:','turn them on in Settings to aim with your other thumb.'],
   ['Keyboard:','WASD to move, E use, G grenade, Q swap, P pause. Arrows also move, or aim with twin sticks.'],
   ['Controller:','left stick to move. On Xbox, A use, X throw, Y swap, Menu pause.']]]};

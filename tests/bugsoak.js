@@ -5,7 +5,7 @@ const {GAME,chromium}=require('./lib'),BOT=require('./bot.js');
 const one=async(at,tw)=>{const c=await b.newContext({viewport:{width:393,height:739}});await c.addInitScript(t=>localStorage.setItem('bu_cfg',JSON.stringify({mode:'night',map:'hotel',twin:false})),tw);const p=await c.newPage();p.on('pageerror',e=>er.push(at+' '+e.stack.slice(0,400)));await p.goto(GAME);await p.waitForTimeout(300);await p.evaluate(BOT);
 return p.evaluate(([at,SEC])=>{const G=__game;G.manual(true);const bad={},info=[];const t0=performance.now();let runs=0,floors=0;const times={};
  const say=(k,d)=>{const q=bad[k]||(bad[k]={n:0,ex:[]});q.n++;if(q.ex.length<3)q.ex.push(d)};
- while(performance.now()-t0<SEC*1000){runs++;G.play(at);const S=G.S;let fr=0,cur='',slow=0;for(let i=0;performance.now()-t0<SEC*1000&&S.round<70;i++){
+ while(performance.now()-t0<SEC*1000){runs++;G.play();BOT.far(at);const S=G.S;let fr=0,cur='',slow=0;for(let i=0;performance.now()-t0<SEC*1000&&S.round<70;i++){
   if(G.mode==='dead'){say('died',S.at+' '+S.why);break}
   if(G.mode==='end'){G.record(i%4);continue}
   if(G.mode==='cards'){const h=S.hand;if(new Set(h).size!==h.length)say('dupcard',h.join());if(h.some(x=>!G.CARDS[x]))say('nocard',h.join());if(S.rolls>0&&Math.random()<.2){G.reroll();continue}const k=Math.random()<.1?undefined:h[Math.random()*h.length|0];let g;if(k&&S.guns.length>1){const o=[0,1].filter(j=>k==='gun'||G.takes(S.guns[j],k));g=o[Math.random()*o.length|0]}G.pickCard(k,g);continue}

@@ -10,7 +10,7 @@ function step(){
  camera();flow();p.inv-=dt;p.hurtT+=dt;p.hurtShow-=dt;if(!S.M.deep&&p.hurtT>4&&p.hp<p.maxHp)p.hp=Math.min(p.maxHp,p.hp+45*dt);
  /* target and fire */
  let T=null,td=rangeOf(G);for(const z of S.z){if(z.dead||!targetable(z))continue;const d=hyp(z.x-p.x,z.y-p.y);if(d>=td)continue;
-  if(Math.abs(z.x-S.cam.x-VW/2)>VW/2+4||z.y<S.cam.y-2||z.y>S.cam.y+VH+22||!sees(p.x,p.y,z.x,z.y))continue;td=d;T=z}
+  if(Math.abs(z.x-S.eye.x-EW/2)>EW/2+4||z.y<S.eye.y-2||z.y>S.eye.y+EH+22||!sees(p.x,p.y,z.x,z.y))continue;td=d;T=z}
  const by=aimAt(td=rangeOf(G));if(by!==undefined){T=by;if(T)td=hyp(T.x-p.x,T.y-p.y)}
  if(holding())T=null;S.target=T;S.cd-=dt;
  if(T)p.ang=Math.atan2(T.y-p.y,T.x-p.x);else if(p.moving)p.ang=Math.atan2(iy,ix);

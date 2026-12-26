@@ -7,7 +7,7 @@ function hurtP(n,a,why='claw'){
  if(p.hp>0)return;
  if(S.perks.R){S.perks={};p.maxHp=full();p.hp=p.maxHp;p.inv=3;S.boom.push({x:p.x,y:p.y,t:.6,l:.6,r:84,c:'#7fc8ff'});S.shake=9;sfx('boom');
   for(const z of S.z)if(!z.dead&&hyp(z.x-p.x,z.y-p.y)<84&&targetable(z)){if(z.k==='boss'){push(z,p.x,p.y,330,1.5);z.daze=1.5}else killZ(z,{})}float(p.x,p.y-34,'SECOND WIND','#9fd0ff',1);hud();return}
- p.hp=0;mode='dead';endLog('died');sfx('dead');deadAt=performance.now();if(!S.from&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}setTimeout(()=>mode==='dead'&&screen('dead'),900);
+ p.hp=0;mode='dead';endLog('died');sfx('dead');deadAt=performance.now();if(S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}setTimeout(()=>mode==='dead'&&screen('dead'),900);
 }
 function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=GUNS[w.id].rel*(S.perks.Q?.5:1);sfx('rel')}
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
