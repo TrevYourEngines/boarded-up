@@ -2,7 +2,7 @@
 // The twin sticks player is a guess at a person: a quarter second to pick a new zombie, and a thumb that is off by SLIP degrees or so.
 // node aimsim.js [runs] [gun,gun] [setup,setup]   setups: auto auto+sight auto+grip auto+both auto+crit twin twin+both. LOCKSET='{"t":0.5}' tries other numbers
 const {GAME,chromium}=require('./lib'),BOT=require('./bot.js');
-const N=+process.argv[2]||24,GUNS=(process.argv[3]||'pistol,semi,bolt,pump,smg,ar,lmg').split(','),HOW=(process.argv[4]||'auto,auto+both,twin').split(','),SLIP=+process.env.SLIP||8,TRY=JSON.parse(process.env.LOCKSET||'{}');
+const N=+process.argv[2]||24,GUNS=(process.argv[3]||'pistol,magnum,semi,bolt,pump,smg,ar,lmg').split(','),HOW=(process.argv[4]||'auto,auto+both,twin').split(','),SLIP=+process.env.SLIP||8,TRY=JSON.parse(process.env.LOCKSET||'{}');
 (async()=>{const b=await chromium.launch(),jobs=[],T={};for(const g of GUNS)for(const h of HOW)jobs.push([g,h]);
 const work=async()=>{while(jobs.length){const[g,how]=jobs.shift(),c=await b.newContext({viewport:{width:393,height:739}}),p=await c.newPage();await p.addInitScript(()=>localStorage.setItem('bu_cfg','{"mode":"classic"}'));await p.goto(GAME);await p.waitForTimeout(200);await p.evaluate(BOT);
 const r=await p.evaluate(([g,how,N,SLIP,TRY])=>{const G=__game,o=[],twin=how.startsWith('twin'),gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random());G.manual(true);if(G.LOCK)Object.assign(G.LOCK,TRY);G.CFG.twin=twin;G.loadMap('hotel');

@@ -15,8 +15,11 @@ ok('fires at once up close',v[0][0]===1,v);ok('waits from afar',near(v[1][0]/60,
 /* stays on its zombie until another is clearly closer */
 v=await p.evaluate(()=>{const G=__game,S=field({sight:1,grip:1}),a=put(S,0,-100),o=[],go=()=>{G.step();o.push(S.target===a?'a':S.target?'b':'')};go();const b2=put(S,0,-80);const hold=()=>{a.x=S.p.x;a.y=S.p.y-100};hold();go();b2.x=S.p.x;b2.y=S.p.y-50;hold();go();return o});ok('stays, then switches',v.join('')==='aab',v);
 /* counted over many shots at eight steps */
-const wides=(m,twin)=>p.evaluate(([m,twin])=>{const G=__game,S=field(m);G.CFG.twin=twin;if(twin){G.aim.on=true;G.aim.dx=0;G.aim.dy=-1}const z=put(S,0,-192);let n=0,hit=0;for(let i=0;i<60000&&n<900;i++){z.x=S.p.x;z.y=S.p.y-192;z.kx=z.ky=0;const g=S.guns[0].mag,h=z.hp;G.step();if(S.guns[0].mag<g){n++;if(z.hp<h)hit++}}G.CFG.twin=false;G.aim.on=false;return[n,1-hit/n]},[m,twin]);
+const wides=(m,twin)=>p.evaluate(([m,twin])=>{const G=__game,S=field(m,'ar');G.CFG.twin=twin;if(twin){G.aim.on=true;G.aim.dx=0;G.aim.dy=-1}const z=put(S,0,-190);let n=0,hit=0;for(let i=0;i<60000&&n<900;i++){z.x=S.p.x;z.y=S.p.y-190;z.kx=z.ky=0;const g=S.guns[0].mag,h=z.hp;G.step();if(S.guns[0].mag<g){n++;if(z.hp<h)hit++}}G.CFG.twin=false;G.aim.on=false;return[n,1-hit/n]},[m,twin]);
 v=[await wides(null,false),await wides({sight:1},false),await wides({sight:1,grip:1},false),await wides(null,true)];ok('misses',v[0][0]===900&&near(v[0][1],.25,.06)&&near(v[1][1],.125,.05)&&v[2][1]===0&&v[3][1]===0,v);
+/* each gun misses in its own way: slow and true ones least, and the shotguns never */
+v=await p.evaluate(()=>{const G=__game,o={};for(const id in G.GUNS)o[id]=G.missChance({id},G.GUNS[id].rng*24);return o});
+ok('guns differ',v.bolt<=v.magnum&&v.magnum<v.semi&&v.semi<v.pistol&&v.pistol<v.ar&&v.ar<v.smg&&v.magnum<v.pistol/3&&v.pump===0&&v.auto===0,v);
 /* a save in the middle of a lock holds no zombie, and the cards only speak of auto aim to those who use it */
 v=await p.evaluate(()=>{const G=__game,S=field();put(S,0,-190);G.step();G.saveRun();const s=JSON.stringify(G.SAVES);const a=G.card('sight')[2],c=(G.CFG.twin=true,G.card('sight')[2]);G.CFG.twin=false;return[!!S.lock.z,s.includes('"lock"'),/auto aim/i.test(a),/auto aim/i.test(c),/auto aim/i.test(G.card('ext')[2])]});ok('save and cards',v.join()==='true,false,true,false,false',v);
 console.log(bad.length?'BAD '+bad.join(' | '):'lock-on fine','errors',JSON.stringify(er));await b.close();process.exit(bad.length||er.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});

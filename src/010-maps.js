@@ -82,19 +82,20 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v, rnd=()=>luck(), ri=n=>rnd()*n|0, hyp=Math.hy
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* steady marks an accurate gun that a grip makes faster, and noext one that can't hold a longer magazine */
 /* crit adds to the chance of a headshot, limp is how many seconds a hit slows a zombie, and a gun with nodice is left out of Loaded dice, so that card's odds stay as good as they were */
+/* wild is the share of auto aim's shots that go wide at the end of the gun's range: little for a gun that fires slowly and true, a lot for one that sprays. The shotguns have none, because they only reach as far as auto aim is exact */
 /* every upgrade is 2.2 times the damage and half again the magazine. upRate and upPierce are what one gun's upgrade adds to that, and upSay is how it says so */
 const GUNS={
- pistol:{n:'Pistol',up:'Judge and Jury',dmg:30,rate:4,mag:12,rel:1.2,rng:6,steady:1,snd:0},
- bolt:{n:'Bolt Rifle',up:'The Long Goodbye',cost:500,dmg:220,rate:.9,mag:5,rel:2.2,rng:10,pierce:3,steady:1,snd:2,upRate:1.8,upPierce:99,upSay:'Fires twice as fast and shoots through everything.'},
- semi:{n:'Semi-Auto Rifle',up:'Paper Puncher',cost:600,dmg:75,rate:3.2,mag:10,rel:1.8,rng:9,pierce:2,steady:1,snd:1},
+ pistol:{n:'Pistol',up:'Judge and Jury',dmg:30,rate:4,mag:12,rel:1.2,rng:6,steady:1,wild:.2,snd:0},
+ bolt:{n:'Bolt Rifle',up:'The Long Goodbye',cost:500,dmg:220,rate:.9,mag:5,rel:2.2,rng:10,pierce:3,steady:1,wild:.05,snd:2,upRate:1.8,upPierce:99,upSay:'Fires twice as fast and shoots through everything.'},
+ semi:{n:'Semi-Auto Rifle',up:'Paper Puncher',cost:600,dmg:75,rate:3.2,mag:10,rel:1.8,rng:9,pierce:2,steady:1,wild:.1,snd:1},
  pump:{n:'Pump Shotgun',up:'Door Knocker',cost:1000,dmg:35,pel:8,rate:1.1,mag:6,rel:2.4,rng:4,spread:.26,kb:150,snd:3},
- smg:{n:'SMG',up:'Hornet Nest',cost:1200,dmg:38,rate:12,mag:30,rel:1.7,rng:6,spread:.05,snd:0},
- ar:{n:'Assault Rifle',up:'Night Shift',cost:1600,dmg:48,rate:9,mag:30,rel:2,rng:8,spread:.03,snd:1},
+ smg:{n:'SMG',up:'Hornet Nest',cost:1200,dmg:38,rate:12,mag:30,rel:1.7,rng:6,spread:.05,wild:.35,snd:0},
+ ar:{n:'Assault Rifle',up:'Night Shift',cost:1600,dmg:48,rate:9,mag:30,rel:2,rng:8,spread:.03,wild:.25,snd:1},
  auto:{n:'Auto Shotgun',up:'Crowd Pleaser',cost:2500,dmg:30,pel:8,rate:3.5,mag:10,rel:2.8,rng:4,spread:.26,kb:90,slow:.9,snd:3},
- lmg:{n:'Light Machine Gun',up:'The Lawn Mower',dmg:55,rate:11,mag:80,rel:3.2,rng:8,spread:.05,slow:.85,snd:1},
- arc:{n:'Arc Blaster',up:'Storm Drain',dmg:300,rate:2,mag:16,rel:2.5,rng:8,splash:1.2,snd:4},
- magnum:{n:'Magnum',up:'Last Word',dmg:140,rate:1.5,mag:6,rel:1.7,rng:7,pierce:2,kb:110,crit:.2,noext:1,steady:1,snd:5,nodice:1},
- nail:{n:'Nail Gun',up:'Finish Carpenter',dmg:55,rate:7,mag:24,rel:1.8,rng:6,spread:.04,limp:1.5,snd:6,nodice:1}};
+ lmg:{n:'Light Machine Gun',up:'The Lawn Mower',dmg:55,rate:11,mag:80,rel:3.2,rng:8,spread:.05,slow:.85,wild:.35,snd:1},
+ arc:{n:'Arc Blaster',up:'Storm Drain',dmg:300,rate:2,mag:16,rel:2.5,rng:8,splash:1.2,wild:.12,snd:4},
+ magnum:{n:'Magnum',up:'Last Word',dmg:140,rate:1.5,mag:6,rel:1.7,rng:7,pierce:2,kb:110,crit:.2,noext:1,steady:1,wild:.06,snd:5,nodice:1},
+ nail:{n:'Nail Gun',up:'Finish Carpenter',dmg:55,rate:7,mag:24,rel:1.8,rng:6,spread:.04,limp:1.5,wild:.3,snd:6,nodice:1}};
 const PERK={
  H:{n:'Thick Skin',d:'Health 100 to 200',cost:2500,c:'#c8402f'},
  Q:{n:'Quick Hands',d:'Reload and repair 2x',cost:3000,c:'#2f9e58'},

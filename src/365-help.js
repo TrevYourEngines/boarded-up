@@ -1,7 +1,7 @@
 /* ===== 8b. How to play, one short page for each mode and one for the controls ===== */
 let helpOn='';
 const HELP={classic:()=>['Holdout',[
-  ['Move','by dragging anywhere. Your gun aims, fires and reloads by itself. The farther off a zombie is, the longer it takes to lock on, and some long shots miss. A sight, a grip or a Headhunter on the gun makes it surer.'],
+  ['Move','by dragging anywhere. Your gun aims, fires and reloads by itself. The farther off a zombie is, the longer it takes to lock on, and some long shots miss, most of all from guns that spray. A sight, a grip or a Headhunter on the gun makes it surer.'],
   ['Windows','are the only way in. Stand right beside a broken one to board it up again and earn points. If a board is missing, a zombie outside can claw you.'],
   ['Points','buy guns, doors, perks and the mystery box. Walk up to one and tap the gold button.'],
   ['Power',`is ${MAPS[CFG.map].power}. Perks and the upgrade bench need it.`],

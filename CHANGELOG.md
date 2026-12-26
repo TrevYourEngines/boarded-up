@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.16.1 - 2026-12-26
+
+- How often auto aim misses from afar now depends on the gun. At the end of its range the Bolt Rifle misses 5% of its shots, the Magnum 6%, the Semi-Auto Rifle 10% and the Arc Blaster 12%. The Pistol misses 20%, the Assault Rifle 25%, the Nail Gun 30%, and the SMG and Light Machine Gun 35%.
+- Shotguns don't miss this way. Within four steps no gun does, and twin sticks never do.
+
 ## 1.16.0 - 2026-12-26
 
 - Auto aim takes a moment to lock on to a new zombie. Up close it is instant, and the wait grows with distance to 0.4 seconds at eight steps. Once it is on a zombie it stays on it, unless another gets clearly closer.
