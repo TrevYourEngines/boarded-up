@@ -36,4 +36,4 @@ function payRisk(){
 }
 const riskCard=k=>{const K=RISKS[k];return`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${K.c}">${glyph(K.i)}<span><b>${K.n}</b>${K.d()}<em>Prize: ${K.p()}</em></span></button>`};
 const riskScreen=()=>`<h1>Choose the next floor</h1><p class="have">A harder floor pays its prize when you clear it.</p>${S.risks.map(riskCard).join('')}<button class="card" data-c="none" aria-pressed="false" style="--c:#c9c5b4">${glyph('0808087f3e1c0800')}<span><b>Normal floor</b>No extra danger, and no prize.</span></button><div class="take" id="take"></div>`;
-function riskBar(){for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);$('take').innerHTML=`<button class="go" data-a="take"${sel?'':' disabled'}>${sel?'Confirm: '+(RISKS[sel]?RISKS[sel].n:'normal floor'):'Pick a floor'}</button>`}
+function riskBar(){for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);$('take').innerHTML=`<button class="go f-wood" data-a="take"${sel?'':' disabled'}>${sel?'Confirm: '+(RISKS[sel]?RISKS[sel].n:'normal floor'):'Pick a floor'}</button>`}

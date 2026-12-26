@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.18.0 - 2026-12-26
+
+- New start screen. The big button starts Night shift, or continues your saved run, in one tap. Holdout, Daily run, Runs and Settings are the only other buttons.
+- Holdout has its own map screen. Swipe, tap an arrow or tap a square to walk down the street from the hotel to the tower. Each map has its own background, your best round and one line on what makes it different.
+- Starting from the menu takes you over the survivor's shoulder and through the door. Tap to skip it. Playing again after a death starts right away, as before.
+- Buttons on every menu are redrawn, with wood grain, nails and shading.
+- Your look and How to play moved to the top of Settings, so you can open them from the pause screen too. How to play stays on the start screen until you finish your first run.
+- The backup code for scores is gone. Scores, past runs and saved runs stay on your device as before.
+
 ## 1.17.1 - 2026-12-26
 
 - The Pump Shotgun does 45 damage with each pellet instead of 35, and its pellets spread 30% less.

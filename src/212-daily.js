@@ -22,11 +22,8 @@ function scoreDaily(over){
 function dailyFloor(n){const l=BIOMES[n/5|0].floors;if(n%5===4||!n)return l[n%5];
  return dealt('route'+(n/5|0),()=>{const a=l.slice(n<5?1:0,4);for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a})[n%5-(n<5?1:0)]}
 const dayName=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
-function dailyButton(){
- const d=today(),q=SAVES.daily,s=DAYS[d];
- return`<button class="daily" data-a="daily"><b>Daily run</b><small>${q&&q.s.daily===d?'Continue: floor '+(q.s.round+1):s?'Today: floor '+s.r+'. Playing again isn\'t scored':'Start with '+CARDS[giftOf(d)][1]+'. Only your first try is scored'}</small></button>`}
 const dailyText=()=>'Boarded Up daily run, '+dayName(S.daily)+': floor '+Math.max(1,S.round)+', '+S.kills+' kills.'+(WEB?' '+location.origin+location.pathname:'');
 function shareDaily(b){
  const t=dailyText(),say=ok=>{b.textContent=ok?'Copied':'Copying is blocked here'};
- if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:t}).catch(e=>e.name==='AbortError'||copyText(t,null,say));else copyText(t,null,say);
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:t}).catch(e=>e.name==='AbortError'||copyText(t,say));else copyText(t,say);
 }

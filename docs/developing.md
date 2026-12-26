@@ -20,6 +20,14 @@ All the files in `src/` share one scope, so a `const` must come before the file 
 2. Run `python3 build.py`. For an error with real line numbers, run `python3 build.py --readable`, and build again without it before you release.
 3. Run `python3 check.py`. To repeat only some checks, name them: `python3 check.py uitest sizes`. After a new button or readout, `uitest` matters most.
 
+## The start screen
+
+`src/368-title-scene.js` draws one long street with six stops: Night shift's hotel, then one stop for each Holdout map. `src/372-start-screen.js` has the buttons and the moves, and `VIEW` says where the camera stands. A new Holdout map needs a row in `STOPS`, its building in `buildStreet`, and a line of holiday lights in `EAVES`.
+
+Button faces are drawn in `src/369-buttons.js`. Give a button the class `f-wood` for the main action, or `f-steel`, `f-teal` or `f-slate`.
+
+A device set to reduce motion gets no slides and no door. `tests/lib.js` asks for that in every test, so a tap on Play starts at once. Only `tests/start.js` tests the moves.
+
 ## Release
 
 1. Add an entry at the top of `CHANGELOG.md`: the next version, the date, and what a player would notice. The build reads the version from there. Raise the last number for fixes, the middle one for new things to play or use.
@@ -37,7 +45,7 @@ Don't add `viewport-fit=cover` or a see-through status bar without trying them o
 
 ## Saved data
 
-The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_daily` (the score of each day's daily run), `bu_story`, `bu_msg` and `bu_mute`. The backup code in `src/366-history.js` holds all of them, so add a new key there too. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
+The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_daily` (the score of each day's daily run), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
 
 ## Tuning from real play
 

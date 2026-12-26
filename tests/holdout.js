@@ -4,10 +4,10 @@ const {GAME,chromium}=require('./lib');
 const open=async(cfg,vp={width:393,height:739})=>{const c=await b.newContext({viewport:vp});if(cfg)await c.addInitScript(o=>{for(const k in o)localStorage.getItem(k)===null&&localStorage.setItem(k,typeof o[k]==='string'?o[k]:JSON.stringify(o[k]))},cfg);const p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto(GAME);await p.waitForTimeout(300);await p.evaluate(()=>__game.manual(true));return p};
 const MAPS=['hotel','water','woods','yard','tower'];
 /* the start screen */
-let p=await open();ok('Night shift is the default',await p.evaluate(()=>__game.CFG.mode)==='night');await p.click('[data-g=classic]');
-ok('five maps',(await p.$$eval('[data-m]',l=>l.map(e=>e.dataset.m))).join()===MAPS.join());ok('name',(await p.textContent('[data-g=classic]'))==='Holdout');
+let p=await open();ok('Night shift is the default',await p.evaluate(()=>__game.CFG.mode)==='night');await p.click('[data-a=holdout]');
+ok('five maps',(await p.$$eval('[data-m]',l=>l.map(e=>e.dataset.m))).join()===MAPS.join());ok('name',(await p.textContent('.bar h1'))==='Holdout');
 p=await open({bu_cfg:{mode:'classic',map:'hospital'},bu_best:'17',bu_best_water:'9'});ok('a saved hospital opens the hotel',await p.evaluate(()=>__game.CFG.map+__game.MP.name)==='hotelHotel');
-ok('best round shows',(await p.textContent('[data-m=water]')).includes('9'));ok('hospital best kept',await p.evaluate(()=>localStorage.getItem('bu_best'))==='17');
+await p.click('[data-a=holdout]');await p.click('[data-m=water]');ok('best round shows',/Waterworks.*Best round: 9/.test(await p.textContent('#stop')));ok('hospital best kept',await p.evaluate(()=>localStorage.getItem('bu_best'))==='17');
 /* every map */
 for(const m of MAPS){p=await open({bu_cfg:{mode:'classic',map:m}});
  const r=await p.evaluate(()=>{const G=__game;G.play();const S=G.S,o={name:G.MP.name,sfx:G.MP.sfx},W=G.MP.rows[0].length;

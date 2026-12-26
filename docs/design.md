@@ -53,6 +53,10 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Screens
 
+- The start screen has five buttons, or six with a saved run. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Runs stays out, because you look at past runs right after playing. How to play takes its place until there is a first run.
+- The move through the door plays only from the start and map screens. A tap skips it, and it never stands between dying and playing again.
+- Wood with nails is for the main thing to press, painted metal for the rest.
+- There is no backup code. Scores live on the device they were made on.
 - Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.
 - Menus hide the play readouts. Health and cash sit in the top bar, clear of the moving thumb.
