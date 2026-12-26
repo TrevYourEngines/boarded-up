@@ -9,14 +9,12 @@ function step(){
  if(p.moving){const v=3.6*TS*(S.perks.F?1.15:1)*(has('adren')&&p.hp<p.maxHp/2?1.25:1)*(G.slow||1)*(isWet(p)?.76:1)*Math.min(1,im*1.25)*dt;p.x+=ix/im*v;p.y+=iy/im*v;p.anim+=dt*9;resolve(p);const i=tile(p.x,p.y);if(LINK[i]>=0){travel(p,i);S.warp=.3;sfx('step');if(has('shove'))shoveAll()}}
  camera();flow();p.inv-=dt;p.hurtT+=dt;p.hurtShow-=dt;if(!S.M.deep&&p.hurtT>4&&p.hp<p.maxHp)p.hp=Math.min(p.maxHp,p.hp+45*dt);
  /* target and fire */
- let T=null,td=rangeOf(G);for(const z of S.z){if(z.dead||!targetable(z))continue;const d=hyp(z.x-p.x,z.y-p.y);if(d>=td)continue;
-  if(Math.abs(z.x-S.eye.x-EW/2)>EW/2+4||z.y<S.eye.y-2||z.y>S.eye.y+EH+22||!sees(p.x,p.y,z.x,z.y))continue;td=d;T=z}
- const by=aimAt(td=rangeOf(G));if(by!==undefined){T=by;if(T)td=hyp(T.x-p.x,T.y-p.y)}
- if(holding())T=null;S.target=T;S.cd-=dt;
- if(T)p.ang=Math.atan2(T.y-p.y,T.x-p.x);else if(p.moving)p.ang=Math.atan2(iy,ix);
+ const range=rangeOf(G);let T=CFG.twin?aimAt(range):autoTarget(range);if(holding())T=null;
+ const td=T?hyp(T.x-p.x,T.y-p.y):range;S.target=T;S.cd-=dt;let ready=lockOn(CFG.twin?null:T,w,dt);
+ if(T&&CFG.twin){ready=true;p.ang=Math.atan2(T.y-p.y,T.x-p.x)}else if(!T&&p.moving)p.ang=Math.atan2(iy,ix);
  face(p,Math.cos(p.ang),Math.sin(p.ang));
  if(S.reload>0){S.reload-=dt;if(S.reload<=0){w.mag=maxMag(w);if(has('mag'))S.magT=2;sfx('rel')}}
- else if(T){S.idle=0;if(w.mag<=0)reload();else if(S.cd<=0)shoot()}
+ else if(T){S.idle=0;if(w.mag<=0)reload();else if(ready&&S.cd<=0)shoot()}
  else{S.idle+=dt;if(S.idle>.5&&w.mag<maxMag(w)&&(S.lookT=(S.lookT||0)-dt)<=0){S.lookT=.1;if(timeToReload(w,p.moving?ix/im:0,p.moving?iy/im:0)){S.top=true;if(S.log)S.log.rl[0]++;reload()}}}
  if(S.top){if(T){S.top=false;if(S.log&&S.reload>0){S.log.rl[1]++;if(td<4*TS)S.log.rl[2]++}}else if(S.reload<=0)S.top=false}
  /* windows repair themselves while you stand by them */

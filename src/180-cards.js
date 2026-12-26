@@ -56,7 +56,7 @@ const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.heart
 function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,S.guns.length>1?'You choose which gun it replaces.':'Goes in your empty slot.',c[3]];
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];
  if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+' for the rest of the run.',c[3]]}
- if(has('molo')&&k==='bang')return[c[0],'Bigger fires','Your fires reach 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]];return c}
+ if(has('molo')&&k==='bang')return[c[0],'Bigger fires','Your fires reach 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]];return aimNote(k)?[c[0],c[1],c[2]+aimNote(k),c[3]]:c}
 const GUNPOOL=[['bolt','semi','pump','magnum'],['pump','smg','ar','nail'],['ar','auto','lmg','arc']];
 /* a new gun takes the pistol's place first, then the gun in your hands */
 const outSlot=()=>{const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<0?S.cur:i};

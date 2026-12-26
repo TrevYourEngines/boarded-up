@@ -15,13 +15,13 @@ function buyMod(k,i){
  S.points-=c;fitMod(w,k);if(S.log){if(k==='up')S.log.ups++;else S.log.buy[4]++;if(S.M.deep)S.log.buy[1]+=c}if(k==='up'){if(S.smith)S.smith.used=true}else if(S.bench)S.bench.k++;
  closeShop();sfx('up');float(S.p.x,S.p.y-34,(k==='up'?gname(w):CARDS[k][1]).toUpperCase(),k==='up'?'#ff8adf':'#ffb14a',1);
 }
-const PITCH={ext:'Holds 50% more.',grip:'Spreads half as wide.',sight:'Fires 30% farther, with 5% more headshots.',crit:'10% more headshots. Buy it up to three times.'};
+const PITCH={ext:'Holds 50% more.',grip:'Spreads half as wide.',sight:'Range +30%, headshots +5%.',crit:'10% more headshots. Fits three times.'};
 /* you choose the gun first, so an attachment that doesn't suit it can't push you into paying for the other one.
    The price is beside the name, and a line under it says why you can't have one */
 const whyNot=(w,k)=>takes(w,k)?'':mod(w,k)&&k!=='crit'?'Already fitted':k==='grip'?'Doesn\'t fit this gun':k==='ext'?'A revolver holds six':k==='crit'?'Fitted three times':'Already fitted';
 const canBuy=k=>!!k&&takes(S.guns[selGun],k)&&S.points>=modCost(k);
 const shopScreen=()=>{if(smithing)return smithScreen();const w=S.guns[selGun];return`<h1>Attachments</h1><p class="have">You have ${price(S.points)}. Stays on the gun.</p>`+(S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"><b>${gname(q)}</b><small>${modNames(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+MODS.map(k=>{const n=modCost(k),no=whyNot(w,k)||(S.points<n?'You need '+price(n-S.points)+' more':'');
- return`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${FAM.w[1]}"${no?' disabled':''}>${icon(k)}<span><b>${CARDS[k][1]} <i>${price(n)}</i></b>${no||(k==='grip'&&GUNS[w.id].steady?'Fires 15% faster.':PITCH[k])}</span></button>`}).join('')+'<div class="take" id="take"></div>'};
+ return`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${FAM.w[1]}"${no?' disabled':''}>${icon(k)}<span><b>${CARDS[k][1]} <i>${price(n)}</i></b>${no||(k==='grip'&&GUNS[w.id].steady?'Fires 15% faster.':PITCH[k])+aimNote(k)}</span></button>`}).join('')+'<div class="take" id="take"></div>'};
 /* Leave stays beside the buy button the whole time */
 function shopBar(){for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);$('take').innerHTML=`<div class="duo"><button class="go alt" data-a="leave">Leave</button><button class="go" data-a="take"${sel?'':' disabled'}>${sel?(smithing?'Upgrade for ':'Buy for ')+price(modCost(sel)):smithing?'You need '+price(smithCost()-S.points)+' more':'Pick an attachment'}</button></div>`}
 /* Night shift's bench goes on the free piece of wall nearest the healing machine */

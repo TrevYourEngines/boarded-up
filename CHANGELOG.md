@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.16.0 - 2026-12-26
+
+- Auto aim takes a moment to lock on to a new zombie. Up close it is instant, and the wait grows with distance to 0.4 seconds at eight steps. Once it is on a zombie it stays on it, unless another gets clearly closer.
+- Auto aim can miss from afar. Within four steps it never does, and at eight steps or more one shot in four goes wide.
+- Sight and Steady grip each take away half of the wait and the misses, and each Headhunter a quarter. With a sight and a grip, auto aim is as sharp as it was before.
+- Twin sticks have no wait and no chance misses. The aim is all yours.
+
 ## 1.15.2 - 2026-12-26
 
 - The SMG is redrawn: black, with a shoulder stock, a curved magazine and small red accents.

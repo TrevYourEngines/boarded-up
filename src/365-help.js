@@ -1,7 +1,7 @@
 /* ===== 8b. How to play, one short page for each mode and one for the controls ===== */
 let helpOn='';
 const HELP={classic:()=>['Holdout',[
-  ['Move','by dragging anywhere. Your gun aims, fires and reloads by itself.'],
+  ['Move','by dragging anywhere. Your gun aims, fires and reloads by itself. The farther off a zombie is, the longer it takes to lock on, and some long shots miss. A sight, a grip or a Headhunter on the gun makes it surer.'],
   ['Windows','are the only way in. Stand right beside a broken one to board it up again and earn points. If a board is missing, a zombie outside can claw you.'],
   ['Points','buy guns, doors, perks and the mystery box. Walk up to one and tap the gold button.'],
   ['Power',`is ${MAPS[CFG.map].power}. Perks and the upgrade bench need it.`],
@@ -19,7 +19,7 @@ const HELP={classic:()=>['Holdout',[
   ['Leaving?','Continue on the start screen takes you back to the start of the floor you were on.']]],
  keys:()=>['Controls',[
   ['Touch:','drag to move. Buttons at the bottom throw and swap. A gold one shows up in the other corner when there is something to use: tap it, because dragging from it only moves you.'],
-  ['Twin sticks:','turn them on in Settings to aim with your other thumb.'],
+  ['Twin sticks:','turn them on in Settings to aim with your other thumb. Your gun then fires where you point, with no wait to lock on.'],
   ['Keyboard:','WASD to move, E use, G grenade, Q swap, P pause. Arrows also move, or aim with twin sticks.'],
   ['Controller:','left stick to move. On Xbox, A use, X throw, Y swap, Menu pause.']]]};
 const helpScreen=()=>{const h=HELP[helpOn||=CFG.mode]();return`<h1>How to play</h1><div class="maps three" role="group" aria-label="Topic">${['night','classic','keys'].map(k=>`<button data-h="${k}" aria-pressed="${k===helpOn}">${HELP[k]()[0]}</button>`).join('')}</div><ul>${h[1].map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul>${btn('back','Got it')}`};

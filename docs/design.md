@@ -5,7 +5,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 ## Both modes
 
 - One thumb is enough. The gun aims and fires by itself, and twin sticks are an option.
-- Character looks and settings never change the rules, so scores stay comparable. There are no difficulty levels.
+- Auto aim is the easy way to play, so it pays for it: a moment to lock on to a new zombie and a few wide shots, both only from a distance (`src/325-lock-on.js`). Twin sticks have neither, because a thumb misses by itself. A sight and a grip each take away half, and each Headhunter a quarter, so a well fitted gun aims perfectly. Compare the two with `tests/aimsim.js`.
+- Apart from that, character looks and settings never change the rules, so scores stay comparable. There are no difficulty levels.
 - A reload that has started is never cancelled.
 - An unfinished run is kept from the start of its floor or round, never from the middle of a fight. Death ends it for good.
 - When a new gun replaces one, the player chooses which.

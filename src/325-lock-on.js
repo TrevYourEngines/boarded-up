@@ -1,0 +1,29 @@
+/* ===== 6b. Auto aim: how a gun that aims itself finds its target =====
+   It needs a moment to lock on to a new zombie, longer the farther away it is, and then it stays on it. From a distance some shots go wide.
+   Up close there is neither. Sight, Steady grip and Headhunter take parts of both away, and a sight with a grip takes it all.
+   Twin sticks have none of this, because there the aim, and the misses, are your own.
+   near and far are steps (tiles): the delay grows from none at near to t seconds at far, and misses from none at safe to a share of miss at far */
+const LOCK={near:2,far:8,t:.4,safe:4,miss:.25};
+/* how much of the delay and the misses is left with what is on this gun */
+const slack=w=>Math.max(0,1-(mod(w,'sight')?.5:0)-(mod(w,'grip')?.5:0)-.25*mod(w,'crit'));
+const lockTime=(w,d)=>LOCK.t*clamp((d/TS-LOCK.near)/(LOCK.far-LOCK.near),0,1)*slack(w);
+const missChance=(w,d)=>CFG.twin?0:LOCK.miss*clamp((d/TS-LOCK.safe)/(LOCK.far-LOCK.safe),0,1)*slack(w);
+/* the zombie to aim at: the one it is on already, until another is clearly closer */
+function autoTarget(range){
+ const p=S.p,old=S.lock.z;let b=null,bd=range,od=1e9;
+ for(const z of S.z){if(z.dead||!targetable(z))continue;const d=hyp(z.x-p.x,z.y-p.y);if(d>=range||d>=bd&&z!==old)continue;
+  if(Math.abs(z.x-S.eye.x-EW/2)>EW/2+4||z.y<S.eye.y-2||z.y>S.eye.y+EH+22||!sees(p.x,p.y,z.x,z.y))continue;if(z===old)od=d;if(d<bd){bd=d;b=z}}
+ return od<1e9&&bd>od*.7?old:b;
+}
+/* turns the gun to the target. True once it is on it. A zombie that slips behind a corner for a moment is still locked */
+function lockOn(T,w,dt){
+ const p=S.p,L=S.lock;if(!T){if(L.z&&(L.lost+=dt)>.4)L.z=null;return false}
+ if(L.z!==T){L.z=T;L.t=0;L.on=false}L.lost=0;
+ const a=Math.atan2(T.y-p.y,T.x-p.x),left=lockTime(w,hyp(T.x-p.x,T.y-p.y))-L.t;
+ if(L.on||left<=0){L.on=true;p.ang=a;return true}
+ L.t+=dt;p.ang+=Math.atan2(Math.sin(a-p.ang),Math.cos(a-p.ang))*Math.min(1,dt/left);return false;
+}
+/* how far off the target a shot goes: mostly not at all, and otherwise just past its shoulder */
+function wide(w){const T=S.target,d=T?hyp(T.x-S.p.x,T.y-S.p.y):0,m=T?missChance(w,d):0;return m>0&&rnd()<m?(rnd()<.5?-1:1)*(15+rnd()*8)/d:0}
+/* what an attachment does for auto aim, for the shop and the cards. Surer means that much less delay and that many fewer misses */
+const aimNote=k=>CFG.twin?'':k==='sight'||k==='grip'?' Auto aim 50% surer.':k==='crit'?' Auto aim 25% surer.':'';

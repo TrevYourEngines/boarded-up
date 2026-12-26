@@ -13,10 +13,10 @@ function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
 function shoot(){
  const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(S.perks.D?1.33:1)*steadied(w));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
- const mx=p.x+Math.cos(p.ang)*18,my=p.y+Math.sin(p.ang)*18,hits=new Map();if(G.pel||w.id==='bolt'||w.id==='magnum')S.shake=Math.max(S.shake,2);
+ const mx=p.x+Math.cos(p.ang)*18,my=p.y+Math.sin(p.ang)*18,hits=new Map(),off=wide(w);if(G.pel||w.id==='bolt'||w.id==='magnum')S.shake=Math.max(S.shake,2);
  part(p.x,p.y,14,-Math.sin(p.ang)*40+rnd()*14,Math.cos(p.ang)*40,50,.5,'#d8b04a',1);
  for(let i=0;i<(G.pel||1);i++){
-  const a=p.ang+(G.pel?((i+.5)/G.pel-.5)*2*spreadOf(G)+(rnd()-.5)*.06:(rnd()-.5)*2*spreadOf(G));
+  const a=p.ang+off+(G.pel?((i+.5)/G.pel-.5)*2*spreadOf(G)+(rnd()-.5)*.06:(rnd()-.5)*2*spreadOf(G));
   let len=ray(p.x,p.y,a,rangeOf(G)+10),pr=w.up&&G.upPierce||G.pierce||1;const c=Math.cos(a),s=Math.sin(a),L=[];
   for(const z of S.z){if(z.dead||!targetable(z))continue;const X=z.x-p.x,Y=z.y-p.y,al=X*c+Y*s;if(al<-4||al>len+6)continue;if(Math.abs(X*s-Y*c)<11)L.push([al,z])}
   L.sort((q,r)=>q[0]-r[0]);
