@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.3.0 - 2026-12-26
+
+- You can play with no signal. Open the website once with internet, and it keeps a copy of the game. Settings says when it is ready.
+- Added to a phone's Home Screen, the game has its own icon and opens without the browser's bars. Open it from the icon once with internet before you go offline.
+- After an update, the first visit still plays the old version while the new one is saved. The next visit has it.
+
 ## 1.2.0 - 2026-12-25
 
 - Classic is now called Holdout, and Night shift comes first on the start screen. Your best rounds are kept.

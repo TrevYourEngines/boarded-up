@@ -1,6 +1,6 @@
 // the public website copy, served from a sub-folder the way GitHub Pages does: loads clean, asks for nothing else, plays, and keeps its saves
 const {chromium,ROOT}=require('./lib'),http=require('http'),fs=require('fs'),D=ROOT;
-const T={html:'text/html; charset=utf-8',svg:'image/svg+xml',png:'image/png'};
+const T={html:'text/html; charset=utf-8',svg:'image/svg+xml',png:'image/png',js:'text/javascript',webmanifest:'application/manifest+json'};
 const s=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=D+u.replace('/boarded-up','').replace(/\/$/,'/index.html');if(!u.startsWith('/boarded-up/')||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(fs.readFileSync(f))});
 s.listen(0,async()=>{const U=`http://localhost:${s.address().port}/boarded-up/`,b=await chromium.launch();let bad=0;const ok=(k,v,x='')=>{if(!v)bad++;console.log(v?'ok ':'BAD',k,x)};
 for(const[w,h]of[[393,739],[1280,800]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true}),er=[],rq=[];const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));p.on('request',q=>rq.push(q.url()));p.on('response',r=>r.status()>=400&&er.push(r.status()+' '+r.url()));

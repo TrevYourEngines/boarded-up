@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds Boarded Up from src/ and data/.
 
-  python3 build.py              writes index.html, the game people play on the website
+  python3 build.py              writes index.html, the game people play on the website, and sw.js, which keeps it for offline play
   python3 build.py --readable   the same with full names and line breaks, to get real line numbers in an error
 
 The src/*.js files are joined in name order into one script, so they share one scope, and a const must come
@@ -10,7 +10,7 @@ by that file from data/, or by a value below.
 
 Two copies are made. index.html is for the website. out/arcade.html is the same game without the website's own
 tags and links, because Model Arcade and note apps run it as one file with nothing around it."""
-import glob, os, re, shutil, subprocess, sys
+import glob, hashlib, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARCADE = os.environ.get('ARCADE', '/home/user/arcade')
 SITE = 'https://trevyourengines.github.io/boarded-up/'
@@ -29,6 +29,8 @@ version = re.search(r'^## (\d+\.\d+\.\d+)', read('CHANGELOG.md'), re.M)[1]
 SITE_HEAD = f'''<meta name="description" content="{ABOUT}">
 <meta name="theme-color" content="#14161f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="{SITE}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Boarded Up">
@@ -70,6 +72,8 @@ for path, (head, values) in KINDS.items():
     assert '```' not in page, 'Copy game code puts the game in a ``` fence, so it can hold no ``` itself'
     write(path, page)
     print(f'{path} {version}: {len(page.encode()):,} bytes')
+# the hash ties the offline worker to this exact page, so a changed page always reaches people who saved the last one
+write('sw.js', read('src/site/sw.js').replace('@@hash@@', hashlib.sha256(read('index.html').encode()).hexdigest()))
 if os.path.isdir(os.path.join(ARCADE, 'games')):
     shutil.copyfile(os.path.join(HERE, 'out/arcade.html'), os.path.join(ARCADE, 'games/zombies-2.html'))
     print('copied to', ARCADE)

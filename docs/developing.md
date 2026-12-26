@@ -8,7 +8,8 @@
 | `data/` | Tile maps and floor data. Don't edit them. Change `tools/plans.py` and run `tools/gen_floors.py`, or change `tools/gen_hotel.py` or `tools/gen_holdout.py` and run it. The last one makes Holdout's other four maps, and stops if a room can't be reached or is a dead end. `--show` prints them. |
 | `tests/` | `check.py` runs the ones that pass or fail. `*sim.js` compares balance with bots, and `*shots.js` takes pictures. |
 | `tools/` | Map generators, picture sheets, the link preview, and `release.sh`. |
-| `index.html` | The built game, which GitHub Pages serves. |
+| `index.html`, `sw.js` | The built game, which GitHub Pages serves, and the worker that keeps it for offline play. `build.py` makes both. |
+| `manifest.webmanifest`, `*.png` icons | The Home Screen name and icons. After a change to `icon.svg`, run `node tools/icons.js`. |
 | `out/` | Test pictures and the arcade copy. Git ignores it. |
 
 All the files in `src/` share one scope, so a `const` must come before the file that uses it while the page loads. The game loads nothing from the web to play, and it must still run when the browser blocks saving.
@@ -27,6 +28,12 @@ All the files in `src/` share one scope, so a `const` must come before the file 
 4. GitHub Pages rebuilds in a minute or two. Run `node tests/livecheck.js` to check the real page.
 
 To go back to an earlier version, revert its commit, which is named `Release` and the version.
+
+## Offline play
+
+`src/site/sw.js` saves `index.html` in the browser, and `src/367-offline.js` starts it and writes the line in Settings. Only the website has it. A visit plays the saved copy and fetches a newer one for the next visit, so after a release you see the new version on the second visit. The worker holds the hash of the page it belongs to and refuses any other, because GitHub can serve an old page beside a new worker for a few minutes. Never rename or delete `sw.js`: people who saved the game look for updates at that address.
+
+Don't add `viewport-fit=cover` or a see-through status bar without trying them on a real iPhone. As of December 2026 iOS has open bugs with both in Home Screen apps (WebKit bugs 301994 and 313800).
 
 ## Saved data
 
