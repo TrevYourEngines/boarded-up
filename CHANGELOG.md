@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.18.2 - 2026-12-26
+
+- The Nail Gun is redrawn as a framing nailer: a yellow body, a slim nose and a straight strip of nails that runs from the nose back to the handle. The round coil is gone.
+- The SMG is about a third shorter, so it looks small beside the Assault Rifle.
+- Steady grips are slimmer and shorter on every gun, and the Magnum's handle is slimmer too.
+
 ## 1.18.1 - 2026-12-26
 
 - The floors are clear again. The pipes, ducts, cables and heaps of coal that lay between machines and walls are gone in both modes, because they looked like something you couldn't walk over. You always could, so nothing about moving around has changed.
