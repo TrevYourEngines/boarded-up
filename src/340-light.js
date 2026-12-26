@@ -42,8 +42,9 @@ function splat(c,s,v){const k=c+s+'_'+v;if(SPL[k])return SPL[k];const w=s*3+4,h=
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=(x-w/2)/(s*1.05),t=(y-h/2)/(s*.62),d=u*u+t*t;if(d<.55+r()*.5)q.fillRect(x,y,1,1);else if(d<2&&r()<.05)q.fillRect(x,y,1+(r()*2|0),1)}
  q.globalCompositeOperation='source-atop';q.fillStyle='rgba(255,190,170,.13)';for(let i=0;i<s;i++)q.fillRect(r()*w|0,h*.25+r()*h*.4|0,2,1);return SPL[k]=o}
 /* soft shade where a floor meets something tall, heavier on the side away from the light above */
-function softShade(g,solid){
+function softShade(g,solid,cut=[]){
  const n=mkc(COLS*3,ROWS*3),q=n.getContext('2d');q.fillStyle='#05040c';for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(solid(x,y))q.fillRect(x*3,y*3,3,3);
+ for(const s of cut){const a=s.h>0?0:2,b=s.t>0?0:2;if(s.fill)q.fillRect(s.x*3+a,s.y*3+b,1,1);if(s.step)q.clearRect(s.Vx*3+2-a,s.y*3+2-b,1,1)}
  g.imageSmoothingEnabled=true;g.globalAlpha=.4;g.drawImage(n,2,7,MW,MH);g.globalAlpha=.3;g.drawImage(n,-1,2,MW,MH);g.globalAlpha=1;g.imageSmoothingEnabled=false}
 /* surface: every edge in the art is raised a little, with grain, stains and hairline cracks on top. One pass over the finished room */
 function surface(c){

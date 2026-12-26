@@ -19,7 +19,7 @@ function outer(K,X,Y,x){
 }
 /* the top of a wall in its room's color, with the panelled side that faces the room. The wall nearest to you shows its outside */
 function wallTop(K,x,y,X,Y){
- const{R}=K,WC=MP.walls,L=walk(at(x-1,y))&&!gap(x-1,y),Q=walk(at(x+1,y))&&!gap(x+1,y),out=at(x,y+1)===',',up=walk(at(x,y-1)),dn=walk(at(x,y+1));
+ const{R}=K,WC=MP.walls,L=walk(at(x-1,y))&&!gap(x-1,y),Q=walk(at(x+1,y))&&!gap(x+1,y),out=at(x,y+1)===','||K.slantOut(x,y),up=walk(at(x,y-1)),dn=walk(at(x,y+1));
  let near=false;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)near=near||walk(at(x+a,y+b));
  const W=WC[roomOf(x,y)],C=shade(W,.5),WL=WC[roomOf(x-1,y)],WR=WC[roomOf(x+1,y)];
  if(!near){R(X,Y,TS,TS,'#1b1920');return}

@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.13.0 - 2026-12-26
+
+- Round rooms have diagonal walls instead of steps: the pool, the ballroom, the Tunnels' cistern, the tasting room, and the cistern and helipad in Holdout.
+- The tower's roof looks like a roof. A low ledge with a railing runs round it, zombies climb in where the ledge is broken, and ducts and cables join the machines up there. Holdout's helipad and antenna deck match.
+
 ## 1.12.1 - 2026-12-26
 
 - Fences in the woods run as one line. They have upright pickets on rails, posts at every opening, and diagonals where they turn a corner or curve round a clearing.

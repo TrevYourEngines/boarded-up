@@ -62,7 +62,7 @@ const HOLD={
   hang(K){const[c]=this.track,l=this.runs.flatMap(([m,x,y,n])=>c>x-1&&c<=x+n+1?[[m,x,y,c-2-x],[m,c+2,y,x+n-c-2]].filter(q=>q[3]>0):[[m,x,y,n]]);BASE.hang.call({...this,runs:l,pins:this.pins},K)},
   furn(K){const{R}=K,[c,a,b]=this.track;BASE.furn.call(this,K);/* the shed doors the wagon comes and goes through */
    for(const y of[a-1,b])for(const Y of[y*TS]){R(c*TS-28,Y-8,56,32,'#0d0b10');for(let i=0;i<9;i++)R(c*TS-26+i*6,Y-6,Math.min(6,52-i*6),24,i&1?'#26282e':'#c8902c');R(c*TS-26,Y+6,52,3,'#0d0b10');R(c*TS-28,Y+18,56,5,'#8a9298')}}},
- tower:{name:'Tower',front:[6,16,1],sfx:'_tower',tower:true,on:'ELEVATORS LOCKED',power:'on the roof, at the Antenna deck',
+ tower:{name:'Tower',front:[6,16,1],sfx:'_tower',tower:true,sky:[8,9],on:'ELEVATORS LOCKED',power:'on the roof, at the Antenna deck',
   loop:'Two staircases join every floor, so go up one and down the other.',hazard:['Elevators','bring up to four zombies at a time and ring first. Power locks them. Glass breaks after four shots.'],
   types:['office','bell','cop','office'],dark:.5,tree:[7.2,10.4],bulb:'#dff0ff',
   walls:['#8f8a84','#8a7a64','#5f6c7a','#6a6e74','#8a94a0','#7a6a5a','#5a6a7a','#8a94a0','#5a6068','#5a6068','#6a6660'],mini:['#7f7a72','#7a6c58','#54606c','#5a5e64','#5f6c7a','#6f5c4a','#4a5a6a','#647282','#4a525c','#424a54','#5a5650'],
@@ -72,6 +72,7 @@ const HOLD={
   wall(K,rb,X,Y,W){rb===3||rb>7?brick(K,X,Y,W):rb===1||rb===5?wood(K,X,Y,W):HIGH.wall(K,rb,X,Y,W)},
   hang(K){BASE.hang.call({...this,runs:this.runs.filter(q=>q[0]!==8&&q[0]!==9&&!this.lifts.some(l=>l[1]===q[2]&&l[0]>=q[1]-1&&l[0]<=q[1]+q[3])),pins:this.pins},K)},
   flat(K){const{R}=K;R(7*TS,11*TS+12,5*TS,4*TS,'#4a5a6a');R(7*TS+4,11*TS+16,5*TS-8,4*TS-8,'#5f7284');for(let i=0;i<13;i++)R(25*TS+6+i*11,8*TS,6,5,i&1?'#26282e':'#c8902c');
+   cable(K,[[25.5,46.8],[25.5,48.2],[22.5,48.2],[22.5,50]]);puddle(K,28.6,48,16,'#2c3a48');
    /* the helipad: a ring and an H */
    for(let i=0;i<150;i++){const u=i*TAU/150;for(const d of[126,130])R(11.5*TS+Math.cos(u)*d-2|0,50.5*TS+Math.sin(u)*d-2|0,5,5,'#c8b45a')}for(const a of[-46,30])R(11.5*TS+a,50.5*TS-54,16,108,'#d8d4c4');R(11.5*TS-34,50.5*TS-8,68,16,'#d8d4c4');
    for(const[x,y,w,X,Y,d]of this.links)flight(K,x,d>0?y:y-1,d>0)}}};

@@ -5,29 +5,32 @@ function buildMap(power){
  const pick=a=>a[r()*a.length|0];
  const WC=MP.walls;
  /* a thing on the wall hangs at the middle of its height. K.up is how much taller than one tile that wall is */
- const on=(x,y,fn)=>{const u=riseAt(MP.flip?COLS-1-x:x,y);K.up=u;K.tx=x;K.ty=y;fn(x*TS,y*TS+8-(u>>1))},K={g,R,pick,r,X_,on,power},faces=[];
- for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
-  const ch=at(x,y),X=x*TS,Y=y*TS;
-  if(ch===','){
-   if(MP.ground&&MP.ground(K,X,Y,x,y))continue;
+ const on=(x,y,fn)=>{const u=riseAt(MP.flip?COLS-1-x:x,y);K.up=u;K.tx=x;K.ty=y;fn(x*TS,y*TS+8-(u>>1))},K={g,R,pick,r,X_,on,power,slantOut:(x,y)=>SL.some(q=>q.t<0&&((q.Vx===x&&q.y===y&&q.tip)||(q.x===x&&q.Hy===y&&q.out))),slant:(x,y)=>slanted(SL,MP.flip?COLS-1-x:x,y)},faces=[];
+ /* the ground outside, one tile at a time */
+ const ground=(x,y)=>{const X=x*TS,Y=y*TS;
+   if(MP.ground&&MP.ground(K,X,Y,x,y))return;
    if(X_){R(X,Y,TS,TS,pick(['#a9bccf','#a3b6ca','#b0c2d3']));for(let i=0;i<5;i++)R(X+(r()*20|0),Y+(r()*22|0),4,1,pick(['#c4d3e0','#93a7bd']));if(r()<.2){const a=X+4+(r()*10|0),b=Y+8+(r()*6|0);R(a,b+2,8,3,'#3a4048');R(a-1,b,10,3,'#dbe6ef')}}
    else{R(X,Y,TS,TS,pick(['#1d2a22','#1b2720','#1f2d24']));
     for(let i=0;i<7;i++){const a=X+(r()*22|0),b=Y+(r()*20|0);R(a,b,1,3,'#2c4030');R(a+1,b+1,1,2,'#35503a')}
     if(r()<.18){const a=X+4+(r()*10|0),b=Y+6+(r()*8|0);R(a,b,6,4,'#3a4048');R(a,b,6,1,'#565e68')}
-    if(r()<.3){const a=X+(r()*18|0),b=Y+(r()*18|0);R(a,b,3,2,pick(['#6b4a24','#7a5a28','#54381e']));R(a+3,b+1,1,1,'#3a2a18')}}
-   continue}
+    if(r()<.3){const a=X+(r()*18|0),b=Y+(r()*18|0);R(a,b,3,2,pick(['#6b4a24','#7a5a28','#54381e']));R(a+3,b+1,1,1,'#3a2a18')}}};
+ const SL=slants();
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+  const ch=at(x,y),X=x*TS,Y=y*TS;
+  if(ch===','){ground(x,y);continue}
   const rm=roomOf(x,y);
   if(isFloor(ch)||ch==='o'||ch==='O'){
    if(ch===':'||(isDoor(ch)&&!(MP.deep&&ch==='a')))doorway(K,x,y,X,Y);else MP.floor(K,rm,X,Y,x,y);
    if(MP.deep&&ch==='a'){R(X,Y,TS,TS,'#3b332c');for(let i=0;i<4;i++)R(X+2,Y+3+i*6,20,1,'#544a40')}
-  }else if(MP.edge&&MP.edge(K,x,y,X,Y)){}else{
+  }else if(MP.edge&&MP.edge(K,x,y,X,Y)){}else if(skyWall(x,y)){ground(x,y);if(ch!=='W'){if(openAt(x,y+1))faces.push([x,y,X,Y,MP.walls[roomOf(x,y+1)]]);else if(openAt(x,y-1)&&outAt(x,y+1))ledgeNear(K,X,Y,x);else ledgeSide(K,x,y,X,Y)}}else{
    const below=at(x,y+1),face=below!=='#'&&(isFloor(below)||below==='o'||below==='O'),W=WC[roomOf(x,face?y+1:y)];
    wallTop(K,x,y,X,Y);
    if(face)faces.push([x,y,X,Y,W]);
   }
  }
+ slantBase(K,SL,ground);
  const turned=fn=>{if(!MP.flip)return fn();g.save();g.translate(MW,0);g.scale(-1,1);fn();g.restore()};
- const inside=(fn)=>{g.save();g.beginPath();for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const q=at(x,y);if(isFloor(q)||q==='o'||q==='O')g.rect(x*TS,y*TS,TS,TS)}g.clip();fn();g.restore()};
+ const inside=(fn)=>{g.save();g.beginPath();for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const q=at(x,y);if(isFloor(q)||q==='o'||q==='O')g.rect(x*TS,y*TS,TS,TS)}for(const q of SL)for(const f of slantFloor(q))g.rect(...f);g.clip();fn();g.restore()};
  /* floor markings, all flat, so nobody walks through anything solid */
  inside(()=>{
   turned(()=>MP.flat(K));
@@ -42,22 +45,24 @@ function buildMap(power){
  const solid=(x,y)=>!isFloor(at(x,y))&&!(MP.glass&&at(x,y)==='o'); // glass that can break leaves no shade behind
  /* outdoors, only a hut's walls throw this shade. A fence, a tent or a rock has its own shadow, not a square one */
  const shady=MP.woods?(x,y)=>solid(x,y)&&!'oO'.includes(at(x,y))&&hutWall(x,y):solid;
- inside(()=>softShade(g,shady));
- if(!MP.woods)for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++){if(solid(x,y))continue;const X=x*TS,Y=y*TS;
+ inside(()=>softShade(g,shady,SL));
+ if(!MP.woods)for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++){if(solid(x,y)||SL.some(q=>q.fill&&q.x===x&&q.y===y))continue;const X=x*TS,Y=y*TS;
   for(const[w,a]of[[2,.22]]){g.fillStyle=`rgba(5,4,12,${a})`;if(solid(x,y-1))g.fillRect(X,Y,TS,w);if(solid(x,y+1))g.fillRect(X,Y+TS-w,TS,w);if(solid(x-1,y))g.fillRect(X,Y,w,TS);if(solid(x+1,y))g.fillRect(X+TS-w,Y,w,TS)}}
  /* wall faces, as tall as a person. They go over the floor's shade, since they stand in front of it */
- for(const[x,y,X,Y,W]of faces){const up=riseAt(x,y),T=Y+8-up;R(X,T-1,TS,1,'#0d0b10');R(X,T,TS,up+16,W);
+ const face=(x,y)=>{const X=x*TS,Y=y*TS,W=MP.walls[roomOf(x,y+1)];if(skyWall(x,y))return ledgeFace(K,X,Y,x);const up=riseAt(x,y),T=Y+8-up;R(X,T-1,TS,1,'#0d0b10');R(X,T,TS,up+16,W);
   g.save();g.beginPath();g.rect(X,T+4,TS,up+4);g.clip();if(MP.plain)MP.plain(K,roomOf(x,y+1),X,T,W,up+4);else for(const o of[10,20])MP.wall(K,roomOf(x,y+1),X,Y-o,W,x);R(X,T,TS,up+8,'#0b091426');g.restore();
   R(X,T,TS,3,shade(W,1.4));R(X,T+3,TS,1,shade(W,.55));
   MP.wall(K,roomOf(x,y+1),X,Y,W,x);R(X,Y+20,TS,4,shade(W,.5));R(X,Y+20,TS,1,shade(W,.85));
   /* a frame where the wall stops at a doorway */
-  for(const[a,b]of[[-1,0],[1,20]])if(gap(x+a,y)){R(X+b,T,4,up+16,'#0d0b10');R(X+b+(a<0?0:1),T,3,up+16,trimOf());R(X+b+(a<0?0:1),T,1,up+16,shade(trimOf(),1.4))}}
+  for(const[a,b]of[[-1,0],[1,20]])if(gap(x+a,y)){R(X+b,T,4,up+16,'#0d0b10');R(X+b+(a<0?0:1),T,3,up+16,trimOf());R(X+b+(a<0?0:1),T,1,up+16,shade(trimOf(),1.4))}};
+ for(const[x,y]of faces)slanted(SL,x,y)?within(g,straight(SL,x,y,y*TS-30,TS+30),()=>face(x,y)):face(x,y);
+ slantFace(K,SL,face);slantTop(K,SL,skyWall);
  /* furniture */
  const B=(x,y,w,h,col,k=1.25)=>{R(x,y,w,h,'#0d0b10');R(x+1,y+1,w-2,h-2,col);R(x+1,y+1,w-2,1,shade(col,k));R(x+1,y+h-3,w-2,2,shade(col,.6))};
  const gift=(x,y,w,h,a,b)=>{B(x,y,w,h,a,1.4);R(x+(w>>1)-1,y+1,2,h-2,b);R(x+1,y+(h>>1)-1,w-2,2,b);R(x+(w>>1)-4,y-2,3,3,b);R(x+(w>>1)+1,y-2,3,3,b)};
  K.B=B;K.gift=gift;turned(()=>MP.furn(K));
  /* moonlight through windows */
- if(!MP.under)for(const w of WINS){const px=w.ny!==0;for(let i=0;i<46;i++){g.fillStyle=`rgba(130,175,235,${.2*(1-i/46)})`;const h=9+i*.3|0,cx=w.cx+w.nx*(12+i),cy=w.cy+w.ny*(12+i);
+ if(!MP.under)for(const w of WINS){if(skyWall(w.x,w.y))continue;const px=w.ny!==0;for(let i=0;i<46;i++){g.fillStyle=`rgba(130,175,235,${.2*(1-i/46)})`;const h=9+i*.3|0,cx=w.cx+w.nx*(12+i),cy=w.cy+w.ny*(12+i);
   px?g.fillRect(cx-h,cy,h*2,1):g.fillRect(cx,cy-h,1,h*2)}}
  /* things hung on the walls */
  turned(()=>MP.hang(K));
@@ -67,7 +72,8 @@ function buildMap(power){
   let px=null;for(const[x,y]of BULBS){if(px&&x-px[0]<=9){R(px[0]+1,Math.max(y,px[1])-2,8,1,'#1d3a26')}R(x,y-2,1,1,'#1d3a26');px=[x,y]}
  }
  /* window frames */
- pits(K,WINS);for(const w of WINS){if(isPit(w))continue;const X=w.x*TS,Y=w.y*TS;if(MP.front&&w.x===MP.front[0]&&w.y===MP.front[1]){entrance(K,...MP.front);continue}if(MP.woods&&!MP.hut.includes(w.room))continue;if(MP.under){R(X,Y,TS,TS,'#3a322c');for(let i=0;i<6;i++){R(X+(i*9)%20,Y+(i%2?0:20),6,4,shade('#5a4a40',.8+i*.07));R(X+(i%2?0:20),Y+(i*7)%20,4,5,shade('#5a4a40',.75+i*.06))}R(X+3,Y+3,18,18,'#0b080a');R(X+5,Y+4,13,3,'#1c1412');continue}windowArt(K,w)}
+ pits(K,WINS);for(const w of WINS){if(isPit(w))continue;if(skyWall(w.x,w.y)){ledgeGap(K,w);continue}const X=w.x*TS,Y=w.y*TS;if(MP.front&&w.x===MP.front[0]&&w.y===MP.front[1]){entrance(K,...MP.front);continue}if(MP.woods&&!MP.hut.includes(w.room))continue;if(MP.under){R(X,Y,TS,TS,'#3a322c');for(let i=0;i<6;i++){R(X+(i*9)%20,Y+(i%2?0:20),6,4,shade('#5a4a40',.8+i*.07));R(X+(i%2?0:20),Y+(i*7)%20,4,5,shade('#5a4a40',.75+i*.06))}R(X+3,Y+3,18,18,'#0b080a');R(X+5,Y+4,13,3,'#1c1412');continue}windowArt(K,w)}
+ if(MP.sky)for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(openAt(x,y-1)&&solidAt(x,y)&&skyWall(x,y)&&outAt(x,y+1))within(g,straight(SL,x,y,y*TS-20,40),()=>ledgeRail(K,x*TS,y*TS));
  if(MP.holes)turned(()=>MP.holes(K));
  /* wall items */
  for(const it of ITEMS){const X=it.x*TS,Y=it.y*TS;

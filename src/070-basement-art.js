@@ -80,5 +80,5 @@ const PIN={
 const BASE={deep:true,sfx:'',links:[],cost:{},lit:[],glows:[],tree:[-9,-9],power:'',loop:'',flat(){},
  festive({R},wreath){for(const[,x,y,n]of this.runs)if(n>2)wreath((x+(n>5?1:0))*TS+12,y*TS+15)},
  hang(K){for(const[m,x,y,n]of this.runs){const a=this.pins[m]||[],mid=n>>1;if(a[0]==='~'&&n>1)pipes(K,x,y,n,this.pipe||'#6b5a52');const l=a.filter(q=>q!=='~');
-  for(let i=0;i<n;i++)if(i===mid&&n>1)lamp(K,x+i,y,this.bulb);else if(l.length&&(i&1)===((mid+1)&1)&&(a[0]!=='~'||i%4===((mid+1)&3)))K.on(x+i,y,(X,Y)=>PIN[l[(i>>1)%l.length]](K,X,Y))}},
+  for(let i=0;i<n;i++)if(i===mid&&n>1)lamp(K,x+i,y,this.bulb);else if(l.length&&!K.slant(x+i,y)&&(i&1)===((mid+1)&1)&&(a[0]!=='~'||i%4===((mid+1)&3)))K.on(x+i,y,(X,Y)=>PIN[l[(i>>1)%l.length]](K,X,Y))}},
  furn(K){for(const[k,x,y,w,h]of this.f)FURN[k](K,x*TS,y*TS,w*TS,h*TS)}};
