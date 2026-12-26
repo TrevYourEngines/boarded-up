@@ -1,0 +1,18 @@
+// Night shift's stalls: which floors sell what, that none of them touch, and that a tap on the use button opens them, also where a touch can't be captured, as on some iPhones. Pictures stall-*.png
+const {GAME,chromium}=require('./lib');
+(async()=>{const b=await chromium.launch(),er=[],ok=(n,v,x='')=>console.log(v?'ok ':'BAD',n,v?'':JSON.stringify(x));
+const open=async(broken,twin)=>{const c=await b.newContext({viewport:{width:393,height:739},hasTouch:true,isMobile:true});await c.addInitScript(([broken,twin])=>{localStorage.setItem('bu_cfg',JSON.stringify({mode:'night',twin}));if(broken)Element.prototype.setPointerCapture=()=>{}},[broken,!!twin]);const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto(GAME);await p.waitForTimeout(250);await p.evaluate(()=>{__game.manual(true);window.floor=(f,at)=>{const G=__game;G.play();const S=G.S;S.round=f-1;S.at=at||G.ROUTE[f-2];G.descend();S.p.inv=1e9;return S}});return[p,await c.newCDPSession(p)]};
+let[p]=await open();
+const v=await p.evaluate(()=>{const G=__game,want=[['smith'],['mach','ax'],['bench'],['mach'],['mach','ax','bench']],o={wrong:[],touch:[],noLocker:0,n:0};
+ for(let t=0;t<40;t++)for(let f=2;f<=30;f++){const S=floor(f>25?26:f),r=f>25?26:f,m=S.mach,l={smith:S.smith,mach:m,ax:m&&m.ax&&{x:m.ax,y:m.y},bench:S.bench},w=want[(r-1)%5];
+  for(const k in l){if(k==='ax'&&w.includes(k)&&!l.ax){o.noLocker++;continue}if(!!l[k]!==w.includes(k))o.wrong.push(r+k)}if(w.includes('ax'))o.n++;
+  const W={smith:14,mach:14,ax:12,bench:14},q=Object.entries(l).filter(e=>e[1]);q.forEach(([k,a],i)=>q.slice(i+1).forEach(([j,c])=>{if(Math.abs(a.x-c.x)<W[k]+W[j]&&Math.abs(a.y-c.y)<36)o.touch.push(S.at+' '+k+' '+j)}))}return o});
+ok('each floor sells what it should',!v.wrong.length,v.wrong.slice(0,9));ok('none of them touch',!v.touch.length,v.touch.slice(0,9));ok('nearly always room for the armor',v.noLocker/v.n<.35,v);
+for(const f of[3,5,10])await p.evaluate(f=>{const S=floor(f),G=__game;S.calm=99;S.warp=0;const q=S.bench;S.p.x=q.x;S.p.y=q.y+20;G.step();G.render();G.hud()},f),await p.screenshot({path:`stall-${f}.png`});
+for(const[broken,twin]of[[false,false],[true,false],[true,true]]){const n=(broken?'no capture':'capture')+(twin?', twin':'')+' ';const[q,c]=await open(broken,twin);
+ const go=async(ms,dx)=>{await q.evaluate(()=>{const S=floor(3),G=__game;S.points=515;S.guns=[{id:'bolt',mag:5,m:{}},{id:'pistol',mag:12,m:{}}];S.calm=99;S.warp=0;S.p.x=S.bench.x;S.p.y=S.bench.y+12;G.step();G.hud();G.render()});
+  const r=await q.locator('#use').boundingBox(),x=r.x+r.width/2,y=r.y+r.height*.7,t=(type,X)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:X,y}]});await t('touchStart',x);if(dx)await t('touchMove',x+dx/2),await t('touchMove',x+dx);await q.waitForTimeout(ms);const joy=await q.evaluate(()=>[__game.joy.on,__game.joy.dx,__game.aim.on]);await t('touchEnd');await q.waitForTimeout(60);return[await q.evaluate(()=>__game.mode),joy,await q.evaluate(()=>__game.joy.on||__game.aim.on)]};
+ let r=await go(60,0);ok(n+'tap opens',r[0]==='shop',r);
+ if(broken&&!twin){await q.waitForTimeout(400);await q.tap('[data-c=ext]');await q.tap('[data-a=take]');ok(n+'and buys',await q.evaluate(()=>__game.S.points<515&&__game.S.guns[0].m.ext===1&&__game.mode==='play'))}
+ r=await go(900,0);ok(n+'slow tap opens',r[0]==='shop',r);r=await go(80,12);ok(n+'shaky tap opens',r[0]==='shop',r);r=await go(80,40);ok(n+'a slide steers and buys nothing',r[0]==='play'&&(r[1][0]||r[1][2])&&!r[2],r);await q.close()}
+console.log('errors',er);await b.close()})().catch(e=>{console.error('Error:',e.message);process.exit(1)});

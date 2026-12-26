@@ -3,14 +3,7 @@
    It asks more each time, and from the fourth boss on the price stays the same. */
 let smithing=false;
 const smithCost=()=>250*clamp(S.round/5|0,1,4);
-/* against a wall, clear of the machine, the workbench and whatever else there is to do. On the train that is one of the last carriages, because there is no going back */
-function placeSmith(){
- S.smith=null;if(!S.round||S.round%5)return;
- const m=S.mach,taken=[...S.job?S.job.spots:[],...S.bench?[S.bench]:[],...m?[m]:[],...m&&m.ax?[{x:m.ax,y:m.y}]:[]],E=DOORS.a.t[1];
- const put=l=>{for(const d of[3,2,1.4]){const a=l.map(([x,y])=>({x:x*TS+12,y:y*TS+12,used:false})).filter(q=>taken.every(s=>hyp(s.x-q.x,s.y-q.y)>d*TS));if(a.length){S.smith=a[ri(a.length)];return true}}return false};
- if(MP.push){for(let n=MP.rooms.length-1;n>=0;n--){const a=[];for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&roomOf(x,y)===n&&Math.abs(x-E.x)>1&&!WINS.some(w=>hyp(w.x-x,w.y-y)<2))a.push([x,y]);if(put(a))return}return}
- for(const n of[6,4,3,2,1,1,1])if(put(wallSpots(n)))return;
-}
+function placeSmith(){S.smith=null;const q=sells('smith')&&stallSpot(taken());if(q)S.smith={...q,used:false}}
 function smithInfo(){
  const b=S.smith,p=S.p;if(!b)return null;const d=hyp(b.x-p.x,b.y-p.y);if(d>1.5*TS||[S.mach,S.bench].some(q=>q&&hyp(q.x-p.x,q.y-p.y)<d))return null;
  if(b.used)return{t:'Upgrade bench',sub:'Used. The next one is after the next boss',ok:false};if(S.guns.every(w=>w.up))return{t:'Upgrade bench',sub:'Your guns are already upgraded',ok:false};
@@ -19,8 +12,8 @@ function smithInfo(){
 function openSmith(){smithing=true;enterShop();selGun=S.guns[S.cur].up?S.guns.findIndex(w=>!w.up):S.cur;sel=canBuy('up')?'up':null;screen('shop')}
 function smithScreen(){
  const w=S.guns[selGun],G=GUNS[w.id];
- return`<h1>Upgrade a gun</h1><p class="have">You have ${price(S.points)}. One gun at each bench.</p>`+(S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"${q.up?' disabled':''}><b>${gname(q)}</b><small>${q.up?'Already upgraded':modNames(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+
- `<div class="card" style="--c:#c8a8ff">${icon('up')}<span><b>${G.up} <i>${price(smithCost())}</i></b>${G.n} with 2.2 times the damage and a 50% bigger magazine.${G.upSay?' '+G.upSay:''}${modNames(w).length?' Attachments stay on.':''}</span></div><div class="take" id="take"></div>`;
+ return`<h1>Upgrade a gun</h1><p class="have">You have ${price(S.points)}. Each bench upgrades one gun.</p>`+(S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"${q.up?' disabled':''}><b>${gname(q)}</b><small>${q.up?'Already upgraded':modNames(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+
+ `<div class="card" style="--c:#c8a8ff">${icon('up')}<span><b>${G.up} <i>${price(smithCost())}</i></b>${G.n} with 2.2 times the damage. Holds 50% more bullets.${G.upSay?' '+G.upSay:''}${modNames(w).length?' Attachments stay on.':''}</span></div><div class="take" id="take"></div>`;
 }
 /* Holdout's upgrade bench, stood against a wall: a rifle on a lit panel over a steel top. 26 by 34 pixels */
 function drawSmith(ox,oy){

@@ -23,7 +23,7 @@ const street=(K,X,Y,x,y)=>{const{R,r,X_}=K;if(X_)return false;R(X,Y,TS,TS,'#2326
 const GRIT=['#5c564c','#3a3631','#6a6358'];
 const HOLD={
  water:{name:'Waterworks',sfx:'_water',under:true,wet:true,on:'THE PUMPS ARE RUNNING',power:'on the north wall of the Long tunnel',
-  loop:'Three doors lead off the Long tunnel, and the Cistern in the middle joins both sides.',hazard:['Water','rises during a round and slows you and them. Power runs the pumps and keeps it low.'],
+  loop:'Three doors lead off the Long tunnel, and the Cistern in the middle joins both sides.',hazard:['Water','rises during a round and slows you and the zombies. Power runs the pumps and keeps it low.'],
   types:['drown','mech','drown','office','punk'],dark:.54,tree:[5.5,28.8],pipe:'#7a6a5a',ground:dirt,
   walls:['#5a4a42','#6a8a86','#5f5048','#4a6058','#7f8f92','#56504c'],mini:['#5f5048','#5f8480','#66584e','#4a6a62','#74868a','#5a5a5c'],
   pins:[['~','grate'],['gauge','notice'],['~','grate','moss'],['moss'],['gauge','towel'],['~','shovel']],glows:[['#ff9a3a',20,26.4,30,.1]],
@@ -48,7 +48,7 @@ const HOLD={
    for(let i=0;i<70;i++){const u=r()*TAU,d=30+r()*34;R(18*TS+Math.cos(u)*d|0,17*TS+Math.sin(u)*d|0,4,2,'#4a3b2a')}
    R(12.6*TS,6.9*TS,3.2*TS,2*TS,'#5a2f28');R(12.6*TS+4,6.9*TS+4,3.2*TS-8,2*TS-8,'#7a463a')}},
  yard:{name:'Rail yard',front:[9,38],sfx:'_yard',on:'SIGNALS ARE WORKING',power:'on the north wall of the Freight yard',
-  loop:'Go out along the Platform and back through the carriages.',hazard:['A loose wagon','runs down the Freight yard track. It hits you and them. Power gives you twice the warning.'],
+  loop:'Go out along the Platform and back through the carriages.',hazard:['A loose wagon','runs down the Freight yard track. It hits you and the zombies. Power gives you twice the warning.'],
   types:['mech','office','bell','punk','maid'],dark:.5,tree:[8,22.8],bulb:'#ffe0a0',
   walls:['#7a5648','#8a6a4a','#6a5a4a','#6a4438','#8a5e3c','#7a3f3a','#6a4438','#5f6a58','#6a4438'],mini:['#7a6250','#8a7256','#6f5c48','#6a665e','#7a5a3c','#7a4040','#5a5048','#66705c','#544c44'],
   pins:[['photo','notice'],['notice'],['coat'],['notice'],['photo'],['mirror'],['~','gauge'],['notice','keys'],['shovel']],glows:[['#ffd98a',8,22.8,60,.2],['#ffd98a',20.5,24.4,30,.2],['#ffd98a',24.5,24.4,30,.2]],

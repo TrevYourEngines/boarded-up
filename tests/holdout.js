@@ -48,10 +48,10 @@ ok('extended mag fills',v.mag===45&&v.same===9999-3000,v);ok('no second one',v.m
 await p.keyboard.press('KeyP');ok('P leaves',await p.evaluate(()=>__game.mode)==='play');await p.evaluate(()=>__game.openShop());await p.waitForTimeout(400);await p.click('[data-a=leave]');ok('Leave leaves',await p.evaluate(()=>__game.mode)==='play');
 /* the bench in Night shift: on every floor with a machine, always within reach and clear of everything */
 p=await open({bu_cfg:{mode:'night',map:'hotel'}});v=await p.evaluate(()=>{const G=__game,o={n:0,none:[],far:[],on:[],shut:[],price:[]};
- for(let t=0;t<12;t++)for(let f=2;f<=25;f++){if(f%2&&f!==25)continue;G.play();const S=G.S;S.round=f-1;S.at=G.ROUTE[f-2];G.descend();if(!S.mach)continue;o.n++;const e=S.bench,m=S.mach,W=G.MP.rows[0].length;if(!e){o.none.push(f);continue}
-  const d=Math.hypot(e.x-m.x,e.y-m.y)/24;if(d>9)o.far.push([f,+d.toFixed(1)]);if(d<.9||m.ax&&Math.hypot(e.x-m.ax,e.y-m.y)<16)o.on.push(f);if(!G.MP.push&&G.FLOW[(e.y/24|0)*W+(e.x/24|0)]<0)o.shut.push(f);
-  S.points=5000;S.p.x=e.x;S.p.y=e.y+8;const u=G.useInfo();if(!u||u.t!=='Attachments')o.shut.push('use '+f);if(!t&&f%4===2)o.price.push(f+': $'+G.modCost('grip'))}
- G.play();const S=G.S;S.round=1;S.at='d0';G.descend();S.points=1000;S.guns=[{id:'smg',mag:30}];S.cur=0;const a=G.modCost('grip');G.openShop();G.buyMod('grip');o.paid=1000-S.points===a&&S.guns[0].m.grip===1&&G.modCost('ext')>a;return o});
+ for(let t=0;t<12;t++)for(let f=2;f<=25;f++){if(f%5!==3&&f%5)continue;G.play();const S=G.S;S.round=f-1;S.at=G.ROUTE[f-2];G.descend();o.n++;const e=S.bench,m=S.mach||{x:-99,y:-99},W=G.MP.rows[0].length;if(!e){o.none.push(f);continue}
+  const d=Math.hypot(e.x-m.x,e.y-m.y)/24;if(d>30&&S.mach)o.far.push([f,+d.toFixed(1)]);if(d<.9||m.ax&&Math.hypot(e.x-m.ax,e.y-m.y)<16)o.on.push(f);if(!G.MP.push&&G.FLOW[(e.y/24|0)*W+(e.x/24|0)]<0)o.shut.push(f);
+  S.points=5000;S.p.x=e.x;S.p.y=e.y+8;const u=G.useInfo();if(!u||u.t!=='Attachments')o.shut.push('use '+f);if(!t&&f%5===3)o.price.push(f+': $'+G.modCost('grip'))}
+ G.play();const S=G.S;S.round=2;S.at='d1s';G.descend();S.points=1000;S.guns=[{id:'smg',mag:30}];S.cur=0;const a=G.modCost('grip');G.openShop();G.buyMod('grip');o.paid=1000-S.points===a&&S.guns[0].m.grip===1&&G.modCost('ext')>a;return o});
 console.log('night floors with a bench',v.n,'prices',v.price.join(', '));ok('night bench',!v.none.length&&!v.on.length&&!v.shut.length&&v.paid,v);if(v.far.length)console.log('far from the machine',JSON.stringify(v.far));
 /* the start screen and the shop at every size: all of it on screen, no word cut, nothing on top of anything else */
 await Promise.all([[320,568],[375,553],[393,739],[667,331],[844,390],[1280,800]].map(async([w,h])=>{const p=await open({bu_cfg:{mode:'classic',map:'yard'},bu_best_water:'104',bu_biome:'4'},{width:w,height:h});

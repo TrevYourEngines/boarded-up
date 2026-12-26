@@ -18,7 +18,7 @@ addEventListener('pointerdown',()=>{padMode(false);const e=document.activeElemen
 addEventListener('gamepadconnected',e=>{pad.found=e.gamepad.id;padLine()});
 addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index!==pad.at)return;pad.found='';pad.at=-1;pad.was={};padLine();const was=pad.on;padMode(false);if(was&&mode==='play'){pause();padSay('Controller disconnected')}});
 /* the line in Settings that shows whether the game can hear the controller */
-function padLine(){const e=$('padst');if(e)e.textContent=pad.found?pad.found.replace(/\s*(\(|extended gamepad).*/i,'')+(pad.last?', last press: '+pad.last:''):!navigator.getGamepads?'This browser does not let games read controllers':'None heard yet. Press any button on it'}
+function padLine(){const e=$('padst');if(e)e.textContent=pad.found?pad.found.replace(/\s*(\(|extended gamepad).*/i,'')+(pad.last?', last press: '+pad.last:''):!navigator.getGamepads?'This browser does not let games read controllers':'No controller found yet. Press any button on it'}
 /* ---- menus: the d-pad or stick moves to the nearest button that way ---- */
 const padKey=e=>Object.entries(e.dataset).map(([k,v])=>k+v).join()||e.id;
 const padList=()=>[...$('ov').querySelectorAll('button:not(:disabled),input,a')].filter(e=>e.offsetParent);

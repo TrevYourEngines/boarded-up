@@ -83,27 +83,28 @@ const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imu
 /* steady marks an accurate gun that a grip makes faster, and noext one that can't hold a longer magazine */
 /* crit adds to the chance of a headshot, limp is how many seconds a hit slows a zombie, and a gun with nodice is left out of Loaded dice, so that card's odds stay as good as they were */
 /* wild is the share of auto aim's shots that go wide at the end of the gun's range: little for a gun that fires slowly and true, a lot for one that sprays. The shotguns have none, because they only reach as far as auto aim is exact */
+/* say is what a card tells you about the gun */
 /* every upgrade is 2.2 times the damage and half again the magazine. upRate and upPierce are what one gun's upgrade adds to that, and upSay is how it says so */
 const GUNS={
  pistol:{n:'Pistol',up:'Judge and Jury',dmg:30,rate:4,mag:12,rel:1.2,rng:6,steady:1,wild:.2,snd:0},
- bolt:{n:'Bolt Rifle',up:'The Long Goodbye',cost:500,dmg:220,rate:.9,mag:5,rel:2.2,rng:10,pierce:3,steady:1,wild:.05,snd:2,upRate:1.8,upPierce:99,upSay:'Fires twice as fast and shoots through everything.'},
- semi:{n:'Semi-Auto Rifle',up:'Paper Puncher',cost:600,dmg:75,rate:3.2,mag:10,rel:1.8,rng:9,pierce:2,steady:1,wild:.1,snd:1},
- pump:{n:'Pump Shotgun',up:'Door Knocker',cost:1000,dmg:35,pel:8,rate:1.1,mag:6,rel:2.4,rng:4,spread:.26,kb:150,snd:3},
- smg:{n:'SMG',up:'Hornet Nest',cost:1200,dmg:38,rate:12,mag:30,rel:1.7,rng:6,spread:.05,wild:.35,snd:0},
- ar:{n:'Assault Rifle',up:'Night Shift',cost:1600,dmg:48,rate:9,mag:30,rel:2,rng:8,spread:.03,wild:.25,snd:1},
- auto:{n:'Auto Shotgun',up:'Crowd Pleaser',cost:2500,dmg:30,pel:8,rate:3.5,mag:10,rel:2.8,rng:4,spread:.26,kb:90,slow:.9,snd:3},
- lmg:{n:'Light Machine Gun',up:'The Lawn Mower',dmg:55,rate:11,mag:80,rel:3.2,rng:8,spread:.05,slow:.85,wild:.35,snd:1},
- arc:{n:'Arc Blaster',up:'Storm Drain',dmg:300,rate:2,mag:16,rel:2.5,rng:8,splash:1.2,wild:.12,snd:4},
- magnum:{n:'Magnum',up:'Last Word',dmg:140,rate:1.5,mag:6,rel:1.7,rng:7,pierce:2,kb:110,crit:.2,noext:1,steady:1,wild:.06,snd:5,nodice:1},
- nail:{n:'Nail Gun',up:'Finish Carpenter',dmg:55,rate:7,mag:24,rel:1.8,rng:6,spread:.04,limp:1.5,wild:.3,snd:6,nodice:1}};
+ bolt:{n:'Bolt Rifle',say:'Slow, strong and long range. One shot goes through three zombies.',up:'The Long Goodbye',cost:500,dmg:220,rate:.9,mag:5,rel:2.2,rng:10,pierce:3,steady:1,wild:.05,snd:2,upRate:1.8,upPierce:99,upSay:'Fires twice as fast and shoots through everything.'},
+ semi:{n:'Semi-Auto Rifle',say:'Steady and long range. One shot goes through two zombies.',up:'Paper Puncher',cost:600,dmg:75,rate:3.2,mag:10,rel:1.8,rng:9,pierce:2,steady:1,wild:.1,snd:1},
+ pump:{n:'Pump Shotgun',say:'Very strong up close. Short range.',up:'Door Knocker',cost:1000,dmg:35,pel:8,rate:1.1,mag:6,rel:2.4,rng:4,spread:.26,kb:150,snd:3},
+ smg:{n:'SMG',say:'Fires very fast, with weaker shots.',up:'Hornet Nest',cost:1200,dmg:38,rate:12,mag:30,rel:1.7,rng:6,spread:.05,wild:.35,snd:0},
+ ar:{n:'Assault Rifle',say:'Fires fast, with long range.',up:'Night Shift',cost:1600,dmg:48,rate:9,mag:30,rel:2,rng:8,spread:.03,wild:.25,snd:1},
+ auto:{n:'Auto Shotgun',say:'A fast shotgun with short range. You walk 10% slower.',up:'Crowd Pleaser',cost:2500,dmg:30,pel:8,rate:3.5,mag:10,rel:2.8,rng:4,spread:.26,kb:90,slow:.9,snd:3},
+ lmg:{n:'Light Machine Gun',say:'80 bullets before a reload, but you walk 15% slower.',up:'The Lawn Mower',dmg:55,rate:11,mag:80,rel:3.2,rng:8,spread:.05,slow:.85,wild:.35,snd:1},
+ arc:{n:'Arc Blaster',say:'Every shot explodes. The strongest gun there is.',up:'Storm Drain',dmg:300,rate:2,mag:16,rel:2.5,rng:8,splash:1.2,wild:.12,snd:4},
+ magnum:{n:'Magnum',say:'Six strong shots. One in four is a headshot.',up:'Last Word',dmg:140,rate:1.5,mag:6,rel:1.7,rng:7,pierce:2,kb:110,crit:.2,noext:1,steady:1,wild:.06,snd:5,nodice:1},
+ nail:{n:'Nail Gun',say:'Each hit slows a zombie for 1.5 seconds.',up:'Finish Carpenter',dmg:55,rate:7,mag:24,rel:1.8,rng:6,spread:.04,limp:1.5,wild:.3,snd:6,nodice:1}};
 const PERK={
- H:{n:'Thick Skin',d:'Health 100 to 200',cost:2500,c:'#c8402f'},
- Q:{n:'Quick Hands',d:'Reload and repair 2x',cost:3000,c:'#2f9e58'},
- D:{n:'Double Trouble',d:'33% faster fire',cost:2000,c:'#d08a22'},
- F:{n:'Fleet Feet',d:'15% faster moves',cost:2000,c:'#c9a93a'},
- R:{n:'Second Wind',d:'Revive once',cost:500,c:'#3a86c8'}};
+ H:{n:'Thick Skin',d:'Adds 100 to your full health',cost:2500,c:'#c8402f'},
+ Q:{n:'Quick Hands',d:'Reload and board up twice as fast',cost:3000,c:'#2f9e58'},
+ D:{n:'Double Trouble',d:'Guns fire 33% faster',cost:2000,c:'#d08a22'},
+ F:{n:'Fleet Feet',d:'You move 15% faster',cost:2000,c:'#c9a93a'},
+ R:{n:'Second Wind',d:'Brings you back once, but takes your other perks',cost:500,c:'#3a86c8'}};
 const PUPS={atom:['Atom Bomb','#ffe36b'],insta:['Insta-Kill','#ff6b5e'],dbl:['Double Points','#ffd257'],
- carp:['Carpenter','#e0a05a'],med:['Medkit','#7dffa0'],gren:['Grenade Refill','#9fd0ff']};
+ carp:['Windows boarded','#e0a05a'],med:['Full health','#7dffa0'],gren:['Grenades refilled','#9fd0ff']};
 const WALLGUN={1:'bolt',2:'semi',3:'pump',4:'smg',5:'ar',6:'auto'};
 
 

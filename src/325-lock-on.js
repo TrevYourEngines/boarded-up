@@ -25,5 +25,7 @@ function lockOn(T,w,dt){
 }
 /* how far off the target a shot goes: mostly not at all, and otherwise just past its shoulder */
 function wide(w){const T=S.target,d=T?hyp(T.x-S.p.x,T.y-S.p.y):0,m=T?missChance(w,d):0;return m>0&&rnd()<m?(rnd()<.5?-1:1)*(15+rnd()*8)/d:0}
-/* what an attachment does for auto aim, for the shop and the cards. Surer means that much less delay and that many fewer misses */
-const aimNote=k=>CFG.twin?'':k==='sight'||k==='grip'?' Auto aim 50% surer.':k==='crit'?' Auto aim 25% surer.':'';
+/* what an attachment does for auto aim, for the shop and the cards. The delay shrinks by as much, but only How to play says so */
+const aimNote=k=>CFG.twin?'':k==='sight'||k==='grip'?' Auto aim misses 50% less.':k==='crit'?' Auto aim misses 25% less.':'';
+/* the same in fewer words, for the shop */
+const aimShort=k=>aimNote(k)&&`, misses -${k==='crit'?25:50}%`;

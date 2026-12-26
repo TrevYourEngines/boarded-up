@@ -24,7 +24,7 @@ function dailyFloor(n){const l=BIOMES[n/5|0].floors;if(n%5===4||!n)return l[n%5]
 const dayName=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 function dailyButton(){
  const d=today(),q=SAVES.daily,s=DAYS[d];
- return`<button class="daily" data-a="daily"><b>Daily run</b><small>${q&&q.s.daily===d?'Continue: floor '+(q.s.round+1):s?'Today: floor '+s.r+'. Play again for fun':'Start with '+CARDS[giftOf(d)][1]+'. One scored try'}</small></button>`}
+ return`<button class="daily" data-a="daily"><b>Daily run</b><small>${q&&q.s.daily===d?'Continue: floor '+(q.s.round+1):s?'Today: floor '+s.r+'. Playing again isn\'t scored':'Start with '+CARDS[giftOf(d)][1]+'. Only your first try is scored'}</small></button>`}
 const dailyText=()=>'Boarded Up daily run, '+dayName(S.daily)+': floor '+Math.max(1,S.round)+', '+S.kills+' kills.'+(WEB?' '+location.origin+location.pathname:'');
 function shareDaily(b){
  const t=dailyText(),say=ok=>{b.textContent=ok?'Copied':'Copying is blocked here'};

@@ -4,59 +4,59 @@
    a cursed card may take one of their places. Cards marked 1 can come back: they act at once or stack. */
 const FAM={w:['Weapon','#ffb14a'],p:['Perk','#69c3e8'],h:['Health','#7de08a'],x:['Cursed','#c79aff']};
 const CARDS={
- slip:['p','Slipstream','Keep moving for 5 seconds and your shots hit 40% harder until you stop.','18181c1e7fff00db'],
+ slip:['p','Slipstream','Keep moving for 5 seconds and your shots do 40% more damage until you stop.','18181c1e7fff00db'],
  oil:['p','Oil trail','You leave a slick behind you. Zombies on it move at half speed.','10183c7e7eff7e3c'],
- shove:['p','Door shove','Going through a doorway knocks back everything near you.','030307071f1f7fff'],
- miss:['p','Near miss','A zombie that swings and misses you is stunned.','8142241818244281'],
- fresh:['h','Fresh air','The first time you enter each room on a floor, you heal 8.','3c42819999918942'],
+ shove:['p','Door shove','Going through a doorway knocks back every zombie near you.','030307071f1f7fff'],
+ miss:['p','Near miss','A zombie that swings and misses you is stunned for a moment.','8142241818244281'],
+ fresh:['h','Fresh air','The first time you enter each room on a floor, you get 8 health back.','3c42819999918942'],
  adren:['p','Adrenaline','Below half health you run 25% faster.','66ffffff7e3c1800'],
- pins:['p','Loose pins','Running drops a live grenade behind you every 12 seconds.','0c183c7e7e7e3c18'],
- nail:['p','Nail bombs','When the last board comes off a window, it explodes outward.','061c3c7e7e7e3c00'],
- quick:['p','Nail gun','You board up windows twice as fast.','3c7e5bdfdb5b7e3c'],
- wire:['p','Live wire','The first zombie to tear at a fully boarded window loses half its health.','0c18307e0c183060'],
+ pins:['p','Loose pins','While you move, a free grenade drops behind you every 12 seconds. It can\'t hurt you.','0c183c7e7e7e3c18'],
+ nail:['p','Nail bombs','When zombies tear the last board off a window, it explodes and hurts the ones outside.','061c3c7e7e7e3c00'],
+ quick:['p','Fast hammer','You board up windows twice as fast.','3c7e5bdfdb5b7e3c'],
+ wire:['p','Live wire','The first zombie to tear at a window with all its boards loses half its health.','0c18307e0c183060'],
  reach:['p','Long reach','You board up windows from twice as far away, out of a zombie\'s reach.','f0f0600c0e070301'],
- cut:['p','Broken glass','Zombies that climb in limp for 6 seconds.','8844221188442211'],
- safe:['h','Safe room','During a fight, you slowly heal while every window in your room is fully boarded.','183c7effe7e7e7ff'],
+ cut:['p','Broken glass','Zombies that climb in are 40% slower for 6 seconds.','8844221188442211'],
+ safe:['h','Safe room','During a fight, you slowly heal while every window in your room has all its boards.','183c7effe7e7e7ff'],
  last:['w','Last bullet','The final shot in every magazine does triple damage.','183c3c3c3c003c3c'],
  swap:['w','Quick swap','The gun you put away reloads itself.','04feff000020ff7f'],
- arc:['w','Arc rounds','Each kill sparks into the nearest zombie.','e0a0f8280e0a0f03'],
+ arc:['w','Arc rounds','Each kill shocks the nearest zombie for about a third of its health.','e0a0f8280e0a0f03'],
  point:['w','Point blank','Double damage to anything within two steps of you.','3c4299bdbd99423c'],
  mag:['w','Fresh mag','After a reload you fire twice as fast for 2 seconds.','7e42427e42427e7e'],
- bang:['w','Bigger bangs','Grenades reach 50% farther. Kill four with one and you get it back.','9152347e7e345291'],
+ bang:['w','Bigger bangs','Grenades reach 50% farther. Kill four zombies with one and you get it back.','9152347e7e345291'],
  mark:['w','First strike','Your first hit on an unhurt zombie does double damage.','187e5adbdb5a7e18'],
- ext:['w','Extended mag','One gun holds 50% more.','3c2c3c2c3c2c3c3c',1],
- grip:['w','Steady grip','One gun spreads half as wide. An accurate one fires 15% faster instead.','00ffff3c18383030',1],
- sight:['w','Sight','One gun fires 30% farther and gets 5% more headshots. With Headhunter on it too, headshots do triple.','18183ce7e73c1818',1],
- crit:['w','Headhunter','One gun gets 10% more headshots, which do double damage. You can take this again.','0e1c387e1c387040',1],
- molo:['w','Molotovs','Trades your grenades for Molotovs, for good. What walks through the flames burns. You get two each floor.','0c18183c7e7e7e3c'],
- armor:['h','Body armor','Stops the next two hits, then breaks. Puddles and steam still sting.','7effffff7e7e3c18',1],
- deal:['p','Second look','Two more rerolls. You can take this again.','3c4281818f86423c',1],
+ ext:['w','Extended mag','One gun holds 50% more bullets.','3c2c3c2c3c2c3c3c',1],
+ grip:['w','Steady grip','One gun\'s shots spread half as wide. If it\'s already accurate, it fires 15% faster instead.','00ffff3c18383030',1],
+ sight:['w','Sight','One gun shoots 30% farther and gets 5% more headshots. With Headhunter on it too, headshots do triple damage.','18183ce7e73c1818',1],
+ crit:['w','Headhunter','One gun gets 10% more headshots, which do double damage. Fits a gun three times.','0e1c387e1c387040',1],
+ molo:['w','Molotovs','Swaps your grenades for Molotovs for good. Zombies in the flames burn. You get two more each floor.','0c18183c7e7e7e3c'],
+ armor:['h','Body armor','Blocks the next two hits, then breaks. Standing in acid, fire or steam still hurts.','7effffff7e7e3c18',1],
+ deal:['p','Second look','Two free rerolls, to swap the cards on offer for new ones. You can take this again.','3c4281818f86423c',1],
  gun:['w','Gun crate','','0000fffffc707060',1],
  up:['w','Gunsmith','','183c7eff18181818',1],
- sharp:['w','Sharper rounds','All your shots hit 15% harder. You can take this again.','081c3e1c1c1c1c3e',1],
- pack:['p','Grenade belt','Carry one more grenade, and refill them all. You can take this again.','0818187e7e7e7e3c',1],
- pad:['h','Padded jacket','Hits hurt 10% less. You can take this again.','66ffff7e7e7e7e3c',1],
+ sharp:['w','Sharper rounds','All your shots do 15% more damage. You can take this again.','081c3e1c1c1c1c3e',1],
+ pack:['p','Grenade belt','Carry one more grenade, and fill up now. You can take this again.','0818187e7e7e7e3c',1],
+ pad:['h','Padded jacket','Every hit takes 10% less health. You can take this again.','66ffff7e7e7e7e3c',1],
  free:['p','Free perk','','7e424a5a5a4a427e',1],
- hearty:['h','Hearty','25 more health for the rest of the run. You can take this again.','66ffe7c3e77e3c18',1],
- dress:['h','Field dressing','Clearing a floor heals 15.','187e66c3c3667e18'],
- drain:['h','Second helping','Every 10th kill heals 10.','3c3c1818187e7e3c'],
- nurse:['h','Clean boards','Each board you put back heals 2.','ff81ff81ff81ff00'],
- wind:['h','Second Wind','The next hit that would kill you brings you back instead. It uses up your other perks.','1818307e7e0c1818',1],
- glass:['x','Glass jaw','Everything you shoot takes double damage. Your health can never pass 60.','7effdbdbff7e5a5a'],
- keys:['x','Greedy hands','Every hand has a fourth card. New zombies are 12% faster.','7e4242424a42427e'],
- hunt:['x','Hunted','Two hounds join every floor. Killing a hound heals 10 and fills your gun.','a5ffdbff7e3c1800'],
- dice:['x','Loaded dice','You carry one gun. It turns into a random upgraded gun on every floor.','ff81a58199a581ff']};
-const PAIRS=[['oil','arc','Slick fire','sparks set your oil alight'],['nail','wire','Booby trap','once a floor, each blast window gets three boards back'],
- ['last','swap','Two triggers','the first shot after a swap also does triple damage'],['slip','shove','Freight train','at full speed you knock a zombie down every 1.5 seconds'],
+ hearty:['h','Hearty','Raises your full health by 25 and heals 25 now. You can take this again.','66ffe7c3e77e3c18',1],
+ dress:['h','Field dressing','Clearing a floor heals 15 health.','187e66c3c3667e18'],
+ drain:['h','Second helping','Every 10th kill heals 10 health.','3c3c1818187e7e3c'],
+ nurse:['h','Clean boards','Each board you put back heals 2 health.','ff81ff81ff81ff00'],
+ wind:['h','Second Wind','The next hit that would kill you brings you back at full health instead. It uses up your other lettered perks, the ones under your ammo.','1818307e7e0c1818',1],
+ glass:['x','Glass jaw','Your shots do double damage, but your full health can never be more than 60.','7effdbdbff7e5a5a'],
+ keys:['x','Greedy hands','You pick from four cards instead of three, but new zombies are 12% faster.','7e4242424a42427e'],
+ hunt:['x','Hunted','Two hounds join every floor. Killing a hound heals 10 health and reloads your gun.','a5ffdbff7e3c1800'],
+ dice:['x','Loaded dice','You carry only one gun. On every floor it turns into a different random gun, already upgraded.','ff81a58199a581ff']};
+const PAIRS=[['oil','arc','Slick fire','sparks set your oil alight'],['nail','wire','Booby trap','a window that explodes gets three boards back, once a floor'],
+ ['last','swap','Two triggers','the first shot after a swap also does triple damage'],['slip','shove','Freight train','with Slipstream running, you knock back a zombie you run into every 1.5 seconds'],
  ['glass','fresh','Second skin','fresh air heals twice as much'],['miss','point','Counterpunch','stunned zombies take triple damage up close'],['pins','bang','Carpet bomb','grenades drop twice as often']];
 const has=k=>S.c[k]>0,haste=()=>(has('keys')?1.12:1)*(S.risk==='fast'?1.2:1),both=(a,b)=>has(a)&&has(b);
 const owned=()=>Object.keys(S.c),pairOf=k=>PAIRS.filter(q=>q[0]===k||q[1]===k);
 const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.hearty||0);
 /* the gun crate, the gunsmith and the free perk say what they hold */
-function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,S.guns.length>1?'You choose which gun it replaces.':'Goes in your empty slot.',c[3]];
+function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GUNS[S.roll.gun].say+(S.guns.length>1?' It replaces a gun you choose.':' Goes in your empty slot.'),c[3]];
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];
- if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+' for the rest of the run.',c[3]]}
- if(has('molo')&&k==='bang')return[c[0],'Bigger fires','Your fires reach 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]];return aimNote(k)?[c[0],c[1],c[2]+aimNote(k),c[3]]:c}
+ if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+', for the rest of the run.',c[3]]}
+ if(has('molo')&&k==='bang')return[c[0],'Bigger fires','The fire from a Molotov reaches 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]];return aimNote(k)?[c[0],c[1],c[2]+aimNote(k),c[3]]:c}
 const GUNPOOL=[['bolt','semi','pump','magnum'],['pump','smg','ar','nail'],['ar','auto','lmg','arc']];
 /* a new gun takes the pistol's place first, then the gun in your hands */
 const outSlot=()=>{const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<0?S.cur:i};

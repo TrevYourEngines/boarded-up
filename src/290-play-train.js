@@ -17,7 +17,7 @@ function stepPush(dt){
  if(roomOf(p.x/TS|0,p.y/TS|0)===S.zone+1&&p.y<(d.t[0].y-2)*TS-8){
   S.open[k]=false;S.go=false;S.zone++;S.rooms=MP.rooms.map((_,i)=>i===S.zone);S.left=S.quota[S.zone];S.spawnT=.8;for(const z of S.z)if(z.y>(d.t[0].y-1)*TS)z.dead=true;keep(S.z,living);keep(S.warn,q=>q.y<=(d.t[0].y-1)*TS);grid();flow(true);sfx('board');S.shake=3;float(p.x,p.y-34,'LOCKED BEHIND YOU','#ffd257',1)}
 }
-const pushText=()=>S.go?'NEXT CARRIAGE':'CARRIAGE '+(S.zone+1)+' OF '+MP.rooms.length;
+const pushText=()=>S.go?'GO TO NEXT CARRIAGE':'CARRIAGE '+(S.zone+1)+' OF '+MP.rooms.length;
 /* a sliding steel door with a lamp: red while it is locked, green when it lets you through */
 function trainDoor(X,Y,w,open){
  const R=(x,y,a,b,q)=>{g.fillStyle=q;g.fillRect(X+x|0,Y+y|0,a,b)},h=w/2;R(-3,-7,w+6,31,'#0d0b10');R(-2,-6,w+4,5,'#8a9298');R(-2,-6,w+4,1,'#c8d0d4');R(0,-1,w,24,open?'#4a4f57':'#0a090d');

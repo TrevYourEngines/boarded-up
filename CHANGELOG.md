@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.17.0 - 2026-12-26
+
+- The gold button for healing, attachments, doors and guns no longer relies on a browser feature that can fail on iPhones and leave a tap doing nothing. A slow or slightly shaky tap opens a shop too.
+- Night shift's machines are spread out. The floor after a boss has the upgrade bench, the next one healing and armor, then attachments, then healing. Only a boss's floor sells healing, armor and attachments together. Machines never overlap.
+- The card screen says what the next floor sells.
+- Clearer words all over the game: cards, harder floors, attachments, perks, activities, Settings and How to play. Amounts are plain numbers, such as "50% more zombies than usual".
+- A gun on a card says what it is good at, and whether it slows you down.
+- Full house pays more: $160 on floor 3 instead of $95, and $280 on floor 9 instead of $185.
+- The Nail gun card, which boards up windows faster, is now called Fast hammer, so it isn't mistaken for the gun.
+
 ## 1.16.1 - 2026-12-26
 
 - How often auto aim misses from afar now depends on the gun. At the end of its range the Bolt Rifle misses 5% of its shots, the Magnum 6%, the Semi-Auto Rifle 10% and the Arc Blaster 12%. The Pistol misses 20%, the Assault Rifle 25%, the Nail Gun 30%, and the SMG and Light Machine Gun 35%.

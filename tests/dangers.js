@@ -9,8 +9,8 @@ ok('offered on the right floors',!v.bad.length&&v.on[3]>20&&v.on[4]>20&&!v.on[5]
 /* the screen, by hand */
 const ask=(r,l,f=()=>{})=>p.evaluate(([r,l])=>{const G=__game;G.play();const S=G.S;S.round=r-1;S.phase='exit';S.p.hp=50;let n=0;const m=Math.random;for(;n<400&&G.mode!=='risk';n++){S.round=r-1;S.phase='exit';S.p.hp=50;G.takeStairs()}S.risks=l;return[G.mode,S.round]},[r,l]);
 v=await ask(8,['lights','full']);ok('asks',v[0]==='risk',v);await p.evaluate(()=>{const G=__game,S=G.S;});await p.waitForTimeout(450);
-ok('nothing before a pick',await p.$eval('[data-a=take]',e=>e.disabled));await p.screenshot({path:'danger-ask.png'});await p.tap('[data-c=none]');ok('can say no',/usual way/.test(await p.textContent('[data-a=take]')));await p.tap('[data-a=take]');
-v=await p.evaluate(()=>[__game.mode,__game.S.risk,__game.S.round,__game.S.phase]);ok('the usual way',v[0]==='play'&&v[1]===''&&v[3]==='calm',v);
+ok('nothing before a pick',await p.$eval('[data-a=take]',e=>e.disabled));await p.screenshot({path:'danger-ask.png'});await p.tap('[data-c=none]');ok('can say no',/normal floor/.test(await p.textContent('[data-a=take]')));await p.tap('[data-a=take]');
+v=await p.evaluate(()=>[__game.mode,__game.S.risk,__game.S.round,__game.S.phase]);ok('a normal floor',v[0]==='play'&&v[1]===''&&v[3]==='calm',v);
 /* each danger, on every place it can be on */
 for(const k of['lights','full','dogs','fast'])for(const r of[3,8,13,18,23]){if(k==='lights'&&(r===13||r===18))continue;
  v=await p.evaluate(([k,r])=>{const G=__game,o={};for(const risk of['',k]){G.play();const S=G.S;S.round=r-1;S.phase='exit';S.at='d1s';S.risk=risk;G.descend();const c={job:S.job&&S.job.k,boards:G.WINS.reduce((n,w)=>n+w.boards,0),power:S.power,rng:Math.round(G.rangeOf(G.GUNS.bolt))};S.p.maxHp=200;S.p.hp=100;S.points=0;S.armor=0;S.rolls=1;

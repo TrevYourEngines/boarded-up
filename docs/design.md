@@ -40,7 +40,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 ## Night shift
 
 - It has no last floor. One floor is one round, and doors lock behind you.
-- Lost health stays lost. Cash buys healing and armor from a machine that asks more each time.
+- Lost health stays lost. Cash buys healing and armor from machines that ask more each time.
+- A floor sells one or two things, and only a boss's floor has healing, armor and attachments together. Stalls stand apart and never overlap. Which floor sells what is `STALLS` in `src/260-healing.js`, and `tests/stalls.js` checks it.
 - Cards are the main way to get stronger. A card needs a Confirm tap, because stray taps used to pick them. A gun mod goes on one gun and stays there.
 - The first floor after each boss has a bench that upgrades one gun for cash. It is the only way to upgrade a gun apart from Loaded dice, so it is earned and never luck.
 - Loaded dice, the random gun, is meant to be this strong.
@@ -52,9 +53,10 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Screens
 
+- Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.
 - Menus hide the play readouts. Health and cash sit in the top bar, clear of the moving thumb.
 - Buttons that would do nothing are dimmed.
-- The use button pops up in the corner across from the other buttons, and ammo sits at the top. With twin sticks it stays above the others, because a thumb rests in each corner. It works when a short tap ends, and a finger that slides from it steers.
+- The use button pops up in the corner across from the other buttons, and ammo sits at the top. With twin sticks it stays above the others, because a thumb rests in each corner. It works when a tap ends, and a finger that slides from it steers. A thumb that rests on it spends nothing. Read a touch on the window, never through pointer capture, which iPhones can get wrong.
 - Background sound stays well under guns and tearing boards, because those tell you where the danger is. `tests/ambience.js` measures it.
 - Wider view only changes what is drawn. Aiming and spitting go by the normal view (`S.eye`), so it can't help a score.

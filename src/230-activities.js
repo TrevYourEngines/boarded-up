@@ -23,20 +23,20 @@ function jobDone(){
  if(J.k==='power'){S.power=true;S.powT=1.2;S.shake=4;sfx('hum');float(S.p.x,S.p.y-34,'POWER IS ON','#ffd257',1);if(J.wait)openExit()}
  else if(J.k==='fires')float(S.p.x,S.p.y-34,'THE FOG LIFTS','#ff9a3a',1);
  else if(J.k==='radio')hearStory();
- else if(J.k==='fuse')float(S.p.x,S.p.y-34,'THE WINDOWS ARE LIVE','#9fe8ff',1);
+ else if(J.k==='fuse')float(S.p.x,S.p.y-34,'WINDOWS SHOCK ZOMBIES','#9fe8ff',1);
  else if(J.k==='runner')0;
  else if(J.k==='safe'){S.extra=1;float(S.p.x,S.p.y-34,'EXTRA CARD','#8fd4ff',1)}
  else if(S.flood&&(S.flood.max=.12,J.left>0)){S.flood.rate=1/5;S.shake=8;float(S.p.x,S.p.y-34,'THE WATER DRAINS','#8fd0d8',1);sfx('bubble')}
  else if(J.left<=0){S.haz.length=0;float(S.p.x,S.p.y-34,'STEAM IS OFF','#dfe9ee',1)}
- else{S.shake=8;sfx('boom');float(S.p.x,S.p.y-34,'STEAM VENTED','#dfe9ee',1);for(const z of S.z)if(!z.dead){S.boom.push({x:z.x,y:z.y,t:.5,l:.5,r:34,c:'#dfe9ee'});push(z,S.p.x,S.p.y,60,1.5);hurtZ(z,z.max*.5,{arc:9})}}
+ else{S.shake=8;sfx('boom');float(S.p.x,S.p.y-34,'STEAM HITS THE ZOMBIES','#dfe9ee',1);for(const z of S.z)if(!z.dead){S.boom.push({x:z.x,y:z.y,t:.5,l:.5,r:34,c:'#dfe9ee'});push(z,S.p.x,S.p.y,60,1.5);hurtZ(z,z.max*.5,{arc:9})}}
 }
 function stepJob(dt){
  const J=S.job,p=S.p;if(!J||J.done||J.over||S.phase==='calm')return;const K=JOBS[J.k];
  if(stepExtra(J,dt))return;
  if(S.phase==='exit'&&J.k!=='power'){J.over=true;return}
- let all=true;for(const s of J.spots){if(s.on)continue;if(hyp(p.x-s.x,p.y-s.y)<24){s.t+=dt;sfx(J.k==='safe'?'tick':'step',J.k==='safe'?170:260);if(J.k==='safe'&&!J.loud&&s.t>K.need/2){J.loud=true;S.left+=4;S.total+=4;S.spawnT=0;S.shake=5;sfx('bell');float(p.x,p.y-34,'THE ALARM GOES OFF','#ff8a5a',1)}if(s.t>=K.need){s.on=true;sfx('board')}}if(!s.on)all=false}
+ let all=true;for(const s of J.spots){if(s.on)continue;if(hyp(p.x-s.x,p.y-s.y)<24){s.t+=dt;sfx(J.k==='safe'?'tick':'step',J.k==='safe'?170:260);if(J.k==='safe'&&!J.loud&&s.t>K.need/2){J.loud=true;S.left+=4;S.total+=4;S.spawnT=0;S.shake=5;sfx('bell');float(p.x,p.y-34,'ALARM: 4 MORE ZOMBIES','#ff8a5a',1)}if(s.t>=K.need){s.on=true;sfx('board')}}if(!s.on)all=false}
  if(all)return jobDone();
- if(J.k==='valve'&&S.phase==='fight'){if(J.left>0){if((J.left-=dt)<=0){S.shake=10;sfx('boom');float(p.x,p.y-34,'THE STEAM BURSTS','#ff8a5a',1)}}
+ if(J.k==='valve'&&S.phase==='fight'){if(J.left>0){if((J.left-=dt)<=0){S.shake=10;sfx('boom');float(p.x,p.y-34,'TOO LATE: SHUT THE VALVES','#ff8a5a',1)}}
   else if((J.jet-=dt)<=0){J.jet=2;const s=J.spots.find(q=>!q.on);lob('steam',s.x,s.y-18,p.x,p.y,.9);const a=rnd()*TAU,x=p.x+Math.cos(a)*62,y=p.y+Math.sin(a)*62;if(!WALK[tile(x,y)])lob('steam',s.x,s.y-18,x,y,1.05)}}
 }
 /* the line at the top of the screen while there is something to do */

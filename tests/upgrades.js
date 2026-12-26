@@ -22,7 +22,7 @@ await stand(11,499,[{id:'arc',mag:3,up:true},{id:'pump',mag:5}]);await p.tap('#u
 await p.evaluate(()=>document.querySelector('[data-a=take]').click());await p.keyboard.press('KeyP');ok('P leaves',await at()==='play,499,arc+/pump,false',await at());
 v=await p.evaluate(()=>{const G=__game;G.S.guns.forEach(w=>w.up=true);return G.useInfo()});ok('nothing left to do',!v.ok&&/already/.test(v.sub),v);
 /* the attachment shop is still itself afterwards */
-v=await p.evaluate(()=>{const S=floor(6);S.guns=[{id:'smg',mag:3}];S.cur=0;__game.openSmith();__game.closeShop();__game.openShop();return document.querySelectorAll('#ov [data-c]').length});ok('attachments unchanged',v===4,v);
+v=await p.evaluate(()=>{const S=floor(6);S.guns=[{id:'smg',mag:3}];S.cur=0;__game.openSmith();__game.closeShop();S.bench={x:S.p.x,y:S.p.y,k:0};__game.openShop();return document.querySelectorAll('#ov [data-c]').length});ok('attachments unchanged',v===4,v);
 /* a saved run finds its bench again */
 v=await p.evaluate(()=>{const G=__game;G.play();const S=G.S;S.round=5;S.phase='exit';S.log.f=[[5,'d9',1,0,0,0,3,0,'','','','pistol']];G.descend();const a=!!G.S.smith;G.loadRun('night');return[a,!!G.S.smith,G.S.smith.used,G.S.round]});ok('after Continue',v.join()==='true,true,false,5',v);
 /* the card is gone, and the card screen after a boss tells you about the bench */
