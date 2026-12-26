@@ -57,7 +57,7 @@ function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,S.
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];
  if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+' for the rest of the run.',c[3]]}
  if(has('molo')&&k==='bang')return[c[0],'Bigger fires','Your fires reach 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]];return c}
-const GUNPOOL=[['bolt','semi','pump'],['pump','smg','ar'],['ar','auto','lmg','arc']];
+const GUNPOOL=[['bolt','semi','pump','magnum'],['pump','smg','ar','nail'],['ar','auto','lmg','arc']];
 /* a new gun takes the pistol's place first, then the gun in your hands */
 const outSlot=()=>{const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<0?S.cur:i};
 function inDeck(k){

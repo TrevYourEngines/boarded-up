@@ -18,7 +18,7 @@ function layFloor(){
  p.x=START.x;p.y=START.y;S.phase='calm';S.calm=S.M.calm;S.warp=.55;if(has('dice'))dealt('dice'+S.round,rollDice);grid();flow(true);S.power=true;if(S.risk)S.job=null;else planJob();settleRisk();placeMachine();placeLocker();placeBench();placeSmith();startFlood();startPush();startTower();speak();S.clear=0;camera();hud();
 }
 function openExit(){if(theEnd()&&!(S.mic&&S.mic.done)){if(!S.mic)putMic();return}if(dark()){S.job.wait=true;float(S.p.x,S.p.y-34,'STAIRS NEED POWER','#ffd257',1);return}S.open.a=true;grid();flow(true);sfx('rip');S.shake=5;float(S.p.x,S.p.y-34,MP.woods?'THE TRAIL IS OPEN':MP.yard?'THE LINE IS CLEAR':MP.rail?'LAST DOOR IS OPEN':MP.roof?'THE NIGHT GOES ON':MP.tower?'STAIRS UP ARE OPEN':'STAIRS OPEN','#7dffa0',1)}
-function rollDice(){const old=S.guns[S.cur]||S.guns[0],own=old.id,l=Object.keys(GUNS).filter(k=>k!=='pistol'&&k!==own),w=mkGun(l[ri(l.length)]);w.m=old.m;w.up=true;w.mag=maxMag(w);S.guns=[w];S.cur=0;S.reload=0}
+function rollDice(){const old=S.guns[S.cur]||S.guns[0],own=old.id,l=Object.keys(GUNS).filter(k=>k!=='pistol'&&k!==own&&!GUNS[k].nodice),w=mkGun(l[ri(l.length)]);w.m=old.m;w.up=true;w.mag=maxMag(w);S.guns=[w];S.cur=0;S.reload=0}
 MODES.night={...MODES.classic,name:'Night shift',save:'bu_deep',start:{...MODES.classic.start,points:0},
  /* hits: share of a hit's damage that lands, since lost health stays lost. aid: what the machine asks for its first heal */
  hits:.8,aid:r=>30+20*r,cards:true,deep:true,maxDrops:0,calm:2.5,

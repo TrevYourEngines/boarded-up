@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.11.0 - 2026-12-26
+
+- New gun: the Magnum. Six heavy shots that go through two zombies, and one in four is a headshot. Night shift offers it from the start.
+- New gun: the Nail Gun. Fast and light, and every hit slows a zombie for a second and a half. Bosses shrug it off. Night shift offers it on floors 3 to 6.
+- Both can come out of Holdout's mystery box too. Loaded dice deals the same guns as before.
+
 ## 1.10.1 - 2026-12-26
 
 - The strips across doorways are gone. One room's floor now runs through each doorway and meets the next at the wall, so no tile or plank is cut.

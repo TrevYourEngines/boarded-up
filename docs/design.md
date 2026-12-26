@@ -10,6 +10,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - An unfinished run is kept from the start of its floor or round, never from the middle of a fight. Death ends it for good.
 - When a new gun replaces one, the player chooses which.
 - Every gun's upgrade is the same, except the Bolt Rifle's, which also doubles its pace and shoots through everything. It is slow on purpose until then.
+- The Magnum is the headshot gun and the Nail Gun is the one that slows a crowd. Neither slows or stops a boss, and neither comes out of Loaded dice, because they would lower its odds of a strong gun. A new gun must do something no other gun does.
 - The Arc Blaster is far ahead of the other guns. It is the rare prize.
 - You board up a window only from right beside it. A zombie there claws through once a board is missing, and its arm reaches as far as you do, so boarding up in its face costs health. It swings for less than a zombie in the room does, and it isn't tearing while it swings.
 - Decoration never blocks movement.

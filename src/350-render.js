@@ -114,7 +114,7 @@ function render(){
  for(const b of S.boom){const q=1-b.t/b.l,r=b.r*(.4+.6*q);g.strokeStyle=b.c;g.lineWidth=Math.max(1,5*(1-q));g.beginPath();g.arc(b.x-ox,b.y-oy,r,0,TAU);g.stroke()}
  for(const t of FXP.tr)if(t.on){g.strokeStyle=t.c;g.beginPath();g.moveTo(t.x-ox,t.y-oy);g.lineTo(t.x2-ox,t.y2-oy);g.lineWidth=t.w+4;g.globalAlpha=t.t/.07*.22;g.stroke();g.lineWidth=t.w;g.globalAlpha=t.t/.07;g.stroke();g.globalAlpha=1}
  for(const q of S.pu){if(q.t<5&&(q.t*6|0)&1)continue;const x=q.x-ox|0,y=q.y-oy-9+Math.sin(T*4)*2|0;g.globalAlpha=.35;g.drawImage(glow,x-18,y-18,36,36);g.globalAlpha=1;g.drawImage(PUI[q.k],x-9,y-8)}
- if(B.state!=='idle'){const ks=Object.keys(GUNS),k=B.state==='roll'?ks[1+((B.t*12|0)%8)]:B.gun;g.globalAlpha=.4;g.drawImage(glow,bx-22,by-46,44,44);g.globalAlpha=1;g.drawImage(gunS[k],bx-14,by-32+Math.sin(T*3)*2|0)}
+ if(B.state!=='idle'){const ks=Object.keys(GUNS),k=B.state==='roll'?ks[1+(B.t*12|0)%(ks.length-1)]:B.gun;g.globalAlpha=.4;g.drawImage(glow,bx-22,by-46,44,44);g.globalAlpha=1;g.drawImage(gunS[k],bx-14,by-32+Math.sin(T*3)*2|0)}
  if(S.reload>0){const x=S.p.x-ox,y=S.p.y-oy-12,q=1-S.reload/S.relMax;g.lineWidth=2;g.strokeStyle='#0009';g.beginPath();g.arc(x,y,21,0,TAU);g.stroke();g.strokeStyle='#ffd257';g.beginPath();g.arc(x,y,21,-PI/2,-PI/2+TAU*q);g.stroke()}
  outside(ox,oy,T);g.setTransform(1,0,0,1,0,0);bloom();g.setTransform(1,0,0,1,0,0);edges(S.M.deep?clamp(Math.max(S.p.hurtShow*.6,1-2*S.p.hp/S.p.maxHp),0,1):clamp(1-S.p.hp/S.p.maxHp,0,1));
  /* to the screen, whole-number scale */
