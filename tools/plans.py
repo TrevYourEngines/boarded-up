@@ -85,6 +85,10 @@ P['Containment']=dict(rooms=[R('Ring corridor',(3,3,21,3),(3,6,3,14),(21,6,3,14)
 P['Test chamber']=dict(rooms=[R('Test chamber',circ=(13,12,8.7)),R('Broadcast room',(23,8,5,9))],
  doors=[((22,9),(22,10),(22,11)),((22,13),(22,14),(22,15))],b=[('O',8,8,2,2),('O',17,8,2,2),('O',8,15,2,2),('O',17,15,2,2),('o',12,12,2,1),('o',25,12,2,1)],wins=[(4,10),(4,14),(11,21),(15,21),(28,9),(28,15)],exit=(12,3),P=(13,18),loop='ring',shape='',gain='')
 LABS=['Decontamination','Tube hall','Cold storage','Containment','Test chamber']
+# Floors on trial, reached from Test floors in Settings. lanes: rooms with one way out, where only zombies walk. src/304-play-stand.js puts a barricade in every doorway.
+P['Staff canteen']=dict(lanes=1,rooms=[R('Canteen',(8,14,15,10)),R('Back stairs',(14,4,3,9)),R('Loading bay',(3,20,4,3)),R('Service corridor',(24,9,3,13))],
+ doors=[((14,13),(15,13),(16,13)),((7,20),(7,21),(7,22)),((23,19),(23,20),(23,21))],b=[('o',12,18,7,2),('O',11,16,1,1),('O',19,16,1,1)],wins=[(15,3),(2,21),(25,8)],exit=(9,13),P=(10,15),loop=[],shape='',gain='')
+TRIAL=['Staff canteen']
 ORDER=['Lobby','Laundry','Kitchen','Staff quarters','Boiler room','Wine cellar','Bowling alley','Drained pool','Tunnels','Sunken ballroom']
 CUTS=['Laundry s','Kitchen s','Staff quarters m','Boiler room m','Wine cellar m','Bowling alley m','Sunken ballroom late']
 def cells(r):
@@ -132,7 +136,7 @@ def build(n):
   for a,b in N4:
    e=(c[0]+a,c[1]+b)
    if e in walk and e not in seen:seen.add(e);q.append(e)
- assert seen==walk,(n,'unreachable',walk-seen);assert p.get('push') or min(deg)>1,(n,'one-door room',deg)
+ assert seen==walk,(n,'unreachable',walk-seen);assert p.get('push') or p.get('lanes') or min(deg)>1,(n,'one-door room',deg)
  # no single tile whose loss would cut the floor in two: every place can be left two ways
  cutv=0
  for c in walk:
@@ -148,7 +152,7 @@ def build(n):
  tight=[c for c in walk if not any(all((c[0]+i+a,c[1]+j+b) in walk for i in(0,1) for j in(0,1)) for a in(0,-1) for b in(0,-1))]
  return dict(p,own=own,door=door,blk=blk,walk=walk,deg=deg,links=links,cut=cutv,area=len(own),w=max(xs)+1,h=max(ys)+1,fill=len(own)/((max(xs)-2)*(max(ys)-2)),tight=tight)
 if __name__=='__main__':
- for n in ORDER+CUTS+WOODS+TRAIN+TOWER+LABS:
+ for n in ORDER+CUTS+WOODS+TRAIN+TOWER+LABS+TRIAL:
   try:
    q=build(n);print(f"{n:16} area {q['area']} box {q['w']-3}x{q['h']-3} fill {q['fill']:.2f} doors {q['deg']} cut {q['cut']} tight {len(q['tight'])}")
   except AssertionError as e:print('FAIL',e)

@@ -25,7 +25,7 @@ const padList=()=>[...$('ov').querySelectorAll('button:not(:disabled),input,a')]
 function padFocus(e){if(!e)return;e.focus({preventScroll:true});pad.key=padKey(e);if(!e.closest('.take'))e.scrollIntoView({block:'center'})}
 function padHome(){
  const l=padList(),q=s=>l.find(e=>e.matches(s));
- return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(picking()&&sel?mode==='cards'&&q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':picking()?'[data-c]':scr==='settings'?'input':scr==='help'||scr==='runs'?'[data-a=back]':'[data-a=resumerun]')||q('[data-a=start]')||l[0];
+ return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(picking()&&sel?mode==='cards'&&q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':picking()?'[data-c]':scr==='settings'?'input':scr==='tests'||scr==='tested'?'[data-a=test]':scr==='help'||scr==='runs'?'[data-a=back]':'[data-a=resumerun]')||q('[data-a=start]')||l[0];
 }
 function padMove(d){
  const cur=document.activeElement,o=$('ov');
@@ -39,10 +39,10 @@ function padMove(d){
  if(best){padFocus(best);sfx('step')}else if(d==='u'||d==='d')o.scrollTop+=d==='u'?-90:90;
 }
 function padBack(){
- if(scr==='look'||scr==='settings'||scr==='help'||scr==='runs'||scr==='pick')$('ov').querySelector('[data-a=back]').click();
+ if(scr==='look'||scr==='settings'||scr==='help'||scr==='runs'||scr==='pick'||scr==='tests')$('ov').querySelector('[data-a=back]').click();
  else if(scr==='pause')pause();
  else if(picking()&&sel){const k=sel;sel=null;if(mode==='cards')selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
- else closeShop();
+ else mode==='gear'?takeGear():closeShop();
 }
 function padTick(now){
  let l=[];try{l=navigator.getGamepads?[...navigator.getGamepads()].filter(p=>p&&p.connected!==false):[]}catch(e){}

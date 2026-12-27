@@ -12,9 +12,9 @@ function apply(kind){
 const btn=(a,t,alt)=>`<button class="go f-${alt?'steel':'wood'}" data-a="${a}">${t}</button>`;
 const TOG=[['air','Background sound','Wind, dripping water and creaking metal, a different mix in each place'],['wide','Wider view','Shows about a third more of the room, drawn smaller. Guns don\'t shoot any farther.'],['twin','Twin sticks','One thumb moves, the other aims and fires. The buttons move up to make room.'],['holiday','Holiday decor','Lights, a tree, snow and festive zombies'],['fx','Detailed lighting','Torch beam, shadows and glow. Turn off if the game stutters.'],['shake','Screen shake',''],['blood','Blood',''],['left','Left-handed buttons','Puts the action buttons under your left thumb']];
 /* the bar under the cards. Nothing is taken until its button is pressed */
-const picking=()=>mode==='cards'||mode==='shop'||mode==='risk';
+const picking=()=>mode==='cards'||mode==='shop'||mode==='risk'||mode==='gear';
 function takeBar(){
- if(mode==='shop')return shopBar();if(mode==='risk')return riskBar();
+ if(mode==='shop')return shopBar();if(mode==='risk')return riskBar();if(mode==='gear')return gearBar();
  for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);
  const ask=sel&&sel!=='none'&&asksGun(sel),swapping=sel==='gun',ok=sel&&(!ask||selGun>=0),w=ask&&selGun>=0?S.guns[selGun]:null;
  $('take').innerHTML=(ask?`<p>${swapping?'Which gun do you give up? You lose its attachments too.':'Which gun gets it? You can\'t move it later.'}</p><div class="guns" role="group" aria-label="Guns">`+S.guns.map((q,i)=>{const can=swapping||takes(q,sel),l=modNames(q);return`<button data-w="${i}" aria-pressed="${i===selGun}"${can?'':' disabled'}><b>${gname(q)}</b><small>${can?l.join(', ')||'No attachments':mod(q,sel)?'Already has it':'Doesn\'t fit'}</small></button>`}).join('')+'</div>':'')+
@@ -23,7 +23,8 @@ function takeBar(){
 /* Your look and How to play open from Settings, and go back there */
 let upTo='';
 function screen(k){
- const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'||k==='risk'?'cards '+k+(k==='shop'&&looting?' loot':''):k==='pick'?'title pick':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
+ if(k==='dead'&&S.stand)k='tested';
+ const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'||k==='risk'||k==='gear'?'cards '+k+(k==='shop'&&looting?' loot':''):k==='pick'?'title pick':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
  const B=bestOf(S.M);
  if(k==='title')add(titleScreen()),stand(0);
  if(k==='pick')add(pickScreen()),pickInfo();
@@ -31,10 +32,12 @@ function screen(k){
   add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+
   Object.keys(LABEL).map(q=>`<div class="opt"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}">`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="${CFG.look[q]===i}"${v[0]==='#'?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:'>'+(v||'None')}</button>`).join('')+'</div></div>').join(''))}
  if(k==='settings')add(`<h1>Settings</h1><div class="two">${btn('look','Your look',1)}${btn('help','How to play',1)}</div><label class="set" for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="10" step="1" value="${CFG.vol}"></label>`+
-  TOG.map(([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+btn('back','Done')),padLine(),WEB&&offLine();
+  TOG.map(([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+(mode==='pause'?'':btn('tests','Test floors',1))+btn('back','Done')),padLine(),WEB&&offLine();
  if(k==='help')add(helpScreen());
  if(k==='runs')add(runsScreen());
  if(k==='risk'){dealtAt=performance.now();add(riskScreen());sel=null;riskBar()}
+ if(k==='gear'){dealtAt=performance.now();add(gearScreen());sel=null;gearBar()}
+ if(k==='tests')add(testScreen());if(k==='tested')add(testedScreen());
  if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?(S.risk?'You cleared it in the dark':'You opened the safe')+': take two cards':dark()?'Take one card, then turn the power back on':'Take one card, then find the '+(MP.way||'stairs')}</p><p class="have">${stallText(S.round+1)}</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go f-steel" data-c="none" aria-pressed="false">Take nothing</button><button class="go f-steel" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
  if(k==='shop')add(shopScreen()),takeBar()
  if(k==='end')add(endScreen());
@@ -46,16 +49,17 @@ function screen(k){
 $('ov').addEventListener('click',e=>{
  if(VIEW.then)return skipDoor();if(performance.now()-swiped<250)return;
  const b=e.target.closest('button');if(!b)return;audio();const a=b.dataset.a;
- if(scr==='dead'&&performance.now()-deadAt<1400)return;
+ if((scr==='dead'||scr==='tested')&&performance.now()-deadAt<1400)return;
  if(scr==='pause'&&(a==='start'||a==='quit')&&!sure(b))return;
+ if(testTap(b,a))return;
  if(b.dataset.o){CFG.look[b.dataset.o]=+b.dataset.i;for(const q of b.parentNode.children)q.setAttribute('aria-pressed',q===b);apply('look');return}
  if(b.dataset.t){const k=b.dataset.t;CFG[k]=!CFG[k];b.setAttribute('aria-checked',CFG[k]);apply(k);return}
  if(b.dataset.c){if(performance.now()-dealtAt<350||!picking())return;sel=b.dataset.c;if(mode!=='shop')selGun=-1;sfx('step');takeBar();return}
  if(b.dataset.r){if(performance.now()-dealtAt>500)record(+b.dataset.r);return}
  if(b.dataset.w){sfx('step');selGun=+b.dataset.w;if(mode==='shop'){if(smithing)sel=canBuy('up')?'up':null;else if(!canBuy(sel))sel=null;screen('shop');pad.on&&padFocus(document.querySelector(`[data-w="${selGun}"]`))}else takeBar();return}
  if(a==='unpick'){sel=null;selGun=-1;takeBar();return}
- if(a==='leave'){if(performance.now()-dealtAt>350)closeShop();return}
- if(a==='take'){if(!sel||!picking())return;const k=sel,i=selGun;if(mode==='shop'){looting?takeLoot(k):buyMod(k,i);return}if(mode==='risk'){sel=null;sfx('step');takeRisk(k);return}if(k!=='none'&&asksGun(k)&&i<0)return;sel=null;sfx('buy');if(k==='reroll'){reroll();return}pickCard(k==='none'?undefined:k,i<0?undefined:i);return}
+ if(a==='leave'){if(performance.now()-dealtAt>350)mode==='gear'?takeGear():closeShop();return}
+ if(a==='take'){if(!sel||!picking())return;const k=sel,i=selGun;if(mode==='shop'){looting?takeLoot(k):buyMod(k,i);return}if(mode==='gear'){sel=null;takeGear(k);return}if(mode==='risk'){sel=null;sfx('step');takeRisk(k);return}if(k!=='none'&&asksGun(k)&&i<0)return;sel=null;sfx('buy');if(k==='reroll'){reroll();return}pickCard(k==='none'?undefined:k,i<0?undefined:i);return}
  if(b.dataset.m)return pickMap(b.dataset.m);if(a==='prev'||a==='next')return stepMap(a==='prev'?-1:1);if(a==='holdout')return openPick();
  if(a==='turn'){turn++;return}
  if(a==='random'){for(const k in CFG.look)CFG.look[k]=ri(OPT[k].length);apply('look');document.querySelectorAll('[data-o]').forEach(q=>q.setAttribute('aria-pressed',CFG.look[q.dataset.o]===+q.dataset.i));return}
@@ -80,4 +84,4 @@ function sure(b){
  const reset=()=>{for(const q of document.querySelectorAll('#ov .sure')){q.textContent=q.dataset.was;delete q.dataset.sure;q.classList.remove('sure')}};
  reset();b.dataset.was=b.textContent;b.dataset.sure=performance.now();b.classList.add('sure');b.textContent=b.dataset.a==='quit'&&mySave()?'Saved: '+saveName(slotOf()).toLowerCase()+'. Tap again':'End this run? Tap again';sfx('step');clearTimeout(sureT);sureT=setTimeout(reset,4000);return false;
 }
-function pause(){if(mode==='shop')return closeShop();if(mode==='play'){mode='pause';joyEnd();for(const k in keys)keys[k]=false;screen('pause')}else if(mode==='pause'){mode='play';screen();acc=0}}
+function pause(){if(mode==='shop')return closeShop();if(mode==='gear')return takeGear();if(mode==='play'){mode='pause';joyEnd();for(const k in keys)keys[k]=false;screen('pause')}else if(mode==='pause'){mode='play';screen();acc=0}}

@@ -35,7 +35,7 @@ function hurtZ(z,d,o={}){
 }
 function killZ(z,o={}){
  z.dead=true;S.kills++;countKill(o);if(S.log){const q=row();if(q){q[6]++;if(S.still>.6)q[5]++}}if(z.k==='boss')bossDown(z);if(has('drain')&&S.kills%10===0)heal(10);if(CFG.blood||z.k==='hound')stain(z.x,z.y,z.k==='hound'?5:6+ri(4),z.k==='hound'?'#2a1a12':'#3a1614');burst(z.x,z.y,12,8,z.k==='hound'?EMBER:gore(BLOOD2),60);
- const c=z.k==='boss'?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y,k:z.k,v:z.v,b:buildOf(z),f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
+ if(S.stand&&o.ally)S.stand.theirs++;const c=z.k==='boss'||z.big?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y,k:z.k,v:z.v,b:buildOf(z),f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
  if(o.free)return;if(S.M.deep){const c=z.k==='boss'?60:z.poor?0:CASH;if(c)S.points+=c;S.earned+=c;if(c)float(z.x,z.y-26,'+$'+c)}pay((o.pay?10:0)+60,z.x,z.y);if(has('arc')&&!(o.arc>3))spark(z,o);sfx('groan',250);
  const at0=tile(z.x,z.y),inside=!WALK[at0]&&FLOW[at0]>=0;if(LINK[at0]>=0)for(const l of LINKS)if(l.f===floorAt(z.y)&&Math.abs(l.x-z.x)<48)z.y+=l.d*TS; // never drop a prize on the stairs
  if(S.M.deep)return;
@@ -51,7 +51,7 @@ function clawThrough(z,dt){
  if(w.boards===6||z.cd>0||!byWindow(w,REACH))return false;z.atk=.4;return true;
 }
 function stepZ(z,dt){
- const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;if(z.st==='tube')return;
+ const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;if(z.st==='tube'||S.stand&&standZ(z,dt))return;
  const on=Math.abs(z.x-S.eye.x-EW/2)<EW/2+20&&Math.abs(z.y-S.eye.y-EH/2)<EH/2+30;z.unseen=on?0:z.unseen+dt;
  if(z.k==='boss'){z.unseen=z.stuck=0;z.daze=(z.daze||0)-dt;if(z.daze<=0&&z.stun>.4)z.stun=.4;z.kx*=.4;z.ky*=.4}
  if(z.loot)z.unseen=z.stuck=0;

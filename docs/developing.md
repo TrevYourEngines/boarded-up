@@ -28,6 +28,10 @@ Button faces are drawn in `src/369-buttons.js`. Give a button the class `f-wood`
 
 A device set to reduce motion gets no slides and no door. `tests/lib.js` asks for that in every test, so a tap on Play starts at once. Only `tests/start.js` tests the moves.
 
+## Test floors
+
+Settings opens unfinished floors that no run reaches. A floor there runs on `MODES.test`, and `S.M.test` keeps it out of scores, saves, the run log and achievements. Its map goes in `TRIAL` in both `tools/plans.py` and `src/117-map-trial.js`. The first one is the last stand: `src/304-play-stand.js`, with every number in `STAND`. `tests/stand.js` checks it, and `tests/standbot.js` plays it. When a floor moves into Night shift, take it off this screen.
+
 ## Release
 
 1. Add an entry at the top of `CHANGELOG.md`: the next version, the date, and what a player would notice. The build reads the version from there. Raise the last number for fixes, the middle one for new things to play or use.
@@ -45,7 +49,7 @@ Don't add `viewport-fit=cover` or a see-through status bar without trying them o
 
 ## Saved data
 
-The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_daily` (the score of each day's daily run), `bu_ach` (achievements and lifetime kills, see `src/214-achievements.js`), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
+The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_daily` (the score of each day's daily run), `bu_ach` (achievements and lifetime kills, see `src/214-achievements.js`), `bu_test` (the last ten tries on Test floors, see `src/374-test-floors.js`), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
 
 ## Tuning from real play
 

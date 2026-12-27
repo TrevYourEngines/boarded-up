@@ -124,7 +124,7 @@ function windowBlast(w){
 }
 /* everything cards do over time. Runs once a step, only when the run has cards */
 function stepCards(dt){stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')return}if(MP.lab)stepLabs(dt);if(S.mic&&stepMic(dt))return;stepFlood(dt);stepWoods(dt);stepFire(dt);stepHaz(dt);stepKey();stepJob(dt);if(mode!=='play')return;{const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!S.p.moving)q[3]+=dt}}
- if(S.phase==='exit'&&S.open.a&&at(S.p.x/TS|0,S.p.y/TS|0)==='a'){takeStairs();return}
+ if(S.phase==='exit'&&S.open.a&&at(S.p.x/TS|0,S.p.y/TS|0)==='a'){if(S.stand)return leaveStand();takeStairs();return}
  const p=S.p,c=at(p.x/TS|0,p.y/TS|0),room=roomOf(p.x/TS|0,p.y/TS|0);
  if(p.moving){S.run+=dt;S.idleT=0}else if((S.idleT+=dt)>.25)S.run=0;S.shoveT-=dt;S.magT-=dt;
  if(has('shove')){const d=c===':';if(d&&!S.inDoor)shoveAll();S.inDoor=d}

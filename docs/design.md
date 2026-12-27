@@ -60,6 +60,15 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Standing still must not win. Boards go up only while the gun is quiet, zombies spread over all the windows, and some of them spit.
 - Early floors are small and later ones grow with the crowd.
 
+## The last stand, on trial
+
+- It isn't part of Night shift. It moves there only once it has been played and liked, and then the people you save or lose change later floors.
+- Holding one side must not be enough. Barricades are at least 11 steps apart and no spot on an upright phone shows two of them, so you have to leave one to the others. `tests/stand.js` checks that a bot that goes where it is needed saves more people than one that stays.
+- Setup stays small: walk to a side, tap once, pick metal or a mine. People place themselves, and they make room for you.
+- The four are never a chore. They don't wander, block you or need healing. They fall only when their side breaks, and you get about 8 seconds to stop it.
+- Losing all four doesn't end it. Your death does.
+- The breaker comes from a random side, ignores people and needs twice as long for metal. It comes without a warning, but a barricade under attack always shows an arrow.
+
 ## Screens
 
 - The start screen has five buttons, or six with a saved run. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Records, with past runs and achievements, stays out, because you look at those right after playing. How to play takes its place until there is a first run.

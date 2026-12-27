@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.25.0 - 2026-12-27
+
+- Settings has a new section, Test floors, for unfinished ideas. Nothing you do there counts toward records, runs or achievements.
+- The first one is the Last stand. Four people are barricaded into a canteen, and you hold three sides with them for three waves. Whoever is at the side you stand at moves to another one.
+- When a barricade breaks, zombies drag people out one at a time. Kill the zombie within about 8 seconds and they run back.
+- Before each wave you can swap wood for metal or set a trip mine. The first is free, the second costs $200, and there is no third.
+- A big zombie breaks in on a random side during the last wave, with no warning. A switch turns a warning on, so you can compare.
+- Pick a light, typical or strong set of guns. The end screen shows who lived, and you can copy the result into a message.
+
 ## 1.24.0 - 2026-12-27
 
 - New weapon card in Night shift from floor 5 on: Cluster grenades. Each grenade throws out four small blasts at half its damage. You can have these or Molotovs, not both.
