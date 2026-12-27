@@ -23,5 +23,5 @@ MODES.night={...MODES.classic,name:'Night shift',save:'bu_deep',start:{...MODES.
  /* hits: share of a hit's damage that lands, since lost health stays lost. aid: what the machine asks for its first heal */
  hits:.8,aid:r=>30+20*r,cards:true,deep:true,maxDrops:0,calm:2.5,
  /* a gentler start than Holdout, because one card a floor is all you get; past floor 10 it climbs faster */
- hounds:r=>r>5&&r%5===2,alive:h=>h?5:28,count:(r,h)=>h?3+r:r%5===0?4+r:5+(2.5*r|0),hp:r=>r<=10?85+46*(r-1):499*Math.pow(1.17,r-10),speed:(r,q)=>MODES.classic.speed(Math.max(1,r-1),q),roundEnd(S){payRisk();S.phase='exit';S.deal=1.2;if(has('dress'))heal(15)}};
+ hounds:()=>false,alive:()=>28,count:r=>r%5===0?4+r:5+(2.5*r|0),hp:r=>r<=10?85+46*(r-1):499*Math.pow(1.17,r-10),speed:(r,q)=>MODES.classic.speed(Math.max(1,r-1),q),roundEnd(S){payRisk();S.phase='exit';S.deal=1.2;if(has('dress'))heal(15)}};
 if(MODES[CFG.mode0])CFG.mode=CFG.mode0;delete CFG.mode0;

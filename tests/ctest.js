@@ -28,7 +28,6 @@ console.log(await p.evaluate(()=>{const G=__game,o={};window.FW=null;G.manual(tr
  {const f=(...c)=>{const S=fresh(...c);w.boards=2;S.p.x=w.cx+w.nx*24;S.p.y=w.cy+w.ny*24;run(90);return w.boards};o.quick=[f(),f('quick')]}
  {const S=fresh('pad','pad');S.p.inv=0;G.hurtP(40,0);o.pad=S.p.hp}
  {const S=fresh('pack','pack');o.pack=S.gren}
- {const S=fresh('hunt');S.p.hp=50;S.guns[0].mag=1;G.killZ({k:'hound',x:S.p.x+90,y:S.p.y,face:2});o.huntKill=[S.p.hp,S.guns[0].mag]}
  {fresh('keys');let n=0,d=0;for(let i=0;i<200;i++){const h=G.dealCards();n+=h.length;d+=new Set(h).size}o.greedy=[n/200,d/200]}
  {const S=fresh('dice');const a=S.guns[0].id;G.descend();o.dice=[S.guns.length,S.guns[0].up,S.guns[0].id!==a,S.guns[0].id!=='pistol']}
  {const S=fresh('cut');const z=zed(S,0,0);Object.assign(z,{st:'climb',w,t:.01,ox:w.cx,oy:w.cy});run(2);o.cut=z.limp>0}
@@ -38,7 +37,6 @@ console.log(await p.evaluate(()=>{const G=__game,o={};window.FW=null;G.manual(tr
  {const S=fresh('hearty','hearty');o.hearty=S.p.maxHp;G.takeCard('glass');o.glass=S.p.maxHp}
  {const S=fresh('drain');S.p.hp=10;S.kills=7;G.killZ(zed(S,200,0));o.drain=S.p.hp}
  {const S=fresh('wind');S.p.inv=0;G.hurtP(999,0);o.wind=[G.mode,S.p.hp]}
- {const S=fresh('hunt');S.packs=2;S.packT=.1;S.open={a:1,b:1,c:1,d:1};G.grid();G.flow(true);run(400);o.hunt=[S.packs,S.z.filter(z=>z.k==='hound').length]}
  return JSON.stringify(o)}));
 // deck: 300 random runs of picks to round 60
 console.log('deck',await p.evaluate(()=>{const G=__game;let bad=0,noGun=0,curse=0,n=0,types={},seen=new Set();for(let t=0;t<200;t++){G.play();const S=G.S;for(let r=1;r<=60;r++){S.round=r;const h=G.dealCards();n++;const L=S.c.keys?4:3;if(h.length!==L||new Set(h).size!==L)bad++;if(S.guns.every(g=>g.id==='pistol')&&r<3&&!h.includes('gun'))noGun++;const f=h.map(k=>G.CARDS[k][0]);if(f.includes('x')){curse++;if(r<3)bad++}types[f.sort().join('')]=(types[f.sort().join('')]||0)+1;const k=h[Math.random()*h.length|0];h.forEach(k=>{const c=G.card(k);if(!c[1]||!c[2])bad++});seen.add(k);G.takeCard(k)}}return JSON.stringify({hands:n,bad,noGun,curse,types,distinct:seen.size,of:Object.keys(G.CARDS).length})}));

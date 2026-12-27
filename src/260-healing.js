@@ -24,6 +24,7 @@ function placeMachine(){
  /* on the train it stands in the last carriage, because there is no going back */
  if(MP.push){const n=MP.rooms.length-1,E=DOORS.a.t[1],a=[];for(let y=1;y<ROWS;y++)for(let x=0;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&roomOf(x,y)===n&&Math.abs(x-E.x)>1&&!WINS.some(w=>hyp(w.x-x,w.y-y)<2))a.push([x,y]);if(a.length){const[x,y]=a[ri(a.length)];S.mach={x:x*TS+12,y:y*TS+12,n:0}}return}
  for(const d of[3,2.2,1.5])for(const n of[6,4,3,2,1,1,1]){const a=wallSpots(n).map(([x,y])=>({x:x*TS+12,y:y*TS+12,n:0})).filter(q=>[...S.job?S.job.spots:[],...S.vault?[S.vault]:[]].every(s=>hyp(s.x-q.x,s.y-q.y)>d*TS));if(a.length){S.mach=a[ri(a.length)];return}}
+ const q=stallSpot(taken());if(q)S.mach={...q,n:0};
 }
 function machineInfo(){
  const m=S.mach,p=S.p,e=m?hyp(m.x-p.x,m.y-p.y):99,f=m&&m.ax?hyp(m.ax-p.x,m.y-p.y):99,b=S.bench?hyp(S.bench.x-p.x,S.bench.y-p.y):99;if(Math.min(e,f,b)>1.5*TS)return null;if(b<Math.min(e,f))return benchInfo();if(m.ax?f<e:sells('armor',floorNo())&&p.hp>=p.maxHp)return armorInfo();const hurt=p.maxHp-p.hp>=1,c=healCost(),can=S.points>=c;

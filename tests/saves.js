@@ -7,7 +7,7 @@ ok('no Continue at first',!await p.$('[data-a=resumerun]'));
 /* Night shift: walk down to floor 7 with a build, then lose the page in the middle of the fight */
 const look=()=>p.evaluate(()=>{const S=__game.S;return JSON.stringify([S.round,S.at,S.points,S.kills,S.c,S.perks,S.guns,S.cur,S.gren,S.armor,S.rolls,S.bought,S.p.hp,S.p.maxHp,S.bag,S.jobs,S.log.id,S.log.f.length])});
 const night=await p.evaluate(()=>{const G=__game;G.play();const S=G.S;const go=()=>{S.round++;S.phase='exit';G.descend()};
- const ok1=!G.SAVES.night;for(let i=0;i<5;i++)go();G.takeCard('hearty');G.takeCard('oil');G.takeCard('crit');S.perks.Q=true;S.points=777;S.kills=88;S.armor=1;S.rolls=0;S.bought=2;S.p.hp=61;S.guns.push({id:'smg',up:true,mag:9,m:{ext:1,crit:2}});S.cur=1;S.newThing=5;S.log.f=[[1,'d0',1,0,0,0,3,0,'','','','pistol']];go();return ok1});
+ const ok1=!G.SAVES.night;for(let i=0;i<5;i++)go();G.takeCard('hearty');G.takeCard('oil');G.takeCard('crit');S.perks.Q=true;S.points=777;S.kills=88;S.armor=1;S.rolls=0;S.bought=2;S.p.hp=61;S.guns.push({id:'smg',up:true,mag:9,m:{ext:1,crit:2}});S.cur=1;S.newThing=5;S.log.f=[[1,'d0',1,0,0,0,3,0,'','','','pistol']];S.idleFloors=1;S.jobs=['power','valve','safe'];go();return ok1});
 ok('nothing to save on floor 1',night);const want=await look();
 await p.evaluate(()=>{const G=__game;for(let i=0;i<60*20;i++){G.S.p.hp=50;G.S.points=1;if(G.mode==='play')G.step()}});ok('the save does not move with the fight',await p.evaluate(()=>__game.SAVES.night.s.points)===777);
 await p.close();p=await c.open();ok('Continue says the floor',/Floor 7/.test(await p.textContent('[data-a=resumerun]')),await p.textContent('.home'));

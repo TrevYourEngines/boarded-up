@@ -1,4 +1,4 @@
-// hidden keys: one for each place, tucked away and never covered, the door on the boss's floor, and taking its prize by hand. Pictures key-*.png
+// hidden keys: one for each place, on a hook off the direct way and never covered, the door on the boss's floor, and taking its prize by hand. Pictures key-*.png
 const {GAME,chromium}=require('./lib');
 (async()=>{const b=await chromium.launch(),er=[],bad=[];const ok=(n,v,x='')=>{if(!v)bad.push(n+' '+JSON.stringify(x))};
 const open=async(w=393,h=739)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true});await c.addInitScript(()=>localStorage.getItem('bu_cfg')||localStorage.setItem('bu_cfg','{"mode":"night","shake":false}'));const p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,300)));p.setDefaultTimeout(4000);await p.goto(GAME);await p.waitForTimeout(250);
@@ -8,15 +8,15 @@ let p=await open(),v;
 /* one key a place, on any of its four floors, over two nights */
 v=await p.evaluate(()=>{const G=__game,o={per:{},on:{},none:[]};for(let t=0;t<40;t++){G.play();const S=G.S;let n=0;for(let f=1;f<=50;f++){if(f>1){S.round=f-1;G.descend()}if(S.hid===f&&!S.lost)o.none.push(S.at);if(S.lost){n++;const k=f%5;o.on[k]=(o.on[k]||0)+1}if(f%5===0){o.per[n]=(o.per[n]||0)+1;n=0}}}return o});
 ok('one key a place',JSON.stringify(v.per)==='{"1":400}',v);ok('on any of the four floors',[1,2,3,4].every(k=>v.on[k]>50)&&!v.on[0],v);
-/* every spot on every floor: a tile you can stand on, off the direct way, and the key shows there */
-v=await p.evaluate(()=>{const G=__game,o={few:[],wall:[],unseen:[],n:0};for(const[i,k]of G.ROUTE.entries()){if(i%5===4)continue;for(let t=0;t<3;t++){const S=floor(i+1),l=G.keySpots(),W=G.MP.rows[0].length;S.job=null;S.lost=null;if(l.length<4)o.few.push(k+l.length);if(!t)for(const q of l){o.n++;if(G.WALK[(q.y/24|0)*W+(q.x/24|0)]||G.MP.rows[q.y/24|0][q.x/24|0]!=='.')o.wall.push(k);
+/* every spot on every floor: a tile you can stand on under a far wall, off the direct way, and the key shows there */
+v=await p.evaluate(()=>{const G=__game,o={few:[],wall:[],unseen:[],n:0};for(const[i,k]of G.ROUTE.entries()){if(i%5===4)continue;const had=new Set();for(let t=0;t<8;t++){const S=floor(i+1),l=G.keySpots(),W=G.MP.rows[0].length;S.job=null;S.lost=null;if(!l.length)o.few.push(k);for(const q of l)had.add(q.x+','+q.y);if(t===7&&had.size<3)o.few.push(k+' '+had.size);if(!t)for(const q of l){o.n++;if(G.WALK[(q.y/24|0)*W+(q.x/24|0)]||G.MP.rows[q.y/24|0][q.x/24|0]!=='.'||G.MP.rows[(q.y/24|0)-1][q.x/24|0]!=='#')o.wall.push(k);
   S.p.x=q.x;S.p.y=q.y+50;S.t=5;const cv=document.getElementById('cv'),shot=()=>{G.render();const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(cv,0,0);return g.getImageData(0,0,c.width,c.height).data};
   /* the same picture twice, with the key and without */
-  const a=shot();S.lost={x:q.x,y:q.y};const e=shot();S.lost=null;let d=0;for(let j=0;j<a.length;j+=4)if(Math.abs(a[j]-e[j])+Math.abs(a[j+1]-e[j+1])>12)d++;if(d<12)o.unseen.push([k,q.x/24|0,q.y/24|0,d])}}}return o});
+  S.hook={x:q.x/24|0,y:(q.y/24|0)-1};const a=shot();S.lost={x:q.x,y:q.y};const e=shot();S.lost=null;let d=0;for(let j=0;j<a.length;j+=4)if(Math.abs(a[j]-e[j])+Math.abs(a[j+1]-e[j+1])>12)d++;if(d<60)o.unseen.push([k,q.x/24|0,q.y/24|0,d])}}}return o});
 ok('several spots on every floor',!v.few.length,v.few);ok('all on the floor',!v.wall.length,v.wall);ok('never covered',!v.unseen.length,v.unseen);const spots=v.n;
-/* without a glint it is still there to be seen */
+/* it is there to be seen, and the hook stays when it is gone */
 v=await p.evaluate(()=>{const G=__game,S=floor(2),k=S.lost,cv=document.getElementById('cv');S.job=null;const pic=(t,y,on)=>{S.t=t;S.p.x=k.x;S.p.y=k.y+y;S.lost=on?k:null;G.render();return cv.toDataURL()};
- return{dull:pic(9,30,1)!==pic(9,30,0)}});ok('the key itself shows',v.dull,v);
+ return{shows:pic(9,30,1)!==pic(9,30,0),hook:!!S.hook}});ok('the key itself shows',v.shows&&v.hook,v);
 /* the door: always there on a boss's floor and nowhere else, clear of the stalls */
 v=await p.evaluate(()=>{const G=__game,o={none:[],extra:[],near:[],far:[]};for(let t=0;t<25;t++)for(let f=1;f<=30;f++){const S=floor(f),e=S.vault;if(f%5){if(e)o.extra.push(f);continue}if(!e){o.none.push(f);continue}const m=S.mach;if(!m||!S.bench)o.none.push('stall '+f);for(const q of[S.bench,m,m&&m.ax&&{x:m.ax,y:m.y}])if(q&&Math.abs(q.x-e.x)<30&&Math.abs(q.y-e.y)<40)o.near.push(S.at);const W=G.MP.rows[0].length;if(G.FLOW[(e.y/24|0)*W+(e.x/24|0)]<0)o.far.push(f)}return o});
 ok('a door on each boss floor, with the stalls',!v.none.length,v.none);ok('and on no other',!v.extra.length,v.extra);ok('clear of the stalls',!v.near.length,v.near);ok('within reach',!v.far.length,v.far);

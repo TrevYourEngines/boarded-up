@@ -1,4 +1,4 @@
-/* ===== 5g. Floor activities. About half of Night shift's floors have one, never with a boss or hounds. =====
+/* ===== 5g. Floor activities. About half of Night shift's floors have one, never with a boss. =====
    S.job holds the one on this floor. Each spot fills up while you stand on it and keeps what it has when you leave.
    power: the lights are off and the stairs stay shut until the breaker is back on.
    valve: turn all three in time and the steam hits the zombies. Too late and it comes for you instead.
@@ -13,7 +13,7 @@ function wallSpots(n,far){
  for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}
  for(let gap=9;gap>1;gap--){const o=[];for(const q of a)if(o.every(p=>hyp(p[0]-q[0],p[1]-q[1])>=gap)){o.push(q);if(o.length===n)return o}}return[]}
 function planJob(k){
- S.job=null;const r=S.round+1;if(!k){if(r<2||bossFloor(r)||S.M.hounds(r))return;if(!S.idleFloors&&rnd()>.8){S.idleFloors=1;return}S.idleFloors=0;
+ S.job=null;const r=S.round+1;if(!k){if(r<2||bossFloor(r))return;if(!S.idleFloors&&rnd()>.8){S.idleFloors=1;return}S.idleFloors=0;
   if(MP.rail)return;if(MP.woods)k=rnd()<.6?'fires':['safe','radio','rescue','fuse','runner'][ri(5)];else{if(!S.jobs.length){S.jobs=['power','valve','safe','radio','rescue','fuse','runner'];for(let i=6;i>0;i--){const j=ri(i+1);[S.jobs[i],S.jobs[j]]=[S.jobs[j],S.jobs[i]]}}k=S.jobs.pop()}}
  const J=JOBS[k],at=wallSpots(J.n,J.n<2);if(J.n&&!at.length)return;
  S.job={k,done:false,over:false,wait:false,left:J.time||0,jet:0,spots:at.map(([x,y])=>({x:x*TS+12,y:y*TS+12,t:0,on:false}))};if(k==='power'){S.power=false;bg(0);light(0)}

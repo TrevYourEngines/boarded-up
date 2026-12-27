@@ -44,7 +44,6 @@ const CARDS={
  wind:['h','Second Wind','The next hit that would kill you brings you back at full health instead. It uses up your other lettered perks, the ones under your ammo.','1818307e7e0c1818',1],
  glass:['x','Glass jaw','Your shots do double damage, but your full health can never be more than 60.','7effdbdbff7e5a5a'],
  keys:['x','Greedy hands','You pick from four cards instead of three, but new zombies are 12% faster.','7e4242424a42427e'],
- hunt:['x','Hunted','Two hounds join every floor. Killing a hound heals 10 health and reloads your gun.','a5ffdbff7e3c1800'],
  dice:['x','Loaded dice','You carry only one gun. On every floor it turns into a different random gun, already upgraded.','ff81a58199a581ff']};
 const PAIRS=[['oil','arc','Slick fire','sparks set your oil alight'],['nail','wire','Booby trap','a window that explodes gets three boards back, once a floor'],
  ['last','swap','Two triggers','the first shot after a swap also does triple damage'],['slip','shove','Freight train','with Slipstream running, you knock back a zombie you run into every 1.5 seconds'],
@@ -122,7 +121,7 @@ function windowBlast(w){
  for(const z of S.z)if(!z.dead&&targetable(z)&&hyp(z.x-x,z.y-y)<58)hurtZ(z,120+70*S.round,{pay:true});if(has('wire')&&w.trap!==S.round){w.trap=S.round;w.boards=3}
 }
 /* everything cards do over time. Runs once a step, only when the run has cards */
-function stepCards(dt){stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')return}stepFlood(dt);stepWoods(dt);stepFire(dt);stepHaz(dt);stepRisk(dt);stepKey();stepJob(dt);if(mode!=='play')return;{const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!S.p.moving)q[3]+=dt}}
+function stepCards(dt){stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')return}stepFlood(dt);stepWoods(dt);stepFire(dt);stepHaz(dt);stepKey();stepJob(dt);if(mode!=='play')return;{const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!S.p.moving)q[3]+=dt}}
  if(S.phase==='exit'&&S.open.a&&at(S.p.x/TS|0,S.p.y/TS|0)==='a'){takeStairs();return}
  const p=S.p,c=at(p.x/TS|0,p.y/TS|0),room=roomOf(p.x/TS|0,p.y/TS|0);
  if(p.moving){S.run+=dt;S.idleT=0}else if((S.idleT+=dt)>.25)S.run=0;S.shoveT-=dt;S.magT-=dt;
@@ -134,7 +133,6 @@ function stepCards(dt){stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')
   for(const s of S.oil){s.t-=dt;if(s.f>0)s.f-=dt}keep(S.oil,running)}
  if(has('pins')&&p.moving&&(S.pinT+=dt)>=(has('bang')?6:12)){S.pinT=0;S.nades.push({x0:p.x,y0:p.y,x:p.x,y:p.y,tx:p.x,ty:p.y,t:.35})}
  if(has('safe')&&S.phase==='fight'&&p.hurtT>1.5&&p.hp<p.maxHp){let ok=0;for(const w of WINS)if(w.room===room){ok=1;if(w.boards<6){ok=0;break}}if(ok)p.hp=Math.min(p.maxHp,p.hp+2*dt)}
- if(has('hunt')&&S.phase==='fight'&&S.packs>0&&(S.packT-=dt)<=0){if(spawnHound())S.packs--;S.packT=4}
 }
 /* how fast a zombie moves right now, as a share of its own speed */
 function pace(z,dt){
