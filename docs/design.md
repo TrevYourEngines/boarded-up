@@ -48,6 +48,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Loaded dice, the random gun, is meant to be this strong.
 - Some stairs offer a danger: a harder floor for a named prize. Saying no is always free. Every danger must cost bots more than a plain floor: check with `tests/risksim.js`.
 - The daily run deals the same floors, offers and gift to everyone on a date, from the date alone, with no server. Anything new that is dealt at random goes through `dealt` in `src/212-daily.js`. It has its own score, only the first try counts, and it never touches the deepest floor.
+- A boss is not a big zombie in a uniform. Each has an outline of its own, shaped by its job, that you know at a glance. `src/205-boss-art.js` draws them with round shapes on the same pixel grid, with four walking frames and one pose for the moment before an attack. How big one looks never changes where it can be hit.
 - Every fifth floor has a boss. Beating it leads somewhere new. Every run starts at the top.
 - No hounds. They are Holdout's, where every fifth round is theirs.
 - Running in circles must not win either. A boss's floor needs something to steer around: the ballroom has four tables on floor 5 and six from the second night on (`late` in `src/080-basement-floors.js`). Keep every gap at least two tiles wide, so the boss never gets stuck and you never get pinned.

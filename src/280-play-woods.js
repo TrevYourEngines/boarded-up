@@ -35,9 +35,3 @@ const stagBusy=z=>z.mode!=='open';
 /* what you see of it from the clearing is two eyes, higher than a man's */
 function stagEyes(ox,oy){const z=S.boss;if(!z||z.b!==4||!z.under)return;const x=z.x-ox|0,y=z.y-oy-34|0,s=z.flip?-1:1;g.globalAlpha=z.mode==='aim'?1:.75;g.fillStyle=z.mode==='aim'?'#ff5a3a':'#ffe9a0';g.fillRect(x+s*8,y,3,2);g.fillRect(x+s*14,y,3,2);g.globalAlpha=.3;g.drawImage(tint(z.mode==='aim'?'#ff5a3a':'#ffe9a0'),x+s*11-16,y-15,32,32);g.globalAlpha=1}
 function stagLine(ox,oy){const z=S.boss;if(!z||z.b!==4||z.mode!=='aim'||z.ca===undefined)return;g.save();g.translate(z.x-ox,z.y-oy-4);g.rotate(z.ca);g.globalAlpha=(z.tt*14|0)&1?.45:.25;g.fillStyle='#ff4a3a';g.fillRect(10,-13,hyp(S.p.x-z.x,S.p.y-z.y)+60,26);g.restore();g.globalAlpha=1}
-/* a deer gone wrong: too tall, ribs showing, antlers like a dead tree */
-BART.push((R,s)=>{
- for(const[x,o]of[[11,s],[17,-s],[29,s],[35,-s]]){R(x,36+o,4,14-o,'#3a2c22');R(x,48,5,2,'#15110f')}
- R(8,22,33,17,'#5a4432');R(8,22,33,4,'#7a5e46');R(10,36,29,3,'#3a2c22');for(let i=0;i<5;i++)R(15+i*4,27,2,9,'#c9bfa6');R(14,31,22,1,'#3a1a16');R(6,24,4,7,'#7a5e46');
- R(30,12,10,15,'#5a4432');R(30,12,3,15,'#7a5e46');R(31,5,15,11,'#c9bfa6');R(31,5,15,2,'#efe6cc');R(42,10,7,6,'#b0a68c');R(35,8,4,4,'#15110f');R(36,9,2,2,'#ff5a3a');R(42,8,3,3,'#15110f');for(let i=0;i<3;i++)R(41+i*3,15,1,3,'#efe6cc');
- for(const[x,y,w,h]of[[31,-1,2,7],[27,-2,6,2],[26,-7+7,2,3],[23,2,5,2],[40,-1,2,7],[40,-2,7,2],[46,0,2,3],[35,0,2,5]])R(x,Math.max(0,y),w,h,'#8a7a5e');R(24,0,3,5,'#8a7a5e');R(20,3,5,2,'#8a7a5e');R(12,20,8,3,'#46603a');R(22,38,6,5,'#7a1f1c')});

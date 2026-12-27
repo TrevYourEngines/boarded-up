@@ -113,10 +113,3 @@ function drawCreatureFloor(ox,oy){
 }
 BOSS.push({n:'The Thing Below',hp:16,sp:1,gap:1});
 PUD.brine={c:'#6fc8d8',d:'#1f4a58',hit:20,tick:6,life:2.4};
-/* a pale bulk with too many eyes, a round mouth of teeth and two long arms */
-BART.push((R,s)=>{
- R(9,16,32,32,'#2c4a4c');R(6,24,38,24,'#2c4a4c');R(12,8,26,12,'#3f6a68');R(9,14,32,20,'#4a7a76');R(7,24,36,18,'#4a7a76');R(13,8,22,3,'#7fb0a4');R(10,14,5,10,'#6a9c92');R(35,16,5,24,'#345a58');
- R(16,20,18,18,'#0d0b10');R(14,23,22,12,'#0d0b10');R(17,22,16,14,'#5a1420');R(20,25,10,8,'#22060c');for(let i=0;i<6;i++){R(16+i*3,20+(i&1),2,4,'#efe8d0');R(16+i*3,33+(i&1),2,4,'#efe8d0')}for(let i=0;i<3;i++){R(14,24+i*4,3,2,'#efe8d0');R(33,24+i*4,3,2,'#efe8d0')}
- for(const[x,y,w]of[[14,12,4],[21,10,5],[30,12,4],[11,18,3],[37,18,2]]){R(x-1,y-1,w+2,w+1,'#1a2c2e');R(x,y,w,w-1,'#ffe98a');R(x+(w>>1),y+1,1,w-2,'#1a0c0c')}
- for(const[x,d]of[[2,1],[41,-1]]){const u=x===2?s:-s;R(x,18+u,6,28,'#3f6a68');R(x+1,18+u,2,28,'#7fb0a4');R(x-d,12+u,7,9,'#4a7a76');for(let i=0;i<3;i++)R(x-1+i*3,8+u,2,6,'#efe8d0');for(let i=0;i<4;i++)R(x+(d>0?4:0),24+i*5+u,2,2,'#c98a8a')}
- for(let i=0;i<5;i++)R(9+i*8,40+(i*3+s)%4,3,8,'#2f5a34');R(2,46,46,4,'#1f5a66');R(4+s,45,42,1,'#a8dce0');R(8-s,49,34,1,'#8fd0d8')});

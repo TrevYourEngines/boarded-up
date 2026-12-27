@@ -60,9 +60,3 @@ function drawCarts(ox,oy){
  const z=S.boss;if(z&&z.b===5&&z.mode==='slam'){g.strokeStyle='#ff5a4a';g.lineWidth=2;g.globalAlpha=.75;g.beginPath();g.ellipse(z.x-ox,z.y-oy,68,60,0,0,TAU);g.stroke();g.globalAlpha=1}}
 /* on Holdout's track it comes out of one shed door and goes in at the other */
 const drawCartsAir=(ox,oy)=>{g.save();if(MP.track){g.beginPath();g.rect(0,MP.track[1]*TS-8-oy,VW,(MP.track[2]-MP.track[1])*TS+8);g.clip()}for(const c of S.carts)if(c.t<=0)g.drawImage(cartArt(),c.x-25-ox|0,c.y-46-oy|0);g.restore()};
-/* a railway coat down to the ankles, a peaked cap, a watch on a chain and a green lamp */
-BART.push((R,s)=>{
- R(15,42-s,8,8+s,'#0f1114');R(26,42+s,8,8-s,'#0f1114');R(13,48,11,4,'#0d0b10');R(25,48,11,4,'#0d0b10');
- R(9,17,31,29,'#23262c');R(9,17,31,2,'#454b56');R(9,43,31,3,'#a83038');R(23,19,3,26,'#14161a');for(let i=0;i<5;i++){R(19,21+i*5,2,2,'#ffd257');R(28,21+i*5,2,2,'#ffd257')}R(13,30,7,1,'#ffd257');R(11,31,6,6,'#d8b04a');R(12,32,4,4,'#fff6dc');R(12,17,7,3,'#c8a03c');R(30,17,7,3,'#c8a03c');
- R(3,19+s,8,20,'#23262c');R(38,19-s,8,20,'#23262c');R(3,36+s,8,3,'#c8a03c');R(38,36-s,8,3,'#c8a03c');R(3,39+s,7,6,'#a8a88e');R(39,39-s,7,6,'#a8a88e');R(39,44-s,8,8,'#0d0b10');R(40,45-s,6,6,'#5dff8a');R(41,46-s,3,3,'#e8fff0');
- R(16,6,17,13,'#a8a88e');R(16,14,17,5,'#8a8a70');R(14,0,21,6,'#23262c');R(14,4,21,2,'#a83038');R(12,6,25,2,'#0d0b10');R(22,1,6,3,'#ffd257');R(19,9,4,3,'#0d0b10');R(27,9,4,3,'#0d0b10');R(20,10,2,1,'#ff5a4a');R(28,10,2,1,'#ff5a4a');R(17,13,16,2,'#d8d4c4');R(15,14,4,3,'#d8d4c4');R(31,14,4,3,'#d8d4c4');R(23,16,6,2,'#c8ccd0')});

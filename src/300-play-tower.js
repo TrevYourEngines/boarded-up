@@ -39,13 +39,6 @@ function watchman(z,dt){
  if(z.ft<=0&&z.wt>1){z.ft=(hot?2.4:3.4)*q;const v=S.vel||[0,0];for(let i=0;i<(hot?3:2);i++)lob('coal',z.x,z.y-34,clamp(p.x+v[0]*.45*i,4*TS+8,MW-4*TS-8),clamp(p.y+v[1]*.45*i,4*TS+8,MH-4*TS-8),.9+i*.2)}
  return false;
 }
-/* a night guard who never took the headphones off, with the aerial grown into his back */
-BART.push((R,s)=>{
- R(32,4,3,34,'#8a9298');for(const[y,w]of[[4,12],[9,16],[14,10]])R(33-w/2|0,y,w,2,'#c8ccd0');R(32,1,3,4,'#ff4a3a');
- R(15,40-s,8,10+s,'#1c2230');R(26,40+s,8,10-s,'#1c2230');R(13,48,11,4,'#0d0b10');R(25,48,11,4,'#0d0b10');
- R(10,18,29,25,'#26324a');R(10,18,29,2,'#46587a');R(10,38,29,5,'#1a2234');R(23,18,3,24,'#c8b88a');R(13,23,6,5,'#ffd257');R(14,24,4,3,'#b8861c');R(10,33,29,3,'#0d0b10');R(22,32,5,5,'#c8a03c');
- R(4,20+s,7,19,'#26324a');R(38,20-s,7,19,'#26324a');R(4,37+s,7,6,'#a4ac98');R(38,37-s,7,6,'#a4ac98');R(39,30-s,4,9,'#2a2f36');R(40,24-s,1,7,'#c8ccd0');
- R(17,6,15,13,'#a4ac98');R(17,14,15,5,'#868e7a');R(14,2,21,5,'#1c2438');R(13,6,23,2,'#0d1220');R(22,3,5,3,'#ffd257');R(13,8,5,8,'#2a2f36');R(31,8,5,8,'#2a2f36');R(14,10,2,3,'#ff4a3a');R(33,10,2,3,'#ff4a3a');R(20,10,3,3,'#e8f8ff');R(26,10,3,3,'#e8f8ff');R(21,15,8,3,'#2a1210')});
 /* ----- the end of the road: a microphone and a tape ----- */
 const LAST=25,theEnd=()=>S.round%LAST===0&&!!MP.roof;
 const TAPE=[['Come up','There\'s nobody here. But the light\'s on, and I\'ll leave it on. Come up.'],['Stay away','Don\'t come to the tower. There\'s no one here. Stay where you are, and stay quiet.'],['It can be done','I walked it. Hotel, pipes, woods, train, stairs. If I can, you can.'],['The names','There were forty of them. I found the list. I\'ll read it every night, so someone does.']];

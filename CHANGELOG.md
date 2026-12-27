@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.22.0 - 2026-12-27
+
+- All seven bosses are redrawn. They are rounder and far more detailed, and each one is shaped by its job: the Stoker has a fire door for a stomach, the Bellhop carries a stack of luggage that isn't empty, and the Conductor is half engine.
+- Bosses walk more smoothly and take a pose before they attack.
+- They stand taller than before. Their health, their reach and where you can hit them are the same.
+
 ## 1.21.1 - 2026-12-27
 
 - The ballroom has dinner tables along the dance floor. You can shoot over them, but you and the zombies have to go around, so running circles is a lot less safe than it was.

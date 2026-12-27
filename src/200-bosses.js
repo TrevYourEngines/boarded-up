@@ -4,23 +4,6 @@
 const BOSS=[{n:'The Night Manager',hp:18,sp:1.7,gap:3.4},{n:'The Stoker',hp:13,sp:1.5,gap:2.5},{n:'The Bellhop',hp:14,sp:2,gap:6.5}];
 const bossFloor=r=>r%5===0,bossAt=r=>[nightOf(r)&1?2:0,nightOf(r)&1?1:3,4,5,6][(r/5-1)%5],nightOf=r=>(r-1)/25|0,bossLap=nightOf;
 const PUD={acid:{c:'#7ddc3a',d:'#2f5a1a',hit:16,tick:8,life:4},steam:{c:'#dfe9ee',d:'#6f7c84',hit:14,tick:5,life:1.5},coal:{c:'#ff8a2a',d:'#5a2210',hit:24,tick:9,life:3.6}};
-const BART=[
- (R,s)=>{/* the manager: a huge burgundy suit, gold buttons, slicked hair */
-  R(15,40-s,8,10+s,'#241a20');R(26,40+s,8,10-s,'#241a20');R(13,48,11,3,'#0f0c0f');R(26,48,11,3,'#0f0c0f');
-  R(9,18,31,24,'#5e1c28');R(9,18,31,3,'#8a3040');R(9,38,31,4,'#3f1019');R(20,18,9,15,'#e6e0cf');R(23,19,3,12,'#1a1418');R(15,18,5,17,'#7a2836');R(29,18,5,17,'#7a2836');
-  for(let i=0;i<3;i++)R(24,33+i*3,2,2,'#ffd257');R(12,23,7,3,'#ffd257');R(4,20+s,7,20,'#5e1c28');R(38,20-s,7,20,'#5e1c28');R(3,38+s,9,8,'#7a9a5a');R(37,38-s,9,8,'#7a9a5a');R(5,43+s,1,3,'#4a6636');R(8,43+s,1,3,'#4a6636');
-  R(15,4,19,15,'#86a864');R(15,14,19,5,'#6b8a4e');R(14,2,21,5,'#1b1618');R(14,5,3,5,'#1b1618');R(32,5,3,5,'#1b1618');R(18,9,5,3,'#fff2a0');R(27,9,5,3,'#fff2a0');R(20,10,2,2,'#c8302c');R(28,10,2,2,'#c8302c');R(17,7,7,1,'#1b1618');R(26,7,7,1,'#1b1618');R(20,13,10,2,'#1b1618');R(21,15,8,3,'#3a1418');for(let i=0;i<4;i++)R(21+i*2,15,1,1,'#f0ead8')},
- (R,s)=>{/* the stoker: overalls, soot and a furnace where the stomach was */
-  R(14,40-s,9,10+s,'#2f3a48');R(27,40+s,9,10-s,'#2f3a48');R(12,47,12,4,'#15110f');R(26,47,12,4,'#15110f');
-  R(8,17,33,25,'#4a3a34');R(12,17,4,24,'#38465a');R(33,17,4,24,'#38465a');R(12,30,25,12,'#38465a');R(12,30,25,1,'#5a6c86');R(16,22,17,13,'#1a1210');R(17,23,15,11,'#c8501c');for(let i=0;i<5;i++)R(17+i*3,26-(i+s&1)*2,2,8,'#ffb03a');for(let i=0;i<4;i++)R(18+i*4,22,1,13,'#1a1210');
-  R(3,18+s,8,20,'#6f7a5a');R(38,18-s,8,20,'#6f7a5a');R(2,36+s,10,8,'#3a3430');R(37,36-s,10,8,'#3a3430');R(41,8-s,3,30,'#7a5230');R(37,2-s,11,10,'#7f868e');R(38,3-s,9,2,'#b4bac2');
-  R(15,4,19,14,'#5f6a4c');R(15,4,19,4,'#2a2420');R(12,6,25,3,'#2a2420');R(17,10,15,4,'#201a18');R(18,10,6,4,'#ffb03a');R(26,10,6,4,'#ffb03a');R(19,11,2,2,'#fff2c0');R(27,11,2,2,'#fff2c0');R(20,15,10,2,'#2a1a16')},
- (R,s)=>{/* the bellhop: tall and thin, pillbox hat, a brass bell held up */
-  R(17,38-s,6,12+s,'#2a2f45');R(27,38+s,6,12-s,'#2a2f45');R(17,38-s,1,11,'#d0a857');R(32,38+s,1,11,'#d0a857');R(15,48,9,3,'#100e14');R(26,48,9,3,'#100e14');
-  R(14,18,22,22,'#a82a30');R(14,18,22,2,'#d0484a');R(14,37,22,3,'#6a171d');for(let i=0;i<4;i++){R(18,21+i*4,2,2,'#ffd257');R(30,21+i*4,2,2,'#ffd257');R(20,22+i*4,10,1,'#d0a857')}R(12,17,7,3,'#d0a857');R(31,17,7,3,'#d0a857');
-  R(9,19+s,6,18,'#a82a30');R(8,35+s,7,7,'#9ab07a');R(35,8-s,6,14,'#a82a30');R(35,5-s,7,6,'#9ab07a');R(35,-1-s+2,9,6,'#e0b84a');R(34,5-s,11,2,'#ffe08a');R(39,0-s,2,2,'#fff6c8');
-  R(17,6,16,12,'#9ab07a');R(17,14,16,4,'#7f9562');R(17,0,16,6,'#a82a30');R(17,4,16,2,'#d0a857');R(16,6,1,10,'#1a1418');R(19,9,4,3,'#15131a');R(27,9,4,3,'#15131a');R(20,10,2,1,'#ff5a4a');R(28,10,2,1,'#ff5a4a');R(18,13,14,3,'#2a1014');for(let i=0;i<7;i++)R(18+i*2,13+(i&1),1,2,'#f0ead8')}];
-const BC=[];const bossArt=(b,f)=>{const i=b*2+f;return BC[i]||(BC[i]=(()=>{const c=sprite(50,54,R=>BART[b]((x,y,w,h,q)=>R(x+1,y+2,w,h,q),f));return{c:form(c),w:whiten(c)}})())};
 function enterBoss(){
  const e=DOORS.a.t[1],b=bossAt(S.round),L=bossLap(S.round),hp=S.M.hp(S.round)*BOSS[b].hp;
  const z={k:'boss',b,lap:L,v:0,hp,max:hp,r:10,sp:BOSS[b].sp*TS,under:b===3||b===4,face:0,anim:0,hit:0,atk:0,cd:.6,st:'hunt',x:e.cx,y:e.cy+30,kx:0,ky:0,stuck:0,unseen:0,ab:1.6,mode:'',tt:0,ca:0};
@@ -97,7 +80,4 @@ function drawHazFloor(ox,oy){
  const z=S.boss;if(z&&z.mode==='tell'){g.save();g.translate(z.x-ox,z.y-oy-4);g.rotate(z.ca);g.globalAlpha=(z.tt*14|0)&1?.5:.28;g.fillStyle='#ff4a3a';g.fillRect(14,-12,Math.min(ray(z.x,z.y,z.ca,11*TS),11*TS)-14,24);g.restore()}
 }
 function drawHazAir(ox,oy){for(const h of S.haz){const q=h.t/h.T,x=h.x0+(h.x-h.x0)*q-ox|0,y=h.y0+(h.y-h.y0)*q-Math.sin(q*PI)*46-oy|0;g.fillStyle='#0d0b10';g.fillRect(x-5,y-5,10,10);g.fillStyle=PUD[h.k].c;g.fillRect(x-4,y-4,8,8);g.fillStyle=h.k==='coal'?'#ffe9a0':'#e0ffb0';g.fillRect(x-3,y-3,3,3)}}
-function drawBoss(z,ox,oy){if(z.under)return;
- const A=bossArt(z.b,z.mode==='cast'||z.mode==='blow'||z.mode==='tune'||z.wind>0?1:(z.anim|0)&1),c=z.hit>0||(z.mode==='tell'&&(z.tt*16|0)&1)?A.w:A.c,x=Math.round(z.x-ox),l=z.atk>0?3:0,y=Math.round(z.y-oy)+l-(z.mode==='cast'?Math.abs(Math.sin(S.t*22)*3)|0:0);
- if(x<-40||x>VW+40||y<-20||y>VH+60)return;g.fillStyle='#0007';g.fillRect(x-17,y-3,34,7);g.fillRect(x-12,y-5,24,11);if(z.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,-25,y-50);g.restore()}else g.drawImage(c,x-25,y-50)}
 function drawBossBar(){const z=S.boss;if(!z)return;const w=Math.min(300,CW-40),x=(CW-w)/2;ctx.font='700 14px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle='#ffd9d0';ctx.strokeText(BOSS[z.b].n,CW/2,20);ctx.fillText(BOSS[z.b].n,CW/2,20);ctx.fillStyle='#000';ctx.fillRect(x-3,26,w+6,16);ctx.fillStyle='#3a1418';ctx.fillRect(x,29,w,10);ctx.fillStyle=z.daze>0?'#ffd257':'#e0483a';ctx.fillRect(x,29,w*clamp(z.hp/z.max,0,1),10)}
