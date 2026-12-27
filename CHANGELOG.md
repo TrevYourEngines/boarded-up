@@ -5,7 +5,7 @@ The newest entry is the version the game shows in Settings.
 ## 1.20.2 - 2026-12-27
 
 - Hounds are gone from Night shift. The floors that were all hounds now have zombies, and the Hunted card and the Hound night danger are out. Holdout keeps its hound rounds.
-- That makes Night shift a little harder, because the hound floors were easier than the ones around them.
+- Floors 7, 12, 17 and 22 have more to fight than before. Test bots get about as deep as they did with the hounds.
 - The hidden key now looks like a key on a hook. It hangs on a wall, or on a post outdoors, away from the direct way through the floor. It no longer glints, and you can see it from across a room.
 - When you take the key, its empty hook stays.
 
