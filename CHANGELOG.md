@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.19.1 - 2026-12-27
+
+- Guns are sized to fit the survivor and each other. The SMG is unchanged. The Pistol, Magnum, Nail Gun, Assault Rifle, Arc Blaster and both shotguns are smaller, and the Semi-Auto Rifle is a touch shorter. Damage, range and aim are the same.
+- The muzzle flash now sits at the end of each gun. It used to float ahead of the short ones.
+
 ## 1.19.0 - 2026-12-26
 
 - Night shift hides a key in every place, somewhere out of the way on one of the four floors before the boss. It barely glints, and only when you are close, so you have to look for it.
