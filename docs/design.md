@@ -33,8 +33,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 - What is fitted shows on the gun, in dark metal with one small spot of color each, at the same pixel size as everything else. A new gun needs its parts placed in `src/042-gun-parts.js`.
 - Long guns take a scope (both rifles, the Assault Rifle and the Light Machine Gun). Every other gun takes a slim red dot.
-- A grip halves the spread, or makes an accurate gun fire 15% faster. The Arc Blaster takes no grip, and the Magnum no longer magazine.
-- They are Night shift's four gun mods, for sale at a workbench in both modes. One goes on one gun, stays there, and is lost with that gun. Say so before a swap.
+- A grip halves the spread, or makes an accurate gun fire 15% faster. The Arc Blaster takes no grip, and the Magnum no longer magazine. A double mag needs a magazine to double, so the Magnum and the Pump Shotgun can't have one.
+- They are Night shift's five gun mods, for sale at a workbench in both modes. One goes on one gun, stays there, and is lost with that gun. Say so before a swap. From the tower on, only the bench sells a second Extended mag and a fourth Headhunter, at half as much again, because by then cash has little else to go on.
 - The game waits while the shop is open. Buying takes a pick and then a Buy tap, like cards. You choose the gun first, and Leave is always beside Buy.
 
 ## Night shift
@@ -45,6 +45,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Each place hides one key, and its boss's floor has a door only that key opens (`src/318-keys.js`). The key hangs on a hook on a far wall, or on a post outdoors. It looks like a key and is lit like the wall around it: no shine, glint or marker. It is always off the direct way, so you find it by looking around, not by luck. The game never says which floor it is on, and it isn't on the pause map. The door opens after the fight, so it can't make its own boss easier, and gives one attachment or 25 full health. If keys make runs too easy, cut the prize, not the hiding. `tests/keys.js` checks that no spot is ever covered.
 - Cards are the main way to get stronger. A card needs a Confirm tap, because stray taps used to pick them. A gun mod goes on one gun and stays there.
 - The first floor after each boss has a bench that upgrades one gun for cash. It is the only way to upgrade a gun apart from Loaded dice, so it is earned and never luck. The first costs $500, about all the cash the hotel pays, so it competes with healing and armor. At $250 nearly every run had it by floor 7, and it made the next floors too easy. From floor 21 on, the bench can upgrade the same gun a second time for $1,500: Blast rounds for crowds or Quick trigger for bosses, never both. The tower itself stays as it is, because there it is the guns that fall behind. The Bolt Rifle can't take Quick trigger and the Arc Blaster takes neither, or they would make the roof easy.
+- Cluster grenades are for later floors, where one grenade no longer kills. The card and Molotovs rule each other out.
 - Loaded dice, the random gun, is meant to be this strong.
 - Some stairs offer a danger: a harder floor for a named prize. Saying no is always free. Every danger must cost bots more than a plain floor: check with `tests/risksim.js`.
 - The daily run deals the same floors, offers and gift to everyone on a date, from the date alone, with no server. Anything new that is dealt at random goes through `dealt` in `src/212-daily.js`. It has its own score, only the first try counts, and it never touches the deepest floor.
@@ -65,6 +66,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - The move through the door plays only from the start and map screens. A tap skips it, and it never stands between dying and playing again.
 - Wood with nails is for the main thing to press, painted metal for the rest.
 - Achievements pay nothing, so scores stay comparable. They last from run to run on the device. Each says exactly what to do, works however you like to play, and never asks for luck alone. News of one shows for four seconds in the radio's place, after the radio, so nothing new covers the fight. A new one is a row in `src/214-achievements.js` and a call to `award`. Keep the list short: it had 20 at the start.
+- Records copies runs as text, for feedback only. Nothing reads them back in.
 - There is no backup code. Scores live on the device they were made on.
 - Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.

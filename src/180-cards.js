@@ -23,7 +23,9 @@ const CARDS={
  point:['w','Point blank','Double damage to anything within two steps of you.','3c4299bdbd99423c'],
  mag:['w','Fresh mag','After a reload you fire twice as fast for 2 seconds.','7e42427e42427e7e'],
  bang:['w','Bigger bangs','Grenades reach 50% farther. Kill four zombies with one and you get it back.','9152347e7e345291'],
+ cluster:['w','Cluster grenades','Each grenade throws out four small blasts at half its damage.','18245a7e7e5a2442'],
  mark:['w','First strike','Your first hit on an unhurt zombie does double damage.','187e5adbdb5a7e18'],
+ dmag:['w','Double mag','Two magazines taped together for one gun. Every second reload takes a third of the time.','7755757577557700',1],
  ext:['w','Extended mag','One gun holds 50% more bullets.','3c2c3c2c3c2c3c3c',1],
  grip:['w','Steady grip','One gun\'s shots spread half as wide. If it\'s already accurate, it fires 15% faster instead.','00ffff3c18383030',1],
  sight:['w','Sight','One gun shoots 30% farther and gets 5% more headshots. With Headhunter on it too, headshots do triple damage.','18183ce7e73c1818',1],
@@ -60,7 +62,7 @@ const GUNPOOL=[['bolt','semi','pump','magnum'],['pump','smg','ar','nail'],['ar',
 /* a new gun takes the pistol's place first, then the gun in your hands */
 const outSlot=()=>{const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<0?S.cur:i};
 function inDeck(k){
- if(forGun(k)&&!S.guns.some(w=>takes(w,k)))return false;if(MODS.includes(k))return true;if(k==='molo')return!has(k);
+ if(forGun(k)&&!S.guns.some(w=>takes(w,k)))return false;if(MODS.includes(k))return true;if(k==='molo')return!has(k)&&!has('cluster');if(k==='cluster')return!has(k)&&!has('molo')&&S.round>4;
  if(!CARDS[k][4])return!S.c[k]&&!(k==='swap'&&has('dice'))&&!(k==='dice'&&(has('swap')||S.guns.length<2))&&!(k==='glass'&&(S.c.hearty||0)>1);
  if(k==='gun')return!!S.roll.gun&&!has('dice');if(k==='up')return false; /* the bench after each boss does this now, see 317-upgrades.js. Old runs still name the card */
  if(k==='free')return!!S.roll.perk;if(k==='wind')return S.round>2&&!S.perks.R;if(k==='sharp')return S.round>4;if(k==='armor')return S.round>1&&S.armor<2;if(k==='deal')return S.round>1&&S.rolls<2;if(k==='pack')return true;if(k==='pad')return S.round>2;return!has('glass')}
@@ -73,7 +75,7 @@ function deal(){
  const draw=f=>{const a=Object.keys(CARDS).filter(k=>CARDS[k][0]===f&&!(strong&&k==='gun')&&inDeck(k)&&!S.ban.includes(k)),b=a.filter(k=>pairOf(k).some(q=>S.c[q[0]===k?q[1]:q[0]]));return b.length&&rnd()<.5?any(b):any(a)};
  /* a weapon, a perk, and half the time a health card. With no guns for sale, the weapon is a gun until you carry something better than the pistol */
  const spare=()=>['sharp','pack','pad'].find(k=>!out.includes(k)),add=f=>{for(let n=0;n<12;n++){const x=draw(f);if(x&&!out.includes(x)){out.push(x);return}}out.push(spare())},out=[];
- if(inDeck('gun')&&(S.guns.every(q=>q.id==='pistol')||(strong?rnd()<.12:S.noGun>1||rnd()<.4)))out.push('gun');else{const m=S.guns.some(q=>q.id!=='pistol')&&rnd()<.5?['ext','grip','sight','crit'].filter(k=>inDeck(k)&&!S.ban.includes(k)):[];if(m.length)out.push(any(m));else add('w')}
+ if(inDeck('gun')&&(S.guns.every(q=>q.id==='pistol')||(strong?rnd()<.12:S.noGun>1||rnd()<.4)))out.push('gun');else{const m=S.guns.some(q=>q.id!=='pistol')&&rnd()<.5?MODS.filter(k=>inDeck(k)&&!S.ban.includes(k)):[];if(m.length)out.push(any(m));else add('w')}
  add('p');add(rnd()<.5?'h':any(['w','p']));
  if(S.round>2&&rnd()<.35){const x=draw('x');if(x)out[ri(3)]=x}
  if(has('keys')||S.won)for(let n=0;n<20;n++){const x=draw(any(['w','p','h']));if(x&&!out.includes(x)){out.push(x);break}}

@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.24.0 - 2026-12-27
+
+- New weapon card in Night shift from floor 5 on: Cluster grenades. Each grenade throws out four small blasts at half its damage. You can have these or Molotovs, not both.
+- New attachment in both modes: the Double mag. Two magazines are taped together, so every second reload takes a third of the time. It fits every gun but the Magnum and the Pump Shotgun.
+- From the tower on, Night shift's attachment bench sells a second Extended mag and a fourth Headhunter for a gun that has the rest. They cost 50% more.
+- Records can copy your runs again, so you can paste them into a message as feedback. Copy the last run, the one you have open, or the last ten. The text lists every floor: time, kills, health lost, cash, shots, reloading, guns and cards.
+- The hidden key could very rarely be missing on a bowling floor. There is always one now.
+
 ## 1.23.0 - 2026-12-27
 
 - The road goes on below the tower. The tape on the roof has a second side, and it sends you down a service elevator to the labs, five new floors where the zombies were made. A night now has 30 floors.

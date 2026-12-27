@@ -2,7 +2,7 @@
 let S=null,mode='title';
 
 const mkGun=id=>({id,up:false,mag:GUNS[id].mag});
-const maxMag=w=>Math.round(GUNS[w.id].mag*(w.up?1.5:1)*(mod(w,'ext')?1.5:1));
+const maxMag=w=>Math.round(GUNS[w.id].mag*(w.up?1.5:1)*(1+.5*mod(w,'ext')));
 const gname=w=>w.up?GUNS[w.id].up:GUNS[w.id].n;
 const pool=n=>Array.from({length:n},()=>({on:false}));
 const grab=(p)=>{for(const o of p)if(!o.on){o.on=true;return o}return null};

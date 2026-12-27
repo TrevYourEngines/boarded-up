@@ -19,7 +19,7 @@ function coming(x,y,sp,at,rng){
    from here or a few steps on the way you are walking. Nearly full, it waits for real quiet.
    Running low, it is enough that nothing can touch you in that time, with extra to spare if you are walking */
 function timeToReload(w,dx,dy){
- const G=GUNS[w.id],p=S.p,need=G.rel*(S.perks.Q?.5:1)+.3,rng=rangeOf(G),low=w.mag/maxMag(w)<=.25,quiet=w.mag/maxMag(w)>.75?3:0,at=[[p.x,p.y]];if(S.warn.length||S.bossIn>0&&S.bossIn<need)return false;
+ const G=GUNS[w.id],p=S.p,need=reloadOf(w)+.3,rng=rangeOf(G),low=w.mag/maxMag(w)<=.25,quiet=w.mag/maxMag(w)>.75?3:0,at=[[p.x,p.y]];if(S.warn.length||S.bossIn>0&&S.bossIn<need)return false;
  if(dx||dy)for(const k of[2,4]){const X=p.x+dx*k*TS,Y=p.y+dy*k*TS;if(sees(p.x,p.y,X,Y))at.push([X,Y])}
  const view=q=>at.some(o=>hyp(q.cx-o[0],q.cy-o[1])<rng&&sees(o[0],o[1],q.cx+q.nx*14,q.cy+q.ny*14));
  for(const z of S.z){if(z.dead)continue;let a,b;

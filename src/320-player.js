@@ -9,10 +9,10 @@ function hurtP(n,a,why='claw'){
   for(const z of S.z)if(!z.dead&&hyp(z.x-p.x,z.y-p.y)<84&&targetable(z)){if(z.k==='boss'){push(z,p.x,p.y,330,1.5);z.daze=1.5}else killZ(z,{})}float(p.x,p.y-34,'SECOND WIND','#9fd0ff',1);hud();return}
  p.hp=0;mode='dead';saveAch();endLog('died');dropSave();scoreDaily(true);sfx('dead');deadAt=performance.now();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}setTimeout(()=>mode==='dead'&&screen('dead'),900);
 }
-function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=GUNS[w.id].rel*(S.perks.Q?.5:1);sfx('rel')}
+function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=reloadOf(w);sfx('rel')}
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
 function shoot(){
- const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(w.two&&TWO[w.two].rate||1)*(S.perks.D?1.33:1)*steadied(w));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
+ const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(w.two&&TWO[w.two].rate||1)*(S.perks.D?1.33:1)*steadied(w));w.mag--;{const q=row();if(q)q[17]=(q[17]||0)+1}S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
  const mx=p.x+Math.cos(p.ang)*18,my=p.y+Math.sin(p.ang)*18,hits=new Map(),off=wide(w);if(G.pel||w.id==='bolt'||w.id==='magnum')S.shake=Math.max(S.shake,2);
  part(p.x,p.y,14,-Math.sin(p.ang)*40+rnd()*14,Math.cos(p.ang)*40,50,.5,'#d8b04a',1);
  for(let i=0;i<(G.pel||1);i++){
@@ -43,10 +43,12 @@ function throwNade(){const m=has('molo');
  let tx,ty;if(bx){tx=bx.x;ty=bx.y}else{const d=Math.max(0,ray(p.x,p.y,p.ang,4*TS)-6);tx=p.x+Math.cos(p.ang)*d;ty=p.y+Math.sin(p.ang)*d}
  S.gren--;if(S.log)S.log.th[m?1:0]++;S.nades.push({m,x0:p.x,y0:p.y,x:p.x,y:p.y,tx,ty,t:0});sfx('throw');hud();
 }
-function explode(x,y){const R=2.2*TS*(has('bang')?1.5:1),k0=S.kills;
- S.boom.push({x,y,t:.45,l:.45,r:R,c:'#ffb14a'});S.shake=8;if(MP.glass)crackGlass(x,y,9,40);sfx('boom');stain(x,y,14,'#17130f');burst(x,y,6,22,['#ffd86b','#ff8a2a','#5a4a40'],110,2);
- for(const z of S.z){const d=hyp(z.x-x,z.y-y);if(!z.dead&&targetable(z)&&d<R&&(d<8||sees(x,y,z.x,z.y)))hurtZ(z,(260+90*S.round)*(1-.4*d/R),{pay:true,a:Math.atan2(z.y-y,z.x-x),kb:200})}
- oneThrow(S.kills-k0);if(has('bang')&&S.kills-k0>=4)S.gren=Math.min(maxGren(),S.gren+1);
+/* by counts the kills of one grenade together with those of its cluster. small is one blast of that cluster: half the damage and 60% of the reach */
+function explode(x,y,by={n:0},small=false){const R=2.2*TS*(has('bang')?1.5:1)*(small?.6:1),k0=S.kills;
+ if(has('cluster')&&!small){const a0=rnd()*TAU;for(let i=0;i<4;i++){const a=a0+i*TAU/4,d=Math.min(36,Math.max(0,ray(x,y,a,42)-6));S.nades.push({small:true,by,x0:x,y0:y,x,y,tx:x+Math.cos(a)*d,ty:y+Math.sin(a)*d,t:0})}}
+ S.boom.push({x,y,t:.45,l:.45,r:R,c:'#ffb14a'});S.shake=Math.max(S.shake,small?4:8);if(MP.glass)crackGlass(x,y,small?3:9,40);sfx('boom');stain(x,y,14,'#17130f');burst(x,y,6,22,['#ffd86b','#ff8a2a','#5a4a40'],110,2);
+ for(const z of S.z){const d=hyp(z.x-x,z.y-y);if(!z.dead&&targetable(z)&&d<R&&(d<8||sees(x,y,z.x,z.y)))hurtZ(z,(260+90*S.round)*(small?.5:1)*(1-.4*d/R),{pay:true,a:Math.atan2(z.y-y,z.x-x),kb:200})}
+ const was=by.n;by.n+=S.kills-k0;oneThrow(by.n);if(has('bang')&&was<4&&by.n>=4)S.gren=Math.min(maxGren(),S.gren+1);
 }
 function rollGun(){const own=S.guns.map(g=>g.id),q=rnd();if(q<.12&&!own.includes('lmg'))return'lmg';if(q>.88&&!own.includes('arc'))return'arc';
  const l=['bolt','semi','pump','smg','ar','auto','magnum','nail'].filter(k=>!own.includes(k));return l[ri(l.length)]}

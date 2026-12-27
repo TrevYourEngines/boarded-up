@@ -16,7 +16,7 @@ ok('nails slow a zombie',v[0][0]&&v[0][1]&&v[0][2]===true,v);ok('nails never slo
 v=await p.evaluate(()=>{const G=__game;G.CFG.mode='classic';const s=new Set();for(let i=0;i<250;i++){G.play();const S=G.S,x=G.BOXES[S.box.spot];S.power=true;S.points=5000;S.p.x=x.cx;S.p.y=x.cy+24;const u=G.useInfo();if(u&&u.go&&u.cost)u.go();for(let k=0;k<400&&S.box.state!=='offer'&&S.box.state!=='idle';k++)G.step();if(S.box.gun)s.add(S.box.gun)}return[...s]});
 ok('box deals both',v.includes('magnum')&&v.includes('nail'),v);
 /* every part a gun can take shows on it, and in play the gun in hand is drawn with its parts */
-v=await p.evaluate(()=>{const G=__game,o=[],pic=(k,m)=>G.dressed(k,m).toDataURL();for(const k in G.GUNS){const w={id:k,mag:1},bare=pic(k);for(const q of['sight','ext','grip','crit']){const can=G.takes(w,q),shown=pic(k,{[q]:1})!==bare;if(can!==shown)o.push(k+' '+q)}if(pic(k,{crit:1})===pic(k,{crit:2}))o.push(k+' second band')}return o});
+v=await p.evaluate(()=>{const G=__game,o=[],pic=(k,m)=>G.dressed(k,m).toDataURL();for(const k in G.GUNS){const w={id:k,mag:1},bare=pic(k);for(const q of['sight','ext','dmag','grip','crit']){const can=G.takes(w,q),shown=pic(k,{[q]:1})!==bare;if(can!==shown)o.push(k+' '+q)}if(pic(k,{crit:1})===pic(k,{crit:2}))o.push(k+' second band')}return o});
 ok('parts show',!v.length,v);
 v=await p.evaluate(()=>{const G=__game;G.CFG.mode='night';G.play();const S=G.S,c=document.querySelector('canvas'),shot=m=>{S.guns=[{id:'ar',mag:9,m}];S.cur=0;S.p.ang=0;G.render();const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0);return d.toDataURL()};const a=shot(),b=shot();return[a===b,a===shot({sight:1})]});
 ok('parts show in play',v[0]&&!v[1],v);

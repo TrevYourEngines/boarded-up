@@ -181,7 +181,7 @@ const gunS={},gunRot={},chalk={};
 for(const k in GA){gunS[k]=sprite(28,16,R=>GA[k]((x,y,w,h,c)=>R(x+1,y+1,w,h,c)));chalk[k]=sprite(28,16,R=>GA[k]((x,y,w,h,c)=>R(x+1,y+1,w,h,c)),'#eef3e4',true)}
 /* a gun turned to one of 16 directions. m is what is fitted to it */
 function gunAt(k,a16,m){
- const key=k+(m?['sight','ext','grip','crit'].map(q=>m[q]||0).join(''):'')+'.'+a16;if(gunRot[key])return gunRot[key];
+ const key=k+(m?['sight','ext','dmag','grip','crit'].map(q=>m[q]||0).join(''):'')+'.'+a16;if(gunRot[key])return gunRot[key];
  const c=mkc(56,56),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.translate(28,28);g.rotate(a16*TAU/16);
  if(a16>4&&a16<12)g.scale(1,-1);
  g.drawImage(dressed(k,m),-6,-12);return gunRot[key]=c;

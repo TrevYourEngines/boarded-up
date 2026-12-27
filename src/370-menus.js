@@ -66,7 +66,7 @@ $('ov').addEventListener('click',e=>{
  if(b.dataset.h){helpOn=b.dataset.h;screen('help');pad.on&&padFocus(document.querySelector(`[data-h=${helpOn}]`));return}
  if(a==='back'){if(scr==='pick')return openTitle();const k=scr!=='settings'&&upTo;upTo='';return screen(k||(mode==='pause'?'pause':'title'))}
  if(a==='quit'){mode='title';CFG.mode='night';newGame();warm();return screen('title')}
- if(a==='share')return shareDaily(b);
+ if(a==='share')return shareDaily(b);if(a==='copyrun'||a==='copyruns')return copyText(runsText(a==='copyruns'),ok=>{b.textContent=ok?'Copied':'Copying is blocked here'});
  if(a==='daily'&&scr==='title'&&SAVES.daily&&SAVES.daily.s.daily===today())return enter(()=>loadRun('daily'));
  if(a==='resume')return pause();
  if(a==='daily'||a==='start'&&S.daily)return enter(()=>{dropSave();startDaily()});

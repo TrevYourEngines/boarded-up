@@ -13,7 +13,7 @@ function step(){
  const td=T?hyp(T.x-p.x,T.y-p.y):range;S.target=T;S.cd-=dt;let ready=lockOn(CFG.twin?null:T,w,dt);
  if(T&&CFG.twin){ready=true;p.ang=Math.atan2(T.y-p.y,T.x-p.x)}else if(!T&&p.moving)p.ang=Math.atan2(iy,ix);
  face(p,Math.cos(p.ang),Math.sin(p.ang));
- if(S.reload>0){S.reload-=dt;if(S.reload<=0){w.mag=maxMag(w);if(has('mag'))S.magT=2;sfx('rel')}}
+ if(S.reload>0){S.reload-=dt;{const q=row();if(q)q[18]=(q[18]||0)+dt}if(S.reload<=0){w.mag=maxMag(w);if(mod(w,'dmag'))w.turned=!w.turned;if(has('mag'))S.magT=2;sfx('rel')}}
  else if(T){S.idle=0;if(w.mag<=0)reload();else if(ready&&S.cd<=0)shoot()}
  else{S.idle+=dt;if(S.idle>.5&&w.mag<maxMag(w)&&(S.lookT=(S.lookT||0)-dt)<=0){S.lookT=.1;if(timeToReload(w,p.moving?ix/im:0,p.moving?iy/im:0)){S.top=true;if(S.log)S.log.rl[0]++;reload()}}}
  if(S.top){if(T){S.top=false;if(S.log&&S.reload>0){S.log.rl[1]++;if(td<4*TS)S.log.rl[2]++}}else if(S.reload<=0)S.top=false}
@@ -31,7 +31,7 @@ function step(){
  for(const z of S.z)if(!z.dead){stepZ(z,dt);if(mode!=='play')break}
  keep(S.z,living);if(PINS.length)stepPins(dt);
  /* grenades: 0.55 s flight, 1 s fuse */
- for(const n of S.nades){n.t+=dt;const q=Math.min(1,n.t/.55);n.x=n.x0+(n.tx-n.x0)*q;n.y=n.y0+(n.ty-n.y0)*q;n.z=Math.sin(q*PI)*30;if(n.m){if(n.t>=.55){n.t=1;ignite(n.x,n.y)}}else if(n.t>=1)explode(n.x,n.y)}
+ for(const n of S.nades){n.t+=dt;if(n.small){const q=Math.min(1,n.t/.3);n.x=n.x0+(n.tx-n.x0)*q;n.y=n.y0+(n.ty-n.y0)*q;n.z=Math.sin(q*PI)*14;if(q===1){n.t=1;explode(n.x,n.y,n.by,true)}continue}const q=Math.min(1,n.t/.55);n.x=n.x0+(n.tx-n.x0)*q;n.y=n.y0+(n.ty-n.y0)*q;n.z=Math.sin(q*PI)*30;if(n.m){if(n.t>=.55){n.t=1;ignite(n.x,n.y)}}else if(n.t>=1)explode(n.x,n.y)}
  keep(S.nades,flying);keep(S.z,living);
  for(const q of S.pu){q.t-=dt;if(q.t>0&&hyp(q.x-p.x,q.y-p.y)<18){q.t=0;takePU(q.k)}}keep(S.pu,running);keep(S.z,living);
  const B=S.box;if(B.state!=='idle'){B.t-=dt;if(B.t<=0){if(B.state==='roll'){B.state='offer';B.t=8;sfx('up')}else endBox()}}
