@@ -1,8 +1,9 @@
 /* ===== 5r. Night shift's gun upgrade: a bench on the first floor after each boss. =====
    It does for cash what Holdout's upgrade bench does for points. One gun a bench, so two guns take two bosses.
-   It asks more each time, and from the fourth boss on the price stays the same. */
+   The first costs most of what the hotel pays, so it takes saving: heal or buy armor on the way and it may have to wait for the next bench.
+   From the third bench on it asks more, and from the fourth boss on the price stays the same. */
 let smithing=false;
-const smithCost=()=>250*clamp(S.round/5|0,1,4);
+const smithCost=()=>[500,500,750,1000][clamp(S.round/5|0,1,4)-1];
 function placeSmith(){S.smith=null;const q=sells('smith')&&stallSpot(taken());if(q)S.smith={...q,used:false}}
 function smithInfo(){
  const b=S.smith,p=S.p;if(!b)return null;const d=hyp(b.x-p.x,b.y-p.y);if(d>1.5*TS||[S.mach,S.bench].some(q=>q&&hyp(q.x-p.x,q.y-p.y)<d))return null;

@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.20.1 - 2026-12-27
+
+- Night shift's first gun upgrade costs $500 instead of $250. That is about all the cash the hotel pays, so you choose between saving for it and buying healing or armor on the way. The later upgrades cost the same as before.
+
 ## 1.20.0 - 2026-12-27
 
 - 20 achievements, for things like killing 5 zombies with one grenade or Molotov, beating each boss, or clearing a floor with 10 health or less left. They stay on your device from run to run.

@@ -8,15 +8,15 @@ let v=await p.evaluate(()=>{const G=__game,o={none:[],shut:[],near:[],extra:[],p
  const W=G.MP.rows[0].length,x=e.x/24|0,y=e.y/24|0;if(G.WALK[y*W+x]||!G.MP.push&&G.FLOW[y*W+x]<0)o.shut.push(f);const m=S.mach;for(const q of[...S.job?S.job.spots:[],S.bench,m,m&&m.ax&&{x:m.ax,y:m.y}])if(q&&Math.hypot(q.x-e.x,q.y-e.y)<33)o.near.push(f);
  S.p.x=e.x;S.p.y=e.y+8;const u=G.useInfo();o.price[f]=G.smithCost();if(!u||u.t!=='Upgrade a gun')o.shut.push([f,u&&u.t])}return o});
 ok('always there on the floor after a boss',!v.none.length,v.none);ok('and on no other',!v.extra.length,v.extra);ok('within reach',!v.shut.length,v.shut);ok('clear of the rest',!v.near.length,v.near);
-ok('price',JSON.stringify(v.price)==='{"6":250,"11":500,"16":750,"21":1000,"26":1000,"31":1000}',v.price);
+ok('price',JSON.stringify(v.price)==='{"6":500,"11":500,"16":750,"21":1000,"26":1000,"31":1000}',v.price);
 /* by hand, with two guns */
 const stand=(f,pts,guns)=>p.evaluate(([f,pts,guns])=>{const S=floor(f,pts);S.job=null;S.guns=guns;S.cur=0;S.p.x=S.smith.x;S.p.y=S.smith.y+10;S.warp=0;__game.step();__game.render();__game.hud()},[f,pts,guns]);
 const at=()=>p.evaluate(()=>{const G=__game,S=G.S;return[G.mode,S.points,S.guns.map(w=>w.id+(w.up?'+':'')).join('/'),!!S.smith.used].join()});
-await stand(6,300,[{id:'smg',mag:3},{id:'bolt',mag:5,m:{ext:1}}]);await p.screenshot({path:'upgrade-bench.png'});await p.tap('#use');ok('opens',await p.evaluate(()=>__game.mode)==='shop');await p.waitForTimeout(400);
-ok('starts on the gun in hand',(await p.textContent('.card')).includes('Hornet Nest'));await p.tap('[data-a=leave]');ok('Leave buys nothing',await at()==='play,300,smg/bolt,false',await at());
+await stand(6,550,[{id:'smg',mag:3},{id:'bolt',mag:5,m:{ext:1}}]);await p.screenshot({path:'upgrade-bench.png'});await p.tap('#use');ok('opens',await p.evaluate(()=>__game.mode)==='shop');await p.waitForTimeout(400);
+ok('starts on the gun in hand',(await p.textContent('.card')).includes('Hornet Nest'));await p.tap('[data-a=leave]');ok('Leave buys nothing',await at()==='play,550,smg/bolt,false',await at());
 await p.tap('#use');await p.waitForTimeout(400);await p.tap('[data-w="1"]');ok('says what the bolt rifle gains',(await p.textContent('.card')).includes('twice as fast'));await p.screenshot({path:'upgrade-shop.png'});
-ok('and the price',/\$250/.test(await p.textContent('[data-a=take]')));await p.tap('[data-a=take]');ok('upgrades that one',await at()==='play,50,smg/bolt+,true',await at());
-v=await p.evaluate(()=>{const G=__game,S=G.S;G.hud();const u=G.useInfo();return{mag:S.guns[1].mag,m:S.guns[1].m.ext,ups:S.log.ups,buy:S.log.buy.join(),sub:u.sub,ok:u.ok}});ok('fills it, keeps attachments, logs it',v.mag===11&&v.m===1&&v.ups===1&&v.buy==='0,250,0,0,0',v);ok('one gun a bench',!v.ok&&/^Used/.test(v.sub),v);
+ok('and the price',/\$500/.test(await p.textContent('[data-a=take]')));await p.tap('[data-a=take]');ok('upgrades that one',await at()==='play,50,smg/bolt+,true',await at());
+v=await p.evaluate(()=>{const G=__game,S=G.S;G.hud();const u=G.useInfo();return{mag:S.guns[1].mag,m:S.guns[1].m.ext,ups:S.log.ups,buy:S.log.buy.join(),sub:u.sub,ok:u.ok}});ok('fills it, keeps attachments, logs it',v.mag===11&&v.m===1&&v.ups===1&&v.buy==='0,500,0,0,0',v);ok('one gun a bench',!v.ok&&/^Used/.test(v.sub),v);
 /* too little cash, and one gun already done */
 await stand(11,499,[{id:'arc',mag:3,up:true},{id:'pump',mag:5}]);await p.tap('#use');await p.waitForTimeout(400);ok('goes to the gun that needs it',(await p.textContent('.card')).includes('Door Knocker')&&await p.$eval('[data-w="0"]',e=>e.disabled));ok('says what is missing',await p.$eval('[data-a=take]',e=>e.disabled&&e.textContent)==='You need $1 more');
 await p.evaluate(()=>document.querySelector('[data-a=take]').click());await p.keyboard.press('KeyP');ok('P leaves',await at()==='play,499,arc+/pump,false',await at());
