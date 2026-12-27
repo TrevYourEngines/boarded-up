@@ -11,7 +11,7 @@ const HELP={classic:()=>['Holdout',[
  night:()=>['Night shift',[
   ['Go down.','Clear a floor, take one card, then find the way out. Cards make you stronger, one floor at a time.'],
   ['Health','doesn\'t come back by itself. Kills pay cash, and most floors sell something for it: healing, body armor or gun attachments. The card screen says what the next floor has, and the pause map shows where it is.'],
-  ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new. The next floor has a bench that upgrades one gun for cash, marked U on the pause map. The boss\'s floor also has a locked door, and its key hangs on a hook on one of the four floors before it.'],
+  ['Bosses','wait on every fifth floor. Beating one heals you fully and takes you somewhere new. The next floor has a bench that upgrades one gun for cash, marked U on the pause map. From the tower on, it can upgrade the same gun a second time. The boss\'s floor also has a locked door, and its key hangs on a hook on one of the four floors before it.'],
   ['Daily run:','everyone gets the same floors and the same luck that day, and starts with the same card. Only your first try is scored.'],
   ['Harder floors','are offered at some stairs. Each one says what makes it harder and what you win for clearing it. You can always pick a normal floor instead.'],
   ['Rings:','stand in one beside a valve, a safe or a radio until it fills up. If one appears under you, something is about to land there, so move.'],

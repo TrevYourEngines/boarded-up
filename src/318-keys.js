@@ -63,7 +63,7 @@ function takeLoot(k){
 function lootScreen(){
  const w=S.guns[selGun],c=(k,col,n,t,no)=>`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${col}"${no?' disabled':''}>${icon(k)}<span><b>${n}</b>${no||t}</span></button>`;
  return`<h1>Behind the door</h1><p class="have">Take one thing. It's free.</p>`+c('hearty',FAM.h[1],'25 more full health','Lasts for the rest of the run.',has('glass')&&'Glass jaw caps your health')+
- (S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"><b>${gname(q)}</b><small>${modNames(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+
+ (S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"><b>${gname(q)}</b><small>${extras(q).join(', ')||'No attachments'}</small></button>`).join('')+'</div>':'')+
  MODS.map(k=>c(k,FAM.w[1],CARDS[k][1],(k==='grip'&&GUNS[w.id].steady?'Fires 15% faster':PITCH[k])+aimShort(k)+'.',whyNot(w,k))).join('')+'<div class="take" id="take"></div>';
 }
 const lootBar=()=>`<div class="duo"><button class="go f-steel" data-a="leave">Leave</button><button class="go f-wood" data-a="take"${sel?'':' disabled'}>${!sel?'Pick one':sel==='hearty'?'Take the health':'Take: '+CARDS[sel][1]}</button></div>`;

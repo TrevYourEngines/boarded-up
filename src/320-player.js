@@ -12,7 +12,7 @@ function hurtP(n,a,why='claw'){
 function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=GUNS[w.id].rel*(S.perks.Q?.5:1);sfx('rel')}
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
 function shoot(){
- const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(S.perks.D?1.33:1)*steadied(w));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
+ const p=S.p,w=S.guns[S.cur],G=GUNS[w.id],m=w.up?2.2:1;S.cd=1/((w.up&&G.upRate||G.rate)*(w.two&&TWO[w.two].rate||1)*(S.perks.D?1.33:1)*steadied(w));w.mag--;S.muz=.06;S.shotT=S.t;if(S.magT>0)S.cd/=2;const ammo=w.mag===0||(S.first&&both('last','swap'));S.first=false;S.idle=0;sfx('s'+G.snd,45);
  const mx=p.x+Math.cos(p.ang)*18,my=p.y+Math.sin(p.ang)*18,hits=new Map(),off=wide(w);if(G.pel||w.id==='bolt'||w.id==='magnum')S.shake=Math.max(S.shake,2);
  part(p.x,p.y,14,-Math.sin(p.ang)*40+rnd()*14,Math.cos(p.ang)*40,50,.5,'#d8b04a',1);
  for(let i=0;i<(G.pel||1);i++){
@@ -26,10 +26,16 @@ function shoot(){
    for(const z of S.z)if(!z.dead&&targetable(z)&&!hits.has(z)&&hyp(z.x-ex,z.y-ey)<G.splash*TS&&sees(ex-c*3,ey-s*3,z.x,z.y))hits.set(z,G.dmg*m*.7)}
   const t=grab(FXP.tr);if(t)Object.assign(t,{x:mx,y:my-12,x2:p.x+c*len,y2:p.y+s*len-12,t:.07,c:w.up?['#ff8adf','#6bffd8','#ffd257'][ri(3)]:G.splash?'#6bffd8':'#fff2b0',w:G.splash?3:1});
  }
+ if(w.two==='blast')blast(hits);
  const k0=S.kills;for(const [z,d] of hits)hurtZ(z,(S.M.cards?d*shotPower(z,ammo):d)*headshot(z),{pay:true,a:p.ang,kb:G.kb||35});
  oneShot(S.kills-k0);
  if(G.limp)for(const z of hits.keys())if(!z.dead&&z.k!=='boss'){z.limp=Math.max(z.limp||0,G.limp);burst(z.x,z.y,4,2,['#d3d9e4','#8b93a3'],35)}
  if(w.mag<=0)reload();
+}
+/* Blast rounds: every zombie that a shot hit passes on part of the damage to the ones beside it, once each, and never through a wall */
+function blast(hits){
+ const T=TWO.blast,near=new Map();for(const[z,d]of hits){burst(z.x,z.y,12,3,['#ffd86b','#ff8a2a'],70);for(const o of S.z)if(!o.dead&&!hits.has(o)&&targetable(o)&&hyp(o.x-z.x,o.y-z.y)<T.reach*TS&&sees(z.x,z.y,o.x,o.y))near.set(o,Math.max(near.get(o)||0,d*T.share))}
+ for(const[o,d]of near)hits.set(o,d);
 }
 function throwNade(){const m=has('molo');
  if(mode!=='play'||S.gren<=0){sfx('no',150);return}const p=S.p;let bx=null,bn=0;

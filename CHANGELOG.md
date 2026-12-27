@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.21.0 - 2026-12-27
+
+- From the tower on, Night shift's upgrade bench can upgrade a gun a second time, for $1500. The gun needs its first upgrade already, and you pick one of two for good.
+- Blast rounds: each hit also does 40% of its damage to every zombie within one step of it. Quick trigger: the gun fires 35% faster.
+- The Bolt Rifle can only take Blast rounds, because it already fires twice as fast. The Arc Blaster takes neither, because every shot explodes as it is. Loaded dice has no second upgrade.
+
 ## 1.20.2 - 2026-12-27
 
 - Hounds are gone from Night shift. The floors that were all hounds now have zombies, and the Hunted card and the Hound night danger are out. Holdout keeps its hound rounds.
