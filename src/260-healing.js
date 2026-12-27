@@ -14,7 +14,7 @@ function stallSpot(taken){
  if(MP.push){for(let n=MP.rooms.length-1;n>=0;n--){const a=[];for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&roomOf(x,y)===n&&Math.abs(x-E.x)>1&&!WINS.some(w=>hyp(w.x-x,w.y-y)<2))a.push([x,y]);const q=put(a);if(q)return q}return null}
  for(const n of[6,4,3,2,1,1,1]){const q=put(wallSpots(n));if(q)return q}
  /* a cramped floor: any reachable piece of wall that is clear of windows, doorways and stairs */
- const a=[];for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&FLOW[y*COLS+x]>=0&&at(x-1,y)!==':'&&at(x+1,y)!==':'&&!DOORS.a.t.some(e=>Math.abs(e.x-x)<2&&Math.abs(e.y-y)<3)&&!(MP.lifts||[]).some(l=>y===l[1]+1&&x>=l[0]&&x<l[0]+2)&&!WINS.some(w=>hyp(w.x-x,w.y-y)<1.5))a.push([x,y]);return put(a);
+ const a=[];for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&FLOW[y*COLS+x]>=0&&at(x-1,y)!==':'&&at(x+1,y)!==':'&&!DOORS.a.t.some(e=>Math.abs(e.x-x)<2&&Math.abs(e.y-y)<3)&&!(MP.lifts||[]).some(l=>y===l[1]+1&&x>=l[0]&&x<l[0]+2)&&!byTube(x,y)&&!WINS.some(w=>hyp(w.x-x,w.y-y)<1.5))a.push([x,y]);return put(a);
 }
 /* everything on the floor a stall has to keep clear of */
 const taken=()=>{const m=S.mach;return[...S.job?S.job.spots:[],...S.vault?[S.vault]:[],...S.bench?[S.bench]:[],...m?[m]:[],...m&&m.ax?[{x:m.ax,y:m.y}]:[]]};

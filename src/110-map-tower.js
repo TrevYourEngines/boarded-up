@@ -17,7 +17,7 @@ const TOWER=[
  {...HIGH,key:'x2',name:'Open office',crowd:.6,f:[['cube',4,6,3,1],['cube',4,10,3,1],['cube',13,6,3,1],['cube',13,10,3,1],['sofa',4,18,3,1]],glass:[[9,5,1,3],[9,9,1,3]],lifts:[[13,2],[7,14]]},
  {...HIGH,key:'x3',name:'Glass offices',crowd:.38,f:[['cube',3,4,2,1],['cube',17,4,2,1],['cube',3,17,3,1],['cube',16,17,3,1],['plant2',10,18,1,1]],glass:[[3,8,3,1],[3,13,3,1],[16,8,3,1],[16,13,3,1]],lifts:[[5,2],[15,2]]},
  {...HIGH,key:'x4',name:'Server floor',crowd:.5,types:['office','mech','cop'],f:[['servers',5,5,2,4],['servers',10,5,2,4],['servers',15,5,2,4],['servers',20,5,2,4],['cube',15,18,4,1],['cooler',5,16,3,2]],glass:[[15,15,5,1]],lifts:[[13,2],[8,12],[15,12]],floor(K,rm,X,Y){slab(K,X,Y,rm===2?['#5a626c','#565e68','#5e6670']:['#3c424c','#39404a','#404650'],'#2a2f38')}},
- {...HIGH,key:'x5',name:'The roof',way:'stairs down',crowd:.4,roomy:1,pins:[],roof:1,walls:['#5a6068'],mini:['#4a525c'],dark:.52,f:[['cooler',7,8,3,2],['cooler',15,8,3,2],['cooler',7,15,3,2],['cooler',15,15,3,2],['mast',11,11,3,1]],floor(K,rm,X,Y){slab(K,X,Y,['#4a4f57','#474c54','#4d525a'],'#3a3f47')},hang(){},
+ {...HIGH,key:'x5',name:'The roof',way:'service elevator',crowd:.4,roomy:1,pins:[],roof:1,lift:1,mic:[12.5,12.75],walls:['#5a6068'],mini:['#4a525c'],dark:.52,f:[['cooler',7,8,3,2],['cooler',15,8,3,2],['cooler',7,15,3,2],['cooler',15,15,3,2],['mast',11,11,3,1]],floor(K,rm,X,Y){slab(K,X,Y,['#4a4f57','#474c54','#4d525a'],'#3a3f47')},hang(){},
 sky:[0],flat(K){const{R}=K,a=4*TS+9,b=4*TS+9,w=17*TS-18,h=16*TS-18;
    /* a painted line all the way round */
    for(let i=0;i<w;i+=12){R(a+i,b,8,2,'#b8902c');R(a+i,b+h,8,2,'#b8902c')}for(let i=0;i<h;i+=12){R(a,b+i,2,8,'#b8902c');R(a+w,b+i,2,8,'#b8902c')}

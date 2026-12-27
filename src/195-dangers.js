@@ -11,7 +11,7 @@ const fullPay=()=>100+20*(S.phase==='fight'?S.round:S.round+1);
 const lightsOut=()=>S.risk==='lights'&&!S.power;
 /* two dangers to choose from, or nothing. Never before a boss or the first two floors of a place */
 function riskHand(){
- const r=S.round+1,q=((r-1)%25)/5|0;if(r<3||r%5<3||rnd()>.75)return null;
+ const r=S.round+1,q=((r-1)%NIGHT)/5|0;if(r<3||r%5<3||rnd()>.75)return null;
  /* the woods have their own dark, and the train's lamps are part of its walls. Armor is no prize to someone who wears it */
  const l=Object.keys(RISKS).filter(k=>!(k==='lights'&&(q===2||q===3))&&!(k==='fast'&&S.armor>1));while(l.length>2)l.splice(ri(l.length),1);return l;
 }

@@ -44,7 +44,7 @@ function buildMap(power){
   if(CFG.blood)for(const[x,y]of MP.blood)for(let i=0;i<9;i++)R(x*TS+i*3+(r()*5|0),y*TS+(r()*9|0),4-(i>>2),2,'#5a1d1a88');
  });
  /* soft shade where floors meet walls and furniture */
- const solid=(x,y)=>!isFloor(at(x,y))&&!(MP.glass&&at(x,y)==='o'); // glass that can break leaves no shade behind
+ const solid=(x,y)=>!isFloor(at(x,y))&&!(MP.glass&&at(x,y)==='o')&&!onTube(x,y); // glass that can break leaves no shade behind
  /* outdoors, only a hut's walls throw this shade. A fence, a tent or a rock has its own shadow, not a square one */
  const shady=MP.woods?(x,y)=>solid(x,y)&&!'oO'.includes(at(x,y))&&hutWall(x,y):solid;
  inside(()=>softShade(g,shady,SL));

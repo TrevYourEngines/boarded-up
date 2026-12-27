@@ -15,7 +15,7 @@ function spawnZ(){
  if(S.M.deep&&S.flood&&rnd()<.45&&drainZ())return true;
  const w=pickWindow();if(!w)return false;w.used=(w.used||0)+1;
  const sp=S.M.speed(S.round,rnd())*haste();
- const z={k:MP.types[ri(MP.types.length)],v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);
+ const z={k:kindOf(),v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);
  S.z.push(z);maybeSpit(z);placeAt(z,w);if(rnd()<.35)sfx('groan',700);return true;
 }
 function spawnHound(){
@@ -24,12 +24,12 @@ function spawnHound(){
 }
 const alive=()=>S.z.length+S.warn.length+(S.flood?S.flood.n:0);
 function startRound(){
- if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep?MP.crowd:1)*(S.risk&&RISKS[S.risk].more||1));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}reachedOne();sfx('round');hud();
+ if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep?crowdOf():1)*(S.risk&&RISKS[S.risk].more||1));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}reachedOne();sfx('round');hud();
 }
-const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear');
+const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear'||z.st==='tube');
 const BLOOD1=['#7a1f1c','#5a7a3a'],BLOOD2=['#7a1f1c','#5a7a3a','#8a2a24'],EMBER=['#ff8a2a','#ffd86b'];
 function hurtZ(z,d,o={}){
- if(z.dead||z.under)return;z.hp-=S.insta>0?1e9:d;z.hit=.07;if(o.kb&&z.st==='hunt'){z.kx+=Math.cos(o.a)*o.kb;z.ky+=Math.sin(o.a)*o.kb}
+ if(z.dead||z.under)return;if(z.st==='tube')d*=2;z.hp-=S.insta>0?1e9:d;z.hit=.07;if(o.kb&&z.st==='hunt'){z.kx+=Math.cos(o.a)*o.kb;z.ky+=Math.sin(o.a)*o.kb}
  burst(z.x,z.y,14,3,gore(BLOOD1),40);
  if(z.hp<=0)killZ(z,o);else if(o.pay)pay(10,z.x,z.y);
 }
@@ -51,7 +51,7 @@ function clawThrough(z,dt){
  if(w.boards===6||z.cd>0||!byWindow(w,REACH))return false;z.atk=.4;return true;
 }
 function stepZ(z,dt){
- const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;
+ const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;if(z.st==='tube')return;
  const on=Math.abs(z.x-S.eye.x-EW/2)<EW/2+20&&Math.abs(z.y-S.eye.y-EH/2)<EH/2+30;z.unseen=on?0:z.unseen+dt;
  if(z.k==='boss'){z.unseen=z.stuck=0;z.daze=(z.daze||0)-dt;if(z.daze<=0&&z.stun>.4)z.stun=.4;z.kx*=.4;z.ky*=.4}
  if(z.loot)z.unseen=z.stuck=0;
@@ -76,7 +76,7 @@ function stepZ(z,dt){
  if(z.loot)return runAway(z,dt);
  const dx=p.x-z.x,dy=p.y-z.y,d=hyp(dx,dy)||1,sp=S.M.cards?z.sp*pace(z,dt):isWet(z)?z.sp*.8:z.sp;if(z.dead)return;
  if(z.k==='boss'&&z.b===3)return creature(z,dt);
- if(z.k==='boss'&&(z.b===5?conductor(z,dt):z.b===6&&watchman(z,dt))){z.atk=0;return}
+ if(z.k==='boss'&&(z.b===5?conductor(z,dt):z.b===6?watchman(z,dt):z.b===7&&forty(z,dt))){z.atk=0;return}
  if(z.k==='boss'&&z.b===4){stag(z,dt);if(stagBusy(z))return}
  if(z.stun>0){z.stun-=dt;z.atk=0;z.x+=z.kx*dt;z.y+=z.ky*dt;z.kx*=.86;z.ky*=.86;resolve(z);return}
  if(z.k==='boss'&&bossAct(z,dt))return;

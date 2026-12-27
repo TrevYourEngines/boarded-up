@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.23.0 - 2026-12-27
+
+- The road goes on below the tower. The tape on the roof has a second side, and it sends you down a service elevator to the labs, five new floors where the zombies were made. A night now has 30 floors.
+- Test tubes stand in the labs with zombies inside. They are cover until one lights up and bursts two seconds later. Shoot the zombie through the glass first and each hit counts double.
+- The boss on floor 30 is Subject Forty. It has three trials: it tears out tubes and throws them, it leaps to where you are heading, and it bursts every tube that is left.
+- The microphone has moved from the roof to the labs. The way out climbs into the hotel's kitchen on floor 31, and your message plays there as the second night begins.
+- The second night is less of a grind. Past floor 25 zombies gain 10% health a floor instead of 17%. From floor 31 on, many doorways are wider, and the hotel and the flooded floors send 30% fewer zombies.
+- A run saved past floor 25 goes on at the same floor number, in the place that now has it. Beating the new boss is a new achievement.
+
 ## 1.22.0 - 2026-12-27
 
 - All seven bosses are redrawn. They are rounder and far more detailed, and each one is shaped by its job: the Stoker has a fire door for a stomach, the Bellhop carries a stack of luggage that isn't empty, and the Conductor is half engine.

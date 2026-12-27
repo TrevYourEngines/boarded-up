@@ -22,11 +22,12 @@ function newGame(M=MODES[CFG.mode]||MODES.classic){endLog('quit');saveAch();NEWS
   p:{x:START.x,y:START.y,r:8,hp:100,maxHp:100,face:0,anim:0,ang:0,inv:0,hurtT:9,hurtA:0,hurtShow:0,moving:false},
   guns:B.guns.map(mkGun),cur:0,cd:0,reload:0,relMax:1,idle:0,gren:B.gren,nades:[],z:[],pu:[],target:null,lock:{z:null,t:0,lost:0,on:false},muz:0,
   box:{spot:0,state:'idle',t:0,uses:0,max:4+ri(4),gun:null},cam:{x:0,y:0},eye:{x:0,y:0},boom:[],warn:[]};
- openRooms();if(M.deep)S.rooms=MP.rooms.map(()=>true);grid();flow(true);startFlood();startPush();startTower();if(M.deep){speak();hideKey();placeKey()}
+ openRooms();if(M.deep)S.rooms=MP.rooms.map(()=>true);grid();flow(true);startFlood();startPush();startTower();startLabs();if(M.deep){speak();hideKey();placeKey()}
 }
 function grid(){WSEEN=-9;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=at(x,y),i=y*COLS+x,door=isDoor(c)&&!S.open[c];
  WALK[i]=isFloor(c)&&!door?0:1;SHOT[i]=door||!(isFloor(c)||c==='o'||c==='W'||c===',')?1:0}
  if(MP.glass&&S.glass)for(const c of S.glass)if(!c.on)for(let y=0;y<c.h;y++)for(let x=0;x<c.w;x++)WALK[(c.y+y)*COLS+c.x+x]=0;
+ openTubes();
  /* no bullets between floors */
  for(const f of MP.floors)if(f[0])for(let x=0;x<COLS;x++)SHOT[f[0]*COLS+x]=1;LIGHTS=[]}
 const tile=(x,y)=>(y/TS|0)*COLS+(x/TS|0);

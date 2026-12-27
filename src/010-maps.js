@@ -52,8 +52,8 @@ const at=(x,y)=>y<0||x<0||y>=ROWS||x>=COLS?'#':MAP[y][x];
 const roomOf=(x,y)=>x<0||y<0||x>=COLS||y>=ROWS?0:ROOM[y*COLS+x];
 const isFloor=c=>c==='.'||c===':'||c==='P'||c==='s'||isDoor(c);
 const floorAt=y=>{const f=y/TS;return MP.floors.findIndex(q=>f<q[1])};
-function loadMap(k){
- MP=MAPS[k]||MAPS.hospital;MAP=MP.rows;COLS=MAP[0].length;ROWS=MAP.length;MW=COLS*TS;MH=ROWS*TS;WINS=[];ITEMS=[];DOORS={};BULBS=[];LAMPS=MP.lamps;BGS=[];LIGHTS=[];
+function loadMap(k,wide){
+ MP=wide?wideOf(k):MAPS[k]||MAPS.hospital;MAP=MP.rows;COLS=MAP[0].length;ROWS=MAP.length;MW=COLS*TS;MH=ROWS*TS;WINS=[];ITEMS=[];DOORS={};BULBS=[];LAMPS=MP.lamps;BGS=[];LIGHTS=[];
  const n=COLS*ROWS;ROOM=new Uint8Array(n);WALK=new Uint8Array(n);SHOT=new Uint8Array(n);FLOW=new Int16Array(n);QUEUE=new Int16Array(n);LINK=new Int16Array(n).fill(-1);BACK={};
  /* walls and doors count as part of the room beside them */
  const AREAS=MP.areas||MP.rooms.map((q,i)=>[i,q[1],q[2],q[3],q[4]]);for(let p=1;p>=0;p--)AREAS.forEach(q=>{const i=q[0];for(let y=q[2]-p;y<q[2]+q[4]+p;y++)for(let x=q[1]-p;x<q[1]+q[3]+p;x++)ROOM[y*COLS+x]=i});

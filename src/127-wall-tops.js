@@ -1,7 +1,7 @@
 /* ===== Doorways, and walls as you see them from above ===== */
 const gap=(x,y)=>at(x,y)===':'||isDoor(at(x,y));
 /* the frame round a doorway: wood indoors, steel in a tower or on a train */
-const trimOf=()=>MP.trim||(MP.tower||MP.rail?'#7d858e':MP.woods?'#7a5a3e':'#7a5236');
+const trimOf=()=>MP.trim||(MP.tower||MP.rail||MP.lab?'#7d858e':MP.woods?'#7a5a3e':'#7a5236');
 /* a doorway carries on the floor of one of its two rooms right through the wall, so the floors meet at the wall's edge and no tile or plank is cut.
    Of the two it takes the hut's in the woods, the carriage you stand in on a train, and otherwise the room above or to the left */
 function doorway(K,x,y,X,Y){

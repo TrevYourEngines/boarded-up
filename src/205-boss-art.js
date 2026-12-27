@@ -157,6 +157,6 @@ const BOSSPOSE=['cast','blow','tune','tell','aim','slam'],BC=[];
 const bossArt=(b,f)=>{const i=b*5+f;return BC[i]||(BC[i]=(()=>{const q=brush(BOSSW,BOSSH);BOSSART[b](q,[0,1,0,-1,0][f],f&1,f===4);const c=form(q.done());return{c,w:whiten(c)}})())};
 /* painted behind the fade between floors, so the fight doesn't stutter when it walks in */
 const readyBoss=r=>{if(S.M.deep&&bossFloor(r))for(let f=0;f<5;f++)bossArt(bossAt(r),f)};
-function drawBoss(z,ox,oy){if(z.under)return;
+function drawBoss(z,ox,oy){if(z.under)return;if(z.b===7)return drawForty(z,ox,oy);
  const A=bossArt(z.b,BOSSPOSE.includes(z.mode)||z.wind>0?4:(z.anim|0)&3),c=z.hit>0||(z.mode==='tell'&&(z.tt*16|0)&1)?A.w:A.c,x=Math.round(z.x-ox),l=z.atk>0?3:0,y=Math.round(z.y-oy)+l-(z.mode==='cast'?Math.abs(Math.sin(S.t*22)*3)|0:0);
  if(x<-60||x>VW+60||y<-20||y>VH+90)return;g.fillStyle='#0007';g.fillRect(x-22,y-3,44,7);g.fillRect(x-16,y-5,32,11);if(z.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,-BOSSX,y-BOSSY+2);g.restore()}else g.drawImage(c,x-BOSSX,y-BOSSY+2)}

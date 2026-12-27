@@ -2,7 +2,7 @@
    A boss comes up the stairs every fifth floor. It walks and swings like any zombie, and bossAct adds what is its own.
    Each one gives a warning first, and each one punishes standing still in a different way. */
 const BOSS=[{n:'The Night Manager',hp:18,sp:1.7,gap:3.4},{n:'The Stoker',hp:13,sp:1.5,gap:2.5},{n:'The Bellhop',hp:14,sp:2,gap:6.5}];
-const bossFloor=r=>r%5===0,bossAt=r=>[nightOf(r)&1?2:0,nightOf(r)&1?1:3,4,5,6][(r/5-1)%5],nightOf=r=>(r-1)/25|0,bossLap=nightOf;
+const bossFloor=r=>r%5===0,bossAt=r=>[nightOf(r)&1?2:0,nightOf(r)&1?1:3,4,5,6,7][(r/5-1)%6],nightOf=r=>(r-1)/NIGHT|0,bossLap=nightOf;
 const PUD={acid:{c:'#7ddc3a',d:'#2f5a1a',hit:16,tick:8,life:4},steam:{c:'#dfe9ee',d:'#6f7c84',hit:14,tick:5,life:1.5},coal:{c:'#ff8a2a',d:'#5a2210',hit:24,tick:9,life:3.6}};
 function enterBoss(){
  const e=DOORS.a.t[1],b=bossAt(S.round),L=bossLap(S.round),hp=S.M.hp(S.round)*BOSS[b].hp;
@@ -23,7 +23,8 @@ function timeToReload(w,dx,dy){
  if(dx||dy)for(const k of[2,4]){const X=p.x+dx*k*TS,Y=p.y+dy*k*TS;if(sees(p.x,p.y,X,Y))at.push([X,Y])}
  const view=q=>at.some(o=>hyp(q.cx-o[0],q.cy-o[1])<rng&&sees(o[0],o[1],q.cx+q.nx*14,q.cy+q.ny*14));
  for(const z of S.z){if(z.dead)continue;let a,b;
-  if(z.st==='hunt'||z.call)[a,b]=coming(z.x,z.y,z.sp,at,rng);
+  if(z.st==='tube'){a=b=z.tube.t;b+=hyp(z.x-p.x,z.y-p.y)/z.sp}
+  else if(z.st==='hunt'||z.call)[a,b]=coming(z.x,z.y,z.sp,at,rng);
   else{const q=z.w,out=z.st==='rise'?z.t+.7:z.st==='walk'?.5:0,over=out+(z.st==='climb'?z.t:q.boards+.8);[a,b]=coming(q.cx+q.nx*TS,q.cy+q.ny*TS,z.sp,at,rng);a+=over;b+=over;if(view(q))a=out}
   if(b<(dx||dy?need*1.6:need+.4)||(!low&&a<need+quiet))return false}
  /* more are on the way, and they favor the nearest window */
@@ -47,7 +48,9 @@ function bossAct(z,dt){
   if(z.b===2){z.mode='cast';z.tt=1.1;sfx('bell');return true}}
  return false;
 }
-const mkZ=()=>{const sp=S.M.speed(S.round,rnd())*haste(),z={k:MP.types[ri(MP.types.length)],v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);return z};
+/* what was in the labs' tubes comes up with you: from the second night on, some zombies wear a lab gown. Looks only */
+const kindOf=()=>S.M.deep&&nightOf(S.round)>0&&rnd()<.3?'patient':MP.types[ri(MP.types.length)];
+const mkZ=()=>{const sp=S.M.speed(S.round,rnd())*haste(),z={k:kindOf(),v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);return z};
 /* a zombie the bellhop calls comes up through the floor */
 function callZ(x,y){const z=mkZ();Object.assign(z,{x,y,w:{nx:0,ny:1},slot:9,st:'rise',t:.8,call:true,stuck:0,unseen:0,kx:0,ky:0});S.z.push(z);burst(x,y,0,8,['#3a3026','#4a3d30'],35)}
 /* from the third floor, some zombies spit at where you stand. Standing still makes them spit sooner */
@@ -65,19 +68,19 @@ function stepHaz(dt){
  if(S.boss&&S.boss.b===1&&S.boss.hp<S.boss.max/2&&!(S.boss.stun>0)&&(S.trailT-=dt)<=0){S.trailT=.8;S.pud.push({k:'coal',x:S.boss.x,y:S.boss.y,t:2.6})}
 S.pudT-=dt;S.bossN=Math.max(0,S.bossN-dt);
  if(S.bossIn>0&&(S.bossIn-=dt)<=0)enterBoss();
- for(const h of S.haz){h.t+=dt;if(h.t<h.T)continue;const P=PUD[h.k];S.pud.push({k:h.k,x:h.x,y:h.y,t:P.life});burst(h.x,h.y,4,9,[P.c,P.d],70);sfx(h.k==='coal'?'s3':'spit',90);if(hyp(p.x-h.x,p.y-h.y)<24)hurtP(P.hit,Math.atan2(h.y-p.y,h.x-p.x)+PI,h.k)}
+ for(const h of S.haz){h.t+=dt;if(h.t<h.T)continue;const P=PUD[h.k];S.pud.push({k:h.k,x:h.x,y:h.y,t:P.life});burst(h.x,h.y,4,9,[P.c,P.d],70);sfx(h.k==='coal'?'s3':'spit',90);if(P.land)P.land(h);if(hyp(p.x-h.x,p.y-h.y)<(P.r||24))hurtP(P.hit,Math.atan2(h.y-p.y,h.x-p.x)+PI,h.k)}
  keep(S.haz,h=>h.t<h.T);
  for(const q of S.pud){q.t-=dt;if(S.pudT<=0&&mode==='play'&&hyp((p.x-q.x),(p.y-q.y)*1.3)<21){S.pudT=.42;hurtP(PUD[q.k].tick,0,q.k)}}keep(S.pud,running);
 }
 function bossDown(z){
- beatBoss(); S.boss=null;S.haz.length=S.pud.length=0;if(S.carts)S.carts.length=0;S.won=true;S.p.hp=S.p.maxHp;S.shake=12;sfx('boom');sfx('up');for(let i=0;i<4;i++)S.boom.push({x:z.x+ri(50)-25,y:z.y-ri(40),t:.4+i*.12,l:.4+i*.12,r:60,c:'#ffb14a'});burst(z.x,z.y,20,40,['#ffd86b','#7a1f1c','#5a7a3a'],150,3);float(S.p.x,S.p.y-36,BOSS[z.b].n.toUpperCase()+' IS DOWN','#ffd257',1)}
+ if(z.b===7)speaker('Trials complete. Thank you, Forty.');beatBoss(); S.boss=null;S.haz.length=S.pud.length=0;if(S.carts)S.carts.length=0;S.won=true;S.p.hp=S.p.maxHp;S.shake=12;sfx('boom');sfx('up');for(let i=0;i<4;i++)S.boom.push({x:z.x+ri(50)-25,y:z.y-ri(40),t:.4+i*.12,l:.4+i*.12,r:60,c:'#ffb14a'});burst(z.x,z.y,20,40,['#ffd86b','#7a1f1c','#5a7a3a'],150,3);float(S.p.x,S.p.y-36,BOSS[z.b].n.toUpperCase()+' IS DOWN','#ffd257',1)}
 function drawHazFloor(ox,oy){
  for(const q of S.pud){const x=q.x-ox|0,y=q.y-oy|0,P=PUD[q.k],f=Math.min(1,q.t*1.5);g.globalAlpha=.85*f;g.fillStyle=P.d;g.fillRect(x-18,y-8,36,16);g.fillRect(x-12,y-12,24,24);g.fillStyle=P.c;g.globalAlpha=.8*f;g.fillRect(x-13,y-5,26,10);g.fillRect(x-8,y-8,16,16);
   if(q.k==='coal')for(let i=0;i<4;i++){const k=(S.t*12+i*3|0)&3;g.fillStyle=i&1?'#ffd86b':'#ff6a1a';g.fillRect(x-12+i*7,y-10-k*2,4,9+k*2)}else{g.fillStyle='#e0ffb0';const k=(S.t*5+q.x|0)%4;g.fillRect(x-6+k*3,y-3,2,2);g.fillRect(x+5-k*2,y+3,2,2)}}
  g.globalAlpha=1;
  /* where the next one lands */
- for(const h of S.haz){const x=h.x-ox,y=h.y-oy,q=h.t/h.T;g.strokeStyle=PUD[h.k].c;g.lineWidth=2;g.globalAlpha=.5+.5*q;g.beginPath();g.ellipse(x,y,22,17,0,0,TAU);g.stroke();g.beginPath();g.ellipse(x,y,22*q,17*q,0,0,TAU);g.stroke();g.globalAlpha=1}
+ for(const h of S.haz){const x=h.x-ox,y=h.y-oy,q=h.t/h.T,r=(PUD[h.k].r||24)-2;g.strokeStyle=PUD[h.k].c;g.lineWidth=2;g.globalAlpha=.5+.5*q;g.beginPath();g.ellipse(x,y,r,r*.77,0,0,TAU);g.stroke();g.beginPath();g.ellipse(x,y,r*q,r*q*.77,0,0,TAU);g.stroke();g.globalAlpha=1}
  const z=S.boss;if(z&&z.mode==='tell'){g.save();g.translate(z.x-ox,z.y-oy-4);g.rotate(z.ca);g.globalAlpha=(z.tt*14|0)&1?.5:.28;g.fillStyle='#ff4a3a';g.fillRect(14,-12,Math.min(ray(z.x,z.y,z.ca,11*TS),11*TS)-14,24);g.restore()}
 }
-function drawHazAir(ox,oy){for(const h of S.haz){const q=h.t/h.T,x=h.x0+(h.x-h.x0)*q-ox|0,y=h.y0+(h.y-h.y0)*q-Math.sin(q*PI)*46-oy|0;g.fillStyle='#0d0b10';g.fillRect(x-5,y-5,10,10);g.fillStyle=PUD[h.k].c;g.fillRect(x-4,y-4,8,8);g.fillStyle=h.k==='coal'?'#ffe9a0':'#e0ffb0';g.fillRect(x-3,y-3,3,3)}}
-function drawBossBar(){const z=S.boss;if(!z)return;const w=Math.min(300,CW-40),x=(CW-w)/2;ctx.font='700 14px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle='#ffd9d0';ctx.strokeText(BOSS[z.b].n,CW/2,20);ctx.fillText(BOSS[z.b].n,CW/2,20);ctx.fillStyle='#000';ctx.fillRect(x-3,26,w+6,16);ctx.fillStyle='#3a1418';ctx.fillRect(x,29,w,10);ctx.fillStyle=z.daze>0?'#ffd257':'#e0483a';ctx.fillRect(x,29,w*clamp(z.hp/z.max,0,1),10)}
+function drawHazAir(ox,oy){for(const h of S.haz){const q=h.t/h.T,x=h.x0+(h.x-h.x0)*q-ox|0,y=h.y0+(h.y-h.y0)*q-Math.sin(q*PI)*46-oy|0;if(PUD[h.k].draw){PUD[h.k].draw(x,y,h);continue}g.fillStyle='#0d0b10';g.fillRect(x-5,y-5,10,10);g.fillStyle=PUD[h.k].c;g.fillRect(x-4,y-4,8,8);g.fillStyle=h.k==='coal'?'#ffe9a0':'#e0ffb0';g.fillRect(x-3,y-3,3,3)}}
+function drawBossBar(){const z=S.boss;if(!z)return;const w=Math.min(300,CW-40),x=(CW-w)/2;ctx.font='700 14px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle='#ffd9d0';ctx.strokeText(BOSS[z.b].n,CW/2,20);ctx.fillText(BOSS[z.b].n,CW/2,20);ctx.fillStyle='#000';ctx.fillRect(x-3,26,w+6,16);ctx.fillStyle='#3a1418';ctx.fillRect(x,29,w,10);ctx.fillStyle=z.daze>0?'#ffd257':'#e0483a';ctx.fillRect(x,29,w*clamp(z.hp/z.max,0,1),10);if(z.b===7){ctx.fillStyle='#fff';for(const q of[1,2])ctx.fillRect(x+w*q/3-1|0,27,2,14)}}

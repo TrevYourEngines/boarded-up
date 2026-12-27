@@ -25,7 +25,7 @@ const LITTER={
  brick(R,x,y){R(x,y,6,3,'#6a3f34');R(x,y,6,1,'#8a5646');R(x+7,y+3,2,1,'#5a342a')},
  bolt(R,x,y){R(x,y,2,2,'#8a9298');R(x+4,y+1,3,1,'#6a727a')},
  cloth(R,x,y){R(x,y+1,8,4,'#5f5a66');R(x+2,y,5,2,'#77727e');R(x+1,y+4,5,1,'#3f3b46')}};
-const litterOf=()=>MP.under?['chips','brick','brick','bolt','can','glass']:MP.tower?['paper','ball','news','glass','can','chips']:MP.rail?['paper','can','cloth','glass','ball']:MP.deep?['chips','brick','can','glass','cloth','bolt','paper']:['paper','news','ball','glass','chips','can','cloth'];
+const litterOf=()=>MP.lab?['paper','glass','glass','paper','cloth','bolt']:MP.under?['chips','brick','brick','bolt','can','glass']:MP.tower?['paper','ball','news','glass','can','chips']:MP.rail?['paper','can','cloth','glass','ball']:MP.deep?['chips','brick','can','glass','cloth','bolt','paper']:['paper','news','ball','glass','chips','can','cloth'];
 /* a window in the far wall stands up like the wall, one in a near or side wall is seen from above */
 function windowArt({R,r,X_},w){
  const X=w.x*TS,Y=w.y*TS,sky=X_?['#24344c','#2c3f5a','#38506c']:['#0e1828','#15233a','#1f3350'];

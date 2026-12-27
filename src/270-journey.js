@@ -6,7 +6,8 @@ const BIOMES=[
  {n:'The flooded under',wet:1,floors:['d4s','d5s','d6s','d8','d7']},
  {n:'The woods',floors:['w1','w2','w3','w4','w5']},
  {n:'The train',floors:['t1','t2','t3','t4','t5']},
- {n:'The tower',floors:['x1','x2','x3','x4','x5']}];
+ {n:'The tower',floors:['x1','x2','x3','x4','x5']},
+ {n:'The labs',floors:['l1','l2','l3','l4','l5']}];
 const ROUTE=BIOMES.flatMap(b=>b.floors);
 for(const k in MAPS)if(/^d[4-8]/.test(k)){const m=MAPS[k];m.wet=true;m.tank=/^d7/.test(k);m.types=['drown','drown',...m.types]}
 const RADIO=[
@@ -34,11 +35,16 @@ const RADIO=[
  'When you hear the bell, get away from the doors. They ride up together.',
  'The glass keeps them off you. It won\'t if you shoot through it.',
  'Almost there. I\'ll read you the names when you get up here. All forty.',
- 'If anyone can hear this, we\'re on the roof. There\'s still a light on. When it hums, get behind something.'];
+ 'If anyone can hear this, we\'re on the roof. There\'s still a light on. When it hums, get behind something.',
+ 'These are the ones who believed in the light. Ada, Bruno, Cora, Dev, Edith, Femi, Gus, Hana, Ivo, June.',
+ 'When a tube lights up, shoot it before it bursts. Kaya, Leon, Mabel, Nico, Odile, Pavel, Quinn, Rosa, Sami, Tess.',
+ 'Forty drawers. They had yours ready before you came. Ugo, Vera, Walt, Xenia, Yusuf, Zora, Arlo, Bea, Cyrus, Dot.',
+ 'These were still awake at the end. Emil, Faye, Gil, Hester, Iris, Jonah, Kit, Lena, Milo.',
+ 'That is thirty-nine. The last name on the list is mine. I can hear you on the stairs.'];
 /* later nights: nobody is left to send anything new */
 const LOOPED=['The tape is still turning somewhere. You know every word.','You left the light on. You can see it from here.','Someone else is on this frequency. They\'re not talking. They\'re listening.','Forty names, and there\'s room at the bottom of the page.','If anyone can hear this, keep going up.'];
 const lineFor=r=>RADIO[r-1]||LOOPED[(r-RADIO.length-1)%LOOPED.length];
-function speak(){const r=S.round+1,b=(r-1)%5===0?BIOMES[(r-1)%25/5]:null,t=r%LAST===1&&tape();S.own=!!t;S.line=t?t[1]:lineFor(r);S.place=b?b.n:'';if(r%LAST===1&&r>1)float(S.p.x,S.p.y-44,'NIGHT '+(nightOf(r)+1),'#ff8a7a',1);S.sayT=8;S.crackle=true;/* the day's order isn't the story's, so only the lines about a place or its boss fit */if(S.daily&&r%5>1){S.line='';S.sayT=0;S.crackle=false}}
+function speak(){const r=S.round+1,b=(r-1)%5===0?BIOMES[(r-1)%NIGHT/5]:null,t=r%NIGHT===1&&tape();S.pa=false;S.own=!!t;S.line=t?t[1]:lineFor(r);S.place=b?b.n:'';if(r%NIGHT===1&&r>1)float(S.p.x,S.p.y-44,'NIGHT '+(nightOf(r)+1),'#ff8a7a',1);S.sayT=8;S.crackle=true;/* the day's order isn't the story's, so only the lines about a place or its boss fit */if(S.daily&&r%5>1){S.line='';S.sayT=0;S.crackle=false}}
 /* ----- water ----- */
 /* RANK: how early each tile floods, 0 first to 1 last. Water spreads from the drains, or from the pool */
 let RANK=new Float32Array(1),WIMG=null,WSEEN=-9;

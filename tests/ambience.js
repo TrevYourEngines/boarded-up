@@ -6,7 +6,7 @@ const open=async()=>{const c=await b.newContext({viewport:{width:393,height:739}
   /* hold the run at the start of a floor, so only the background is heard */
   window.hold=setInterval(()=>{const S=__game.S;S.calm=9;S.p.inv=9;S.sayT=0},50)});return p};
 /* the real floors, one browser page for each place */
-const FL={hotel:'d1s',water:'d5s',woods:'w2',train:'t2',tower:'x2'};
+const FL={hotel:'d1s',water:'d5s',woods:'w2',train:'t2',tower:'x2',labs:'l3'};
 const R=await Promise.all(Object.entries(FL).map(async([k,at])=>{const p=await open();const v=await p.evaluate(async([k,at])=>{const G=__game,S=G.S;S.at=at;G.loadMap(at);S.p.x=G.MP.rows[0].length*12;G.grid();await new Promise(r=>setTimeout(r,2600));const m=await tap_(G.SOUND.BED.out,3000);return{k:G.airOf(),at:G.SOUND.BED.at,...m}},[k,at]);return[k,v,p]}));
 for(const[k,v]of R)console.log(k.padEnd(6),'loudness',v.rms.toFixed(4),'peak',v.peak.toFixed(3));
 let p=R[0][2];const gun=await p.evaluate(async()=>{const G=__game;G.SOUND.OUT.gain.value=1;const q=tap_(G.SOUND.OUT,1500);for(let i=0;i<7;i++)setTimeout(()=>G.sfx('s0'),i*200);return q}),rip=await p.evaluate(async()=>{const G=__game;const q=tap_(G.SOUND.OUT,1500);for(let i=0;i<7;i++)setTimeout(()=>G.sfx('rip'),i*200);return q});console.log('pistol peak',gun.peak.toFixed(3),'boards peak',rip.peak.toFixed(3));

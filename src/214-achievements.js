@@ -19,6 +19,7 @@ const ACHIEVE={
  boss3:['night','Out of the woods','Beat the boss of the woods, on floor 15.',{has:beat(3)}],
  boss4:['night','End of the line','Beat the boss of the train, on floor 20.',{has:beat(4)}],
  boss5:['night','Lights on','Beat the boss of the tower, on floor 25.',{has:beat(5)}],
+ boss6:['night','Last on the list','Beat the boss of the labs, on floor 30.'],
  pistol:['night','Old faithful','Beat a boss while the pistol is your only gun.'],
  door:['night','Room service','Find a hidden key and take what is behind its door.',{has:()=>RUNS.some(l=>l.key&&l.key[1]+l.key[2]>0)}],
  dares:['night','The hard way','Clear 3 harder floors in one run.',{has:()=>RUNS.some(l=>goodRun(l)&&daresIn(l)>2)}],
@@ -52,7 +53,7 @@ function clearedOne(){
  if(S.M.deep){if(S.p.hp<=10)award('close');if(daresIn(S.log)+(RISKS[S.risk]?1:0)>2)award('dares')}
  saveAch();
 }
-function beatBoss(){award('boss'+((S.round/5-1)%5+1));if(S.guns.length===1&&S.guns[0].id==='pistol')award('pistol')}
+function beatBoss(){award('boss'+((S.round/5-1)%6+1));if(S.guns.length===1&&S.guns[0].id==='pistol')award('pistol')}
 /* as a floor or round begins, after its number has been saved as a best */
 function reachedOne(){
  if(S.M.deep){if(S.daily&&S.round>5)award('daily');return}

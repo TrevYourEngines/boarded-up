@@ -11,8 +11,10 @@ const missChance=(w,d)=>{const G=GUNS[w.id];return CFG.twin||!G.wild?0:LOCK.miss
 /* the zombie to aim at: the one it is on already, until another is clearly closer */
 function autoTarget(range){
  const p=S.p,old=S.lock.z;let b=null,bd=range,od=1e9;
- for(const z of S.z){if(z.dead||!targetable(z))continue;const d=hyp(z.x-p.x,z.y-p.y);if(d>=range||d>=bd&&z!==old)continue;
-  if(Math.abs(z.x-S.eye.x-EW/2)>EW/2+4||z.y<S.eye.y-2||z.y>S.eye.y+EH+22||!sees(p.x,p.y,z.x,z.y))continue;if(z===old)od=d;if(d<bd){bd=d;b=z}}
+ for(const z of S.z){if(z.dead||!targetable(z))continue;const d=hyp(z.x-p.x,z.y-p.y);if(d>=range)continue;
+  /* a tube that is about to burst counts as half as far away, so the trick of shooting it early works with one thumb too */
+  const e=z.st==='tube'?d/2:d;if(e>=bd&&z!==old)continue;
+  if(Math.abs(z.x-S.eye.x-EW/2)>EW/2+4||z.y<S.eye.y-2||z.y>S.eye.y+EH+22||!sees(p.x,p.y,z.x,z.y))continue;if(z===old)od=e;if(e<bd){bd=e;b=z}}
  return od<1e9&&bd>od*.7?old:b;
 }
 /* turns the gun to the target. True once it is on it. A zombie that slips behind a corner for a moment is still locked */

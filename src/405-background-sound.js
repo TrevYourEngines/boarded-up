@@ -8,8 +8,9 @@ const AIR={
  water:{type:'lowpass',f:330,q:1.2,v:.09,sway:[.3,.23],hum:[41,.012],gap:1.6,now:['drip','drip','drip','drip','gurgle']},
  woods:{type:'bandpass',f:430,q:.8,v:.11,sway:[.45,.13],hum:null,gap:5,now:['owl','twig','rustle','rustle']},
  train:{type:'lowpass',f:260,q:.8,v:.1,sway:[.25,.17],hum:[60,.007],gap:4,now:['metal','tick2','creak','metal']},
+ labs:{type:'lowpass',f:240,q:1.1,v:.09,sway:[.2,.13],hum:[100,.008],gap:3,now:['buzz','bubble2','bubble2','metal','drip']},
  tower:{type:'bandpass',f:760,q:3.2,v:.13,sway:[.4,.19],hum:[120,.005],gap:6,now:['metal','buzz','gust']}};
-const airOf=()=>MP.wet||MP.drains?'water':MP.woods?'woods':MP.rail||MP.yard||MP.track?'train':MP.tower||MP.lifts||MP.roof?'tower':'hotel';
+const airOf=()=>MP.lab?'labs':MP.wet||MP.drains?'water':MP.woods?'woods':MP.rail||MP.yard||MP.track?'train':MP.tower||MP.lifts||MP.roof?'tower':'hotel';
 let BED=null,airT=0,airAt=0;
 /* a soft note into the bed's own volume, so pausing and the setting quiet these too */
 function hush(f,f2,d,v,type='sine',dl=0){const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime+dl;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+Math.min(.03,d*.2));a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(BED.out);o.start(t);o.stop(t+d+.02)}
@@ -19,6 +20,7 @@ const NOW={
  knock:()=>{const n=2+ri(2);for(let i=0;i<n;i++)hush(190,120,.12,.045,'sine',i*.22)},
  drip:()=>{const f=900+ri(900);hush(f,f*1.5,.07,.05);hush(f*1.02,f*1.5,.07,.018,'sine',.17);hush(f*1.02,f*1.5,.07,.007,'sine',.34)},
  gurgle:()=>{for(let i=0;i<5;i++)hush(140+ri(120),260+ri(140),.09,.035,'sine',i*.1+Math.random()*.04)},
+ bubble2:()=>{for(let i=0;i<7;i++)hush(240+ri(200),420+ri(200),.07,.022,'sine',i*.13+Math.random()*.05)},
  owl:()=>{hush(390,370,.28,.03);hush(400,360,.55,.03,'sine',.42)},
  twig:()=>{puff(2400,1,.05,.06);puff(1700,1,.06,.05,'bandpass',.07)},
  rustle:()=>{for(let i=0;i<3;i++)puff(3200,.7,.22,.02,'bandpass',i*.16)},

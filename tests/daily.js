@@ -8,8 +8,8 @@ const walk=p=>p.evaluate(()=>{const G=__game;G.startDaily();const S=G.S,o=[];for
 const p1=await open(),p2=await open(),p3=await open('2026-12-27');const[a,c,d]=await Promise.all([walk(p1),walk(p2),walk(p3)]);
 ok('same day, same run',a.o.join()===c.o.join(),a.o.findIndex((q,i)=>q!==c.o[i])+' '+a.o[a.o.findIndex((q,i)=>q!==c.o[i])]);ok('a new hand on a reroll',a.o.filter(q=>q.split('|')[1]!==q.split('|')[2]).length>40);ok('next day is different',a.o.filter((q,i)=>q===d.o[i]).length<4);
 /* every floor of the first night is met once, and the bosses stay where they were */
-const v0=await p1.evaluate(()=>{const G=__game,o=[];for(const day of['2026-12-26','2027-01-01','2027-02-14']){G.startDaily();const S=G.S;S.daily=day;const l=['d0'];for(let r=1;r<25;r++){S.round=r;S.phase='exit';G.descend();l.push(S.at)}o.push([l.slice().sort().join()===G.ROUTE.slice().sort().join(),[4,9,14,19,24].every(i=>l[i]===G.ROUTE[i]),l.join()])}return o});
-ok('all 25 floors, bosses in place',v0.every(q=>q[0]&&q[1])&&v0[0][2]!==v0[1][2],v0);
+const v0=await p1.evaluate(()=>{const G=__game,o=[];for(const day of['2026-12-26','2027-01-01','2027-02-14']){G.startDaily();const S=G.S;S.daily=day;const l=['d0'];for(let r=1;r<30;r++){S.round=r;S.phase='exit';G.descend();l.push(S.at)}o.push([l.slice().sort().join()===G.ROUTE.slice().sort().join(),[4,9,14,19,24,29].every(i=>l[i]===G.ROUTE[i]),l.join()])}return o});
+ok('all 30 floors, bosses in place',v0.every(q=>q[0]&&q[1])&&v0[0][2]!==v0[1][2],v0);
 const g=await p1.evaluate(()=>{const s=new Set();for(let i=0;i<400;i++)s.add(__game.giftOf(new Date(2027,0,i).toISOString().slice(0,10)));return[...s].map(k=>[k,__game.CARDS[k][0],!!__game.CARDS[k][4]])});ok('gifts are plain cards, and vary',g.length>15&&g.every(q=>q[1]!=='x'&&!q[2]),g);
 /* chance is back to normal outside the deal */
 ok('zombies are still random',await p1.evaluate(()=>{const G=__game;G.startDaily();const f=()=>{G.S.round=3;return Array.from({length:12},()=>G.mkZ().sp).join()};return f()!==f()}));

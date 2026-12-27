@@ -2,6 +2,8 @@
    The rest of the game only reads S.M, so a new mode is a new entry here.
    roundEnd(S), if a mode has it, runs when the last zombie of a round falls. */
 /* classic is what Holdout was called at first. Saves and old run logs still use the key, so it stays */
+/* Night shift's length: six places of five floors. After the last one the next night begins at the top again */
+const NIGHT=30;
 const MODES={classic:{name:'Holdout',save:'bu_best',
  start:{points:500,guns:['pistol'],gren:2,calm:3},
  hounds:r=>r%5===0,count:(r,h)=>h?4+r:5+3*r,alive:h=>h?6:28,gap:(r,h)=>h?1.1:Math.max(.35,1.9-r*.11),

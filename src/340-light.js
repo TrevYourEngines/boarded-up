@@ -1,7 +1,7 @@
 /* ===== 7b. Light and surface. Only pictures: nothing here is read by the rules, and none of it touches the dice. =====
    The light map is a quarter-size picture: a dim base color for the place, plus every lamp added on top. The room is multiplied by it.
    CFG.fx off keeps the colors but drops the moving shadows, the torch and the bloom, for older phones. */
-const AMB=()=>MP.woods?[.84,1,1.22]:MP.tower?[.86,.96,1.24]:MP.deck?[.9,.98,1.18]:MP.under?[.84,1.02,1.1]:MP.deep?[1.02,.92,1.04]:[.92,.96,1.12];
+const AMB=()=>MP.woods?[.84,1,1.22]:MP.tower?[.86,.96,1.24]:MP.deck?[.9,.98,1.18]:MP.lab?[.84,1.08,1.04]:MP.under?[.84,1.02,1.1]:MP.deep?[1.02,.92,1.04]:[.92,.96,1.12];
 const LAMPC=()=>MP.bulb||'#ffdca8',pale=q=>{const n=parseInt(q.slice(1),16),m=v=>Math.round(v+(255-v)*.45);return'#'+((1<<24)|(m(n>>16)<<16)|(m(n>>8&255)<<8)|m(n&255)).toString(16).slice(1)};
 /* the outline of what a lamp at x,y can reach, in quarter-size pixels. It runs a little into the wall, so wall faces catch the light */
 function reach(q,x,y,r,X,Y){q.beginPath();for(let i=0;i<144;i++){const a=i*TAU/144,d=Math.min(r,ray(x,y,a,r)+19);q.lineTo((x+Math.cos(a)*d)/4-X,(y+Math.sin(a)*d)/4-Y)}q.closePath()}

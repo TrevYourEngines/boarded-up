@@ -73,6 +73,18 @@ P['Server floor']=dict(rooms=[R('Server hall',(3,3,21,9)),R('Cooling plant',(3,1
 P['The roof']=dict(rooms=[R('The roof',(4,4,17,16))],
  doors=[],b=[('O',7,8,3,2),('O',15,8,3,2),('O',7,15,3,2),('O',15,15,3,2),('o',11,11,3,1)],wins=[(3,6),(21,6),(3,17),(21,17),(3,12),(21,12)],exit=(11,3),P=(12,17),loop=[],shape='',gain='',push=1)
 TOWER=['Front lobby','Open office','Glass offices','Server floor','The roof']
+# The labs, floors 26 to 30, under the hotel. Every doorway is three tiles wide. Test tubes are 'O' blocks here: src/303-play-labs.js opens them.
+P['Decontamination']=dict(rooms=[R('Airlock',(3,3,11,5)),R('Showers',(3,9,7,8)),R('Changing room',(11,9,6,8))],
+ doors=[((4,8),(5,8),(6,8)),((11,8),(12,8),(13,8)),((10,12),(10,13),(10,14))],b=[('o',5,12,1,3),('O',13,12,2,1)],wins=[(2,5),(14,5),(2,14),(17,13),(6,17)],exit=(7,2),P=(8,15),loop=[0,1,2],shape='',gain='')
+P['Tube hall']=dict(rooms=[R('Tube hall',(3,3,17,11)),R('Observation',(3,15,8,6)),R('Pump room',(12,15,8,6))],
+ doors=[((5,14),(6,14),(7,14)),((15,14),(16,14),(17,14)),((11,17),(11,18),(11,19))],b=[('O',5,5,2,1),('O',10,6,2,1),('O',15,5,2,1),('O',5,10,2,1),('O',10,10,2,1),('O',15,10,2,1),('o',5,18,3,1),('O',15,18,2,2)],wins=[(2,4),(20,4),(2,12),(20,12),(2,18),(20,17),(8,21)],exit=(10,2),P=(9,19),loop=[0,1,2],shape='',gain='')
+P['Cold storage']=dict(rooms=[R('Forty drawers',(3,3,9,12)),R('Records',(13,3,8,6)),R('Ward',(13,10,8,9)),R('Operating room',(3,16,9,6))],
+ doors=[((12,5),(12,6),(12,7)),((15,9),(16,9),(17,9)),((12,11),(12,12),(12,13)),((6,15),(7,15),(8,15)),((12,16),(12,17),(12,18))],b=[('O',5,6,5,1),('O',5,10,5,1),('o',6,18,3,1),('o',16,13,2,3),('o',16,5,3,1)],wins=[(2,4),(21,5),(21,14),(2,12),(2,19),(9,22),(17,19)],exit=(6,2),P=(9,20),loop=[0,1,2,3],shape='',gain='')
+P['Containment']=dict(rooms=[R('Ring corridor',(3,3,21,3),(3,6,3,14),(21,6,3,14),(3,20,21,3)),R('Cell block A',(7,7,13,5)),R('Cell block B',(7,13,13,6))],
+ doors=[((9,6),(10,6),(11,6)),((15,6),(16,6),(17,6)),((20,8),(20,9),(20,10)),((6,8),(6,9),(6,10)),((6,15),(6,16),(6,17)),((20,15),(20,16),(20,17)),((12,19),(13,19),(14,19)),((12,12),(13,12),(14,12))],b=[('O',9,9,2,1),('O',16,9,2,1),('O',9,15,2,1),('O',16,15,2,1),('o',12,16,3,1)],wins=[(2,8),(24,8),(2,17),(24,17),(8,23),(18,23),(4,2),(22,2)],exit=(12,2),P=(13,21),loop=[0,1,2],shape='',gain='')
+P['Test chamber']=dict(rooms=[R('Test chamber',circ=(13,12,8.7)),R('Broadcast room',(23,8,5,9))],
+ doors=[((22,9),(22,10),(22,11)),((22,13),(22,14),(22,15))],b=[('O',8,8,2,2),('O',17,8,2,2),('O',8,15,2,2),('O',17,15,2,2),('o',12,12,2,1),('o',25,12,2,1)],wins=[(4,10),(4,14),(11,21),(15,21),(28,9),(28,15)],exit=(12,3),P=(13,18),loop='ring',shape='',gain='')
+LABS=['Decontamination','Tube hall','Cold storage','Containment','Test chamber']
 ORDER=['Lobby','Laundry','Kitchen','Staff quarters','Boiler room','Wine cellar','Bowling alley','Drained pool','Tunnels','Sunken ballroom']
 CUTS=['Laundry s','Kitchen s','Staff quarters m','Boiler room m','Wine cellar m','Bowling alley m','Sunken ballroom late']
 def cells(r):
@@ -136,7 +148,7 @@ def build(n):
  tight=[c for c in walk if not any(all((c[0]+i+a,c[1]+j+b) in walk for i in(0,1) for j in(0,1)) for a in(0,-1) for b in(0,-1))]
  return dict(p,own=own,door=door,blk=blk,walk=walk,deg=deg,links=links,cut=cutv,area=len(own),w=max(xs)+1,h=max(ys)+1,fill=len(own)/((max(xs)-2)*(max(ys)-2)),tight=tight)
 if __name__=='__main__':
- for n in ORDER+CUTS+WOODS+TRAIN+TOWER:
+ for n in ORDER+CUTS+WOODS+TRAIN+TOWER+LABS:
   try:
    q=build(n);print(f"{n:16} area {q['area']} box {q['w']-3}x{q['h']-3} fill {q['fill']:.2f} doors {q['deg']} cut {q['cut']} tight {len(q['tight'])}")
   except AssertionError as e:print('FAIL',e)

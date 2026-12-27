@@ -25,7 +25,7 @@ function keySpots(){
  /* a floor with few bare walls puts up with a closer window, lift or machine */
  for(const[from,win,gap]of[[5,2.5,2],[5,1.5,1.4],[3,1.5,1.1]]){if(l.length>3)break;l.length=0;for(let i=0;i<P.length;i++){const x=i%COLS,y=i/COLS|0,X=x*TS+12,Y=y*TS+12;if(at(x,y)!=='.'||at(x,y-1)!=='#'||H.has(i-COLS)||slanted(SL,x,y-1)||P[i]<from||Q[i]<4)continue;
   const n=solid(x-1,y)+solid(x+1,y)+solid(x,y-1)+solid(x,y+1);if([1,-1,COLS,-COLS].some(d=>at((i+d)%COLS,(i+d)/COLS|0)===':'))continue;
-  if(WINS.some(w=>hyp(w.x-x,w.y-y)<win)||busy.some(q=>hyp(q.x-X,q.y-Y)<gap*TS)||PINS.some(q=>hyp(q.x-X,q.y-Y)<1.5*TS)||(S.flood?S.flood.D:[]).some(q=>hyp(q.x-X,q.y-Y)<1.5*TS)||(MP.lifts||[]).some(q=>Math.abs(q[0]+.5-x)<(win>2?2.6:1.5)&&y>q[1]&&y<q[1]+3)||covered(X,Y)||covered(X,Y-TS))continue;
+  if(WINS.some(w=>hyp(w.x-x,w.y-y)<win)||busy.some(q=>hyp(q.x-X,q.y-Y)<gap*TS)||PINS.some(q=>hyp(q.x-X,q.y-Y)<1.5*TS)||(S.flood?S.flood.D:[]).some(q=>hyp(q.x-X,q.y-Y)<1.5*TS)||(MP.lifts||[]).some(q=>Math.abs(q[0]+.5-x)<(win>2?2.6:1.5)&&y>q[1]&&y<q[1]+3)||byTube(x,y)||covered(X,Y)||covered(X,Y-TS))continue;
   l.push({x:X,y:Y,far:P[i]+Q[i],nook:n>1})}}
  const c=l.filter(q=>q.nook),a=c.length>3?c:l;a.sort((p,q)=>q.far-p.far);a.length=Math.min(a.length,Math.max(6,a.length*.4|0));return a;
 }
@@ -36,7 +36,7 @@ function placeKey(){S.lost=S.hook=null;if(S.key||S.hid!==S.round+1)return;const 
 function placeVault(){
  S.vault=null;if((S.round+1)%5)return;S.mach=S.bench=S.smith=null;
  const big=MP.rooms.reduce((b,q,i)=>q[3]*q[4]>MP.rooms[b][3]*MP.rooms[b][4]?i:b,0),E=DOORS.a.t[1],a=[];
- for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&FLOW[y*COLS+x]>=0&&at(x-1,y)!==':'&&at(x+1,y)!==':'&&!(Math.abs(x-E.x)<3&&Math.abs(y-E.y)<4)&&!WINS.some(w=>hyp(w.x-x,w.y-y)<2)&&!(MP.yard||[]).some(c=>Math.abs(c*TS-x*TS-12)<44))a.push({x:x*TS+12,y:y*TS+12,in:roomOf(x,y)===big,flat:[-1,1].filter(d=>at(x+d,y-1)==='#'&&at(x+d,y)==='.').length});
+ for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&FLOW[y*COLS+x]>=0&&at(x-1,y)!==':'&&at(x+1,y)!==':'&&!(Math.abs(x-E.x)<3&&Math.abs(y-E.y)<4)&&!WINS.some(w=>hyp(w.x-x,w.y-y)<2)&&!byTube(x,y)&&!(MP.yard||[]).some(c=>Math.abs(c*TS-x*TS-12)<44))a.push({x:x*TS+12,y:y*TS+12,in:roomOf(x,y)===big,flat:[-1,1].filter(d=>at(x+d,y-1)==='#'&&at(x+d,y)==='.').length});
  const m=a.some(q=>q.in)?a.filter(q=>q.in):a,w=Math.max(...m.map(q=>q.flat)),l=m.filter(q=>q.flat===w);if(l.length){const q=l[dealt('vault'+S.round,()=>ri(l.length))];S.vault={x:q.x,y:q.y,used:false}}
 }
 /* standing under the key picks it up */

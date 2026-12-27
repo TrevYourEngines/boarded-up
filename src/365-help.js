@@ -15,6 +15,7 @@ const HELP={classic:()=>['Holdout',[
   ['Daily run:','everyone gets the same floors and the same luck that day, and starts with the same card. Only your first try is scored.'],
   ['Harder floors','are offered at some stairs. Each one says what makes it harder and what you win for clearing it. You can always pick a normal floor instead.'],
   ['Rings:','stand in one beside a valve, a safe or a radio until it fills up. If one appears under you, something is about to land there, so move.'],
+  ['Test tubes','in the labs block your way and your shots. One that lights up bursts two seconds later. Shoot what is inside before that, and each hit counts double.'],
   ['Boards','go back up while you stand right beside a window and your gun has nothing to shoot at. If a board is missing, a zombie outside can claw you.'],
   ['Leaving?','Continue on the start screen takes you back to the start of the floor you were on.']]],
  keys:()=>['Controls',[

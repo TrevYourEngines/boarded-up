@@ -1,8 +1,8 @@
 /* ===== 8d. Past runs, read from the run log ===== */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CAUSE={claw:'a zombie',window:'a zombie at a window',hound:'a hound',acid:'a spitter',steam:'a burst of steam',coal:'fire',charge:BOSS[0].n,brine:'The Thing Below',lunge:'The Thing Below',lash:'The Thing Below',stag:'The Old Stag',wagon:'a loose wagon',signal:'The Watchman'};
+const CAUSE={claw:'a zombie',window:'a zombie at a window',hound:'a hound',acid:'a spitter',steam:'a burst of steam',coal:'fire',charge:BOSS[0].n,brine:'The Thing Below',lunge:'The Thing Below',lash:'The Thing Below',stag:'The Old Stag',wagon:'a loose wagon',signal:'The Watchman',tube:'a thrown tube',rubble:'flying concrete',leap:'Subject Forty'};
 /* Night shift's floors have short keys such as w3. Holdout logs the name of its map */
-const nightRun=l=>/^[dwtx]\d/.test(l.f[0][1]);
+const nightRun=l=>/^[dwtxl]\d/.test(l.f[0][1]);
 const goodRun=l=>!!l&&typeof l.id==='string'&&Array.isArray(l.f)&&l.f.length>0&&l.f.every(Array.isArray)&&l.r>0;
 let runOn='',recTab='runs';
 /* 'smg+.ext.crit2/pump' as it is written in the log */
@@ -12,7 +12,7 @@ const GONE={hunt:'Hunted'};
 const cardText=t=>String(t||'').split(' ').map(q=>{const n=q.match(/\d*$/)[0],k=q.replace(/\d+$/,''),c=CARDS[k];return c?c[1]+(n?' x'+n:''):GONE[k]||''}).filter(Boolean).join(', ');
 function runCard(l){
  const night=nightRun(l),on=l.id===runOn,held=Object.values(SAVES).some(q=>q.s.log.id===l.id),kills=l.f.reduce((n,q)=>n+(+q[6]||0),0),d=new Date(+l.at||0),place=night?'':MAPS[l.f[0][1]]?', '+MAPS[l.f[0][1]].name:'';
- const by=l.why==='boss'&&night?BOSS[bossAt(l.r-l.r%5||5)].n:CAUSE[l.why],end=held?'Saved, not over yet':l.end==='died'?'Killed by '+(by||'a zombie'):'Left early',worst=Object.entries(l.hurt||{}).filter(q=>CAUSE[q[0]]||q[0]==='boss').sort((a,b)=>b[1]-a[1])[0];
+ const by=l.why==='boss'&&night?l.v<26&&l.r>25?'a boss':BOSS[bossAt(l.r-l.r%5||5)].n:CAUSE[l.why],end=held?'Saved, not over yet':l.end==='died'?'Killed by '+(by||'a zombie'):'Left early',worst=Object.entries(l.hurt||{}).filter(q=>CAUSE[q[0]]||q[0]==='boss').sort((a,b)=>b[1]-a[1])[0];
  const line=(a,b)=>b?`<em><b>${a}</b> ${esc(b)}</em>`:'';
  return`<button class="run" data-run="${esc(l.id)}" aria-expanded="${on}"><b>${night?(l.day?'Daily run':'Night shift')+', floor '+(+l.r|0):'Holdout'+place+', round '+(+l.r|0)}</b><small>${esc(d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}, ${Math.max(1,Math.round((+l.secs||0)/60))} min. ${esc(end)}</small>${on?line('Kills',kills||'none')+line('Guns',gunText(l.guns))+line('Cards',cardText(l.cards))+line('Hurt most by',worst&&(CAUSE[worst[0]]||'a boss')+', '+Math.round(worst[1])+' health'):''}</button>`}
 function runsScreen(){

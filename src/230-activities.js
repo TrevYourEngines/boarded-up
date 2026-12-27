@@ -8,7 +8,7 @@ const JOBS={power:{n:1,need:4,c:'#ffd257',say:'THE POWER IS OUT'},valve:{n:3,nee
    far keeps only the ones that take a real walk */
 function wallSpots(n,far){
  const a=[],E=DOORS.a.t[1];for(let i=COLS;i<FLOW.length;i++){const x=i%COLS,y=i/COLS|0;if(FLOW[i]<5||WALK[i]||at(x,y)!=='.'||at(x,y-1)!=='#'||Math.abs(x-E.x)<4&&Math.abs(y-E.y)<4)continue;
-  if((MP.lifts||[]).some(l=>y===l[1]+1&&x>l[0]-2&&x<l[0]+3)||WINS.some(w=>hyp(w.x-x,w.y-y)<2.5)||at(x-1,y)===':'||at(x+1,y)===':')continue;a.push([x,y])}
+  if((MP.lifts||[]).some(l=>y===l[1]+1&&x>l[0]-2&&x<l[0]+3)||byTube(x,y)||WINS.some(w=>hyp(w.x-x,w.y-y)<2.5)||at(x-1,y)===':'||at(x+1,y)===':')continue;a.push([x,y])}
  if(far&&a.length>6){a.sort((p,q)=>FLOW[q[1]*COLS+q[0]]-FLOW[p[1]*COLS+p[0]]);a.length=Math.max(4,a.length*.35|0)}
  for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}
  for(let gap=9;gap>1;gap--){const o=[];for(const q of a)if(o.every(p=>hyp(p[0]-q[0],p[1]-q[1])>=gap)){o.push(q);if(o.length===n)return o}}return[]}
