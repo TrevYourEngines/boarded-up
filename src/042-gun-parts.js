@@ -16,16 +16,16 @@ const tubeOn=(x,y,w)=>R=>{R(x,y,w,2,'#5d6370');R(x,y,w,1,'#8b93a3');R(x+w-1,y,1,
 /* Headhunter: a laser under the barrel, and one red band for each time it is fitted. h is the barrel's height, thin a slimmer laser */
 const laserOn=(x,y,h,thin)=>(R,n)=>{for(let i=0;i<n;i++)R(x-2*i,y,1,h,'#b0382a');R(x-2,y+h,4,thin?1:2,'#33363f');R(x+1,y+h,1,thin?1:2,'#ff6a55')};
 const PARTS={
- pistol:{sight:dotOn(5,3),ext:magOn(4,11,3),grip:drabOn([5,6,3,2],[4,8,3,3]),crit:(R,n)=>{for(let i=0;i<n;i++)R(14-2*i,3,1,2,'#b0382a');R(12,6,4,2,'#77704f');R(12,6,4,1,'#9a9270');R(15,6,1,2,'#ff6a55')}},
- magnum:{sight:dotOn(8,4),grip:drabOn([1,8,3,2],[0,10,3,3]),crit:laserOn(19,4,3)},
+ pistol:{sight:dotOn(5,4),ext:magOn(4,11,2),grip:drabOn([5,7,2,1],[4,8,2,2]),crit:(R,n)=>{for(let i=0;i<n;i++)R(12-2*i,4,1,2,'#b0382a');R(9,7,3,1,'#33363f');R(11,7,1,1,'#ff6a55')}},
+ magnum:{sight:dotOn(6,4),grip:drabOn([3,8,2,1],[2,9,3,3]),crit:laserOn(15,4,2,1)},
  bolt:{sight:scopeOn(6,4,12),ext:magOn(10,8,4),grip:drabOn([4,6,3,3]),crit:laserOn(24,5,1,1)},
- semi:{sight:scopeOn(8,4),ext:magOn(10,8,3),grip:drabOn([4,6,4,3]),crit:laserOn(22,5,1)},
- pump:{sight:dotOn(7,4),ext:tubeOn(21,6,5),grip:gripOn(18,9,3),crit:laserOn(23,4,2)},
+ semi:{sight:scopeOn(8,4),ext:magOn(10,8,3),grip:drabOn([4,6,4,3]),crit:laserOn(21,5,1)},
+ pump:{sight:dotOn(7,4),ext:tubeOn(19,6,5),grip:gripOn(16,9,3),crit:laserOn(21,4,2)},
  smg:{sight:dotOn(7,4),ext:magOn(11,11,2),grip:gripOn(14,6,3),crit:laserOn(17,5,1,1)},
- ar:{sight:scopeOn(6,3),ext:magOn(12,13,3),grip:gripOn(17,7),crit:laserOn(22,5,1)},
- auto:{sight:dotOn(7,3),ext:magOn(11,13,6),grip:gripOn(20,7),crit:laserOn(23,4,3)},
+ ar:{sight:scopeOn(6,3,6),ext:magOn(11,12,2),grip:gripOn(15,7,3),crit:laserOn(19,5,1,1)},
+ auto:{sight:dotOn(6,4),ext:magOn(10,12,5),grip:gripOn(17,7),crit:laserOn(20,4,3)},
  lmg:{sight:scopeOn(5,3),ext:magOn(9,13,6),grip:gripOn(19,7),crit:laserOn(23,4,2)},
- arc:{sight:dotOn(4,4),ext:magOn(9,9,4),crit:laserOn(11,4,5)},
- nail:{sight:dotOn(6,3),ext:R=>{for(let i=0;i<6;i++)R(16-i,8+i,2,1,'#5d6370');R(10,13,3,1,'#d59a22')},grip:drabOn([6,7,3,5]),crit:laserOn(18,4,2,1)}};
+ arc:{sight:dotOn(3,5),ext:magOn(7,9,3),crit:laserOn(9,5,4,1)},
+ nail:{sight:dotOn(5,4),ext:R=>{for(let i=0;i<5;i++)R(14-i,8+i,1,1,'#5d6370');R(9,12,2,1,'#d59a22')},grip:drabOn([6,7,2,4]),crit:laserOn(15,4,2,1)}};
 /* a gun with everything that is on it, as a picture 30 by 24 with the grid's corner at 1,5 */
 const dressed=(k,m)=>sprite(30,24,R=>{const at=(x,y,w,h,c)=>R(x+1,y+5,w,h,c);GA[k](at);if(m)for(const q of['ext','grip','crit','sight'])if(m[q]&&PARTS[k][q])PARTS[k][q](at,m[q])});
