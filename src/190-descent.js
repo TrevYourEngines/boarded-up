@@ -2,7 +2,7 @@
 function nextFloor(n){
  if(n<ROUTE.length)return S.daily?dailyFloor(n):ROUTE[n];
  /* later nights walk the same road, each place with its own floors in a new order. The stoker waits by his boilers */
- const q=(n%25)/5|0,odd=nightOf(n+1)&1;if(n%5===4)return q===1&&odd?'d4':q<2&&rnd()<.5?BIOMES[q].floors[4]+'m':BIOMES[q].floors[4];
+ const q=(n%25)/5|0,odd=nightOf(n+1)&1;if(n%5===4)return q===1&&odd?'d4':(q?BIOMES[q].floors[4]:'d9s')+(q<2&&rnd()<.5?'m':'');
  if(n%5===0||!S.bag.length||S.bagOf!==q){S.bagOf=q;const l=q===0?['d1','d2','d3']:q===1?['d5','d6','d8']:BIOMES[q].floors.slice(0,4);S.bag=[];for(const k of l)S.bag.push(k);if(q<2)for(const k of l)S.bag.push(k+'m');for(let i=S.bag.length-1;i>0;i--){const j=ri(i+1);[S.bag[i],S.bag[j]]=[S.bag[j],S.bag[i]]}}
  const i=S.bag.findIndex(k=>k.slice(0,2)!==S.at.slice(0,2));return S.bag.splice(Math.max(0,i),1)[0]; // never the same place twice in a row
 }

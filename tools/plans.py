@@ -21,7 +21,7 @@ P['Bowling alley']=dict(new=1,rooms=[R('Lanes',(3,4,11,19)),R('Service aisle',(1
 P['Drained pool']=dict(new=1,rooms=[R('Pool hall',(3,3,18,19),cut=5),R('Sauna',(22,7,6,5)),R('Steam room',(22,13,6,5))],
  doors=[((21,9),(21,10)),((21,14),(21,15)),((24,12),(25,12))],b=[('o',8,9,8,7)],wins=[(2,10),(2,15),(28,9),(28,15),(8,22),(14,22)],exit=(10,2),P=(11,19),loop='pool',shape='An eight-sided hall with two hot rooms',gain='You can shoot across the empty pool but not walk over it. It is the best floor for running circles.')
 P['Sunken ballroom']=dict(new=1,rooms=[R('Dance floor',circ=(13,11,8.7)),R('Backstage',(23,6,4,11)),R('Bar',(8,21,11,4))],
- doors=[((22,8),(22,9)),((22,13),(22,14)),((10,20),(11,20)),((15,20),(16,20))],b=[('o',12,10,3,3),('o',11,22,5,1)],wins=[(4,11),(27,11),(7,22),(19,22),(25,5),(25,17)],exit=(12,2),P=(13,17),loop='ring',shape='A round room with a bar and a backstage',gain='A wide-open ring around a fallen chandelier, which makes it the natural floor for a boss.')
+ doors=[((22,8),(22,9)),((22,13),(22,14)),((10,20),(11,20)),((15,20),(16,20))],b=[('o',12,10,3,3),('o',11,22,5,1),('o',8,6,2,2),('o',17,6,2,2),('o',8,15,2,2),('o',17,15,2,2)],wins=[(4,11),(27,11),(7,22),(19,22),(25,5),(25,17)],exit=(12,2),P=(13,17),loop='ring',shape='A round room with a bar and a backstage',gain='A ring around a fallen chandelier, with tables along the dance floor to put between you and the boss.')
 # Cut-down floors for the first seven rounds, when there are few zombies. Small: Lobby, Laundry, Kitchen. Medium: the other four. The full ones above come later.
 P['Laundry s']=dict(new=0,rooms=[R('Folding',(3,3,10,4)),R('Wash room',(3,8,5,5),(3,13,13,4)),R('Linen',(9,8,4,4))],
  doors=[((4,7),(5,7)),((9,7),(10,7)),((8,9),(8,10)),((10,12),(11,12))],b=[('o',3,3,4,1),('o',9,15,5,2)],wins=[(13,5),(2,10),(16,14),(6,17)],exit=(9,2),P=(5,14),loop=[0,1,2],shape='An L',gain='')
@@ -35,6 +35,8 @@ P['Wine cellar m']=dict(new=0,rooms=[R('Racks',(3,3,11,8)),R('Tasting room',(15,
  doors=[((14,6),(14,7)),((18,11),(19,11)),((4,11),(5,11)),((6,16),(7,16)),((14,16),(15,16))],b=[('O',5,4,2,5),('O',10,4,2,5),('o',17,6,3,2),('O',8,13,3,1),('O',14,13,3,1)],wins=[(2,7),(7,2),(2,14),(22,14),(22,6),(10,19)],exit=(17,2),P=(5,14),loop=[0,1,2],shape='Racks and a vault',gain='')
 P['Bowling alley m']=dict(new=0,rooms=[R('Lanes',(3,4,7,14)),R('Service aisle',(11,4,4,6)),R('Shoe desk',(16,4,6,6)),R('Lounge',(11,11,11,7))],
  doors=[((10,5),(10,6)),((15,6),(15,7)),((12,10),(13,10)),((18,10),(19,10)),((10,14),(10,15),(10,16))],b=[('o',6,7,1,8),('o',18,7,2,1),('o',15,13,4,2)],wins=[(4,3),(8,3),(4,18),(22,8),(22,14),(16,18)],exit=(11,3),P=(6,16),loop=[0,1,3],shape='Two lanes and a lounge',gain='')
+# From the second night on, two more tables stand against the walls, so the way round the edge is shut and you weave through the middle.
+P['Sunken ballroom late']=dict(P['Sunken ballroom'],b=P['Sunken ballroom']['b']+[('o',5,8,2,2),('o',20,10,2,2)])
 # The woods, floors 11 to 15. Rooms are clearings, walls are fences with trees behind them. They start further in, so there is forest to see on every side.
 P['Storm pipe']=dict(new=0,rooms=[R('Pipe mouth',(5,5,10,5)),R('Creek bed',(5,11,13,7))],
  doors=[((6,10),(7,10)),((12,10),(13,10))],b=[('O',10,13,2,2),('o',14,6,1,2)],wins=[(4,7),(15,8),(4,14),(18,13),(9,18)],exit=(9,4),P=(7,16),loop=[0,1],shape='',gain='')
@@ -72,7 +74,7 @@ P['The roof']=dict(rooms=[R('The roof',(4,4,17,16))],
  doors=[],b=[('O',7,8,3,2),('O',15,8,3,2),('O',7,15,3,2),('O',15,15,3,2),('o',11,11,3,1)],wins=[(3,6),(21,6),(3,17),(21,17),(3,12),(21,12)],exit=(11,3),P=(12,17),loop=[],shape='',gain='',push=1)
 TOWER=['Front lobby','Open office','Glass offices','Server floor','The roof']
 ORDER=['Lobby','Laundry','Kitchen','Staff quarters','Boiler room','Wine cellar','Bowling alley','Drained pool','Tunnels','Sunken ballroom']
-CUTS=['Laundry s','Kitchen s','Staff quarters m','Boiler room m','Wine cellar m','Bowling alley m']
+CUTS=['Laundry s','Kitchen s','Staff quarters m','Boiler room m','Wine cellar m','Bowling alley m','Sunken ballroom late']
 def cells(r):
  s=set()
  for x,y,w,h in r['rects']:

@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.21.1 - 2026-12-27
+
+- The ballroom has dinner tables along the dance floor. You can shoot over them, but you and the zombies have to go around, so running circles is a lot less safe than it was.
+- Floor 5 has four tables. From the second night on two more stand against the walls and shut the way round the edge.
+
 ## 1.21.0 - 2026-12-27
 
 - From the tower on, Night shift's upgrade bench can upgrade a gun a second time, for $1500. The gun needs its first upgrade already, and you pick one of two for good.

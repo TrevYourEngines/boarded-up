@@ -43,7 +43,7 @@ const FLOORS=[
   furn(K){const{g}=K;g.save();g.beginPath();g.rect(0,4*TS,2*TS,TS);g.rect(28*TS,20*TS,2*TS,TS);g.clip();railway(K,this.line,this.bend);g.restore();BASE.furn.call(this,K)},
   holes(K){railHole(K,2,4,-1);railHole(K,27,20,1)}},
  {name:'Sunken ballroom',crowd:0.86,roomy:1,under:1,walls:['#6a2f48','#3a3038','#5a3a28'],mini:['#8a5070','#54464f','#7a5038'],types:['office','bell','maid','soldier'],dark:.52,pins:[['drape','mirror'],['rope'],['mirror','photo']],bulb:'#ffe0b0',
-  f:[['lustre',12,10,3,3],['bar',11,22,5,1]],glows:[['#ffe0a0',13.5,11.5,90,.24],['#ffb45a',13.5,22.4,60,.24]],
+  f:[['lustre',12,10,3,3],['bar',11,22,5,1],['dinner',8,6,2,2],['dinner',17,6,2,2],['dinner',8,15,2,2],['dinner',17,15,2,2]],glows:[['#ffe0a0',13.5,11.5,90,.24],['#ffb45a',13.5,22.4,60,.24]],
   floor(K,rm,X,Y,x,y){if(rm===0)parquet(K,X,Y,x,y);else plank(K,X,Y,rm===1?['#3f342e','#3a302a','#453a33']:['#6a4630','#65422d','#704a33'],rm===1?'#241c18':'#472c1c')},wall(K,rb,X,Y,W){rb===1?brick(K,X,Y,W):wood(K,X,Y,W)},
   flat({R,r}){for(let a=0;a<360;a+=3){const u=a*PI/180;R(13.5*TS+Math.cos(u)*4.6*TS|0,11.5*TS+Math.sin(u)*4.6*TS|0,5,5,'#c09a54');R(13.5*TS+Math.cos(u)*5*TS|0,11.5*TS+Math.sin(u)*5*TS|0,3,3,'#3a2214')}for(let i=0;i<60;i++){const u=r()*TAU,d=(1.8+r()*2.2)*TS;R(13.5*TS+Math.cos(u)*d|0,11.5*TS+Math.sin(u)*d|0,2,2,i%3?'#cfe4f0':'#fff')}}}];
 /* Smaller versions of six floors, for the early rounds when there are few zombies. Each keeps its floor's looks.
@@ -59,4 +59,6 @@ const CUTS=[
   flat(K){const{R,r}=K;for(let i=0;i<12;i++)R(9*TS+i*8,13*TS+7,5,3,'#c79a2c');puddle({R},9,17,18,'#1f1a1a');puddle({R},5,10,14,'#1f1a1a');for(let i=0;i<36;i++)R(16*TS+(r()*88|0),3*TS+(r()*88|0),3+(r()*4|0),3,i%3?'#1a181b':'#2c2a2e')}},
  {of:5,r:[0,1,2,3],crowd:1,f:[['rack',5,4,2,5],['rack',10,4,2,5],['taste',17,6,3,2],['casks',8,13,3,1],['casks',14,13,3,1]],glows:[['#ffb45a',18.5,7,46,.26]],
   flat({R}){R(16.2*TS,5*TS,4.6*TS,4.4*TS,'#3f1a22');R(16.2*TS+3,5*TS+3,4.6*TS-6,4.4*TS-6,'#5f2630');puddle({R},8.4,9.6,14,'#5a1a26');puddle({R},12.6,14.6,14,'#5a1a26')}},
- {of:6,r:[0,1,2,3],crowd:1.05,alley:{foul:13,lanes:[3,7]},f:[['rail',6,7,1,8],['shoes',18,7,2,1],['billiard',15,13,4,2]],glows:[['#ffe6b0',4.5,4.6,44,.24],['#ffe6b0',8.5,4.6,44,.24],['#5ad0ff',19,7,46,.18],['#ff5ab0',17,14,56,.2]]}];
+ {of:6,r:[0,1,2,3],crowd:1.05,alley:{foul:13,lanes:[3,7]},f:[['rail',6,7,1,8],['shoes',18,7,2,1],['billiard',15,13,4,2]],glows:[['#ffe6b0',4.5,4.6,44,.24],['#ffe6b0',8.5,4.6,44,.24],['#5ad0ff',19,7,46,.18],['#ff5ab0',17,14,56,.2]]},
+ /* not smaller: the ballroom from the second night on, with two more tables that shut the way round the edge */
+ {of:9,late:1,r:[0,1,2],f:[['lustre',12,10,3,3],['bar',11,22,5,1],['dinner',8,6,2,2],['dinner',17,6,2,2],['dinner',8,15,2,2],['dinner',17,15,2,2],['dinner',5,8,2,2],['dinner',20,10,2,2]]}];
