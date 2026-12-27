@@ -24,7 +24,7 @@ function spawnHound(){
 }
 const alive=()=>S.z.length+S.warn.length+(S.flood?S.flood.n:0);
 function startRound(){
- if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep&&!S.hounds?MP.crowd:1)*(S.risk&&RISKS[S.risk].more||1));startRisk();S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.packs=2;S.packT=6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}sfx('round');hud();
+ if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep&&!S.hounds?MP.crowd:1)*(S.risk&&RISKS[S.risk].more||1));startRisk();S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.packs=2;S.packT=6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}reachedOne();sfx('round');hud();
 }
 const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear');
 const BLOOD1=['#7a1f1c','#5a7a3a'],BLOOD2=['#7a1f1c','#5a7a3a','#8a2a24'],EMBER=['#ff8a2a','#ffd86b'];
@@ -34,7 +34,7 @@ function hurtZ(z,d,o={}){
  if(z.hp<=0)killZ(z,o);else if(o.pay)pay(10,z.x,z.y);
 }
 function killZ(z,o={}){
- z.dead=true;S.kills++;if(S.log){const q=row();if(q){q[6]++;if(S.still>.6)q[5]++}}if(z.k==='boss')bossDown(z);if(has('drain')&&S.kills%10===0)heal(10);if(CFG.blood||z.k==='hound')stain(z.x,z.y,z.k==='hound'?5:6+ri(4),z.k==='hound'?'#2a1a12':'#3a1614');burst(z.x,z.y,12,8,z.k==='hound'?EMBER:gore(BLOOD2),60);
+ z.dead=true;S.kills++;countKill(o);if(S.log){const q=row();if(q){q[6]++;if(S.still>.6)q[5]++}}if(z.k==='boss')bossDown(z);if(has('drain')&&S.kills%10===0)heal(10);if(CFG.blood||z.k==='hound')stain(z.x,z.y,z.k==='hound'?5:6+ri(4),z.k==='hound'?'#2a1a12':'#3a1614');burst(z.x,z.y,12,8,z.k==='hound'?EMBER:gore(BLOOD2),60);
  const c=z.k==='boss'?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y,k:z.k,v:z.v,b:buildOf(z),f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
  if(o.free)return;if(S.M.deep){const c=z.k==='boss'?60:z.poor?0:CASH;if(c)S.points+=c;S.earned+=c;if(c)float(z.x,z.y-26,'+$'+c)}pay((o.pay?10:0)+60,z.x,z.y);if(has('hunt')&&z.k==='hound'){heal(10);const w=S.guns[S.cur];w.mag=maxMag(w);S.reload=0}if(has('arc')&&!(o.arc>3))spark(z,o);sfx('groan',250);
  const at0=tile(z.x,z.y),inside=!WALK[at0]&&FLOW[at0]>=0;if(LINK[at0]>=0)for(const l of LINKS)if(l.f===floorAt(z.y)&&Math.abs(l.x-z.x)<48)z.y+=l.d*TS; // never drop a prize on the stairs

@@ -90,7 +90,7 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 /* upright: what you have is top left, so the activity goes top right and the radio under both */
 @media not all and (max-height:460px) and (min-width:600px){#fx{left:auto;right:10px;justify-content:end}.left #fx{right:auto;left:10px}#say{top:100px}}
 #ov.cards>h1{font-size:24px}
-#ov.settings>.go[data-a=back],#ov.help>.go[data-a=back]{position:sticky;bottom:0;z-index:1;width:min(100%,360px);box-shadow:0 0 0 8px #0a0c11}
+#ov.settings>.go[data-a=back],#ov.help>.go[data-a=back],#ov.runs>.go[data-a=back]{position:sticky;bottom:0;z-index:1;width:min(100%,360px);box-shadow:0 0 0 8px #0a0c11}
 #ov.dead>.go{width:min(100%,280px)}
 #ov.pause .ends{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr}#ov.pause .ends .go{padding:0 4px;line-height:1.15}
 @media(max-height:620px) and (max-width:599px){#ov.cards{padding-top:10px;gap:7px}#ov.cards .card{font-size:14px;line-height:1.25;padding:6px 8px 9px 13px;gap:9px;grid-template-columns:36px 1fr}#ov.cards .card svg{width:34px;height:34px}#ov.cards .card b{font-size:16px}#ov .take{padding:8px 16px 10px}}
@@ -138,3 +138,7 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 @media(max-height:620px) and (max-width:599px){#ov.loot{gap:4px;padding-top:6px}#ov.loot>h1{font-size:20px}#ov.loot>p.have{display:none}#ov.loot .card{padding:3px 8px 6px 12px;line-height:1.2;font-size:13px;grid-template-columns:26px 1fr}#ov.loot .card svg{width:26px;height:26px}#ov.loot .card b{font-size:15px}#ov.loot .guns button{min-height:42px;line-height:1.15}}
 @media(max-height:460px) and (min-width:600px){#ov.loot>.guns{order:-1}#ov.loot>.card{width:calc(33.3% - 8px);padding:4px 8px 7px 12px;font-size:13px;line-height:1.2;grid-template-columns:26px 1fr}#ov.loot .card svg{width:26px;height:26px}#ov.loot .card b{font-size:15px}}
 @media(max-height:460px) and (min-width:600px) and (max-width:760px){#ov.loot .card{grid-template-columns:1fr}#ov.loot .card svg{display:none}}
+/* achievements: the list, and the news of one, which shows in the radio's place */
+#ov .maps.tabs{grid-template-columns:1fr 1fr}#ov.runs h2{font-size:18px;color:#ffd257;margin-top:8px}
+.ach{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center}.ach svg{width:28px;height:28px;fill:#4a5268}.ach.on svg{fill:#ffd257}#ov .ach em{margin-top:2px;font-size:13px;color:#c9c5b4}#ov .ach.on em{color:#ffd257}
+#say.news{border-left-color:#ffd257}#say.news b{color:#ffd257}

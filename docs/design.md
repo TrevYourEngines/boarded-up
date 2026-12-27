@@ -54,9 +54,10 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Screens
 
-- The start screen has five buttons, or six with a saved run. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Runs stays out, because you look at past runs right after playing. How to play takes its place until there is a first run.
+- The start screen has five buttons, or six with a saved run. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Records, with past runs and achievements, stays out, because you look at those right after playing. How to play takes its place until there is a first run.
 - The move through the door plays only from the start and map screens. A tap skips it, and it never stands between dying and playing again.
 - Wood with nails is for the main thing to press, painted metal for the rest.
+- Achievements pay nothing, so scores stay comparable. They last from run to run on the device. Each says exactly what to do, works however you like to play, and never asks for luck alone. News of one shows for four seconds in the radio's place, after the radio, so nothing new covers the fight. A new one is a row in `src/214-achievements.js` and a call to `award`. Keep the list short: it had 20 at the start.
 - There is no backup code. Scores live on the device they were made on.
 - Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.

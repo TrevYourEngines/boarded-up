@@ -51,7 +51,7 @@ const canLoot=k=>k==='hearty'?!has('glass'):takes(S.guns[selGun],k);
 function takeLoot(k){
  const v=S.vault,w=S.guns[selGun];if(!v||v.used||!S.key||!canLoot(k))return;v.used=true;S.key=false;
  if(k==='hearty'){takeCard(k);S.log.key[2]++}else{fitMod(w,k);S.log.key[1]++}
- closeShop();sfx('up');float(S.p.x,S.p.y-34,k==='hearty'?'+25 FULL HEALTH':CARDS[k][1].toUpperCase(),k==='hearty'?'#7dffa0':'#ffb14a',1);
+ closeShop();award('door');sfx('up');float(S.p.x,S.p.y-34,k==='hearty'?'+25 FULL HEALTH':CARDS[k][1].toUpperCase(),k==='hearty'?'#7dffa0':'#ffb14a',1);
 }
 function lootScreen(){
  const w=S.guns[selGun],c=(k,col,n,t,no)=>`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${col}"${no?' disabled':''}>${icon(k)}<span><b>${n}</b>${no||t}</span></button>`;

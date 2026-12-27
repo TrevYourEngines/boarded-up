@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.20.0 - 2026-12-27
+
+- 20 achievements, for things like killing 5 zombies with one grenade or Molotov, beating each boss, or clearing a floor with 10 health or less left. They stay on your device from run to run.
+- A line on the screen tells you when you earn one, and the death screen lists what you earned in that run. They pay nothing, so scores mean the same as before.
+- The Runs button is now Records. It holds your past runs and the full list of achievements, with your progress on the long ones.
+- What your scores and last 40 runs already prove is ticked off from the start: bosses beaten, best rounds, doors unlocked and zombies killed.
+
 ## 1.19.1 - 2026-12-27
 
 - Guns are sized to fit the survivor and each other. The SMG is unchanged. The Pistol, Magnum, Nail Gun, Assault Rifle, Arc Blaster and both shotguns are smaller, and the Semi-Auto Rifle is a touch shorter. Damage, range and aim are the same.

@@ -4,7 +4,7 @@ const CAUSE={claw:'a zombie',window:'a zombie at a window',hound:'a hound',acid:
 /* Night shift's floors have short keys such as w3. Holdout logs the name of its map */
 const nightRun=l=>/^[dwtx]\d/.test(l.f[0][1]);
 const goodRun=l=>!!l&&typeof l.id==='string'&&Array.isArray(l.f)&&l.f.length>0&&l.f.every(Array.isArray)&&l.r>0;
-let runOn='';
+let runOn='',recTab='runs';
 /* 'smg+.ext.crit2/pump' as it is written in the log */
 const gunText=t=>String(t||'').split('/').map(q=>{const[a,...m]=q.split('.'),up=a.endsWith('+'),G=GUNS[a.replace('+','')];return G&&(up?G.up:G.n)+(m.length?' ('+m.map(k=>{const n=k.match(/\d*$/)[0],c=CARDS[k.replace(/\d+$/,'')];return c?c[1]+(n?' x'+n:''):''}).filter(Boolean).join(', ')+')':'')}).filter(Boolean).join(', ');
 const cardText=t=>String(t||'').split(' ').map(q=>{const n=q.match(/\d*$/)[0],c=CARDS[q.replace(/\d+$/,'')];return c?c[1]+(n?' x'+n:''):''}).filter(Boolean).join(', ');
@@ -14,8 +14,8 @@ function runCard(l){
  const line=(a,b)=>b?`<em><b>${a}</b> ${esc(b)}</em>`:'';
  return`<button class="run" data-run="${esc(l.id)}" aria-expanded="${on}"><b>${night?(l.day?'Daily run':'Night shift')+', floor '+(+l.r|0):'Holdout'+place+', round '+(+l.r|0)}</b><small>${esc(d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}, ${Math.max(1,Math.round((+l.secs||0)/60))} min. ${esc(end)}</small>${on?line('Kills',kills||'none')+line('Guns',gunText(l.guns))+line('Cards',cardText(l.cards))+line('Hurt most by',worst&&(CAUSE[worst[0]]||'a boss')+', '+Math.round(worst[1])+' health'):''}</button>`}
 function runsScreen(){
- const l=RUNS.filter(goodRun).reverse();
- return`<h1>Your runs</h1>${l.length?`<p>The last ${l.length===1?'run':l.length+' runs'} on this device. Tap one for more.</p>`:'<p>Nothing yet. Every run you play shows up here.</p>'}${l.map(runCard).join('')}<div class="row">${btn('back','Done')}</div>`}
+ const l=RUNS.filter(goodRun).reverse(),tab=(k,t)=>`<button data-tab="${k}" aria-pressed="${k===recTab}">${t}</button>`;
+ return`<h1>Records</h1><div class="maps tabs" role="group" aria-label="Records">${tab('runs','Runs')}${tab('ach','Achievements')}</div>${recTab==='ach'?achScreen():(l.length?`<p>The last ${l.length===1?'run':l.length+' runs'} on this device. Tap one for more.</p>`:'<p>Nothing yet. Every run you play shows up here.</p>')+l.map(runCard).join('')}${btn('back','Done')}`}
 /* tries the clipboard, and says if it worked */
 function copyText(t,say){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>say(true),()=>say(false));else say(false);

@@ -7,7 +7,7 @@ function hurtP(n,a,why='claw'){
  if(p.hp>0)return;
  if(S.perks.R){S.perks={};p.maxHp=full();p.hp=p.maxHp;p.inv=3;S.boom.push({x:p.x,y:p.y,t:.6,l:.6,r:84,c:'#7fc8ff'});S.shake=9;sfx('boom');
   for(const z of S.z)if(!z.dead&&hyp(z.x-p.x,z.y-p.y)<84&&targetable(z)){if(z.k==='boss'){push(z,p.x,p.y,330,1.5);z.daze=1.5}else killZ(z,{})}float(p.x,p.y-34,'SECOND WIND','#9fd0ff',1);hud();return}
- p.hp=0;mode='dead';endLog('died');dropSave();scoreDaily(true);sfx('dead');deadAt=performance.now();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}setTimeout(()=>mode==='dead'&&screen('dead'),900);
+ p.hp=0;mode='dead';saveAch();endLog('died');dropSave();scoreDaily(true);sfx('dead');deadAt=performance.now();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}setTimeout(()=>mode==='dead'&&screen('dead'),900);
 }
 function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=GUNS[w.id].rel*(S.perks.Q?.5:1);sfx('rel')}
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
@@ -26,7 +26,8 @@ function shoot(){
    for(const z of S.z)if(!z.dead&&targetable(z)&&!hits.has(z)&&hyp(z.x-ex,z.y-ey)<G.splash*TS&&sees(ex-c*3,ey-s*3,z.x,z.y))hits.set(z,G.dmg*m*.7)}
   const t=grab(FXP.tr);if(t)Object.assign(t,{x:mx,y:my-12,x2:p.x+c*len,y2:p.y+s*len-12,t:.07,c:w.up?['#ff8adf','#6bffd8','#ffd257'][ri(3)]:G.splash?'#6bffd8':'#fff2b0',w:G.splash?3:1});
  }
- for(const [z,d] of hits)hurtZ(z,(S.M.cards?d*shotPower(z,ammo):d)*headshot(z),{pay:true,a:p.ang,kb:G.kb||35});
+ const k0=S.kills;for(const [z,d] of hits)hurtZ(z,(S.M.cards?d*shotPower(z,ammo):d)*headshot(z),{pay:true,a:p.ang,kb:G.kb||35});
+ oneShot(S.kills-k0);
  if(G.limp)for(const z of hits.keys())if(!z.dead&&z.k!=='boss'){z.limp=Math.max(z.limp||0,G.limp);burst(z.x,z.y,4,2,['#d3d9e4','#8b93a3'],35)}
  if(w.mag<=0)reload();
 }
@@ -39,7 +40,7 @@ function throwNade(){const m=has('molo');
 function explode(x,y){const R=2.2*TS*(has('bang')?1.5:1),k0=S.kills;
  S.boom.push({x,y,t:.45,l:.45,r:R,c:'#ffb14a'});S.shake=8;if(MP.glass)crackGlass(x,y,9,40);sfx('boom');stain(x,y,14,'#17130f');burst(x,y,6,22,['#ffd86b','#ff8a2a','#5a4a40'],110,2);
  for(const z of S.z){const d=hyp(z.x-x,z.y-y);if(!z.dead&&targetable(z)&&d<R&&(d<8||sees(x,y,z.x,z.y)))hurtZ(z,(260+90*S.round)*(1-.4*d/R),{pay:true,a:Math.atan2(z.y-y,z.x-x),kb:200})}
- if(has('bang')&&S.kills-k0>=4)S.gren=Math.min(maxGren(),S.gren+1);
+ oneThrow(S.kills-k0);if(has('bang')&&S.kills-k0>=4)S.gren=Math.min(maxGren(),S.gren+1);
 }
 function rollGun(){const own=S.guns.map(g=>g.id),q=rnd();if(q<.12&&!own.includes('lmg'))return'lmg';if(q>.88&&!own.includes('arc'))return'arc';
  const l=['bolt','semi','pump','smg','ar','auto','magnum','nail'].filter(k=>!own.includes(k));return l[ri(l.length)]}
@@ -65,7 +66,7 @@ function useInfo(){if(S.M.deep)return smithInfo()||vaultInfo()||machineInfo();
  return{t:'Mystery box',cost:boxCost(),ok:can(boxCost()),go(){B.state='roll';B.t=3;B.uses++;B.gun=rollGun()}};
 }
 function endBox(){const B=S.box;B.state='idle';if(B.uses>=B.max){B.spot=1-B.spot;B.uses=0;B.max=4+ri(4);float(S.p.x,S.p.y-40,'THE BOX MOVED','#9fd0ff',1)}}
-function use(){if(mode!=='play')return;const u=useInfo();if(!u)return;if(!u.ok){sfx('no',150);return}if(u.cost){if(S.points<u.cost)return;S.points-=u.cost;float(S.p.x,S.p.y-(S.M.deep?44:26),(S.M.deep?'-$':'-')+u.cost,'#ff8a7a');sfx('buy')}u.go();hud()}
+function use(){if(mode!=='play')return;const u=useInfo();if(!u)return;if(!u.ok){sfx('no',150);return}if(u.cost){if(S.points<u.cost)return;S.points-=u.cost;float(S.p.x,S.p.y-(S.M.deep?44:26),(S.M.deep?'-$':'-')+u.cost,'#ff8a7a');sfx('buy')}u.go();openedAll();hud()}
 function openRooms(){const r=MP.rooms.map(()=>false);r[START.room]=true;for(let n=0;n<r.length;n++)for(const[k,a,b]of JOIN)if((!k||S.open[k])&&(r[a]||r[b]))r[a]=r[b]=true;S.rooms=r}
 function takePU(k){
  const p=S.p;sfx('up');float(p.x,p.y-38,PUPS[k][0].toUpperCase(),PUPS[k][1],1);

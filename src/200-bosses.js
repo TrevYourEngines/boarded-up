@@ -87,7 +87,7 @@ S.pudT-=dt;S.bossN=Math.max(0,S.bossN-dt);
  for(const q of S.pud){q.t-=dt;if(S.pudT<=0&&mode==='play'&&hyp((p.x-q.x),(p.y-q.y)*1.3)<21){S.pudT=.42;hurtP(PUD[q.k].tick,0,q.k)}}keep(S.pud,running);
 }
 function bossDown(z){
- S.boss=null;S.haz.length=S.pud.length=0;if(S.carts)S.carts.length=0;S.won=true;S.p.hp=S.p.maxHp;S.shake=12;sfx('boom');sfx('up');for(let i=0;i<4;i++)S.boom.push({x:z.x+ri(50)-25,y:z.y-ri(40),t:.4+i*.12,l:.4+i*.12,r:60,c:'#ffb14a'});burst(z.x,z.y,20,40,['#ffd86b','#7a1f1c','#5a7a3a'],150,3);float(S.p.x,S.p.y-36,BOSS[z.b].n.toUpperCase()+' IS DOWN','#ffd257',1)}
+ beatBoss(); S.boss=null;S.haz.length=S.pud.length=0;if(S.carts)S.carts.length=0;S.won=true;S.p.hp=S.p.maxHp;S.shake=12;sfx('boom');sfx('up');for(let i=0;i<4;i++)S.boom.push({x:z.x+ri(50)-25,y:z.y-ri(40),t:.4+i*.12,l:.4+i*.12,r:60,c:'#ffb14a'});burst(z.x,z.y,20,40,['#ffd86b','#7a1f1c','#5a7a3a'],150,3);float(S.p.x,S.p.y-36,BOSS[z.b].n.toUpperCase()+' IS DOWN','#ffd257',1)}
 function drawHazFloor(ox,oy){
  for(const q of S.pud){const x=q.x-ox|0,y=q.y-oy|0,P=PUD[q.k],f=Math.min(1,q.t*1.5);g.globalAlpha=.85*f;g.fillStyle=P.d;g.fillRect(x-18,y-8,36,16);g.fillRect(x-12,y-12,24,24);g.fillStyle=P.c;g.globalAlpha=.8*f;g.fillRect(x-13,y-5,26,10);g.fillRect(x-8,y-8,16,16);
   if(q.k==='coal')for(let i=0;i<4;i++){const k=(S.t*12+i*3|0)&3;g.fillStyle=i&1?'#ffd86b':'#ff6a1a';g.fillRect(x-12+i*7,y-10-k*2,4,9+k*2)}else{g.fillStyle='#e0ffb0';const k=(S.t*5+q.x|0)%4;g.fillRect(x-6+k*3,y-3,2,2);g.fillRect(x+5-k*2,y+3,2,2)}}
