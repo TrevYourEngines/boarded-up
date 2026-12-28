@@ -28,7 +28,7 @@ function floorLine(l,q,i){
  o.push(`${q[0]} ${MAPS[q[1]]?MAPS[q[1]].name:q[1]}: ${Math.round(q[2])} s, ${Math.round(q[3])} s still`,`${q[6]} kills`,`lost ${Math.round(q[4])} health`);
  if(has(q[19]))o.push(`began with ${Math.round(q[12])}/${q[13]} health and $${q[14]}`,`spent $${late(15,l.buy[1])}`,`threw ${late(16,l.th[0]+l.th[1])}`,`${q[17]||0} shots`,`${Math.round(q[18]||0)} s reloading`);
  if(q[7])o.push(q[7]+' boards');
- if(job)o.push(job[0]==='!'?'danger: '+(RISKS[job.slice(1)]?RISKS[job.slice(1)].n:job.slice(1)):'activity: '+job.replace(/\+(\d+)$/,(m,s)=>+s?` done at ${s} s`:' done'));
+ if(job)o.push(job[0]==='!'?'danger: '+(RISKS[job.slice(1)]?RISKS[job.slice(1)].n:job.slice(1)):job.slice(0,4)==='pair'?'two survivors: '+(['both died','one lived','both lived'][job[4]]||'not finished'):'activity: '+job.replace(/\+(\d+)$/,(m,s)=>+s?` done at ${s} s`:' done'));
  return o.join(', ')+`. Guns: ${gunText(has(q[19])?q[19]:q[11])}.`+(q[9]?` Took ${handNames(q[9])}, from ${handNames(q[8])}.`:'')}
 function runText(l){
  const night=nightRun(l),held=Object.values(SAVES).some(q=>q.s.log.id===l.id),hurt=Object.entries(l.hurt||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>(CAUSE[k]||'a boss')+' '+Math.round(v)).join(', '),B=l.buy||[],K=l.key||[],R=l.rl||[];

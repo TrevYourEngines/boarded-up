@@ -63,7 +63,7 @@ function spitAct(z,dt,on){
 function stepHaz(dt){
  const p=S.p;S.still=p.moving?0:S.still+dt;S.vel=[(p.x-(S.px||p.x))/dt,(p.y-(S.py||p.y))/dt];S.px=p.x;S.py=p.y;
  /* zombies keep coming for as long as the boss stands */
- if(S.boss&&S.left<=0&&alive()<4+Math.min(5,S.round/5)&&(S.moreT-=dt)<=0){S.moreT=1.6;spawnZ()}
+ if(S.boss&&S.left<=0&&alive()<4+Math.min(5,S.round/5)-(helpers()>>1)&&(S.moreT-=dt)<=0){S.moreT=1.6;spawnZ()}
  /* below half health the stoker leaves fire where it walks */
  if(S.boss&&S.boss.b===1&&S.boss.hp<S.boss.max/2&&!(S.boss.stun>0)&&(S.trailT-=dt)<=0){S.trailT=.8;S.pud.push({k:'coal',x:S.boss.x,y:S.boss.y,t:2.6})}
 S.pudT-=dt;S.bossN=Math.max(0,S.bossN-dt);

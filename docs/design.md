@@ -76,10 +76,13 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Background sound stays well under guns and tearing boards, because those tell you where the danger is. `tests/ambience.js` measures it.
 - Wider view only changes what is drawn. Aiming and spitting go by the normal view (`S.eye`), so it can't help a score.
 
-## Two survivors, on trial
+## Two survivors
 
-- They aren't part of Night shift yet. They move there, in place of the survivor in the locker, only once they have been played and liked.
+- They are an activity like the safe or the fuse, about twice a night from floor 3 on, and took the place of the survivor in the locker. Never on the train, with a danger, or on floor 24.
 - The question is where you stand. Bots that stay with them keep both alive and lose the most health. Bots that forget them lose almost none, and usually one or both people. `tests/pair.js` checks that.
-- They stand still, so the map makes the choice. Their corner must see few other windows, lie well away from the stairs, and be open from more than one side.
+- Every zombie goes for whoever is nearest, you or them. A rule where only their own window's zombies attack them was tried on Test floors in 1.26.0. The other one asked more of where you stand.
+- They stand still, so the map makes the choice. `pairSpots` looks for a corner that sees few other windows, lies well away from the stairs, and is open from more than one side.
 - They are never a chore: they don't follow, block you or need healing. Acid only ever falls where you stand, and never hurts them.
-- The guard falls first. The friend then has a few seconds alone, long enough to run back for.
+- The guard usually falls first. The friend then has a few seconds alone, long enough to run back for.
+- Both alive is worth an attachment, one is worth cash, and nobody is worth nothing. The floor counts as cleared either way.
+- The night remembers them. Whoever lives speaks on the radio as floor 24 ends and holds a window on the roof. Whoever dies is in a tube on floor 29. Someone who never met them notices nothing. Their help on the roof has to stay a help: with four of them, bots win that fight about twice as often as alone, and they must not win it for you.

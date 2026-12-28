@@ -4,7 +4,7 @@
    st: 0 asleep, 1 bubbling, 2 gone, 3 was empty from the start */
 const TUBET=2;
 function startLabs(){
- S.tubeT=5;S.tubes=MP.tubes?MP.tubes.map(([x,y,w,h,none],i)=>({tube:true,tx:x,ty:y,w,h,n:none?40:i+(MP.first||1),x:(x+w/2)*TS,y:(y+h)*TS-5,st:none?3:0,t:0,T:TUBET,k:i%3===2?'soldier':'patient',v:i%3,z:null})):null;if(MP.tubes)grid(),flow(true);
+ const lost=lostOnes();S.tubeT=5;S.tubes=MP.tubes?MP.tubes.map(([x,y,w,h,none],i)=>({tube:true,tx:x,ty:y,w,h,n:none?40:i+(MP.first||1),x:(x+w/2)*TS,y:(y+h)*TS-5,st:none?3:0,t:0,T:TUBET,k:i%3===2?'soldier':'patient',v:i%3,z:null,...lost[i]&&!none?{k:'lost',v:lost[i].v,name:lost[i].n}:{}})):null;if(MP.tubes)grid(),flow(true);
 }
 /* part of grid(): a bubbling tube lets shots in, a burst one lets everyone through */
 function openTubes(){if(MP.tubes&&S.tubes)for(const q of S.tubes)if(q.st===1||q.st===2)for(let y=0;y<q.h;y++)for(let x=0;x<q.w;x++){const i=(q.ty+y)*COLS+q.tx+x;SHOT[i]=0;if(q.st===2)WALK[i]=0}}
@@ -12,7 +12,7 @@ const onTube=(x,y)=>!!MP.tubes&&MP.tubes.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<
 /* too close to a tube for a stall or a key: its glass is tall and would hide them */
 const byTube=(x,y)=>!!MP.tubes&&MP.tubes.some(([a,b,w,h])=>x>=a-1&&x<=a+w&&y>=b-2&&y<=b+h);
 function wakeTube(q,T=TUBET){
- const z=mkZ();Object.assign(z,{x:q.x,y:(q.ty+q.h/2)*TS,k:q.k,v:q.v,w:{nx:0,ny:1},slot:9,st:'tube',call:true,tube:q,stuck:0,unseen:0,kx:0,ky:0});dress(z);S.z.push(z);
+ const z=mkZ();Object.assign(z,{x:q.x,y:(q.ty+q.h/2)*TS,k:q.k,v:q.v,w:{nx:0,ny:1},slot:9,st:'tube',call:true,tube:q,stuck:0,unseen:0,kx:0,ky:0});dress(z);S.z.push(z);if(q.name&&!q.known){q.known=true;float(q.x,q.y-86,q.name.toUpperCase(),'#ff8a7a',1)}
  Object.assign(q,{st:1,t:T,T,z});grid();sfx('bubble',60);
 }
 function burstTube(q){
@@ -21,6 +21,7 @@ function burstTube(q){
 }
 function stepLabs(dt){
  const T=S.tubes;if(!T)return;
+ for(const q of S.tubes)if(q.name&&!q.known&&q.st<2&&hyp(q.x-S.p.x,q.y-S.p.y)<110){q.known=true;float(q.x,q.y-86,q.name.toUpperCase(),'#ff8a7a',1);sfx('no')}
  if(S.phase==='fight'&&!bossFloor(S.round)&&S.left>0&&(S.tubeT-=dt)<=0){S.tubeT=5+rnd()*3;
   /* one that you can see, if there is one */
   const l=T.filter(q=>q.st===0),on=l.filter(q=>Math.abs(q.x-S.eye.x-EW/2)<EW/2-10&&Math.abs(q.y-S.eye.y-EH/2)<EH/2-20),a=on.length?on:l;if(a.length){wakeTube(a[ri(a.length)]);S.left--}}

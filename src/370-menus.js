@@ -23,7 +23,6 @@ function takeBar(){
 /* Your look and How to play open from Settings, and go back there */
 let upTo='';
 function screen(k){
- if(k==='dead'&&S.M.test)k='tested';
  const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'||k==='risk'?'cards '+k+(k==='shop'&&looting?' loot':''):k==='pick'?'title pick':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
  const B=bestOf(S.M);
  if(k==='title')add(titleScreen()),stand(0);
@@ -32,9 +31,9 @@ function screen(k){
   add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+
   Object.keys(LABEL).map(q=>`<div class="opt"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}">`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="${CFG.look[q]===i}"${v[0]==='#'?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:'>'+(v||'None')}</button>`).join('')+'</div></div>').join(''))}
  if(k==='settings')add(`<h1>Settings</h1><div class="two">${btn('look','Your look',1)}${btn('help','How to play',1)}</div><label class="set" for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="10" step="1" value="${CFG.vol}"></label>`+
-  TOG.map(([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+(mode==='pause'?'':btn('tests','Test floors',1))+btn('back','Done')),padLine(),WEB&&offLine();
+  TOG.map(([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+btn('back','Done')),padLine(),WEB&&offLine();
  if(k==='help')add(helpScreen());
- if(k==='runs')add(runsScreen());if(k==='tests')add(testScreen());if(k==='tested')add(testedScreen());
+ if(k==='runs')add(runsScreen());
  if(k==='risk'){dealtAt=performance.now();add(riskScreen());sel=null;riskBar()}
  if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?(S.risk?'You cleared it in the dark':'You opened the safe')+': take two cards':dark()?'Take one card, then turn the power back on':'Take one card, then find the '+(MP.way||'stairs')}</p><p class="have">${stallText(S.round+1)}</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go f-steel" data-c="none" aria-pressed="false">Take nothing</button><button class="go f-steel" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
  if(k==='shop')add(shopScreen()),takeBar()
@@ -47,14 +46,13 @@ function screen(k){
 $('ov').addEventListener('click',e=>{
  if(VIEW.then)return skipDoor();if(performance.now()-swiped<250)return;
  const b=e.target.closest('button');if(!b)return;audio();const a=b.dataset.a;
- if((scr==='dead'||scr==='tested')&&performance.now()-deadAt<1400)return;
+ if(scr==='dead'&&performance.now()-deadAt<1400)return;
  if(scr==='pause'&&(a==='start'||a==='quit')&&!sure(b))return;
  if(b.dataset.o){CFG.look[b.dataset.o]=+b.dataset.i;for(const q of b.parentNode.children)q.setAttribute('aria-pressed',q===b);apply('look');return}
  if(b.dataset.t){const k=b.dataset.t;CFG[k]=!CFG[k];b.setAttribute('aria-checked',CFG[k]);apply(k);return}
  if(b.dataset.c){if(performance.now()-dealtAt<350||!picking())return;sel=b.dataset.c;if(mode!=='shop')selGun=-1;sfx('step');takeBar();return}
  if(b.dataset.r){if(performance.now()-dealtAt>500)record(+b.dataset.r);return}
  if(b.dataset.w){sfx('step');selGun=+b.dataset.w;if(mode==='shop'){if(smithing)sel=canBuy('up')?'up':null;else if(!canBuy(sel))sel=null;screen('shop');pad.on&&padFocus(document.querySelector(`[data-w="${selGun}"]`))}else takeBar();return}
- if(testTap(b,a))return;
  if(a==='unpick'){sel=null;selGun=-1;takeBar();return}
  if(a==='leave'){if(performance.now()-dealtAt>350)closeShop();return}
  if(a==='take'){if(!sel||!picking())return;const k=sel,i=selGun;if(mode==='shop'){looting?takeLoot(k):buyMod(k,i);return}if(mode==='risk'){sel=null;sfx('step');takeRisk(k);return}if(k!=='none'&&asksGun(k)&&i<0)return;sel=null;sfx('buy');if(k==='reroll'){reroll();return}pickCard(k==='none'?undefined:k,i<0?undefined:i);return}

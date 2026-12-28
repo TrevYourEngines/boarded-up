@@ -34,7 +34,7 @@ function settleFloor(){dealt('place'+S.round,layFloor)}
 function layFloor(){
  const p=S.p;loadMap(S.at,nightOf(S.round+1)>0);bare();for(const k in FXP)for(const o of FXP[k])o.on=false;
  S.z.length=S.nades.length=S.pu.length=S.oil.length=S.warn.length=S.boom.length=S.haz.length=S.pud.length=S.fire.length=0;S.boss=null;S.still=0;S.open={};S.seen={};S.inDoor=false;S.target=null;S.shake=0;S.rooms=MP.rooms.map(()=>true);
- p.x=START.x;p.y=START.y;S.phase='calm';S.calm=S.M.calm;S.warp=.55;if(has('dice'))dealt('dice'+S.round,rollDice);grid();flow(true);S.power=true;if(S.risk)S.job=null;else planJob();settleRisk();placeVault();placeMachine();placeLocker();placeBench();placeSmith();startFlood();startPush();startTower();startLabs();placeKey();speak();S.clear=0;readyBoss(S.round+1);camera();hud();
+ S.pair=null;if(S.round%NIGHT===0)S.met='';p.x=START.x;p.y=START.y;S.phase='calm';S.calm=S.M.calm;S.warp=.55;if(has('dice'))dealt('dice'+S.round,rollDice);grid();flow(true);S.power=true;if(S.risk)S.job=null;else planJob();settleRisk();placeVault();placeMachine();placeLocker();placeBench();placeSmith();startFlood();startPush();startTower();startLabs();placeHolders();placeKey();speak();S.clear=0;readyBoss(S.round+1);camera();hud();
 }
 function openExit(){if(theEnd()&&!(S.mic&&S.mic.done)){if(!S.mic)putMic();return}if(dark()){S.job.wait=true;float(S.p.x,S.p.y-34,'STAIRS NEED POWER','#ffd257',1);return}S.open.a=true;grid();flow(true);sfx('rip');S.shake=5;float(S.p.x,S.p.y-34,MP.woods?'THE TRAIL IS OPEN':MP.yard?'THE WAY OUT IS OPEN':MP.rail?'LAST DOOR IS OPEN':MP.lift?'SERVICE ELEVATOR IS OPEN':MP.lab&&MP.mic?'THE WAY UP IS OPEN':MP.tower?'STAIRS UP ARE OPEN':'STAIRS OPEN','#7dffa0',1)}
 function rollDice(){const old=S.guns[S.cur]||S.guns[0],own=old.id,l=Object.keys(GUNS).filter(k=>k!=='pistol'&&k!==own&&!GUNS[k].nodice),w=mkGun(l[ri(l.length)]);w.m=old.m;w.up=true;w.mag=maxMag(w);S.guns=[w];S.cur=0;S.reload=0}
@@ -47,5 +47,5 @@ MODES.night={...MODES.classic,name:'Night shift',save:'bu_deep',start:{...MODES.
  /* hits: share of a hit's damage that lands, since lost health stays lost. aid: what the machine asks for its first heal */
  hits:.8,aid:r=>30+20*r,cards:true,deep:true,maxDrops:0,calm:2.5,
  /* a gentler start than Holdout, because one card a floor is all you get; past floor 10 it climbs faster */
- hounds:()=>false,alive:()=>28,count:r=>r%5===0?4+r:5+(2.5*r|0),hp:r=>r<=10?85+46*(r-1):499*Math.pow(1.17,Math.min(r,25)-10)*Math.pow(LATE,Math.max(0,r-25)),speed:(r,q)=>MODES.classic.speed(Math.max(1,r-1),q),roundEnd(S){payRisk();S.phase='exit';S.deal=1.2;if(has('dress'))heal(15)}};
+ hounds:()=>false,alive:()=>28,count:r=>r%5===0?4+r:5+(2.5*r|0),hp:r=>r<=10?85+46*(r-1):499*Math.pow(1.17,Math.min(r,25)-10)*Math.pow(LATE,Math.max(0,r-25)),speed:(r,q)=>MODES.classic.speed(Math.max(1,r-1),q),roundEnd(S){payRisk();S.phase='exit';endPair();metRadio();S.deal=1.2;if(has('dress'))heal(15)}};
 if(MODES[CFG.mode0])CFG.mode=CFG.mode0;delete CFG.mode0;

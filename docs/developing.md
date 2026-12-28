@@ -28,9 +28,11 @@ Button faces are drawn in `src/369-buttons.js`. Give a button the class `f-wood`
 
 A device set to reduce motion gets no slides and no door. `tests/lib.js` asks for that in every test, so a tap on Play starts at once. Only `tests/start.js` tests the moves.
 
-## Test floors
+## Two survivors
 
-Settings opens unfinished floors that no run reaches. A floor there runs on `MODES.test`, and `S.M.test` keeps it out of scores, saves, the run log and achievements. The one on trial is two survivors: `src/304-play-pair.js`, with every number in `PAIR` and the three floors in `PAIRS_`. It works on any map, given a tile by a window and a tile in a corner. `tests/pair.js` checks it. `node tests/pairsim.js 40 typical` compares both rules on every floor in about half a minute, and `PAIR='{"share":0.5}'` before it tries other numbers. When an idea moves into Night shift, take it off this screen.
+`src/304-play-pair.js` has all of it, with every number in `PAIR` and the people in `DUOS`. `pairSpots` finds a window and a corner on any map, so a new floor needs nothing. `S.met` keeps who lived this night, three characters for each pair met: the pair, then 1 or 0 for the guard and the friend. `tests/pair.js` checks it. `node tests/pairsim.js 20 typical 4,8,13` compares staying, helping and leaving with the same floor without them in under half a minute, and `PAIR='{"share":0.5}'` before it tries other numbers.
+
+An idea that isn't ready for Night shift can go on a screen of its own first. 1.25.0 and 1.26.0 did that with Test floors, in Settings: see `src/374-test-floors.js` in 1.26.0.
 
 ## Release
 
@@ -49,7 +51,7 @@ Don't add `viewport-fit=cover` or a see-through status bar without trying them o
 
 ## Saved data
 
-The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_daily` (the score of each day's daily run), `bu_ach` (achievements and lifetime kills, see `src/214-achievements.js`), `bu_test` (the last ten tries on Test floors, see `src/374-test-floors.js`), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
+The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_daily` (the score of each day's daily run), `bu_ach` (achievements and lifetime kills, see `src/214-achievements.js`), `bu_test` (tries on Test floors in 1.25.0 and 1.26.0; nothing reads it now), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
 
 ## Tuning from real play
 

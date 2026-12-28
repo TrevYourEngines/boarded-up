@@ -41,9 +41,9 @@ addEventListener('pagehide',saveAch);document.addEventListener('visibilitychange
 /* what is waiting to be shown. It takes the radio's place on the screen, once the radio is quiet */
 const NEWS=[];
 const radioOn=()=>S.M.deep&&S.sayT>0;
-function award(k){if(earned(k)||mode==='title'||S.M.test)return;ACH.got[k]=Date.now();S.got.push(k);NEWS.push({k,t:4,rung:false});saveAch()}
+function award(k){if(earned(k)||mode==='title')return;ACH.got[k]=Date.now();S.got.push(k);NEWS.push({k,t:4,rung:false});saveAch()}
 function stepNews(dt){const q=NEWS[0];if(!q||radioOn())return;if(!q.rung){q.rung=true;sfx('up')}if((q.t-=dt)<=0)NEWS.shift()}
-function countKill(o){if(S.M.test)return;ACH.kills++;if(ACH.kills>=1000)award('k1000');if(ACH.kills>=10000)award('k10000');if(o.by)oneThrow(++o.by.n)}
+function countKill(o){ACH.kills++;if(ACH.kills>=1000)award('k1000');if(ACH.kills>=10000)award('k10000');if(o.by)oneThrow(++o.by.n)}
 /* n zombies killed by the same grenade, or by the flames of the same Molotov */
 function oneThrow(n){if(n>4)award('nade5');if(n>7)award('nade8')}
 function oneShot(n){if(n>3)award('shot4')}

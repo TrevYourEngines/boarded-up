@@ -142,4 +142,3 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #ov .maps.tabs{grid-template-columns:1fr 1fr}#ov.runs h2{font-size:18px;color:#ffd257;margin-top:8px}
 .ach{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center}.ach svg{width:28px;height:28px;fill:#4a5268}.ach.on svg{fill:#ffd257}#ov .ach em{margin-top:2px;font-size:13px;color:#c9c5b4}#ov .ach.on em{color:#ffd257}
 #say.news{border-left-color:#ffd257}#say.news b{color:#ffd257}
-.trial{display:block!important}.trial small{margin-top:3px}#ov.tests .opt p{margin-top:6px;color:#c9c5b4;font-size:14px}#ov.tests .opt div{display:grid;grid-template-columns:repeat(3,1fr)}#ov.tests h2{font-size:16px;color:#ffd257}.tries p{font-size:14px;color:#c9c5b4}.fates{text-align:left;font-size:16px}.fates .safe{color:#7dffa0}.fates .lost{color:#ff8a7a}.fates b{color:#ece6d4}

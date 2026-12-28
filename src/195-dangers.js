@@ -17,10 +17,10 @@ function riskHand(){
 }
 /* on the stairs. Asks once, then goes down */
 function takeStairs(){
- settleRescue();S.risk='';const l=dealt('risk'+S.round,riskHand);if(!l)return goDown();
+ S.risk='';const l=dealt('risk'+S.round,riskHand);if(!l)return goDown();
  S.risks=l;mode='risk';joyEnd();for(const k in keys)keys[k]=false;screen('risk');sfx('radio');
 }
-function goDown(){descend();if(S.paid){float(S.p.x,S.p.y-34,S.paid,'#7dffa0',1);S.paid=''}}
+const goDown=()=>descend();
 function takeRisk(k){if(mode!=='risk')return;S.risk=RISKS[k]&&S.risks.includes(k)?k:'';mode='play';screen();acc=0;goDown()}
 /* the floor itself, once it is laid out */
 function settleRisk(){if(!RISKS[S.risk])S.risk='';if(S.risk==='lights'){S.power=false;bg(0);light(0)}}

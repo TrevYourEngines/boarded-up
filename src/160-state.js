@@ -11,13 +11,13 @@ let stI=0;
 /* drop finished items in place, so a busy fight makes no garbage */
 function keep(a,f){let n=0;for(let i=0;i<a.length;i++)if(f(a[i]))a[n++]=a[i];a.length=n}
 const living=z=>!z.dead,running=o=>o.t>0,flying=n=>n.t<1;
-const dress=z=>{const v=z.v%3;z.v=CFG.holiday&&z.hat<.45?v+3:v};
+const dress=z=>{if(z.k==='lost')return;const v=z.v%3;z.v=CFG.holiday&&z.hat<.45?v+3:v};
 const dressZ=()=>{if(S)for(const z of S.z)if(z.k!=='hound')dress(z)};
 const gore=c=>CFG.blood?c:['#8f8a7a','#6d6a5e'];
 function newGame(M=MODES[CFG.mode]||MODES.classic){endLog('quit');saveAch();NEWS.length=0;const first=ROUTE[0];if(M.deep)loadMap(first);else if(MP.deep)loadMap(CFG.map);const B=M.start;
  for(const k in FXP)for(const o of FXP[k])o.on=false;
  for(const w of WINS){w.boards=6;w.fix=0;w.trap=0}
- S={M,pair:null,who:'',clear:0,flood:null,line:'',place:'',sayT:0,crackle:false,mach:null,bench:null,smith:null,lost:null,hook:null,vault:null,key:false,keyFor:-1,hid:0,fire:[],armor:0,rolls:1,ban:[],dealt:'',job:null,jobs:[],idleFloors:0,daily:'',scored:false,risk:'',risks:null,extra:0,haz:[],pud:[],pudT:0,still:0,boss:null,bossIn:0,bossN:0,moreT:0,trailT:0,noGun:0,won:false,shotT:-9,why:'',log:newLog(),got:[],bag:[],at:first,c:{},ramT:0,hand:null,deal:0,run:0,idleT:0,shoveT:0,magT:0,first:false,inDoor:false,seen:{},oil:[],oilT:0,pinT:0,record:false,t:0,round:0,phase:'calm',calm:B.calm,left:0,spawnT:0,hounds:false,roundN:0,points:B.points,earned:0,kills:0,fixPay:0,drops:0,
+ S={M,pair:null,duos:0,met:'',who:'',said:'',clear:0,flood:null,line:'',place:'',sayT:0,crackle:false,mach:null,bench:null,smith:null,lost:null,hook:null,vault:null,key:false,keyFor:-1,hid:0,fire:[],armor:0,rolls:1,ban:[],dealt:'',job:null,jobs:[],idleFloors:0,daily:'',scored:false,risk:'',risks:null,extra:0,haz:[],pud:[],pudT:0,still:0,boss:null,bossIn:0,bossN:0,moreT:0,trailT:0,noGun:0,won:false,shotT:-9,why:'',log:newLog(),got:[],bag:[],at:first,c:{},ramT:0,hand:null,deal:0,run:0,idleT:0,shoveT:0,magT:0,first:false,inDoor:false,seen:{},oil:[],oilT:0,pinT:0,record:false,t:0,round:0,phase:'calm',calm:B.calm,left:0,spawnT:0,hounds:false,roundN:0,points:B.points,earned:0,kills:0,fixPay:0,drops:0,
   power:!!M.deep,powT:0,open:{},rooms:[],warp:0,perks:{},windsLeft:3,insta:0,dbl:0,flash:0,shake:0,flow:-1,
   p:{x:START.x,y:START.y,r:8,hp:100,maxHp:100,face:0,anim:0,ang:0,inv:0,hurtT:9,hurtA:0,hurtShow:0,moving:false},
   guns:B.guns.map(mkGun),cur:0,cd:0,reload:0,relMax:1,idle:0,gren:B.gren,nades:[],z:[],pu:[],target:null,lock:{z:null,t:0,lost:0,on:false},muz:0,

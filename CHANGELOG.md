@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.27.0 - 2026-12-28
+
+- The two survivors are in Night shift, about twice a night from floor 3 on. One boards up a window and guards a wounded friend in the corner. They take the place of the survivor in the locker.
+- Every zombie goes for whoever is nearest, you or them. Stay close, or leave them to it and clear the floor.
+- If both live, walk over to them afterwards and pick a free attachment for your gun. If only one lives, you get cash.
+- What happens to them matters later in the night, on floors 24, 25 and 29.
+- There are five pairs, so you won't meet the same two twice in a night.
+- Test floors is gone from Settings, because nothing is on trial right now.
+
 ## 1.26.0 - 2026-12-27
 
 - Test floors, in Settings, has a new idea in place of the last stand: two survivors. One boards up a window and guards a wounded friend in the corner. Stay close, or leave them to it and clear the floor.

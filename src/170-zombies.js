@@ -1,6 +1,6 @@
 /* ===== 5. Zombies and rounds ===== */
 function pickWindow(){
- const c=[];for(const w of WINS){if(!S.rooms[w.room]||S.pair&&S.pair.w===w&&livePair().length)continue;let n=0;for(const z of S.z)if(z.w===w&&z.st!=='hunt')n++;if(n>=4)continue;
+ const c=[];for(const w of WINS){if(!S.rooms[w.room]||heldWindow(w))continue;let n=0;for(const z of S.z)if(z.w===w&&z.st!=='hunt')n++;if(n>=4)continue;
   const d=FLOW[tile(w.cx+w.nx*TS,w.cy+w.ny*TS)];
   /* used: how many came this way on this floor. It outweighs distance, so waiting by one window never draws them all to it */
   c.push([S.M.deep?rnd()*9+(w.used||0)*5+n*4+Math.min(d,20)*.25:d+rnd()*14+n*3,w])}
@@ -24,7 +24,7 @@ function spawnHound(){
 }
 const alive=()=>S.z.length+S.warn.length+(S.flood?S.flood.n:0);
 function startRound(){
- if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep?crowdOf():1)*(S.risk&&RISKS[S.risk].more||1));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&!S.M.test&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}reachedOne();sfx('round');hud();
+ if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep?crowdOf():1)*(S.risk&&RISKS[S.risk].more||1));S.left=Math.round(S.left*(1-PAIR.held*helpers()));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}reachedOne();sfx('round');hud();
 }
 const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear'||z.st==='tube');
 const BLOOD1=['#7a1f1c','#5a7a3a'],BLOOD2=['#7a1f1c','#5a7a3a','#8a2a24'],EMBER=['#ff8a2a','#ffd86b'];
