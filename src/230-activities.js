@@ -13,7 +13,7 @@ function wallSpots(n,far){
  for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}
  for(let gap=9;gap>1;gap--){const o=[];for(const q of a)if(o.every(p=>hyp(p[0]-q[0],p[1]-q[1])>=gap)){o.push(q);if(o.length===n)return o}}return[]}
 function planJob(k){
- S.job=null;const r=S.round+1;if(!k){if(r<2||bossFloor(r))return;if(!S.idleFloors&&rnd()>.8){S.idleFloors=1;return}S.idleFloors=0;
+ S.job=null;if(S.M.test)return;const r=S.round+1;if(!k){if(r<2||bossFloor(r))return;if(!S.idleFloors&&rnd()>.8){S.idleFloors=1;return}S.idleFloors=0;
   if(MP.rail)return;if(MP.woods)k=rnd()<.6?'fires':['safe','radio','rescue','fuse','runner'][ri(5)];else{if(!S.jobs.length){S.jobs=['power','valve','safe','radio','rescue','fuse','runner'];for(let i=6;i>0;i--){const j=ri(i+1);[S.jobs[i],S.jobs[j]]=[S.jobs[j],S.jobs[i]]}}k=S.jobs.pop()}}
  const J=JOBS[k],at=wallSpots(J.n,J.n<2);if(J.n&&!at.length)return;
  S.job={k,done:false,over:false,wait:false,left:J.time||0,jet:0,spots:at.map(([x,y])=>({x:x*TS+12,y:y*TS+12,t:0,on:false}))};if(k==='power'){S.power=false;bg(0);light(0)}
@@ -40,7 +40,7 @@ function stepJob(dt){
   else if((J.jet-=dt)<=0){J.jet=2;const s=J.spots.find(q=>!q.on);lob('steam',s.x,s.y-18,p.x,p.y,.9);const a=rnd()*TAU,x=p.x+Math.cos(a)*62,y=p.y+Math.sin(a)*62;if(!WALK[tile(x,y)])lob('steam',s.x,s.y-18,x,y,1.05)}}
 }
 /* the line at the top of the screen while there is something to do */
-function jobText(){if(S.stand)return standText();if(MP.push&&S.phase==='fight')return pushText();if(S.risk&&S.phase!=='exit')return RISKS[S.risk].n.toUpperCase();const J=S.job;if(!J||J.done||J.over)return'';if(J.k==='power')return'POWER OUT';{const t=extraText(J);if(t!==null)return t}if(J.k==='safe')return'SAFE '+Math.round(100*J.spots[0].t/JOBS.safe.need)+'%';
+function jobText(){if(S.pair)return pairText();if(MP.push&&S.phase==='fight')return pushText();if(S.risk&&S.phase!=='exit')return RISKS[S.risk].n.toUpperCase();const J=S.job;if(!J||J.done||J.over)return'';if(J.k==='power')return'POWER OUT';{const t=extraText(J);if(t!==null)return t}if(J.k==='safe')return'SAFE '+Math.round(100*J.spots[0].t/JOBS.safe.need)+'%';
  if(J.k==='fires')return'FIRES '+J.spots.filter(q=>q.on).length+'/3';
  return'VALVES '+J.spots.filter(q=>q.on).length+'/3 '+(J.left>0?Math.ceil(J.left)+'s':'STEAM')}
 function drawJob(ox,oy){

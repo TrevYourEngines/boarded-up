@@ -1,6 +1,6 @@
 /* ===== 5. Zombies and rounds ===== */
 function pickWindow(){
- const c=[];for(const w of WINS){if(!S.rooms[w.room])continue;let n=0;for(const z of S.z)if(z.w===w&&z.st!=='hunt')n++;if(n>=4)continue;
+ const c=[];for(const w of WINS){if(!S.rooms[w.room]||S.pair&&S.pair.w===w&&livePair().length)continue;let n=0;for(const z of S.z)if(z.w===w&&z.st!=='hunt')n++;if(n>=4)continue;
   const d=FLOW[tile(w.cx+w.nx*TS,w.cy+w.ny*TS)];
   /* used: how many came this way on this floor. It outweighs distance, so waiting by one window never draws them all to it */
   c.push([S.M.deep?rnd()*9+(w.used||0)*5+n*4+Math.min(d,20)*.25:d+rnd()*14+n*3,w])}
@@ -12,8 +12,8 @@ function placeAt(z,w){
  z.x=w.cx-w.nx*40-w.ny*lat;z.y=w.cy-w.ny*40+(w.nx?lat:0)+(w.nx?8:0);if(w.ny>0)z.y=w.cy-24;if(w.ny<0)z.y=w.cy+44;z.stuck=0;z.unseen=0;z.kx=z.ky=0;burst(z.x,z.y,0,8,['#3a3026','#4a3d30'],35);
 }
 function spawnZ(){
- if(S.M.deep&&S.flood&&rnd()<.45&&drainZ())return true;
- const w=pickWindow();if(!w)return false;w.used=(w.used||0)+1;
+ const own=pairTurn();if(!own&&S.M.deep&&S.flood&&rnd()<.45&&drainZ())return true;
+ const w=own||pickWindow();if(!w)return false;w.used=(w.used||0)+1;
  const sp=S.M.speed(S.round,rnd())*haste();
  const z={k:kindOf(),v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);
  S.z.push(z);maybeSpit(z);placeAt(z,w);if(rnd()<.35)sfx('groan',700);return true;
@@ -24,7 +24,7 @@ function spawnHound(){
 }
 const alive=()=>S.z.length+S.warn.length+(S.flood?S.flood.n:0);
 function startRound(){
- if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep?crowdOf():1)*(S.risk&&RISKS[S.risk].more||1));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}reachedOne();sfx('round');hud();
+ if(!S.M.deep)saveRun();S.round++;S.phase='fight';S.hounds=S.M.hounds(S.round);S.left=Math.round(S.M.count(S.round,S.hounds)*(S.M.deep?crowdOf():1)*(S.risk&&RISKS[S.risk].more||1));S.total=S.left;if(S.M.deep)sharePush();S.spawnT=.5;S.fixPay=0;S.drops=0;S.roundN=2.6;S.gren=Math.min(maxGren(),S.gren+(S.round>1?S.M.grenades:0));logFloor();if(S.M.deep&&bossFloor(S.round))S.bossIn=2.5;scoreDaily();if(!S.daily&&!S.M.test&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}reachedOne();sfx('round');hud();
 }
 const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear'||z.st==='tube');
 const BLOOD1=['#7a1f1c','#5a7a3a'],BLOOD2=['#7a1f1c','#5a7a3a','#8a2a24'],EMBER=['#ff8a2a','#ffd86b'];
@@ -35,7 +35,7 @@ function hurtZ(z,d,o={}){
 }
 function killZ(z,o={}){
  z.dead=true;S.kills++;countKill(o);if(S.log){const q=row();if(q){q[6]++;if(S.still>.6)q[5]++}}if(z.k==='boss')bossDown(z);if(has('drain')&&S.kills%10===0)heal(10);if(CFG.blood||z.k==='hound')stain(z.x,z.y,z.k==='hound'?5:6+ri(4),z.k==='hound'?'#2a1a12':'#3a1614');burst(z.x,z.y,12,8,z.k==='hound'?EMBER:gore(BLOOD2),60);
- if(S.stand&&o.ally)S.stand.theirs++;const c=z.k==='boss'||z.big?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y,k:z.k,v:z.v,b:buildOf(z),f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
+ const c=z.k==='boss'?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y,k:z.k,v:z.v,b:buildOf(z),f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
  if(o.free)return;if(S.M.deep){const c=z.k==='boss'?60:z.poor?0:CASH;if(c)S.points+=c;S.earned+=c;if(c)float(z.x,z.y-26,'+$'+c)}pay((o.pay?10:0)+60,z.x,z.y);if(has('arc')&&!(o.arc>3))spark(z,o);sfx('groan',250);
  const at0=tile(z.x,z.y),inside=!WALK[at0]&&FLOW[at0]>=0;if(LINK[at0]>=0)for(const l of LINKS)if(l.f===floorAt(z.y)&&Math.abs(l.x-z.x)<48)z.y+=l.d*TS; // never drop a prize on the stairs
  if(S.M.deep)return;
@@ -51,7 +51,7 @@ function clawThrough(z,dt){
  if(w.boards===6||z.cd>0||!byWindow(w,REACH))return false;z.atk=.4;return true;
 }
 function stepZ(z,dt){
- const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;if(z.st==='tube'||S.stand&&standZ(z,dt))return;
+ const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;if(z.st==='tube'||S.pair&&pairZ(z,dt))return;
  const on=Math.abs(z.x-S.eye.x-EW/2)<EW/2+20&&Math.abs(z.y-S.eye.y-EH/2)<EH/2+30;z.unseen=on?0:z.unseen+dt;
  if(z.k==='boss'){z.unseen=z.stuck=0;z.daze=(z.daze||0)-dt;if(z.daze<=0&&z.stun>.4)z.stun=.4;z.kx*=.4;z.ky*=.4}
  if(z.loot)z.unseen=z.stuck=0;

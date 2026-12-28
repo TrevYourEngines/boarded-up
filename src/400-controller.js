@@ -42,7 +42,7 @@ function padBack(){
  if(scr==='look'||scr==='settings'||scr==='help'||scr==='runs'||scr==='pick'||scr==='tests')$('ov').querySelector('[data-a=back]').click();
  else if(scr==='pause')pause();
  else if(picking()&&sel){const k=sel;sel=null;if(mode==='cards')selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
- else mode==='gear'?takeGear():closeShop();
+ else closeShop();
 }
 function padTick(now){
  let l=[];try{l=navigator.getGamepads?[...navigator.getGamepads()].filter(p=>p&&p.connected!==false):[]}catch(e){}

@@ -4,7 +4,7 @@ import json,os,random
 D=os.path.dirname(os.path.abspath(__file__))+'/../data/'
 from plans import *
 rows=[];data=[]
-for n in ORDER+CUTS+WOODS+TRAIN+TOWER+LABS+TRIAL:
+for n in ORDER+CUTS+WOODS+TRAIN+TOWER+LABS:
  q=build(n);W,H=q['w']+3,q['h']+3;G=[[',']*W for _ in range(H)];own=q['own']
  for x,y in list(own)+list(q['door']):
   for i in(-1,0,1):

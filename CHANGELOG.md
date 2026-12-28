@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.26.0 - 2026-12-27
+
+- Test floors, in Settings, has a new idea in place of the last stand: two survivors. One boards up a window and guards a wounded friend in the corner. Stay close, or leave them to it and clear the floor.
+- Try it on three floors: Staff quarters, Bowling alley and Ranger station, with light, typical or strong guns.
+- A switch decides which zombies attack them: only the ones from their window, or any zombie that finds them nearer than you.
+- The last stand is gone. Night shift is unchanged.
+
 ## 1.25.0 - 2026-12-27
 
 - Settings has a new section, Test floors, for unfinished ideas. Nothing you do there counts toward records, runs or achievements.

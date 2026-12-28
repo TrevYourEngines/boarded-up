@@ -1,0 +1,8 @@
+// how the two survivors fare: both rules, every floor, three ways to play. node tests/pairsim.js [tries] [build,build] [floor,floor]
+const {GAME,chromium}=require('./lib'),BOT=require('./bot.js'),PB=require('./pairbot.js');
+const N=+process.argv[2]||20,B=(process.argv[3]||'typical').split(','),F=(process.argv[4]||'0,1,2').split(',').map(Number),SET=process.env.PAIR?JSON.parse(process.env.PAIR):{};
+(async()=>{const b=await chromium.launch(),jobs=[];for(const f of F)for(const k of B)for(const any of[false,true])for(const how of['stay','help','roam'])jobs.push([f,k,any,how]);const out={};
+await Promise.all(Array.from({length:require('os').cpus().length},async()=>{while(jobs.length){const j=jobs.shift(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(GAME);await p.evaluate(BOT);await p.evaluate(PB);
+ const l=await p.evaluate(([j,n,set])=>{__game.manual(true);Object.assign(__game.PAIR,set);const o=[];for(let i=0;i<n;i++)o.push(BOT.pair(...j));return o},[j,N,SET]);await p.close();
+ const avg=k=>l.reduce((a,r)=>a+r[k],0)/l.length,pc=f=>Math.round(100*l.filter(f).length/l.length);out[j]=[...j].map(String).join(' ').padEnd(26)+` cleared ${pc(r=>r.won)}%  both ${pc(r=>r.live===2)}%  one ${pc(r=>r.live===1)}%  none ${pc(r=>r.live===0)}%  secs ${avg('secs').toFixed(0)}  hurt ${avg('hurt').toFixed(0)}  near ${avg('near').toFixed(0)}%  their kills ${avg('theirs').toFixed(1)}/${avg('kills').toFixed(0)}`+(l.some(r=>r.mode==='play')?'  HUNG '+l.filter(r=>r.mode==='play').length+' left '+l.find(r=>r.mode==='play').left:'')}}));
+for(const k of Object.keys(out).sort())console.log(out[k]);await b.close()})()

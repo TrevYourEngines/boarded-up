@@ -147,8 +147,8 @@ function drawChar(R,k,f,fr,L,hat){
 }
 /* Frames are 30x40, drawn the first time they are needed. v is the look variant, plus 3 with a Santa hat. */
 let CH={};
-/* people who are still people: the survivor of an activity, then the four in the canteen */
-const FRIENDS=[['#d8a078','#3a2418','Long','#d8b04a','#4a5a78'],['#c88a5c','#2a1a14','Long','#e8e2cf','#3f4a5c'],['#e6c4a0','#8a5a30','Short','#4f7a58','#4a4038'],['#8a5a3c','#17110e','Long','#a8485a','#38405a'],['#6b4530','#1a1412','Short','#5a86a8','#5a4a3a']];
+/* people who are still people: the survivor of an activity, then the six on the test floors */
+const FRIENDS=[['#d8a078','#3a2418','Long','#d8b04a','#4a5a78'],['#c88a5c','#2a1a14','Long','#e8e2cf','#3f4a5c'],['#e6c4a0','#8a5a30','Short','#4f7a58','#4a4038'],['#8a5a3c','#17110e','Long','#a8485a','#38405a'],['#6b4530','#1a1412','Short','#5a86a8','#5a4a3a'],['#e2b48c','#6a3018','Long','#5f7f4a','#3d3a34'],['#b07a50','#201814','Short','#b06a3a','#3f4652']];
 function chr(k,v,f,fr){
  const i=v*12+f*4+fr,A=CH[k]||(CH[k]=[]);if(A[i])return A[i];
  let L,hat;if(k==='friend'){const[skin,hair,style,top,pants]=FRIENDS[v];L={skin,hair,style,top,pants,pack:'',boot:'#3a2a20'};hat='None'}else if(k==='player'){const o=CFG.look;L={skin:OPT.skin[o.skin],hair:OPT.hair[o.hair],style:OPT.style[o.style],top:OPT.top[o.top],pants:OPT.pants[o.pants],pack:OPT.pack[o.pack],boot:'#2e2119'};hat=OPT.hat[o.hat]}

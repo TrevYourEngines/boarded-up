@@ -8,7 +8,7 @@ const gunLog=()=>S.guns.map(w=>w.id+(w.up?'+':'')+(w.two?'.'+w.two:'')+MODS.filt
 const row=()=>S.log&&S.log.f[S.log.f.length-1];
 function logFloor(){S.log.f.push([S.round,S.M.deep?S.at:CFG.map,0,0,0,0,0,0,'','',S.job?S.job.k+(S.job.done?'+0':''):'',S.guns[S.cur].id+(S.guns[S.cur].up?'+':''),S.p.hp,S.p.maxHp,S.points,S.log.buy[1],S.log.th[0]+S.log.th[1],0,0,gunLog()])}
 function endLog(end){
- const l=S&&S.log;if(!l||!l.f.length||l.done||(end!=='died'&&S.t<20))return;Object.assign(l,{end,tw:+CFG.twin,r:S.round,secs:S.t|0,why:end==='died'?S.why:'',guns:gunLog(),cards:owned().map(k=>k+(S.c[k]>1?S.c[k]:'')).join(' ')});
+ const l=S&&S.log;if(!l||S.M.test||!l.f.length||l.done||(end!=='died'&&S.t<20))return;Object.assign(l,{end,tw:+CFG.twin,r:S.round,secs:S.t|0,why:end==='died'?S.why:'',guns:gunLog(),cards:owned().map(k=>k+(S.c[k]>1?S.c[k]:'')).join(' ')});
  const o={...l,f:l.f.map(q=>q.map(v=>typeof v==='number'?Math.round(v):v))};if(end!=='left')l.done=true;
  let a=readRuns();if(!a.length)a=RUNS;RUNS=a.filter(q=>q.id!==o.id).concat(o).slice(-40);try{localStorage.setItem('bu_runs',JSON.stringify(RUNS))}catch(e){}}
 addEventListener('pagehide',()=>endLog('left'));

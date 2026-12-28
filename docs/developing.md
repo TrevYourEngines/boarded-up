@@ -30,7 +30,7 @@ A device set to reduce motion gets no slides and no door. `tests/lib.js` asks fo
 
 ## Test floors
 
-Settings opens unfinished floors that no run reaches. A floor there runs on `MODES.test`, and `S.M.test` keeps it out of scores, saves, the run log and achievements. Its map goes in `TRIAL` in both `tools/plans.py` and `src/117-map-trial.js`. The first one is the last stand: `src/304-play-stand.js`, with every number in `STAND`. `tests/stand.js` checks it, and `tests/standbot.js` plays it. When a floor moves into Night shift, take it off this screen.
+Settings opens unfinished floors that no run reaches. A floor there runs on `MODES.test`, and `S.M.test` keeps it out of scores, saves, the run log and achievements. The one on trial is two survivors: `src/304-play-pair.js`, with every number in `PAIR` and the three floors in `PAIRS_`. It works on any map, given a tile by a window and a tile in a corner. `tests/pair.js` checks it. `node tests/pairsim.js 40 typical` compares both rules on every floor in about half a minute, and `PAIR='{"share":0.5}'` before it tries other numbers. When an idea moves into Night shift, take it off this screen.
 
 ## Release
 

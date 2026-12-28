@@ -7,7 +7,7 @@ function hurtP(n,a,why='claw'){
  if(p.hp>0)return;
  if(S.perks.R){S.perks={};p.maxHp=full();p.hp=p.maxHp;p.inv=3;S.boom.push({x:p.x,y:p.y,t:.6,l:.6,r:84,c:'#7fc8ff'});S.shake=9;sfx('boom');
   for(const z of S.z)if(!z.dead&&hyp(z.x-p.x,z.y-p.y)<84&&targetable(z)){if(z.k==='boss'){push(z,p.x,p.y,330,1.5);z.daze=1.5}else killZ(z,{})}float(p.x,p.y-34,'SECOND WIND','#9fd0ff',1);hud();return}
- p.hp=0;mode='dead';if(S.stand)endStand(false);saveAch();endLog('died');dropSave();scoreDaily(true);sfx('dead');deadAt=performance.now();if(!S.daily&&!S.M.test&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}setTimeout(()=>mode==='dead'&&screen('dead'),900);
+ p.hp=0;mode='dead';if(S.M.test)endTest(false);saveAch();endLog('died');dropSave();scoreDaily(true);sfx('dead');deadAt=performance.now();if(!S.daily&&!S.M.test&&S.round>bestOf(S.M)){S.record=true;try{localStorage.setItem(S.M.save+MP.sfx,S.round)}catch(e){}}setTimeout(()=>mode==='dead'&&screen('dead'),900);
 }
 function reload(){const w=S.guns[S.cur];if(S.reload>0||w.mag>=maxMag(w))return;S.relMax=S.reload=reloadOf(w);sfx('rel')}
 function swap(){if(dropFuse())return;if(S.guns.length<2)return;if(has('swap')){const q=S.guns[S.cur];q.mag=maxMag(q);S.first=true}S.cur=1-S.cur;S.reload=0;S.cd=Math.max(S.cd,.2);S.idle=0;sfx('rel');hud()}
@@ -54,7 +54,7 @@ function rollGun(){const own=S.guns.map(g=>g.id),q=rnd();if(q<.12&&!own.includes
  const l=['bolt','semi','pump','smg','ar','auto','magnum','nail'].filter(k=>!own.includes(k));return l[ri(l.length)]}
 function give(id,i=S.cur){if(S.box.gun===id&&S.box.state!=='idle')S.box.gun=['bolt','semi','pump','smg','ar','auto'].find(k=>k!==id&&!S.guns.some(q=>q.id===k));const g=mkGun(id);if(has('dice')){g.m=S.guns[S.cur].m;g.up=true;g.mag=maxMag(g);S.guns=[g];S.cur=0;S.reload=0;S.cd=.25;return}if(S.guns.length<2){S.guns.push(g);S.cur=S.guns.length-1}else{S.cur=i;S.guns[i]=g}S.reload=0;S.cd=.25}
 /* what the Use button would do right now: {t,sub,cost,ok,go} */
-function useInfo(){if(S.stand)return gearInfo();if(S.M.deep)return smithInfo()||vaultInfo()||machineInfo();
+function useInfo(){if(S.M.deep)return smithInfo()||vaultInfo()||machineInfo();
  const p=S.p;let bd=1.6*TS,b=null;const near=(x,y,o)=>{const d=hyp(x-p.x,y-p.y);if(d<bd){bd=d;b=o}};
  for(const k in DOORS)if(!S.open[k])for(const t of DOORS[k].t)near(t.cx,t.cy,{door:k});
  for(const i of ITEMS)if(i.c!=='X'||i===BOXES[S.box.spot])near(i.cx,i.cy,{it:i});

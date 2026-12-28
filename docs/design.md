@@ -60,15 +60,6 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Standing still must not win. Boards go up only while the gun is quiet, zombies spread over all the windows, and some of them spit.
 - Early floors are small and later ones grow with the crowd.
 
-## The last stand, on trial
-
-- It isn't part of Night shift. It moves there only once it has been played and liked, and then the people you save or lose change later floors.
-- Holding one side must not be enough. Barricades are at least 11 steps apart and no spot on an upright phone shows two of them, so you have to leave one to the others. `tests/stand.js` checks that a bot that goes where it is needed saves more people than one that stays.
-- Setup stays small: walk to a side, tap once, pick metal or a mine. People place themselves, and they make room for you.
-- The four are never a chore. They don't wander, block you or need healing. They fall only when their side breaks, and you get about 8 seconds to stop it.
-- Losing all four doesn't end it. Your death does.
-- The breaker comes from a random side, ignores people and needs twice as long for metal. It comes without a warning, but a barricade under attack always shows an arrow.
-
 ## Screens
 
 - The start screen has five buttons, or six with a saved run. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Records, with past runs and achievements, stays out, because you look at those right after playing. How to play takes its place until there is a first run.
@@ -84,3 +75,11 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - The use button pops up in the corner across from the other buttons, and ammo sits at the top. With twin sticks it stays above the others, because a thumb rests in each corner. It works when a tap ends, and a finger that slides from it steers. A thumb that rests on it spends nothing. Read a touch on the window, never through pointer capture, which iPhones can get wrong.
 - Background sound stays well under guns and tearing boards, because those tell you where the danger is. `tests/ambience.js` measures it.
 - Wider view only changes what is drawn. Aiming and spitting go by the normal view (`S.eye`), so it can't help a score.
+
+## Two survivors, on trial
+
+- They aren't part of Night shift yet. They move there, in place of the survivor in the locker, only once they have been played and liked.
+- The question is where you stand. Bots that stay with them keep both alive and lose the most health. Bots that forget them lose almost none, and usually one or both people. `tests/pair.js` checks that.
+- They stand still, so the map makes the choice. Their corner must see few other windows, lie well away from the stairs, and be open from more than one side.
+- They are never a chore: they don't follow, block you or need healing. Acid only ever falls where you stand, and never hurts them.
+- The guard falls first. The friend then has a few seconds alone, long enough to run back for.
