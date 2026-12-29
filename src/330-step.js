@@ -9,9 +9,9 @@ function step(){
  if(p.moving){const v=3.6*TS*(S.perks.F?1.15:1)*(has('adren')&&p.hp<p.maxHp/2?1.25:1)*(G.slow||1)*(isWet(p)?.76:1)*Math.min(1,im*1.25)*dt;p.x+=ix/im*v;p.y+=iy/im*v;p.anim+=dt*9;resolve(p);const i=tile(p.x,p.y);if(LINK[i]>=0){travel(p,i);S.warp=.3;sfx('step');if(has('shove'))shoveAll()}}
  camera();flow();p.inv-=dt;p.hurtT+=dt;p.hurtShow-=dt;if(!S.M.deep&&p.hurtT>4&&p.hp<p.maxHp)p.hp=Math.min(p.maxHp,p.hp+45*dt);
  /* target and fire */
- const range=rangeOf(G);let T=CFG.twin?aimAt(range):autoTarget(range);if(holding())T=null;
- const td=T?hyp(T.x-p.x,T.y-p.y):range;S.target=T;S.cd-=dt;let ready=lockOn(CFG.twin?null:T,w,dt);
- if(T&&CFG.twin){ready=true;p.ang=Math.atan2(T.y-p.y,T.x-p.x)}else if(!T&&p.moving)p.ang=Math.atan2(iy,ix);
+ const range=rangeOf(G);let T=byMouse()?mouseAim():CFG.twin?aimAt(range):autoTarget(range);if(holding())T=null;
+ const td=T?hyp(T.x-p.x,T.y-p.y):range;S.target=T;S.cd-=dt;let ready=lockOn(byHand()?null:T,w,dt);
+ if(T&&byHand()){ready=true;p.ang=Math.atan2(T.y-p.y,T.x-p.x)}else if(!T&&p.moving&&!byMouse())p.ang=Math.atan2(iy,ix);
  face(p,Math.cos(p.ang),Math.sin(p.ang));
  if(S.reload>0){S.reload-=dt;{const q=row();if(q)q[18]=(q[18]||0)+dt}if(S.reload<=0){w.mag=maxMag(w);if(mod(w,'dmag'))w.turned=!w.turned;if(has('mag'))S.magT=2;sfx('rel')}}
  else if(T){S.idle=0;if(w.mag<=0)reload();else if(ready&&S.cd<=0)shoot()}

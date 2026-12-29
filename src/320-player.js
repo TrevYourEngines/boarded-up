@@ -40,7 +40,7 @@ function blast(hits){
 function throwNade(){const m=has('molo');
  if(mode!=='play'||S.gren<=0){sfx('no',150);return}const p=S.p;let bx=null,bn=0;
  for(const z of S.z){if(z.dead||!targetable(z)||hyp(z.x-p.x,z.y-p.y)>6*TS||!sees(p.x,p.y,z.x,z.y))continue;let n=0;for(const o of S.z)if(!o.dead&&hyp(o.x-z.x,o.y-z.y)<2.2*TS)n++;if(n>bn){bn=n;bx=z}}
- let tx,ty;if(bx){tx=bx.x;ty=bx.y}else{const d=Math.max(0,ray(p.x,p.y,p.ang,4*TS)-6);tx=p.x+Math.cos(p.ang)*d;ty=p.y+Math.sin(p.ang)*d}
+ let tx,ty;if(byMouse()){const t=mouseSpot(),a=Math.atan2(t.y-p.y,t.x-p.x),d=Math.max(0,Math.min(hyp(t.x-p.x,t.y-p.y),6*TS,ray(p.x,p.y,a,6*TS)-6));tx=p.x+Math.cos(a)*d;ty=p.y+Math.sin(a)*d}else if(bx){tx=bx.x;ty=bx.y}else{const d=Math.max(0,ray(p.x,p.y,p.ang,4*TS)-6);tx=p.x+Math.cos(p.ang)*d;ty=p.y+Math.sin(p.ang)*d}
  S.gren--;if(S.log)S.log.th[m?1:0]++;S.nades.push({m,x0:p.x,y0:p.y,x:p.x,y:p.y,tx,ty,t:0});sfx('throw');hud();
 }
 /* by counts the kills of one grenade together with those of its cluster. small is one blast of that cluster: half the damage and 60% of the reach */

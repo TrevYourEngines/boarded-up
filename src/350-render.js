@@ -133,6 +133,6 @@ function render(){
  drawBossBar();if(S.bossN>0&&S.boss){ctx.globalAlpha=Math.min(1,S.bossN);ctx.font='700 '+(CW<360?21:25)+'px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=7;ctx.strokeStyle='#000';ctx.fillStyle='#ff6a5a';const n=BOSS[S.boss.b].n.toUpperCase();ctx.strokeText(n,CW/2,CH_*.27);ctx.fillText(n,CW/2,CH_*.27);ctx.globalAlpha=1}
  if(S.warp>0){ctx.globalAlpha=Math.min(1,S.warp/.22);ctx.fillStyle='#07060b';ctx.fillRect(0,0,CW,CH_);ctx.globalAlpha=1}
  if(S.flash>0){ctx.globalAlpha=S.flash;ctx.fillStyle='#fff';ctx.fillRect(0,0,CW,CH_);ctx.globalAlpha=1}
- if(CFG.twin&&mode==='play'&&!pad.on)drawSticks();else if(joy.on&&mode==='play'){ctx.globalAlpha=.35;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(joy.bx,joy.by,48,0,TAU);ctx.fill();ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(joy.bx+joy.dx*40,joy.by+joy.dy*40,21,0,TAU);ctx.fill();ctx.globalAlpha=1}
+ if(CFG.twin&&mode==='play'&&!pad.on&&!mouse.on)drawSticks();else if(joy.on&&mode==='play'){ctx.globalAlpha=.35;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(joy.bx,joy.by,48,0,TAU);ctx.fill();ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(joy.bx+joy.dx*40,joy.by+joy.dy*40,21,0,TAU);ctx.fill();ctx.globalAlpha=1}
 }
 function deadP(ox,oy){const c=chr('player',0,0,0).c;g.save();g.translate(Math.round(S.p.x-ox),Math.round(S.p.y-oy));g.rotate(PI/2);g.drawImage(c,-15,-20);g.restore()}

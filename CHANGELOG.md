@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.28.0 - 2026-12-29
+
+- On a computer you can now aim with the mouse. Your gun points at the cursor. Click a zombie to shoot it, or hold the button to keep firing.
+- Right click throws a grenade at the cursor. WASD still moves you.
+- It starts with your first click, and touching the screen or using a controller goes back to how those work. The gun no longer shoots by itself while you use the mouse. If you liked that better, turn off Mouse aiming in Settings.
+
 ## 1.27.0 - 2026-12-28
 
 - The two survivors are in Night shift, about twice a night from floor 3 on. One boards up a window and guards a wounded friend in the corner. They take the place of the survivor in the locker.

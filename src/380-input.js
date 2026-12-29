@@ -3,7 +3,7 @@ const joy={on:false,id:null,bx:0,by:0,dx:0,dy:0},keys={};
 const stickEnd=q=>{q.on=false;q.id=null;q.dx=q.dy=0};
 function joyEnd(){stickEnd(joy);stickEnd(aim);for(const k in arrows)arrows[k]=false}
 /* a finger starts the stick for its half of the screen, or the only stick */
-function grabStick(e,x,y){const r=cv.getBoundingClientRect(),q=CFG.twin&&(x-r.left>r.width/2)!==CFG.left?aim:joy;if(q.id!==null||mode!=='play')return;q.id=e.pointerId;q.on=true;q.bx=x-r.left;q.by=y-r.top;q.dx=q.dy=0}
+function grabStick(e,x,y){if(mouse.on&&e.pointerType==='mouse')return;const r=cv.getBoundingClientRect(),q=CFG.twin&&(x-r.left>r.width/2)!==CFG.left?aim:joy;if(q.id!==null||mode!=='play')return;q.id=e.pointerId;q.on=true;q.bx=x-r.left;q.by=y-r.top;q.dx=q.dy=0}
 const capture=e=>{try{cv.setPointerCapture(e.pointerId)}catch(q){}};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();audio();grabStick(e,e.clientX,e.clientY);capture(e)});
 /* The use button pops up while you play, sometimes right where a thumb comes down to steer. So it works on a short tap,

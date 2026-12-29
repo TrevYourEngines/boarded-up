@@ -1,13 +1,13 @@
 /* ===== 6b. Auto aim: how a gun that aims itself finds its target =====
    It needs a moment to lock on to a new zombie, longer the farther away it is, and then it stays on it. From a distance some shots go wide.
    Up close there is neither. Sight, Steady grip and Headhunter take parts of both away, and a sight with a grip takes it all.
-   Twin sticks have none of this, because there the aim, and the misses, are your own.
+   Twin sticks and the mouse have none of this, because there the aim, and the misses, are your own.
    near and far are steps (tiles): the delay grows from none at near to t seconds at far. Misses grow from none at safe to the gun's own share, wild in GUNS, at the end of its range. miss turns them all up or down */
 const LOCK={near:2,far:8,t:.4,safe:4,miss:1};
 /* how much of the delay and the misses is left with what is on this gun */
 const slack=w=>Math.max(0,1-(mod(w,'sight')?.5:0)-(mod(w,'grip')?.5:0)-.25*mod(w,'crit'));
 const lockTime=(w,d)=>LOCK.t*clamp((d/TS-LOCK.near)/(LOCK.far-LOCK.near),0,1)*slack(w);
-const missChance=(w,d)=>{const G=GUNS[w.id];return CFG.twin||!G.wild?0:LOCK.miss*G.wild*clamp((d/TS-LOCK.safe)/(G.rng-LOCK.safe),0,1)*slack(w)};
+const missChance=(w,d)=>{const G=GUNS[w.id];return byHand()||!G.wild?0:LOCK.miss*G.wild*clamp((d/TS-LOCK.safe)/(G.rng-LOCK.safe),0,1)*slack(w)};
 /* the zombie to aim at: the one it is on already, until another is clearly closer */
 function autoTarget(range){
  const p=S.p,old=S.lock.z;let b=null,bd=range,od=1e9;
@@ -28,6 +28,6 @@ function lockOn(T,w,dt){
 /* how far off the target a shot goes: mostly not at all, and otherwise just past its shoulder */
 function wide(w){const T=S.target,d=T?hyp(T.x-S.p.x,T.y-S.p.y):0,m=T?missChance(w,d):0;return m>0&&rnd()<m?(rnd()<.5?-1:1)*(15+rnd()*8)/d:0}
 /* what an attachment does for auto aim, for the shop and the cards. The delay shrinks by as much, but only How to play says so */
-const aimNote=k=>CFG.twin?'':k==='sight'||k==='grip'?' Auto aim misses 50% less.':k==='crit'?' Auto aim misses 25% less.':'';
+const aimNote=k=>byHand()?'':k==='sight'||k==='grip'?' Auto aim misses 50% less.':k==='crit'?' Auto aim misses 25% less.':'';
 /* the same in fewer words, for the shop */
 const aimShort=k=>aimNote(k)&&`, misses -${k==='crit'?25:50}%`;

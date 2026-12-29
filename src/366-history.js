@@ -32,7 +32,7 @@ function floorLine(l,q,i){
  return o.join(', ')+`. Guns: ${gunText(has(q[19])?q[19]:q[11])}.`+(q[9]?` Took ${handNames(q[9])}, from ${handNames(q[8])}.`:'')}
 function runText(l){
  const night=nightRun(l),held=Object.values(SAVES).some(q=>q.s.log.id===l.id),hurt=Object.entries(l.hurt||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>(CAUSE[k]||'a boss')+' '+Math.round(v)).join(', '),B=l.buy||[],K=l.key||[],R=l.rl||[];
- return[`${night?(l.day?'Daily run':'Night shift')+', floor ':'Holdout, round '}${l.r}. ${new Date(+l.at||0).toLocaleDateString('en-US',{month:'short',day:'numeric'})}, ${Math.max(1,Math.round((+l.secs||0)/60))} min. ${held?'Saved, not over yet':l.end==='died'?'Killed by '+(CAUSE[l.why]||'a boss'):'Left early'}. Log version ${l.v}, ${l.tw?'twin sticks':'one stick'}.`,
+ return[`${night?(l.day?'Daily run':'Night shift')+', floor ':'Holdout, round '}${l.r}. ${new Date(+l.at||0).toLocaleDateString('en-US',{month:'short',day:'numeric'})}, ${Math.max(1,Math.round((+l.secs||0)/60))} min. ${held?'Saved, not over yet':l.end==='died'?'Killed by '+(CAUSE[l.why]||'a boss'):'Left early'}. Log version ${l.v}, ${l.tw===2?'mouse':l.tw?'twin sticks':'one stick'}.`,
  `Guns: ${gunText(l.guns)}`,`Cards: ${cardText(l.cards)||'none'}`,`Health lost by cause: ${hurt||'none'}`,
  `Bought: heals ${B[0]||0}, armor ${B[3]||0}, attachments ${B[4]||0}, gun upgrades ${l.ups||0}, rerolls ${B[2]||0}, for $${B[1]||0} in all. Keys found: ${K[0]||0}. Early reloads: ${R[0]||0}, cut short by an enemy: ${R[1]||0}.`,
  ...l.f.map((q,i)=>floorLine({...l,buy:l.buy||[0,0],th:l.th||[0,0]},q,i))].join('\n')}

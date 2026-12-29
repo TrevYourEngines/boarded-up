@@ -2,7 +2,7 @@
 
 A top-down pixel art zombie survival game. Board the windows, buy guns and see how many rounds you last.
 
-**[Play it in your browser](https://trevyourengines.github.io/boarded-up/)** on a phone or a computer, with touch, a keyboard or a game controller. There is nothing to install and no account.
+**[Play it in your browser](https://trevyourengines.github.io/boarded-up/)** on a phone or a computer, with touch, a mouse and keyboard, or a game controller. There is nothing to install and no account.
 
 ![The start screen](preview.png)
 

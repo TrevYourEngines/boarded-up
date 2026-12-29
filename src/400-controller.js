@@ -11,7 +11,7 @@ function stayAwake(){try{if(!lock&&navigator.wakeLock)(lock=navigator.wakeLock.r
 function padMode(on,p){
  if(on===pad.on)return;pad.on=on;document.body.classList.toggle('pad',on);
  if(!on){pad.x=pad.y=pad.rx=pad.ry=0;return}
- const l=PADS[padKind(p.id)];for(const[id,i]of[['use',0],['bgren',2],['bswap',3]])$(id).dataset.k=l[i];
+ mouseMode(false);const l=PADS[padKind(p.id)];for(const[id,i]of[['use',0],['bgren',2],['bswap',3]])$(id).dataset.k=l[i];
  audio();stayAwake();padSay('Controller ready');setTimeout(()=>{if(pad.on&&AC&&AC.state!=='running')padSay('Controller ready. Tap the screen once for sound.')},700);
 }
 addEventListener('pointerdown',()=>{padMode(false);const e=document.activeElement;if(e&&$('ov').contains(e))e.blur()},true);
