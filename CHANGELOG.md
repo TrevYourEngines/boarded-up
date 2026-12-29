@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.28.1 - 2026-12-29
+
+- Press R on a keyboard to reload.
+- New setting for computers: Auto reload. Turn it off and your gun reloads only when you press R, even when it is empty. Touch and controllers always reload by themselves.
+
 ## 1.28.0 - 2026-12-29
 
 - On a computer you can now aim with the mouse. Your gun points at the cursor. Click a zombie to shoot it, or hold the button to keep firing.

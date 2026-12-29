@@ -5,7 +5,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 ## Both modes
 
 - One thumb is enough. The gun aims and fires by itself, and twin sticks are an option.
-- On a computer the mouse aims and a click fires, because people expect that there (`src/322-mouse.js`). Like twin sticks it has no wait and no wide shots, since the aim is your own. The gun never fires by itself while the mouse is in use. A finger or a controller switches back, and a setting brings back auto aim.
+- On a computer the mouse aims and a click fires, because people expect that there (`src/322-mouse.js`). Like twin sticks it has no wait and no wide shots, since the aim is your own. The gun never fires by itself while the mouse is in use. A finger or a controller switches back, and a setting brings back auto aim. Auto reload can be turned off there too, but only counts with a mouse or keyboard, because touch and controllers have no reload button.
 - Auto aim is the easy way to play, so it pays for it: a moment to lock on to a new zombie and a few wide shots, both only from a distance (`src/325-lock-on.js`). Twin sticks have neither, because a thumb misses by itself. How often a gun misses is its character: a Magnum or a rifle that fires slowly almost never does, and the guns that spray do it most (`wild` in `src/010-maps.js`). A sight and a grip each take away half, and each Headhunter a quarter, so a well fitted gun aims perfectly. Compare the two with `tests/aimsim.js`.
 - Apart from that, character looks and settings never change the rules, so scores stay comparable. There are no difficulty levels.
 - A reload that has started is never cancelled.

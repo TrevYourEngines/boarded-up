@@ -30,7 +30,7 @@ function shoot(){
  const k0=S.kills;for(const [z,d] of hits)hurtZ(z,(S.M.cards?d*shotPower(z,ammo):d)*headshot(z),{pay:true,a:p.ang,kb:G.kb||35});
  oneShot(S.kills-k0);
  if(G.limp)for(const z of hits.keys())if(!z.dead&&z.k!=='boss'){z.limp=Math.max(z.limp||0,G.limp);burst(z.x,z.y,4,2,['#d3d9e4','#8b93a3'],35)}
- if(w.mag<=0)reload();
+ if(w.mag<=0){if(selfReload())reload();else float(p.x,p.y-34,'PRESS R','#ffd86b')}
 }
 /* Blast rounds: every zombie that a shot hit passes on part of the damage to the ones beside it, once each, and never through a wall */
 function blast(hits){
