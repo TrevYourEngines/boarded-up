@@ -57,7 +57,9 @@ const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.heart
 function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GUNS[S.roll.gun].say+(S.guns.length>1?' It replaces a gun you choose.':' Goes in your empty slot.'),c[3]];
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];
  if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+', for the rest of the run.',c[3]]}
- if(has('molo')&&k==='bang')return[c[0],'Bigger fires','The fire from a Molotov reaches 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]];return aimNote(k)?[c[0],c[1],c[2]+aimNote(k),c[3]]:c}
+ if(has('molo')&&k==='bang')return[c[0],'Bigger fires','The fire from a Molotov reaches 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]]; if(k==='sight'){const l=sightNames(),n=l.length===1?l[0]:c[1],q=GUNS[(S.guns.find(w=>takes(w,k))||S.guns[0]).id].sights||[];
+  return[c[0],n,(n===q[1]?`Replaces the ${q[0].toLowerCase()} on one gun. It shoots another 30% farther and gets 5% more headshots.`:c[2]+(n===q[0]?` ${q[1]==='ACOG'?'An':'A'} ${q[1]==='ACOG'?q[1]:q[1].toLowerCase()} can replace it later.`:''))+aimNote(k),n===q[1]?ACOGLYPH:c[3]]}
+ return aimNote(k)?[c[0],c[1],c[2]+aimNote(k),c[3]]:c}
 const GUNPOOL=[['bolt','semi','pump','magnum'],['pump','smg','ar','nail'],['ar','auto','lmg','arc']];
 /* a new gun takes the pistol's place first, then the gun in your hands */
 const outSlot=()=>{const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<0?S.cur:i};

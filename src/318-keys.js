@@ -56,18 +56,18 @@ let looting=false;
 function openVault(as=true){smithing=false;enterShop();looting=as;sel=null;selGun=S.cur;screen('shop')}
 const canLoot=k=>k==='hearty'?!has('glass'):takes(S.guns[selGun],k);
 function takeLoot(k){
- const v=S.vault,w=S.guns[selGun];if(looting==='gift'){if(!S.pair||!S.pair.gift||k==='hearty'||!canLoot(k))return;S.pair.gift=false;fitMod(w,k);closeShop();sfx('up');float(S.p.x,S.p.y-34,CARDS[k][1].toUpperCase(),'#ffb14a',1);return}
- if(!v||v.used||!S.key||!canLoot(k))return;v.used=true;S.key=false;
+ const v=S.vault,w=S.guns[selGun];if(looting==='gift'){if(!S.pair||!S.pair.gift||k==='hearty'||!canLoot(k))return;const name=nextName(w,k);S.pair.gift=false;fitMod(w,k);closeShop();sfx('up');float(S.p.x,S.p.y-34,name.toUpperCase(),'#ffb14a',1);return}
+ if(!v||v.used||!S.key||!canLoot(k))return;const name=k==='hearty'?'':nextName(w,k);v.used=true;S.key=false;
  if(k==='hearty'){takeCard(k);S.log.key[2]++}else{fitMod(w,k);S.log.key[1]++}
- closeShop();award('door');sfx('up');float(S.p.x,S.p.y-34,k==='hearty'?'+25 FULL HEALTH':CARDS[k][1].toUpperCase(),k==='hearty'?'#7dffa0':'#ffb14a',1);
+ closeShop();award('door');sfx('up');float(S.p.x,S.p.y-34,k==='hearty'?'+25 FULL HEALTH':name.toUpperCase(),k==='hearty'?'#7dffa0':'#ffb14a',1);
 }
 function lootScreen(){
- const w=S.guns[selGun],c=(k,col,n,t,no)=>`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${col}"${no?' disabled':''}>${icon(k)}<span><b>${n}</b>${no||t}</span></button>`;
+ const w=S.guns[selGun],c=(k,col,n,t,no)=>`<button class="card" data-c="${k}" aria-pressed="false" style="--c:${col}"${no?' disabled':''}>${k==='hearty'?icon(k):nextIcon(w,k)}<span><b>${n}</b>${no||t}</span></button>`;
  return(looting==='gift'?`<h1>A gift from ${S.pair.folk[0].n}</h1><p class="have">Take one attachment. It stays on the gun.</p>`:`<h1>Behind the door</h1><p class="have">Take one thing. It's free.</p>`+c('hearty',FAM.h[1],'25 more full health','For the rest of the run.',has('glass')&&'Glass jaw caps your health'))+
  (S.guns.length>1?'<div class="guns" role="group" aria-label="Gun">'+S.guns.map((q,i)=>`<button data-w="${i}" aria-pressed="${i===selGun}"><b>${gname(q)}</b>${gear(q)}</button>`).join('')+'</div>':'')+
- MODS.map(k=>c(k,FAM.w[1],CARDS[k][1],(k==='grip'&&GUNS[w.id].steady?'Fires 15% faster':PITCH[k])+aimShort(k)+'.',whyNot(w,k))).join('')+'<div class="take" id="take"></div>';
+ MODS.map(k=>c(k,FAM.w[1],nextName(w,k),pitch(w,k),whyNot(w,k))).join('')+'<div class="take" id="take"></div>';
 }
-const lootBar=()=>`<div class="duo"><button class="go f-steel" data-a="leave">Leave</button><button class="go f-wood" data-a="take"${sel?'':' disabled'}>${!sel?'Pick one':sel==='hearty'?'Take the health':'Take: '+CARDS[sel][1]}</button></div>`;
+const lootBar=()=>`<div class="duo"><button class="go f-steel" data-a="leave">Leave</button><button class="go f-wood" data-a="take"${sel?'':' disabled'}>${!sel?'Pick one':sel==='hearty'?'Take the health':'Take: '+nextName(S.guns[selGun],sel)}</button></div>`;
 /* a brass key on a hook, lit only by the room. The empty hook stays when the key is gone */
 function drawKey(ox,oy){
  const k=S.hook;if(!k)return;const X=k.x*TS+12-ox|0,Y=k.y*TS+2-oy|0,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(X+x,Y+y,w,h)};if(X<-12||X>VW+12||Y<-12||Y>VH+30)return;

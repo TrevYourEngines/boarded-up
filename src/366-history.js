@@ -6,7 +6,7 @@ const nightRun=l=>/^[dwtxl]\d/.test(l.f[0][1]);
 const goodRun=l=>!!l&&typeof l.id==='string'&&Array.isArray(l.f)&&l.f.length>0&&l.f.every(Array.isArray)&&l.r>0;
 let runOn='',recTab='runs';
 /* 'smg+.ext.crit2/pump' as it is written in the log */
-const gunText=t=>String(t||'').split('/').map(q=>{const[a,...m]=q.split('.'),up=a.endsWith('+'),G=GUNS[a.replace('+','')];return G&&(up?G.up:G.n)+(m.length?' ('+m.map(k=>{if(TWO[k])return TWO[k].n;const n=k.match(/\d*$/)[0],c=CARDS[k.replace(/\d+$/,'')];return c?c[1]+(n?' x'+n:''):''}).filter(Boolean).join(', ')+')':'')}).filter(Boolean).join(', ');
+const gunText=t=>String(t||'').split('/').map(q=>{const[a,...m]=q.split('.'),up=a.endsWith('+'),G=GUNS[a.replace('+','')];return G&&(up?G.up:G.n)+(m.length?' ('+m.map(k=>{if(TWO[k])return TWO[k].n;const n=k.match(/\d*$/)[0],c=CARDS[k.replace(/\d+$/,'')];return c===CARDS.sight?sightName({id:a.replace('+','')},+n||1):c?c[1]+(n?' x'+n:''):''}).filter(Boolean).join(', ')+')':'')}).filter(Boolean).join(', ');
 /* cards that older runs took and the game no longer has */
 const GONE={hunt:'Hunted'};
 const cardText=t=>String(t||'').split(' ').map(q=>{const n=q.match(/\d*$/)[0],k=q.replace(/\d+$/,''),c=CARDS[k];return c?c[1]+(n?' x'+n:''):GONE[k]||''}).filter(Boolean).join(', ');

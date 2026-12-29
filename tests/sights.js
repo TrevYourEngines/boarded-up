@@ -1,0 +1,30 @@
+// sights: a holo sight and then an ACOG on the long guns, one plain sight on the rest. Pictures sights-*.png
+const {GAME,chromium}=require('./lib');
+(async()=>{const b=await chromium.launch(),er=[],bad=[],ok=(n,v,x='')=>{if(!v)bad.push(n+' '+JSON.stringify(x))};
+const open=async(w=393,h=739)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true});await c.addInitScript(()=>localStorage.getItem('bu_cfg')||localStorage.setItem('bu_cfg','{"mode":"night"}'));const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto(GAME);await p.waitForTimeout(250);await p.evaluate(()=>{const G=__game;G.manual(true);window.floor=(guns,pts=5000)=>{G.play();const S=G.S;S.round=9;S.points=pts;S.guns=guns;S.cur=0;S.p.inv=1e9;S.bench={x:0,y:0,k:0};return S}});return p};
+let p=await open(1920,950),v;
+/* how often each gun takes one, and how far it reaches then */
+v=await p.evaluate(()=>{const G=__game,o={};for(const id in G.GUNS){const w={id,mag:5,m:{}},S=floor([w]),r=[G.rangeOf(G.GUNS[id])/24];while(G.takes(w,'sight')&&r.length<5){G.takeCard('sight');r.push(+(G.rangeOf(G.GUNS[id])/24).toFixed(2))}o[id]=r}return o});
+for(const id in v){const n=v[id][0],long=['bolt','semi','ar','lmg'].includes(id);ok(id,v[id].length===(long?3:2)&&Math.abs(v[id][1]-n*1.3)<.02&&(!long||Math.abs(v[id][2]-n*1.6)<.02),v[id])}
+/* a real shot at a zombie 12 steps away lands only with the ACOG */
+v=await p.evaluate(()=>[0,1,2].map(n=>{const G=__game;G.CFG.mode='classic';G.play();const S=G.S;S.round=5;S.phase='calm';S.calm=1e9;S.guns=[{id:'ar',mag:30,m:n?{sight:n}:{}}];S.cur=0;for(const k in G.DOORS)S.open[k]=true;G.grid();let at=null;
+ for(let y=1;y<25&&!at;y++)for(let x=1;x<22;x++)if([...Array(13).keys()].every(i=>G.WALK===undefined?G.sees(x*24+12,y*24+12,(x+12)*24+12,y*24+12):true)&&G.sees(x*24+12,y*24+12,(x+12)*24+12,y*24+12)){at=[x*24+12,y*24+12];break}
+ if(!at)return'no room';S.p.x=at[0];S.p.y=at[1];S.p.inv=1e9;const z=G.mkZ();Object.assign(z,{st:'hunt',hp:1e6,max:1e6,sp:0,kx:0,ky:0,stuck:0,unseen:0,x:at[0]+288,y:at[1],w:G.WINS[0]});S.z.push(z);G.mouse.on=true;for(let i=0;i<40;i++){const r=document.getElementById('cv').getBoundingClientRect();z.x=at[0]+288;z.y=at[1];G.mouse.x=(z.x-S.cam.x)*3;G.mouse.y=(z.y-20-S.cam.y)*3;G.mouse.down=true;G.step()}G.mouse.down=false;G.mouse.on=false;G.CFG.mode='night';return[S.guns[0].mag<30,z.hp<1e6]}));
+ok('twelve steps away',JSON.stringify(v)==='[[true,false],[true,false],[true,true]]',v);
+/* names, prices, and what auto aim gets */
+v=await p.evaluate(()=>{const G=__game,w=(id,n)=>({id,mag:5,m:n?{sight:n}:{}}),t=g=>{floor(g);return G.card('sight').slice(1,3).join('|')},o={};
+ o.bolt=[t([w('bolt',0)]),t([w('bolt',1)])];o.cards=[t([w('ar',0)]),t([w('ar',1)]),t([w('smg',0)]),t([w('ar',1),w('smg',0)])];floor([w('ar',0),w('ar',1)]);o.price=[G.modCost('sight',G.S.guns[0]),G.modCost('sight',G.S.guns[1])];o.miss=[0,1,2].map(n=>G.missChance(w('ar',n),200));
+ floor([w('smg',2)]);o.dice=[+(G.rangeOf(G.GUNS.smg)/24).toFixed(2),G.takes(G.S.guns[0],'sight')];
+ G.CFG.mode='classic';G.play();o.hold=[0,1].map(n=>G.modCost('sight',w('ar',n)));G.CFG.mode='night';return o});
+ok('card names',/^Holo sight\|/.test(v.cards[0])&&/^ACOG\|Replaces/.test(v.cards[1])&&/^Sight\|/.test(v.cards[2])&&!/ACOG/.test(v.cards[2])&&/^Sight\|/.test(v.cards[3]),v.cards);ok('the Bolt Rifle gets bigger scopes',/^Scope\|.*A long scope can/.test(v.bolt[0])&&/^Long scope\|Replaces the scope/.test(v.bolt[1]),v.bolt);
+ok('an ACOG costs half as much again',Math.abs(v.price[1]/v.price[0]-1.5)<.03&&v.hold.join()==='1500,2250',v);ok('auto aim',Math.abs(v.miss[1]/v.miss[0]-.5)<.01&&Math.abs(v.miss[2]/v.miss[0]-.25)<.01,v.miss);ok('Loaded dice puts no ACOG on a short gun',v.dice.join()==='7.8,false',v.dice);
+/* an old saved run with a sight on a rifle goes on with a holo sight */
+v=await p.evaluate(()=>{const G=__game,S=floor([{id:'semi',mag:5,m:{sight:1}}]);S.points=9999;G.openShop();const t=document.querySelector('[data-c=sight]').textContent;G.buyMod('sight',0);const u=S.guns[0].m.sight;G.openShop();const d=document.querySelector('[data-c=sight]');const r=[t,u,d.disabled,d.textContent];G.closeShop();return r});
+ok('the shop',/^ACOG/.test(v[0])&&v[1]===2&&v[2]&&/ACOG.*Already fitted/.test(v[3]),v);await p.context().close();
+/* fits every size: shop, and a hand of cards with a gun being chosen */
+for(const[w,h]of[[320,568],[393,739],[844,390],[1280,800]]){p=await open(w,h);for(const at of['shop','cards']){await p.evaluate(at=>{const G=__game,S=floor([{id:'ar',mag:9,m:{sight:1,ext:1,crit:2}},{id:'smg',mag:5}]);if(at==='shop')G.openShop();else{S.phase='exit';S.deal=.01;G.step();S.hand=['sight','quick','pad'];G.screen('cards')}},at);await p.waitForTimeout(500);
+ if(at==='cards'){await p.tap('[data-c=sight]');v=await p.$$eval('#take [data-w]',l=>l.map(e=>e.textContent).join());ok('says what each gun gets',/Gets: ACOG,.*Gets: Sight/.test(v),v)}
+ const o=await p.evaluate(()=>[...document.querySelectorAll('#ov button,#ov .card')].filter(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+1||document.querySelector('#ov.shop')&&r.bottom>innerHeight+1}).map(e=>e.textContent.slice(0,30)));ok(`${at} fits ${w}x${h}`,!o.length,o);await p.screenshot({path:`sights-${at}-${w}x${h}.png`});if(at==='shop')await p.evaluate(()=>__game.closeShop())}await p.context().close()}
+/* the art, eight times as big: bare, holo sight, ACOG, everything */
+p=await open(1000,900);await p.evaluate(()=>{const G=__game;document.body.innerHTML='<div style="position:fixed;inset:0;background:#6a665c;display:grid;grid-template-columns:repeat(4,240px)" id=q></div>';for(const k of['bolt','semi','ar','lmg'])for(const m of[{},{sight:1},{sight:2},{sight:2,ext:1,grip:1,crit:3}]){const c=G.dressed(k,m);c.style.cssText='width:240px;image-rendering:pixelated';document.getElementById('q').append(c)}});await p.screenshot({path:'sights-art.png'});
+console.log(bad.length?'BAD '+bad.join(' | '):'sights fine','errors',JSON.stringify(er));await b.close();process.exit(bad.length||er.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});

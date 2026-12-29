@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.30.0 - 2026-12-29
+
+- Long guns can take a second sight. The Assault Rifle, Semi-Auto Rifle and Light Machine Gun get a holo sight first, and an ACOG can replace it later. The Bolt Rifle gets a scope, then a long scope.
+- Each sight adds 30% range and 5% more headshots. With an ACOG, an Assault Rifle hits almost to the edge of a full HD screen. On a phone you gain less range, because auto aim only shoots at what is on the screen, but it misses less.
+- The second sight costs 50% more than the first at a bench. It also comes up as a card, behind the locked door and as the survivors' gift. A sight you already have on a long gun counts as the first one.
+- Shotguns, the SMG and other short guns still take one sight.
+- Fixed: on a phone held sideways, the button that confirms a card for one of two guns was partly off the screen.
+
 ## 1.29.0 - 2026-12-29
 
 - New keys: 1 and 2 take your first and second gun, Q throws a grenade, R reloads. X or the mouse wheel swaps guns, E uses, P or Esc pauses, and M turns the sound on or off. G no longer throws grenades.

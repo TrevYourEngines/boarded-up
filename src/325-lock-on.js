@@ -1,11 +1,11 @@
 /* ===== 6b. Auto aim: how a gun that aims itself finds its target =====
    It needs a moment to lock on to a new zombie, longer the farther away it is, and then it stays on it. From a distance some shots go wide.
-   Up close there is neither. Sight, Steady grip and Headhunter take parts of both away, and a sight with a grip takes it all.
+   Up close there is neither. Sight, Steady grip and Headhunter take parts of both away, and a sight with a grip takes it all. A second sight halves what the first one leaves.
    Twin sticks and the mouse have none of this, because there the aim, and the misses, are your own.
    near and far are steps (tiles): the delay grows from none at near to t seconds at far. Misses grow from none at safe to the gun's own share, wild in GUNS, at the end of its range. miss turns them all up or down */
 const LOCK={near:2,far:8,t:.4,safe:4,miss:1};
 /* how much of the delay and the misses is left with what is on this gun */
-const slack=w=>Math.max(0,1-(mod(w,'sight')?.5:0)-(mod(w,'grip')?.5:0)-.25*mod(w,'crit'));
+const slack=w=>Math.max(0,1-[0,.5,.75][sightOf(w)]-(mod(w,'grip')?.5:0)-.25*mod(w,'crit'));
 const lockTime=(w,d)=>LOCK.t*clamp((d/TS-LOCK.near)/(LOCK.far-LOCK.near),0,1)*slack(w);
 const missChance=(w,d)=>{const G=GUNS[w.id];return byHand()||!G.wild?0:LOCK.miss*G.wild*clamp((d/TS-LOCK.safe)/(G.rng-LOCK.safe),0,1)*slack(w)};
 /* the zombie to aim at: the one it is on already, until another is clearly closer */
