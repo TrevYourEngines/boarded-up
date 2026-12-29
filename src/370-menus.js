@@ -10,7 +10,10 @@ function apply(kind){
  if(kind==='fx')LIGHTS=[];if(kind==='wide')resize();if(OUT)OUT.gain.value=CFG.vol/7;document.body.classList.toggle('left',CFG.left);mouseMode(mouse.on);dirty=true;
 }
 const btn=(a,t,alt)=>`<button class="go f-${alt?'steel':'wood'}" data-a="${a}">${t}</button>`;
-const TOG=[['air','Background sound','Wind, dripping water and creaking metal, a different mix in each place'],['wide','Wider view','Shows about a third more of the room, drawn smaller. Guns don\'t shoot any farther.'],['twin','Twin sticks','One thumb moves, the other aims and fires. The buttons move up to make room.'],['mouse','Mouse aiming','Your gun points at the cursor and fires while you hold the button. Turn off for auto aim.'],['reload','Auto reload','Turn off to reload only when you press R. Touch and controllers always reload by themselves.'],['holiday','Holiday decor','Lights, a tree, snow and festive zombies'],['fx','Detailed lighting','Torch beam, shadows and glow. Turn off if the game stutters.'],['shake','Screen shake',''],['blood','Blood',''],['left','Left-handed buttons','Puts the action buttons under your left thumb']];
+const TOG=[['air','Background sound','Wind, dripping water and creaking metal, a different mix in each place'],['wide','Wider view','Shows about a third more of the room, drawn smaller. Guns don\'t shoot any farther.'],['twin','Twin sticks','One thumb moves, the other aims and fires. The buttons move up to make room.'],['holiday','Holiday decor','Lights, a tree, snow and festive zombies'],['fx','Detailed lighting','Torch beam, shadows and glow. Turn off if the game stutters.'],['shake','Screen shake',''],['blood','Blood',''],['left','Left-handed buttons','Puts the action buttons under your left thumb']];
+/* these two are on the screen for mouse and keyboard */
+const HANDS=[['mouse','Mouse aiming','Your gun points at the cursor and fires while you hold the button. Turn off for auto aim.'],['reload','Auto reload','Turn off to reload only when you press the key. Touch and controllers always reload by themselves.']];
+const toggle=([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`;
 /* the bar under the cards. Nothing is taken until its button is pressed */
 const picking=()=>mode==='cards'||mode==='shop'||mode==='risk';
 function takeBar(){
@@ -31,7 +34,8 @@ function screen(k){
   add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+
   Object.keys(LABEL).map(q=>`<div class="opt"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}">`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="${CFG.look[q]===i}"${v[0]==='#'?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:'>'+(v||'None')}</button>`).join('')+'</div></div>').join(''))}
  if(k==='settings')add(`<h1>Settings</h1><div class="two">${btn('look','Your look',1)}${btn('help','How to play',1)}</div><label class="set" for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="10" step="1" value="${CFG.vol}"></label>`+
-  TOG.filter(q=>q[0]!=='mouse'&&q[0]!=='reload'||hasMouse()).map(([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+btn('back','Done')),padLine(),WEB&&offLine();
+  (hasMouse()?'<button class="set more" data-a="keys"><span>Mouse and keyboard<small>Mouse aiming, auto reload, and which key does what</small></span></button>':'')+TOG.map(toggle).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+btn('back','Done')),padLine(),WEB&&offLine();
+ if(k==='keys')add(keysScreen());
  if(k==='help')add(helpScreen());
  if(k==='runs')add(runsScreen());
  if(k==='risk'){dealtAt=performance.now();add(riskScreen());sel=null;riskBar()}
@@ -59,7 +63,8 @@ $('ov').addEventListener('click',e=>{
  if(b.dataset.m)return pickMap(b.dataset.m);if(a==='prev'||a==='next')return stepMap(a==='prev'?-1:1);if(a==='holdout')return openPick();
  if(a==='turn'){turn++;return}
  if(a==='random'){for(const k in CFG.look)CFG.look[k]=ri(OPT[k].length);apply('look');document.querySelectorAll('[data-o]').forEach(q=>q.setAttribute('aria-pressed',CFG.look[q.dataset.o]===+q.dataset.i));return}
- if(a==='help')helpOn='';if(a==='look'||a==='settings'||a==='help'||a==='runs'){if(a==='runs'){runOn='';recTab='runs'}upTo=scr==='settings'?scr:'';return screen(a)}
+ if(a==='help')helpOn='';if(b.dataset.key)return askKey(b.dataset.key);if(a==='defkeys'){CFG.keys={...DEFKEYS};waitKey='';saveCfg();capKeys();return showKeys()}
+ if(a==='keys')waitKey='';if(a==='look'||a==='settings'||a==='help'||a==='runs'||a==='keys'){if(a==='runs'){runOn='';recTab='runs'}upTo=scr==='settings'?scr:'';return screen(a)}
  if(b.dataset.tab){recTab=b.dataset.tab;screen('runs');pad.on&&padFocus(document.querySelector(`[data-tab=${recTab}]`));return}
  if(b.dataset.run){runOn=runOn===b.dataset.run?'':b.dataset.run;const y=$('ov').scrollTop;screen('runs');$('ov').scrollTop=y;return}
  if(a==='resumerun'){const k=scr==='pick'?'classic':'night';return enter(()=>loadRun(k))}

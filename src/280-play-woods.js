@@ -19,14 +19,14 @@ function stag(z,dt){
  if(!z.mode){z.mode='circle';z.under=true;z.tt=2.6;z.a=-PI/2;z.dir=1;z.runs=0}
  z.tt-=dt;
  if(z.mode==='circle'){z.stun=0;z.a+=z.dir*dt*(hot?1.5:1.15);const x=cx+Math.cos(z.a)*(cx-22),y=cy+Math.sin(z.a)*(cy-20);face(z,x-z.x,y-z.y);z.x+=(x-z.x)*Math.min(1,dt*5);z.y+=(y-z.y)*Math.min(1,dt*5);z.anim+=dt*14;sfx('hoof',230);
-  if(z.tt<=0){z.mode='aim';z.tt=(hot?.75:.95)*q;z.runs=hot?1:0;sfx('bray')}return}
- if(z.mode==='aim'){z.stun=0;if(z.tt>.28)z.ca=Math.atan2(p.y-z.y,p.x-z.x);face(z,Math.cos(z.ca),Math.sin(z.ca));if(z.tt<=0){z.mode='rush';z.under=false;z.hitc=false;z.tt=Math.min(1.5,(d+70)/(11*TS))}return}
- if(z.mode==='rush'){z.stun=0;const v=11*TS*dt;z.x+=Math.cos(z.ca)*v;z.y+=Math.sin(z.ca)*v;z.anim+=dt*20;sfx('hoof',110);if(rnd()<.6)burst(z.x,z.y,2,1,['#4a3b2a','#46603a'],40);
-  if(!z.hitc&&hyp(p.x-z.x,p.y-z.y)<27){z.hitc=true;hurtP(44,z.ca+PI,'stag');}
+  if(z.tt<=0){z.mode='aim';z.tt=z.T=(hot?.75:.95)*q;z.runs=hot?1:0;sfx('bray')}return}
+ if(z.mode==='aim'){z.stun=0;if(z.tt>.28){z.ca=Math.atan2(p.y-z.y,p.x-z.x);z.far=d+70}z.path=rushPath(z);face(z,Math.cos(z.ca),Math.sin(z.ca));if(z.tt<=0){z.mode='rush';z.under=false;z.hitc=false;z.tt=rushTime(z);z.pi=0}return}
+ if(z.mode==='rush'){z.stun=0;const v=RUSH.v*TS*dt;z.pi++;z.x+=Math.cos(z.ca)*v;z.y+=Math.sin(z.ca)*v;z.anim+=dt*20;sfx('hoof',110);if(rnd()<.6)burst(z.x,z.y,2,1,['#4a3b2a','#46603a'],40);
+  if(!z.hitc&&hyp(p.x-z.x,p.y-z.y)<RUSH.hit){z.hitc=true;hurtP(44,z.ca+PI,'stag');}
   const c=at(z.x/TS|0,z.y/TS|0),out=!isFloor(c);
   if(c==='O'){z.x-=Math.cos(z.ca)*20;z.y-=Math.sin(z.ca)*20;resolve(z);z.mode='open';z.tt=5.4;z.stun=z.daze=2.6;S.shake=Math.max(S.shake,10);sfx('boom',200);burst(z.x,z.y,20,14,['#8a8f96','#5a412c'],90);float(z.x,z.y-50,'DAZED','#ffd257');return}
-  if(z.tt<=0&&!out){if(z.runs>0){z.runs--;z.mode='aim';z.tt=.6;return}z.mode='open';z.tt=hot?3.6:4.4;return}
-  if(z.tt<-1||z.x<14||z.y<14||z.x>MW-14||z.y>MH-14){z.mode='circle';z.under=true;z.tt=1.2;z.a=Math.atan2((z.y-cy)/cy,(z.x-cx)/cx)}
+  if(z.tt<=0&&!out){if(z.runs>0){z.runs--;z.mode='aim';z.tt=z.T=.6;z.path=null;return}z.mode='open';z.tt=hot?3.6:4.4;return}
+  if(z.tt<-1||offMap(z)){z.mode='circle';z.under=true;z.tt=1.2;z.a=Math.atan2((z.y-cy)/cy,(z.x-cx)/cx)}
   return}
  /* open: it fights like any big zombie, then bolts for the trees */
  if(z.tt<=0){z.mode='leave';z.stun=0;z.under=true;z.a=Math.atan2((z.y-cy)/cy,(z.x-cx)/cx);z.dir=rnd()<.5?1:-1;z.mode='circle';z.tt=(hot?1.9:2.8)*q;sfx('bray')}
@@ -34,4 +34,5 @@ function stag(z,dt){
 const stagBusy=z=>z.mode!=='open';
 /* what you see of it from the clearing is two eyes, higher than a man's */
 function stagEyes(ox,oy){const z=S.boss;if(!z||z.b!==4||!z.under)return;const x=z.x-ox|0,y=z.y-oy-34|0,s=z.flip?-1:1;g.globalAlpha=z.mode==='aim'?1:.75;g.fillStyle=z.mode==='aim'?'#ff5a3a':'#ffe9a0';g.fillRect(x+s*8,y,3,2);g.fillRect(x+s*14,y,3,2);g.globalAlpha=.3;g.drawImage(tint(z.mode==='aim'?'#ff5a3a':'#ffe9a0'),x+s*11-16,y-15,32,32);g.globalAlpha=1}
-function stagLine(ox,oy){const z=S.boss;if(!z||z.b!==4||z.mode!=='aim'||z.ca===undefined)return;g.save();g.translate(z.x-ox,z.y-oy-4);g.rotate(z.ca);g.globalAlpha=(z.tt*14|0)&1?.45:.25;g.fillStyle='#ff4a3a';g.fillRect(10,-13,hyp(S.p.x-z.x,S.p.y-z.y)+60,26);g.restore();g.globalAlpha=1}
+/* over the fog, or you would never see it start */
+function stagLine(ox,oy){const z=S.boss;if(z&&z.b===4)chargeLine(z,ox,oy)}

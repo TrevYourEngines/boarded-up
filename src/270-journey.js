@@ -115,7 +115,7 @@ function drawCreatureFloor(ox,oy){
  const z=S.boss;if(!z||z.b!==3)return;const x=z.x-ox|0,y=z.y-oy|0,k=S.t*5;
  if(z.under&&z.mode){g.globalAlpha=.5;g.fillStyle='#04121a';for(let i=0;i<5;i++){const s=17-i*3;g.fillRect(x-s+Math.sin(k-i*.9)*3|0,y-6+i*7,s*2,8)}g.globalAlpha=.6;g.fillStyle='#8fd0d8';g.fillRect(x-19,y-9+((k|0)&1),38,1);g.globalAlpha=1}
  if(z.mode==='mark'){const q=clamp(1-z.tt,0,1),X=z.mx-ox,Y=z.my-oy;g.strokeStyle='#ff5a4a';g.lineWidth=2;for(const s of[1,q]){g.beginPath();g.ellipse(X,Y,38*s,31*s,0,0,TAU);g.stroke()}}
- if(z.mode==='up'&&z.wind>0&&!z.far){g.strokeStyle='#ff5a4a';g.lineWidth=2;g.globalAlpha=.7;g.beginPath();g.ellipse(x,y,62,50,0,0,TAU);g.stroke();g.globalAlpha=1}
+ if(z.mode==='up'&&z.wind>0&&!z.far){g.strokeStyle='#ff5a4a';g.lineWidth=2;g.globalAlpha=.7;g.beginPath();g.ellipse(x,y,64,64,0,0,TAU);g.stroke();g.globalAlpha=1}
 }
 BOSS.push({n:'The Thing Below',hp:16,sp:1,gap:1});
 PUD.brine={c:'#6fc8d8',d:'#1f4a58',hit:20,tick:6,life:2.4};

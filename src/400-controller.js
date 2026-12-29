@@ -39,7 +39,7 @@ function padMove(d){
  if(best){padFocus(best);sfx('step')}else if(d==='u'||d==='d')o.scrollTop+=d==='u'?-90:90;
 }
 function padBack(){
- if(scr==='look'||scr==='settings'||scr==='help'||scr==='runs'||scr==='pick')$('ov').querySelector('[data-a=back]').click();
+ if(scr==='look'||scr==='settings'||scr==='keys'||scr==='help'||scr==='runs'||scr==='pick')$('ov').querySelector('[data-a=back]').click();
  else if(scr==='pause')pause();
  else if(picking()&&sel){const k=sel;sel=null;if(mode==='cards')selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
  else closeShop();

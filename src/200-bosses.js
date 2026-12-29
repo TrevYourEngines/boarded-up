@@ -35,15 +35,15 @@ function lob(k,x0,y0,x,y,T=.95){S.haz.push({k,x0,y0,x,y,t:0,T});sfx(k==='brine'?
 /* true while the boss is busy with its own move, so it doesn't also walk */
 function bossAct(z,dt){
  const p=S.p,dx=p.x-z.x,dy=p.y-z.y,d=hyp(dx,dy)||1,q=Math.pow(.82,z.lap);z.ab-=dt;
- if(z.mode==='tell'){z.tt-=dt;if(z.tt>.3)z.ca=Math.atan2(dy,dx);face(z,dx,dy);if(z.tt<=0){z.mode='charge';z.tt=1.25;z.hitc=false;sfx('groan')}return true}
- if(z.mode==='charge'){z.tt-=dt;const v=9*TS*dt,x=z.x,y=z.y;z.x+=Math.cos(z.ca)*v;z.y+=Math.sin(z.ca)*v;z.anim+=dt*16;resolve(z);
-  if(!z.hitc&&d<28){z.hitc=true;hurtP(42,Math.atan2(-dy,-dx),'charge')}
-  const wall=hyp(z.x-x,z.y-y)<v*.45;if(wall||z.tt<=0){z.mode='';z.ab=BOSS[0].gap*q;if(wall){z.stun=z.daze=1.7;S.shake=Math.max(S.shake,8);sfx('boom',200);burst(z.x,z.y,20,10,['#8a8577','#5a5048'],80)}}return true}
+ if(z.mode==='tell'){z.tt-=dt;if(z.tt>.3)z.ca=Math.atan2(dy,dx);face(z,Math.cos(z.ca),Math.sin(z.ca));z.path=chargePath(z);if(z.tt<=0){z.mode='charge';z.tt=CHARGE.t;z.pi=0;z.hitc=false;sfx('groan')}return true}
+ if(z.mode==='charge'){z.tt-=dt;const wall=chargeStep(z,z.ca);z.pi++;z.anim+=dt*16;
+  if(!z.hitc&&hyp(p.x-z.x,p.y-z.y)<CHARGE.hit){z.hitc=true;hurtP(42,Math.atan2(-dy,-dx),'charge')}
+  if(wall||z.tt<=0){z.mode='';z.ab=BOSS[0].gap*q;if(wall){z.stun=z.daze=1.7;S.shake=Math.max(S.shake,8);sfx('boom',200);burst(z.x,z.y,20,10,['#8a8577','#5a5048'],80)}}return true}
  if(z.mode==='cast'){z.tt-=dt;if(z.tt<=0){z.mode='';z.ab=BOSS[z.b].gap*q;
    if(z.b===1){const v=S.vel||[0,0],hot=z.hp<z.max/2;if(hot)z.ab*=.7;lob('coal',z.x,z.y-30,p.x,p.y,.85);{const x=p.x+v[0]*.95,y=p.y+v[1]*.95;if((v[0]||v[1])&&!WALK[tile(x,y)])lob('coal',z.x,z.y-30,x,y,.95)}for(let i=0;i<1+hot+z.lap;i++){const a=rnd()*TAU,r=46+rnd()*46,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;if(!WALK[tile(x,y)])lob('coal',z.x,z.y-30,x,y,1.05+i*.12)}}
    else{const c=[];for(let i=0;i<FLOW.length;i++)if(FLOW[i]>=4&&FLOW[i]<=9)c.push(i);for(let n=0;n<3+z.lap&&c.length&&S.z.length<20;n++){const i=c.splice(ri(c.length),1)[0];callZ(i%COLS*TS+12,(i/COLS|0)*TS+12)}}}return true}
  if(z.ab<=0){
-  if(z.b===0&&d>56&&d<9*TS&&clearWalk(z.x,z.y,p.x,p.y)){z.mode='tell';z.tt=.8;sfx('no');return true}
+  if(z.b===0&&d>56&&d<9*TS&&clearWalk(z.x,z.y,p.x,p.y)){z.mode='tell';z.tt=z.T=.8;z.path=null;sfx('no');return true}
   if(z.b===1&&d<10*TS){z.mode='cast';z.tt=.45;return true}
   if(z.b===2){z.mode='cast';z.tt=1.1;sfx('bell');return true}}
  return false;
@@ -68,7 +68,7 @@ function stepHaz(dt){
  if(S.boss&&S.boss.b===1&&S.boss.hp<S.boss.max/2&&!(S.boss.stun>0)&&(S.trailT-=dt)<=0){S.trailT=.8;S.pud.push({k:'coal',x:S.boss.x,y:S.boss.y,t:2.6})}
 S.pudT-=dt;S.bossN=Math.max(0,S.bossN-dt);
  if(S.bossIn>0&&(S.bossIn-=dt)<=0)enterBoss();
- for(const h of S.haz){h.t+=dt;if(h.t<h.T)continue;const P=PUD[h.k];S.pud.push({k:h.k,x:h.x,y:h.y,t:P.life});burst(h.x,h.y,4,9,[P.c,P.d],70);sfx(h.k==='coal'?'s3':'spit',90);if(P.land)P.land(h);if(hyp(p.x-h.x,p.y-h.y)<(P.r||24))hurtP(P.hit,Math.atan2(h.y-p.y,h.x-p.x)+PI,h.k)}
+ for(const h of S.haz){h.t+=dt;if(h.t<h.T)continue;const P=PUD[h.k];S.pud.push({k:h.k,x:h.x,y:h.y,t:P.life});burst(h.x,h.y,4,9,[P.c,P.d],70);sfx(h.k==='coal'?'s3':'spit',90);if(P.land)P.land(h);if(hyp(p.x-h.x,(p.y-h.y)*1.3)<(P.r||24))hurtP(P.hit,Math.atan2(h.y-p.y,h.x-p.x)+PI,h.k)}
  keep(S.haz,h=>h.t<h.T);
  for(const q of S.pud){q.t-=dt;if(S.pudT<=0&&mode==='play'&&hyp((p.x-q.x),(p.y-q.y)*1.3)<21){S.pudT=.42;hurtP(PUD[q.k].tick,0,q.k)}}keep(S.pud,running);
 }
@@ -79,8 +79,8 @@ function drawHazFloor(ox,oy){
   if(q.k==='coal')for(let i=0;i<4;i++){const k=(S.t*12+i*3|0)&3;g.fillStyle=i&1?'#ffd86b':'#ff6a1a';g.fillRect(x-12+i*7,y-10-k*2,4,9+k*2)}else{g.fillStyle='#e0ffb0';const k=(S.t*5+q.x|0)%4;g.fillRect(x-6+k*3,y-3,2,2);g.fillRect(x+5-k*2,y+3,2,2)}}
  g.globalAlpha=1;
  /* where the next one lands */
- for(const h of S.haz){const x=h.x-ox,y=h.y-oy,q=h.t/h.T,r=(PUD[h.k].r||24)-2;g.strokeStyle=PUD[h.k].c;g.lineWidth=2;g.globalAlpha=.5+.5*q;g.beginPath();g.ellipse(x,y,r,r*.77,0,0,TAU);g.stroke();g.beginPath();g.ellipse(x,y,r*q,r*q*.77,0,0,TAU);g.stroke();g.globalAlpha=1}
- const z=S.boss;if(z&&z.mode==='tell'){g.save();g.translate(z.x-ox,z.y-oy-4);g.rotate(z.ca);g.globalAlpha=(z.tt*14|0)&1?.5:.28;g.fillStyle='#ff4a3a';g.fillRect(14,-12,Math.min(ray(z.x,z.y,z.ca,11*TS),11*TS)-14,24);g.restore()}
+ for(const h of S.haz){const x=h.x-ox,y=h.y-oy,q=h.t/h.T,r=PUD[h.k].r||24;g.strokeStyle=PUD[h.k].c;g.lineWidth=2;g.globalAlpha=.5+.5*q;g.beginPath();g.ellipse(x,y,r,r*.77,0,0,TAU);g.stroke();g.beginPath();g.ellipse(x,y,r*q,r*q*.77,0,0,TAU);g.stroke();g.globalAlpha=1}
+ if(S.boss&&S.boss.b===0)chargeLine(S.boss,ox,oy);
 }
 function drawHazAir(ox,oy){for(const h of S.haz){const q=h.t/h.T,x=h.x0+(h.x-h.x0)*q-ox|0,y=h.y0+(h.y-h.y0)*q-Math.sin(q*PI)*46-oy|0;if(PUD[h.k].draw){PUD[h.k].draw(x,y,h);continue}g.fillStyle='#0d0b10';g.fillRect(x-5,y-5,10,10);g.fillStyle=PUD[h.k].c;g.fillRect(x-4,y-4,8,8);g.fillStyle=h.k==='coal'?'#ffe9a0':'#e0ffb0';g.fillRect(x-3,y-3,3,3)}}
 function drawBossBar(){const z=S.boss;if(!z)return;const w=Math.min(300,CW-40),x=(CW-w)/2;ctx.font='700 14px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle='#ffd9d0';ctx.strokeText(BOSS[z.b].n,CW/2,20);ctx.fillText(BOSS[z.b].n,CW/2,20);ctx.fillStyle='#000';ctx.fillRect(x-3,26,w+6,16);ctx.fillStyle='#3a1418';ctx.fillRect(x,29,w,10);ctx.fillStyle=z.daze>0?'#ffd257':'#e0483a';ctx.fillRect(x,29,w*clamp(z.hp/z.max,0,1),10);if(z.b===7){ctx.fillStyle='#fff';for(const q of[1,2])ctx.fillRect(x+w*q/3-1|0,27,2,14)}}

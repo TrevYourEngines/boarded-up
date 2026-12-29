@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.29.0 - 2026-12-29
+
+- New keys: 1 and 2 take your first and second gun, Q throws a grenade, R reloads. X or the mouse wheel swaps guns, E uses, P or Esc pauses, and M turns the sound on or off. G no longer throws grenades.
+- Settings has a new screen, Mouse and keyboard. Every key can be changed there, and mouse aiming and auto reload have moved into it. The corner buttons show their keys while you play with the mouse.
+- The red strip before a boss charges now shows the whole run: how far it goes, how wide it hits, and where it bends along a wall. It fills up as the charge gets closer and turns bright once the direction is final. This is for the Night Manager and the Old Stag.
+- Before, both could hit you well outside the strip. The charges themselves are as fast, long and wide as they were.
+- Other red marks match what they hit too: the Thing Below's swing, the Conductor's slam, loose wagons, and the rings where something thrown lands.
+
 ## 1.28.1 - 2026-12-29
 
 - Press R on a keyboard to reload.

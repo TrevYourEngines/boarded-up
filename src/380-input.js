@@ -18,11 +18,13 @@ function tapEnd(e){if(!tap||e.pointerId!==tap.id)return;const q=tap,u=useInfo();
 addEventListener('pointermove',e=>{if(tap&&e.pointerId===tap.id){if(hyp(e.clientX-tap.x,e.clientY-tap.y)<SLIDE)return;const t=tap;tap=null;grabStick(e,t.x,t.y)}
  const q=e.pointerId===joy.id?joy:e.pointerId===aim.id?aim:null;if(!q)return;const r=cv.getBoundingClientRect();let x=(e.clientX-r.left-q.bx)/44,y=(e.clientY-r.top-q.by)/44;const m=hyp(x,y);if(m>1){x/=m;y/=m}q.dx=x;q.dy=y});
 for(const n of['pointerup','pointercancel','lostpointercapture'])addEventListener(n,e=>{if(n!=='lostpointercapture')tapEnd(e);if(e.pointerId===joy.id)stickEnd(joy);if(e.pointerId===aim.id)stickEnd(aim)});
+function flipMute(){mute=!mute;$('bmute').textContent=mute?'OFF':'SND';try{localStorage.setItem('bu_mute',mute?1:0)}catch(e){}}
 const press=(id,fn)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();audio();fn()});b.addEventListener('click',e=>{if(e.detail===0)fn()})};
-press('bgren',throwNade);press('bswap',()=>mode==='play'&&swap());press('bpause',pause);press('bmute',()=>{mute=!mute;$('bmute').textContent=mute?'OFF':'SND';try{localStorage.setItem('bu_mute',mute?1:0)}catch(e){}});$('bmute').textContent=mute?'OFF':'SND';
+press('bgren',throwNade);press('bswap',()=>mode==='play'&&swap());press('bpause',pause);press('bmute',flipMute);$('bmute').textContent=mute?'OFF':'SND';
 for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!$('ov').contains(e.target))e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
-const KM={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d'};
-addEventListener('keydown',e=>{if(KM[e.code]){if(mode!=='play')return;(CFG.twin&&e.code[0]==='A'?arrows:keys)[KM[e.code]]=true;e.preventDefault();return}if(e.repeat)return;if(e.code==='KeyE')use();if(e.code==='KeyG')throwNade();if(e.code==='KeyR'&&mode==='play')reload();if(e.code==='KeyQ'&&mode==='play')swap();if(e.code==='KeyP'||e.code==='Escape')pause()});
-addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=arrows[KM[e.code]]=false});addEventListener('pointerup',()=>{if(AC)audio()},true);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joyEnd()});
+addEventListener('keydown',e=>{
+ const m=ARROW[e.code],k=keyDoes(e.code),to=m||MOVES[k];if(to){if(mode!=='play')return;(m&&CFG.twin?arrows:keys)[to]=true;e.preventDefault();return}
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='Escape')return pause();if(!k)return;if(mode==='play')e.preventDefault();DOES[k]()});
+addEventListener('keyup',e=>{const m=ARROW[e.code]||MOVES[keyDoes(e.code)];if(m)keys[m]=arrows[m]=false});addEventListener('pointerup',()=>{if(AC)audio()},true);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joyEnd()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pad.on)stayAwake();if(document.hidden&&mode==='play')pause()});

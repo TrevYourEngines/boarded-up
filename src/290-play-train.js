@@ -56,7 +56,7 @@ function conductor(z,dt){
 }
 function drawCarts(ox,oy){
  const top=(MP.track?MP.track[1]:4)*TS,len=(MP.track?MP.track[2]-MP.track[1]:16)*TS;
- for(const c of S.carts)if(c.t>0){const q=1-c.t/(c.T||1.35);g.globalAlpha=(c.t*9|0)&1?.5:.26;g.fillStyle='#ff4a3a';g.fillRect(c.x-26-ox|0,top-oy,52,len);g.globalAlpha=.9;for(let i=0;i<8;i++){const y=(i*70+q*140)%len+top-oy|0,x=c.x-ox|0;g.fillRect(x-10,y,20,4);g.fillRect(x-6,y+4,12,4);g.fillRect(x-2,y+8,4,4)}g.globalAlpha=1}
- const z=S.boss;if(z&&z.b===5&&z.mode==='slam'){g.strokeStyle='#ff5a4a';g.lineWidth=2;g.globalAlpha=.75;g.beginPath();g.ellipse(z.x-ox,z.y-oy,68,60,0,0,TAU);g.stroke();g.globalAlpha=1}}
+ for(const c of S.carts)if(c.t>0){const q=1-c.t/(c.T||1.35);g.globalAlpha=(c.t*9|0)&1?.5:.26;g.fillStyle='#ff4a3a';g.fillRect(c.x-30-ox|0,top-oy,60,len);g.globalAlpha=.9;for(let i=0;i<8;i++){const y=(i*70+q*140)%len+top-oy|0,x=c.x-ox|0;g.fillRect(x-10,y,20,4);g.fillRect(x-6,y+4,12,4);g.fillRect(x-2,y+8,4,4)}g.globalAlpha=1}
+ const z=S.boss;if(z&&z.b===5&&z.mode==='slam'){g.strokeStyle='#ff5a4a';g.lineWidth=2;g.globalAlpha=.75;g.beginPath();g.ellipse(z.x-ox,z.y-oy,64,64,0,0,TAU);g.stroke();g.globalAlpha=1}}
 /* on Holdout's track it comes out of one shed door and goes in at the other */
 const drawCartsAir=(ox,oy)=>{g.save();if(MP.track){g.beginPath();g.rect(0,MP.track[1]*TS-8-oy,VW,(MP.track[2]-MP.track[1])*TS+8);g.clip()}for(const c of S.carts)if(c.t<=0)g.drawImage(cartArt(),c.x-25-ox|0,c.y-46-oy|0);g.restore()};

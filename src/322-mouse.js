@@ -1,13 +1,13 @@
 /* ===== 6a. The mouse on a computer: the gun points at the cursor, and a click fires. The first click with a mouse turns it on, and a finger or a
    controller turns it off. While it is on, nothing aims by itself, so like twin sticks it has no wait and no wide shots (byHand).
    x and y are on the screen. b is what is held, down is a left button pressed on the room, and click is a press that still owes a shot */
-const mouse={on:false,x:0,y:0,b:0,down:false,click:null,told:false,seen:false,touch:false},CLICK=.3;
+const mouse={on:false,x:0,y:0,b:0,down:false,click:null,told:false,seen:false,touch:false,typed:false},CLICK=.3;
 /* a phone has no use for the setting */
-const hasMouse=()=>mouse.seen||matchMedia('(any-pointer:fine)').matches;
+const hasMouse=()=>mouse.seen||mouse.typed||matchMedia('(any-pointer:fine)').matches;
 function mouseMode(on){
  on=on&&CFG.mouse;if(!on){mouse.down=false;mouse.click=null}mouse.on=on;const c=document.body.classList;c.toggle('mouse',on);
  /* the buttons only move up to make room for thumbs */
- c.toggle('twin',CFG.twin&&!on);
+ c.toggle('twin',CFG.twin&&!on);if(on)capKeys();
 }
 /* twin sticks can also aim with the arrow keys, and those win while one is held */
 const byMouse=()=>mouse.on&&!(arrows.w||arrows.a||arrows.s||arrows.d),byHand=()=>CFG.twin||mouse.on;
@@ -21,7 +21,7 @@ function mouseRead(e){
 }
 for(const n of['pointerdown','pointermove','pointerup'])addEventListener(n,mouseRead,true);
 addEventListener('pointercancel',()=>mouse.down=false);addEventListener('blur',()=>{mouse.down=false;mouse.click=null;mouse.b=0});
-addEventListener('keydown',()=>mouse.touch=false,true);
+addEventListener('keydown',()=>{mouse.touch=false;mouse.typed=true},true);
 /* Auto reload can be off only for someone at a keyboard: a finger and a controller have no button for it, and would be stuck with an empty gun */
 const selfReload=()=>CFG.reload||mouse.touch||pad.on;
 /* a quick click still fires if the gun was between two shots, at the spot that was clicked */
