@@ -14,7 +14,7 @@ function step(){
  if(T&&byHand()){ready=true;p.ang=Math.atan2(T.y-p.y,T.x-p.x)}else if(!T&&p.moving&&!byMouse())p.ang=Math.atan2(iy,ix);
  face(p,Math.cos(p.ang),Math.sin(p.ang));
  if(S.reload>0){S.reload-=dt;{const q=row();if(q)q[18]=(q[18]||0)+dt}if(S.reload<=0){w.mag=maxMag(w);if(mod(w,'dmag'))w.turned=!w.turned;if(has('mag'))S.magT=2;sfx('rel')}}
- else if(T){S.idle=0;if(w.mag<=0){if(selfReload())reload();else sfx('no',400)}else if(ready&&S.cd<=0)shoot()}
+ else if(T){S.idle=0;if(w.mag<=0)reload();else if(ready&&S.cd<=0)shoot()}
  else{S.idle+=dt;if(S.idle>.5&&selfReload()&&w.mag<maxMag(w)&&(S.lookT=(S.lookT||0)-dt)<=0){S.lookT=.1;if(timeToReload(w,p.moving?ix/im:0,p.moving?iy/im:0)){S.top=true;if(S.log)S.log.rl[0]++;reload()}}}
  if(S.top){if(T){S.top=false;if(S.log&&S.reload>0){S.log.rl[1]++;if(td<4*TS)S.log.rl[2]++}}else if(S.reload<=0)S.top=false}
  /* windows repair themselves while you stand by them */

@@ -22,7 +22,8 @@ function mouseRead(e){
 for(const n of['pointerdown','pointermove','pointerup'])addEventListener(n,mouseRead,true);
 addEventListener('pointercancel',()=>mouse.down=false);addEventListener('blur',()=>{mouse.down=false;mouse.click=null;mouse.b=0});
 addEventListener('keydown',()=>{mouse.touch=false;mouse.typed=true},true);
-/* Auto reload can be off only for someone at a keyboard: a finger and a controller have no button for it, and would be stuck with an empty gun */
+/* An empty gun always reloads. This is about topping up a magazine that isn't empty, which can be off only for someone at a keyboard:
+   a finger and a controller have no button for it */
 const selfReload=()=>CFG.reload||mouse.touch||pad.on;
 /* a quick click still fires if the gun was between two shots, at the spot that was clicked */
 const clicked=()=>{const c=mouse.click;return c&&c.s===S&&S.t-c.at<CLICK&&!(S.shotT>c.at)?c:null};

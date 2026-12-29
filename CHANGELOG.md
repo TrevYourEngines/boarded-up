@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.30.1 - 2026-12-29
+
+- With Auto reload off, an empty gun now reloads by itself. The setting only stops the gun from topping up a magazine that still has shots in it.
+
 ## 1.30.0 - 2026-12-29
 
 - Long guns can take a second sight. The Assault Rifle, Semi-Auto Rifle and Light Machine Gun get a holo sight first, and an ACOG can replace it later. The Bolt Rifle gets a scope, then a long scope.

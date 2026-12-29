@@ -12,7 +12,7 @@ function apply(kind){
 const btn=(a,t,alt)=>`<button class="go f-${alt?'steel':'wood'}" data-a="${a}">${t}</button>`;
 const TOG=[['air','Background sound','Wind, dripping water and creaking metal, a different mix in each place'],['wide','Wider view','Shows about a third more of the room, drawn smaller. Guns don\'t shoot any farther.'],['twin','Twin sticks','One thumb moves, the other aims and fires. The buttons move up to make room.'],['holiday','Holiday decor','Lights, a tree, snow and festive zombies'],['fx','Detailed lighting','Torch beam, shadows and glow. Turn off if the game stutters.'],['shake','Screen shake',''],['blood','Blood',''],['left','Left-handed buttons','Puts the action buttons under your left thumb']];
 /* these two are on the screen for mouse and keyboard */
-const HANDS=[['mouse','Mouse aiming','Your gun points at the cursor and fires while you hold the button. Turn off for auto aim.'],['reload','Auto reload','Turn off to reload only when you press the key. Touch and controllers always reload by themselves.']];
+const HANDS=[['mouse','Mouse aiming','Your gun points at the cursor and fires while you hold the button. Turn off for auto aim.'],['reload','Auto reload','Tops up your gun in quiet moments. Turn off to do that yourself with the key. An empty gun always reloads.']];
 const toggle=([q,n,d])=>`<button class="set" role="switch" aria-checked="${CFG[q]}" data-t="${q}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`;
 /* the bar under the cards. Nothing is taken until its button is pressed */
 const picking=()=>mode==='cards'||mode==='shop'||mode==='risk';
