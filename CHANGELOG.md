@@ -2,6 +2,17 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.36.0 - 2026-12-30
+
+Daybreak:
+
+- Light stays on once it is built, and the ward and the workshop stay open. Nothing to choose about light at night, and no fuel burned for it.
+- Opening a room now costs fuel once: 1 for the generator, 2 for the ward, 3 for the workshop.
+- Attacks come by chance at the end of a night, after your trip, with a scene. They no longer replace going out.
+- Noise is now an attack risk in percent. It grows 6% each night and 3% for each floor you walk. The night after an attack is always quiet.
+- An attack you survive leaves 2 ammo and 2 scrap outside.
+- New job: turn 1 fuel into 2 more grenades.
+
 ## 1.35.0 - 2026-12-30
 
 Daybreak:

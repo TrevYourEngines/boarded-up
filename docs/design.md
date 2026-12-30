@@ -42,7 +42,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 ## Daybreak
 
 - It opens with a short scene that says how you got to the hotel, who is on the radio and where you are going. The first night's four floors already use the rules of the rest: a pack, blinking containers, nothing to buy. Rules that change halfway punish whoever learned the first ones.
-- Every night is a choice between staying and going out, and the choice is made on a map. Each of the four places holds mostly one thing and a little of the rest: the hotel food, the flooded under scrap, the woods fuel, the train ammo. The icon on the map says which.
+- Every night is a choice between staying and going out, made on a map. Each of the four places holds mostly one thing and a little of the rest: the hotel food, the flooded under scrap, the woods fuel, the train ammo. The icon on the map says which.
 - Every trip starts on floor 1, so a boss means five floors in a row with one health bar, one pack and the ammo you brought. A floor gives its card the first time only, and holds 1 less each time it is cleared, never less than 1, until some days have passed. That way going back is never worthless and never the best plan. Every place gets one floor harder each three days.
 - There is no cash, not on the first night either. Food, scrap, ammo and fuel are the only things that count, and the screen for tonight shows what each choice costs before anything is spent.
 - Only a few containers on a floor are worth searching, and each has a small light that blinks until it is empty. Never make a player try every cupboard. Searching takes two seconds of standing still, and the gun is silent meanwhile, so it is a risk in a fight.
@@ -56,10 +56,12 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - The day is one list of jobs for the whole house, with a pick for each person, three at most. The game decides who does what, so the player decides what, not who.
 - A job is picked at the thing it is about: walk up to the generator, the stove, the press, a broken window. A sign floats over each, gold when there is enough scrap, grey when there isn't, green once picked. The plan on the table is the same house from above with the same signs, so nothing has to be learned twice. It shows locked rooms from the first day, with what they give and what opens them.
 - A gun is never thrown away. Everybody carries the pistol and one more, the others hang on the rack, and attachments move to the gun that is taken up. A dead person's guns wait with their pack.
-- An attack comes when noise reaches 10, never by surprise: the morning says so. Light opens rooms for good and makes more noise, and only rooms with light are attacked. At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
+- An attack comes by chance at the end of a night, once whoever was out is home, and never takes the place of a trip. The risk is always shown in percent before the choice: 6% more each night and 3% for each floor walked, 90% at most, and the night after an attack is quiet. The luck of a night is drawn in the morning and saved, so loading again changes nothing. A scene opens each attack. There is no attack on a night somebody died. The house keeps what the attack leaves outside: 2 ammo and 2 scrap.
+- Light is part of the house. A room that was opened stays open and lit, and nobody is asked to turn it down at night. Fuel is spent once, on opening rooms, and after that on grenades.
+- At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
 - The pistol never runs out, so being out of ammo is bad and never hopeless.
 - Zombie health stops growing at about Night shift floor 20, because no later gun comes along here.
-- `tests/daybreaksim.js` plays whole runs with bots. The median run is about 16 nights, with two people found and three lost. Bots seldom reach a fifth floor.
+- `tests/daybreaksim.js` plays whole runs with bots. The median run is about 13 nights, with two people found and three lost. Bots seldom reach a fifth floor.
 
 ## Night shift
 

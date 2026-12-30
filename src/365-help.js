@@ -24,7 +24,7 @@ const HELP={classic:()=>['Holdout',[
   ['By day','you pick up to three jobs. Walk up to anything with a sign over it, or use the plan on the table, which also shows the rooms you can still open. Food goes every morning, and one food feeds two people.'],
   ['By night','one person goes out while the others stay in. Pick the place on the map. Its icon shows what it holds most of. Every trip starts on floor 1, and a boss waits on floor 5. Go home from any stairs, or go deeper with more to lose.'],
   ['Find people.','The morning tells you when somebody is alive out there, and on which floor. Clear that floor with them alive, then ask them home. Everybody is good at something, and everybody eats.'],
-  ['Noise','grows every night, faster with more light. At 10 they attack the house. Help anybody who goes down within 20 seconds.'],
+  ['Attacks','come by chance, at the end of a night. The screen for tonight shows the risk: it grows every night and with every floor you walk, and starts over after an attack. Help anybody who goes down within 20 seconds.'],
   ['If you die','on a trip, that person is gone, and you carry on as somebody else. Their pack stays where they fell.']]],
  keys:()=>['Controls',[
   ['Touch:','drag to move. Buttons at the bottom throw and swap. When there is something to use, a gold button shows up in the other corner. Tap it: if your finger slides, you move instead.'],
