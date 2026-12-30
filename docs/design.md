@@ -44,7 +44,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - It opens like a long Night shift floor or two, and what follows is a surprise. The start screen, How to play, achievements and the changelog never say what comes after the first night.
 - Every night is a choice between staying and going out, and each place has one purpose: the hotel has food, the flooded under has scrap. A place has five floors that stay cleared, and an emptied one still gives a little, so nobody can get stuck.
 - There is no cash after the first night. Food, scrap, ammo and fuel are the only things that count, and the screen for tonight shows what each choice costs before anything is spent.
-- Only a few containers on a floor are worth searching, and each has a small light that blinks until it is empty. Never make a player try every cupboard. Searching takes two seconds of standing still, and the gun keeps firing meanwhile.
+- Only a few containers on a floor are worth searching, and each has a small light that blinks until it is empty. Never make a player try every cupboard. Searching takes two seconds of standing still, and the gun is silent meanwhile, so it is a risk in a fight.
 - A cleared floor stays quiet for 20 seconds. After that zombies come in two at a time, so greed has a price but no clock on the screen.
 - Going home keeps everything, and one card for good. Dying out there costs the person and leaves the pack where it fell, once, for whoever goes back.
 - An attack comes when noise reaches 10, never by surprise: the morning says so. More light opens rooms and makes more noise. At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
