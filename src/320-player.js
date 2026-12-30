@@ -54,7 +54,7 @@ function rollGun(){const own=S.guns.map(g=>g.id),q=rnd();if(q<.12&&!own.includes
  const l=['bolt','semi','pump','smg','ar','auto','magnum','nail'].filter(k=>!own.includes(k));return l[ri(l.length)]}
 function give(id,i=S.cur){if(S.box.gun===id&&S.box.state!=='idle')S.box.gun=['bolt','semi','pump','smg','ar','auto'].find(k=>k!==id&&!S.guns.some(q=>q.id===k));const g=mkGun(id);if(has('dice')){g.m=S.guns[S.cur].m;g.up=true;g.mag=maxMag(g);S.guns=[g];S.cur=0;S.reload=0;S.cd=.25;return}if(S.guns.length<2){S.guns.push(g);S.cur=S.guns.length-1}else{S.cur=i;S.guns[i]=g}S.reload=0;S.cd=.25}
 /* what the Use button would do right now: {t,sub,cost,ok,go} */
-function useInfo(){if(S.camp&&(S.camp.step!=='n1'||S.camp.leg>3))return campInfo();if(S.M.deep)return giftInfo()||smithInfo()||vaultInfo()||machineInfo();
+function useInfo(){if(S.camp)return campInfo();if(S.M.deep)return giftInfo()||smithInfo()||vaultInfo()||machineInfo();
  const p=S.p;let bd=1.6*TS,b=null;const near=(x,y,o)=>{const d=hyp(x-p.x,y-p.y);if(d<bd){bd=d;b=o}};
  for(const k in DOORS)if(!S.open[k])for(const t of DOORS[k].t)near(t.cx,t.cy,{door:k});
  for(const i of ITEMS)if(i.c!=='X'||i===BOXES[S.box.spot])near(i.cx,i.cy,{it:i});

@@ -5,7 +5,7 @@ function resize(){const r=stage.getBoundingClientRect();CW=r.width;CH_=r.height;
 new ResizeObserver(resize).observe(stage);
 /* cam is what you see, VW by VH. eye is the normal view, EW by EH, whatever the Wider view setting says.
    Everything that decides who shoots or spits asks eye, so the setting shows more and changes no rule */
-function lookFrom(c,w,h){const p=S.p,[a,b]=MP.floors[floorAt(p.y)],t=a*TS,H=(b-a)*TS;c.x=w>=MW?-(w-MW>>1):Math.round(clamp(p.x-w/2,0,MW-w));c.y=h>=H?t-(h-H>>1):Math.round(clamp(p.y-12-h/2,t,t+H-h))}
+function lookFrom(c,w,h){const p=mode==='scene'?SCENE.eye:S.p,[a,b]=MP.floors[floorAt(p.y)],t=a*TS,H=(b-a)*TS;c.x=w>=MW?-(w-MW>>1):Math.round(clamp(p.x-w/2,0,MW-w));c.y=h>=H?t-(h-H>>1):Math.round(clamp(p.y-12-h/2,t,t+H-h))}
 function camera(){lookFrom(S.cam,VW,VH);lookFrom(S.eye,EW,EH)}
 function drawZ(z,ox,oy){
  if(z.k==='boss')return drawBoss(z,ox,oy);if(z.st==='tube')return;
@@ -68,11 +68,11 @@ function drawP(ox,oy){
  const p=S.p,x=Math.round(p.x-ox),y=Math.round(p.y-oy),w=S.guns[S.cur];if(p.inv>0&&(S.t*12|0)&1)return;
  g.fillStyle='#0007';g.fillRect(x-8,y-2,16,4);g.fillRect(x-6,y-3,12,6);
  const a=((Math.round(p.ang/(TAU/16))%16)+16)%16,G=gunAt(w.id,a,w.m),up=a>8,dxg=p.face===2?(p.flip?-4:4):0;
- const gun=()=>{g.drawImage(G,x-28+dxg,y-10-28);if(S.muz>0&&w.id!=='arc'){const A=a*TAU/16,q=REACHG[w.id],mx=x+dxg+Math.cos(A)*q|0,my=y-10+Math.sin(A)*q|0;g.fillStyle='#ff9a3a';g.fillRect(mx-4,my-3,8,6);g.fillRect(mx-3,my-4,6,8);g.fillStyle='#fff6c8';g.fillRect(mx-2,my-2,5,4)}};
+ const gun=()=>{if(mode==='scene')return;g.drawImage(G,x-28+dxg,y-10-28);if(S.muz>0&&w.id!=='arc'){const A=a*TAU/16,q=REACHG[w.id],mx=x+dxg+Math.cos(A)*q|0,my=y-10+Math.sin(A)*q|0;g.fillStyle='#ff9a3a';g.fillRect(mx-4,my-3,8,6);g.fillRect(mx-3,my-4,6,8);g.fillStyle='#fff6c8';g.fillRect(mx-2,my-2,5,4)}};
  if(up)gun();
  const c=meChr(p.face,p.moving?(p.anim|0)&3:0).c;
  if(p.face===2&&p.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,-15,y-37);g.restore()}else g.drawImage(c,x-15,y-37);
- if(!up)gun();
+ if(!up)gun();if(mode==='scene')return;
  g.fillStyle='#000';g.fillRect(x-11,y+4,22,4);g.fillStyle=p.hp/p.maxHp>.4?'#6fe08a':'#ff5a4a';g.fillRect(x-10,y+5,Math.max(0,Math.round(20*p.hp/p.maxHp)),2);
  for(let i=0;i<S.armor;i++){g.fillStyle='#000';g.fillRect(x-11+i*11,y+8,11,4);g.fillStyle='#8fc4f0';g.fillRect(x-10+i*11,y+9,9,2)}
 }

@@ -52,7 +52,7 @@ const PAIRS=[['oil','arc','Slick fire','sparks set your oil alight'],['nail','wi
  ['glass','fresh','Second skin','fresh air heals twice as much'],['miss','point','Counterpunch','stunned zombies take triple damage up close'],['pins','bang','Carpet bomb','grenades drop twice as often']];
 const has=k=>S.c[k]>0,haste=()=>(has('keys')?1.12:1)*(S.risk==='fast'?1.2:1),both=(a,b)=>has(a)&&has(b);
 const owned=()=>Object.keys(S.c),pairOf=k=>PAIRS.filter(q=>q[0]===k||q[1]===k);
-const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.hearty||0);
+const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.hearty||0)+(S.camp&&S.camp.me===SOL?25:0);
 /* the gun crate, the gunsmith and the free perk say what they hold */
 function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GUNS[S.roll.gun].say+(S.guns.length>1?S.camp?S.camp.step==='trip'?' Use it now, or carry it home.':' It replaces your '+gname(S.guns[1])+'. Attachments that fit move over.':' It replaces a gun you choose.':' Goes in your empty slot.'),c[3]];
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];

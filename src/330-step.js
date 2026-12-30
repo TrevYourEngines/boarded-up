@@ -6,7 +6,7 @@ function step(){
  /* move */
  let ix=joy.on?joy.dx:pad.x,iy=joy.on?joy.dy:pad.y;if(keys.a)ix--;if(keys.d)ix++;if(keys.w)iy--;if(keys.s)iy++;
  const im=hyp(ix,iy);p.moving=im>.12;const w=S.guns[S.cur],G=GUNS[w.id];
- if(p.moving){const v=3.6*TS*(S.perks.F?1.15:1)*(has('adren')&&p.hp<p.maxHp/2?1.25:1)*(G.slow||1)*(isWet(p)?.76:1)*Math.min(1,im*1.25)*dt;p.x+=ix/im*v;p.y+=iy/im*v;p.anim+=dt*9;resolve(p);const i=tile(p.x,p.y);if(LINK[i]>=0){travel(p,i);S.warp=.3;sfx('step');if(has('shove'))shoveAll()}}
+ if(p.moving){const v=3.6*TS*(S.perks.F?1.15:1)*(has('adren')&&p.hp<p.maxHp/2?1.25:1)*(G.slow||1)*(S.camp&&S.camp.me===JOAN?1.1:1)*(isWet(p)?.76:1)*Math.min(1,im*1.25)*dt;p.x+=ix/im*v;p.y+=iy/im*v;p.anim+=dt*9;resolve(p);const i=tile(p.x,p.y);if(LINK[i]>=0){travel(p,i);S.warp=.3;sfx('step');if(has('shove'))shoveAll()}}
  camera();flow();p.inv-=dt;p.hurtT+=dt;p.hurtShow-=dt;if(!S.M.deep&&p.hurtT>4&&p.hp<p.maxHp)p.hp=Math.min(p.maxHp,p.hp+45*dt);
  /* target and fire */
  const range=rangeOf(G);let T=byMouse()?mouseAim():CFG.twin?aimAt(range):autoTarget(range);if(holding()||searching())T=null;

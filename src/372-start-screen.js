@@ -9,7 +9,7 @@ const plate=(a,t,kind,cls='')=>`<button class="go f-${kind}${cls?' '+cls:''}" da
 const runButtons=(saved,fresh)=>saved?`<div class="again">${plate('resumerun','Continue<small>'+saved+'</small>','wood','main')}${plate('start','New run','steel')}</div>`:plate('start',fresh,'wood','main');
 function titleScreen(){
  const deep=bestOf(MODES.night),held=SAVES.classic,day=SAVES.daily,s=DAYS[today()];
- return`<canvas id="art" aria-hidden="true"></canvas><h1 class="hid">Boarded Up</h1><div class="home">${runButtons(SAVES.night&&saveName('night'),'Night shift<small>'+(deep?'Deepest floor: '+deep:'How deep can you get?')+'</small>')}<div class="two three">${plate('dawn','Daybreak<small>'+(CAMPHELD?'Saved: '+campSaid(CAMPHELD).toLowerCase():campBest()?'Best: '+campBest()+' nights':'A long night')+'</small>','steel')}${plate('holdout','Holdout<small>'+(held?'Round '+(held.s.round+1):'Five maps')+'</small>','steel')}${plate('daily','Daily run<small>'+(day?'Saved: floor '+(day.s.round+1):s?'Today: floor '+s.r:'Scored once')+'</small>','teal','daily')}</div><div class="two low">${RUNS.some(goodRun)?plate('runs','Records','slate'):plate('help','How to play','slate')}${plate('settings','Settings','slate')}</div></div>`}
+ return`<canvas id="art" aria-hidden="true"></canvas><h1 class="hid">Boarded Up</h1><div class="home">${runButtons(SAVES.night&&saveName('night'),'Night shift<small>'+(deep?'Deepest floor: '+deep:'How deep can you get?')+'</small>')}<div class="two three">${plate('dawn','Daybreak<small>'+(CAMPHELD?'Saved: '+campSaid(CAMPHELD).toLowerCase():campBest()?'Best: '+campBest()+' nights':'Hold a home')+'</small>','steel')}${plate('holdout','Holdout<small>'+(held?'Round '+(held.s.round+1):'Five maps')+'</small>','steel')}${plate('daily','Daily run<small>'+(day?'Saved: floor '+(day.s.round+1):s?'Today: floor '+s.r:'Scored once')+'</small>','teal','daily')}</div><div class="two low">${RUNS.some(goodRun)?plate('runs','Records','slate'):plate('help','How to play','slate')}${plate('settings','Settings','slate')}</div></div>`}
 function pickScreen(){
  return`<canvas id="art" aria-hidden="true"></canvas><div class="bar">${plate('back','Back','slate')}<h1>Holdout</h1></div>${plate('prev','&lsaquo;','slate','arrow l')}${plate('next','&rsaquo;','slate','arrow r')}<div class="home"><div id="stop" role="status"></div><div class="stops" role="group" aria-label="Map">${STOPS.slice(1).map(q=>`<button data-m="${q.k}" aria-label="${q.n}"><i></i></button>`).join('')}</div><div id="go"></div></div>`}
 /* what the map screen says about the stop you are at */
@@ -36,7 +36,7 @@ function pickMap(k){
 const stepMap=d=>{const q=STOPS[stopOf(CFG.map)+d];if(q&&q!==STOPS[0])pickMap(q.k)};
 /* through the door, then start. A tap skips it, and so does a phone set to reduce motion */
 function enter(start){
- const go=()=>{VIEW.then=null;VIEW.door=0;document.body.classList.remove('going');start();mode='play';screen();acc=0;hud();if(!calmMotion()&&cv.animate)cv.animate([{opacity:0},{opacity:1}],{duration:300})};
+ const go=()=>{VIEW.then=null;VIEW.door=0;document.body.classList.remove('going');start();if(mode!=='scene'){mode='play';screen()};acc=0;hud();if(!calmMotion()&&cv.animate)cv.animate([{opacity:0},{opacity:1}],{duration:300})};
  if(scr!=='title'&&scr!=='pick'||calmMotion())return go();
  VIEW.at=VIEW.to;VIEW.t0=performance.now();VIEW.then=go;document.body.classList.add('going');sfx('board');
 }

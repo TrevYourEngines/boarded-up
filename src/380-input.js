@@ -24,6 +24,7 @@ press('bgren',throwNade);press('bswap',()=>mode==='play'&&swap());press('bpause'
 for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!$('ov').contains(e.target))e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{
+ if(mode==='scene'&&(e.code==='Enter'||e.code==='Space')&&!$('ov').contains(document.activeElement)){e.preventDefault();if(!e.repeat)sceneTap('');return}
  const m=ARROW[e.code],k=keyDoes(e.code),to=m||MOVES[k];if(to){if(mode!=='play')return;(m&&CFG.twin?arrows:keys)[to]=true;e.preventDefault();return}
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='Escape')return pause();if(!k)return;if(mode==='play')e.preventDefault();DOES[k]()});
 addEventListener('keyup',e=>{const m=ARROW[e.code]||MOVES[keyDoes(e.code)];if(m)keys[m]=arrows[m]=false});addEventListener('pointerup',()=>{if(AC)audio()},true);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joyEnd()});

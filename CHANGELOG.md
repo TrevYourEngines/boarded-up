@@ -2,6 +2,22 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.33.0 - 2026-12-30
+
+Daybreak, from the second round of feedback:
+
+- There is a story now. People walk around and talk, from how you ended up at the hotel to the mornings at home. Tap for the next line, or skip.
+- You can find survivors and bring them home. The morning says when somebody is alive out there and on which floor. There are eight, each good at one thing, and the house holds six people.
+- Coming home from a trip, you keep every card you took except one you leave behind. Before, you kept only one.
+- No more money. On the first night you search for food, scrap and ammo instead, and all of it comes with you.
+- Fixed: two builds that say 3 scrap now cost 6 together. Owen's discount only counted for one of them.
+- Fixed: the ward and the workshop shut again when the fuel ran out. Once opened they stay open, and without fuel they are only dark.
+- Owen is back on his feet after the first night. He holds a window and can go out. Everybody at home holds a window of their own in an attack.
+- The shelf shows how much food is left, and the cans by the generator show the fuel.
+- By day people walk around the house.
+- How to play has a page about Daybreak.
+- The place cards no longer compare floors with Night shift.
+
 ## 1.32.0 - 2026-12-30
 
 Daybreak, from the first round of feedback:

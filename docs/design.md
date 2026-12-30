@@ -41,19 +41,23 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Daybreak
 
-- It opens like a long Night shift floor or two, and what follows is a surprise. The start screen, How to play, achievements and the changelog never say what comes after the first night.
+- It opens with a short scene that says how you got to the hotel, who is on the radio and where you are going. The first night's four floors already use the rules of the rest: a pack, blinking containers, nothing to buy. Rules that change halfway punish whoever learned the first ones.
 - Every night is a choice between staying and going out, and each place has one purpose: the hotel has food, the flooded under has scrap. A place has five floors that stay cleared, and an emptied one still gives a little, so nobody can get stuck.
-- There is no cash after the first night. Food, scrap, ammo and fuel are the only things that count, and the screen for tonight shows what each choice costs before anything is spent.
+- There is no cash, not on the first night either. Food, scrap, ammo and fuel are the only things that count, and the screen for tonight shows what each choice costs before anything is spent.
 - Only a few containers on a floor are worth searching, and each has a small light that blinks until it is empty. Never make a player try every cupboard. Searching takes two seconds of standing still, and the gun is silent meanwhile, so it is a risk in a fight.
 - A cleared floor stays quiet for 20 seconds. After that zombies come in two at a time, so greed has a price but no clock on the screen.
-- Going home keeps everything, and one card for good. Dying out there costs the person and leaves the pack where it fell, once, for whoever goes back.
+- Going home keeps everything, and every card of the trip but one, for good, so a deeper trip makes a stronger person and still ends in a choice. Dying out there costs the person and leaves the pack where it fell, once, for whoever goes back.
 - A full pack must lead to a choice, never to a guess. Searching with a full pack opens it, every row says what home has, and the stairs give one sentence of advice with the most pressing reason first.
-- The day is one list of jobs for the whole house, with as many picks as there are people. The game decides who does what, so the player decides what, not who.
+- What a card says something costs is what it costs. Owen makes every build 1 scrap cheaper and Marta makes boards free for the whole house, whoever does the work, and only while they live.
+- People are found, never given. The morning says when somebody is alive on a floor of the hotel or the flooded under, for three nights or so. They hold a window there, they can die, and they come home only if you ask. The house holds six. Each has one simple trait and a gun, eats, holds a window of their own in an attack, and is somebody to carry on as.
+- What the house has can be seen in the house: a tin on the shelf for each food, a can by the generator for each fuel.
+- The story is told by people who walk and talk in the room, in scenes under a minute with Skip always there. An ordinary morning gets no scene. Nothing in a scene may matter to the rules.
+- The day is one list of jobs for the whole house, with a pick for each person, three at most. The game decides who does what, so the player decides what, not who.
 - A gun is never thrown away. Everybody carries the pistol and one more, the others hang on the rack, and attachments move to the gun that is taken up. A dead person's guns wait with their pack.
-- An attack comes when noise reaches 10, never by surprise: the morning says so. More light opens rooms and makes more noise. At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
+- An attack comes when noise reaches 10, never by surprise: the morning says so. Light opens rooms for good and makes more noise, and only rooms with light are attacked. At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
 - The pistol never runs out, so being out of ammo is bad and never hopeless.
 - Zombie health stops growing at about Night shift floor 20, because no later gun comes along here.
-- `tests/daybreaksim.js` plays whole runs with bots. In the first version the median run lasts 10 nights and most people are lost to the flooded under's boss.
+- `tests/daybreaksim.js` plays whole runs with bots. The median run is about 15 nights, with one or two people found and three lost.
 
 ## Night shift
 

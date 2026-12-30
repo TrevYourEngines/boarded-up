@@ -5,8 +5,8 @@ function heal(n){const p=S.p,a=Math.min(n,p.maxHp-p.hp);if(a<=0)return 0;p.hp+=a
 /* what each floor of a place sells, first to boss. All of it only on the boss's floor, because three stalls on one floor crowd it.
    smith is the upgrade bench, see 317-upgrades.js. The very first floor has nothing */
 const STALLS=[['smith'],['heal','armor'],['bench'],['heal'],['heal','armor','bench']],STALLSAY={smith:'upgrade bench',heal:'healing',armor:'body armor',bench:'attachments'};
-const sells=(k,r=S.round+1)=>r>1&&!(S.camp&&(S.camp.step!=='n1'||S.camp.leg>3))&&STALLS[(r-1)%5].includes(k);
-const stallText=r=>{if(S.camp&&(S.camp.step!=='n1'||r>4))return'';const l=STALLS[(r-1)%5].filter(k=>k!=='smith'||!has('dice')).map(k=>STALLSAY[k]);return l.length?'Next floor: '+(l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0])+'.':''};
+const sells=(k,r=S.round+1)=>r>1&&!S.camp&&STALLS[(r-1)%5].includes(k);
+const stallText=r=>{if(S.camp)return'';const l=STALLS[(r-1)%5].filter(k=>k!=='smith'||!has('dice')).map(k=>STALLSAY[k]);return l.length?'Next floor: '+(l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0])+'.':''};
 /* free places along the walls for a stall, apart from everything in taken. On the train the last carriage that has one, because there is no going back.
    A stall is up to 28 pixels wide, so even the smallest gap keeps two of them from touching */
 function stallSpot(taken){

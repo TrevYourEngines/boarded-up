@@ -42,6 +42,7 @@ function padBack(){
  if(scr==='look'||scr==='settings'||scr==='keys'||scr==='help'||scr==='runs'||scr==='pick')$('ov').querySelector('[data-a=back]').click();
  else if(scr==='pause')pause();
  else if(picking()&&sel){const k=sel;sel=null;if(mode==='cards')selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
+ else if(mode==='scene')sceneTap('skip');
  else if(mode==='camp')campBack();
  else closeShop();
 }

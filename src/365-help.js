@@ -18,10 +18,18 @@ const HELP={classic:()=>['Holdout',[
   ['Test tubes','in the labs block your way and your shots. One that lights up bursts two seconds later. Shoot what is inside before that, and each hit counts double.'],
   ['Boards','go back up while you stand right beside a window and your gun has nothing to shoot at. If a board is missing, a zombie outside can claw you.'],
   ['Leaving?','Continue on the start screen takes you back to the start of the floor you were on.']]],
+ dawn:()=>['Daybreak',[
+  ['Get there.','The first night is four floors, from the hotel to an old hospital. Take what you can find on the way. There is no money.'],
+  ['Search','by standing still for two seconds beside anything with a blinking light. Your gun is silent while you do. Every blinking light holds something, and nothing else does.'],
+  ['By day','you pick up to three jobs at the table: boards, ammo, light and things to build. Food goes every morning, and one food feeds two people.'],
+  ['By night','one person goes out while the others stay in. The hotel has food, the flooded under has scrap. Go home from any stairs, or go deeper with a fuller pack and more to lose.'],
+  ['Find people.','The morning tells you when somebody is alive out there, and on which floor. Clear that floor with them alive, then ask them home. Everybody is good at something, and everybody eats.'],
+  ['Noise','grows every night, faster with more light. At 10 they attack the house. Help anybody who goes down within 20 seconds.'],
+  ['If you die','on a trip, that person is gone, and you carry on as somebody else. Their pack stays where they fell.']]],
  keys:()=>['Controls',[
   ['Touch:','drag to move. Buttons at the bottom throw and swap. When there is something to use, a gold button shows up in the other corner. Tap it: if your finger slides, you move instead.'],
   ['Twin sticks:','turn them on in Settings to aim with your other thumb. Your gun then fires where you point, right away.'],
   ['Mouse:','click a zombie to shoot it, or hold the button to keep firing. Right click throws a grenade at the cursor. The wheel swaps guns. Turn it off in Settings if you want auto aim.'],
   ['Keyboard:',`${['up','left','down','right'].map(keyName).join(' ')} to move, ${keyName('gun1')} and ${keyName('gun2')} pick a gun, ${keyName('nade')} grenade, ${keyName('reload')} reload, ${keyName('use')} use, ${keyName('pause')} or Esc pause. Arrows also move, or aim with twin sticks. Change the keys in Settings, under Mouse and keyboard. Auto reload can be turned off there too, and then only an empty gun reloads by itself.`],
   ['Controller:','left stick to move. On Xbox, A use, X throw, Y swap, Menu pause.']]]};
-const helpScreen=()=>{const h=HELP[helpOn||=CFG.mode]();return`<h1>How to play</h1><div class="maps three" role="group" aria-label="Topic">${['night','classic','keys'].map(k=>`<button data-h="${k}" aria-pressed="${k===helpOn}">${HELP[k]()[0]}</button>`).join('')}</div><ul>${h[1].map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul>${btn('back','Got it')}`};
+const helpScreen=()=>{const h=HELP[helpOn||=S&&S.camp?'dawn':CFG.mode]();return`<h1>How to play</h1><div class="maps tabs" role="group" aria-label="Topic">${['night','dawn','classic','keys'].map(k=>`<button data-h="${k}" aria-pressed="${k===helpOn}">${HELP[k]()[0]}</button>`).join('')}</div><ul>${h[1].map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul>${btn('back','Got it')}`};

@@ -37,7 +37,7 @@ function makeBed(){
 /* four times a second is plenty for something this slow */
 function airTick(now){
  if(now-airAt<250)return;const dt=Math.min(1,(now-airAt)/1000);airAt=now;if(!AC||AC.state!=='running')return;
- const on=CFG.air&&!mute&&!document.hidden&&(mode==='play'||mode==='camp'||picking());if(!BED){if(!on)return;try{BED=makeBed()}catch(e){CFG.air=false;return}}
+ const on=CFG.air&&!mute&&!document.hidden&&(mode==='play'||mode==='camp'||mode==='scene'||picking());if(!BED){if(!on)return;try{BED=makeBed()}catch(e){CFG.air=false;return}}
  const t=AC.currentTime,k=airOf(),A=AIR[k],B=BED;if(B.at!==k){B.at=k;B.fil.type=A.type;B.fil.Q.value=A.q;B.hum.frequency.value=A.hum?A.hum[0]:40;airT=2}
  B.out.gain.setTargetAtTime(on?mode==='play'?1:.5:0,t,on?.6:.08);
  const w=1+A.sway[0]*Math.sin(t*A.sway[1]*TAU)+A.sway[0]*.4*Math.sin(t*A.sway[1]*TAU*2.7);B.fil.frequency.setTargetAtTime(A.f*w,t,.4);B.air.gain.setTargetAtTime(A.v*(.7+.3*w),t,.4);

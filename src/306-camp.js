@@ -1,42 +1,56 @@
 /* ===== 5q. Daybreak: a long first night, then a home to keep. =====
    S.camp holds everything that lasts, as plain data, so a save is a copy of it. step says where you are:
    n1 the first night, four floors and then the hideout (leg 0 to 4). day: nothing hunts you. trip: out for supplies. raid: they come to the hideout.
-   The rest of the game asks S.camp only where the mode differs. Cash exists on the first night and never again.
+   The rest of the game asks S.camp only where the mode differs. There is no cash. From the first floor on, what counts is what you search for and carry.
    S.round is only how hard a fight is here. The day, the floor of a place and the number on the screen come from S.camp. */
 const LEGS=['d0','d2s','w1','w2'];
+/* what the first night's floors hold, in all. Together with the start stores it is a little more than a day needs */
+const FIRST=[{food:1},{food:2},{scrap:4},{ammo:2,fuel:1}];
 /* what each place is for, its floors, and the Night shift floor its first one is as hard as. boss is the one that waits on the fifth floor */
 const PLACES={hotel:{n:'The hotel',s:'the hotel',get:'food',floors:['d0','d1s','d2s','d3s','d9'],at:2,boss:0},cellars:{n:'The flooded under',s:'the flooded under',get:'scrap',floors:['d4s','d5s','d6s','d8','d7'],at:4,boss:3}};
 const GOODS={food:['Food','#e0703a'],scrap:['Scrap','#a9b6c4'],ammo:['Ammo','#e0c04a'],fuel:['Fuel','#e0483a']},GOODKEYS=Object.keys(GOODS);
 /* haul: what a floor's search spots hold in all, first floor to fifth. quick: what an emptied place still gives. scan: seconds beside one. quiet: after the last zombie, before more come.
    down: seconds to help somebody up. per: full magazines in one ammo, about the same damage from each gun. cap: what a pack holds */
-const CAMP={haul:[3,3,4,4,5],quick:3,scan:2,quiet:20,down:20,help:2,cap:12,noise:10,per:{pump:4,magnum:10,smg:7,nail:7,bolt:7,semi:10,auto:4,ar:6,arc:1,lmg:2}};
+const CAMP={haul:[3,3,4,4,5],quick:3,scan:2,quiet:20,down:20,help:2,cap:12,noise:10,jobs:3,house:6,sign:.6,signs:3,per:{pump:4,magnum:10,smg:7,nail:7,bolt:7,semi:10,auto:4,ar:6,arc:1,lmg:2}};
 /* light: which rooms are open, how loud a night is, and the fuel it burns */
 const LIGHTSAT=[{n:'Candles',noise:2,fuel:0,d:'Two rooms, and you can\'t aim far.'},{n:'One bulb',noise:3,fuel:1,cost:4,d:'Two bright rooms, so everyone aims farther at home.'},
- {n:'Ward lit',noise:4,fuel:1,cost:8,d:'Opens the ward. Resting heals twice as much.'},{n:'Full light',noise:5,fuel:2,cost:12,d:'Opens the workshop. Pressing makes twice as much ammo.'}];
+ {n:'Ward lit',noise:4,fuel:1,cost:8,d:'Opens the ward for good, from nightfall. Resting heals twice as much.'},{n:'Full light',noise:5,fuel:2,cost:12,d:'Opens the workshop for good, from nightfall. Pressing makes twice as much ammo.'}];
 /* what you can build once. light is a job of its own above */
 const FIXUPS={stove:{n:'Second stove',cost:4,d:'One food feeds three people instead of two.'},pack:{n:'Bigger packs',cost:4,d:'A pack carries 16 instead of 12.'},muffler:{n:'Quiet exhaust',cost:4,d:'Every night makes 1 less noise.'}};
 /* cards that make no sense without cash and stairs that lock, or that would heal you on a trip. Healing is what home is for */
 const CAMPOUT=new Set('dice keys free wind swap fresh safe dress drain nurse up'.split(' '));
 /* everybody in the building. v is their look, -1 for yours */
-/* gun is what the others own when you meet them */
-const FOLK=[{n:'You',v:-1,t:''},{n:'Marta',v:1,gun:'smg',t:'Marta boards up the windows for no scrap.'},{n:'Owen',v:2,gun:'pump',t:'Owen builds everything for 1 scrap less.'}];
-/* where people stand or sit at home: tile, and the window they hold in an attack */
-const SPOTS=[[3,15,[2,15]],[9,20,[9,21]]],CORNER=[4,19];
+/* gun is what the others own when you meet them, t what they are good at. hi is what they call out on the floor where you find them, in what they say as they arrive. The first three start in the house */
+const FOLK=[{n:'You',v:-1,t:''},{n:'Marta',v:1,gun:'smg',t:'Boards cost no scrap.'},{n:'Owen',v:2,gun:'pump',t:'Everything you build costs 1 scrap less.'},
+ {n:'Priya',v:3,gun:'smg',t:'Resting heals everyone 15 more.',hi:'Over here! I have this window.',in:'I was a doctor. I still am, if you have bandages.'},
+ {n:'Theo',v:4,gun:'pump',t:'Cooks, so one person eats for free.',hi:'You\'re alive! Help me hold this!',in:'Give me the tins and a pan. You will not know they are tins.'},
+ {n:'Nell',v:5,gun:'bolt',t:'Shoots half as hard again in an attack.',hi:'I can hold them. I can\'t hold them all night.',in:'I don\'t miss much. Give me the window with the best view.'},
+ {n:'Reed',v:6,gun:'semi',t:'Carries 4 more.',hi:'Hey! Is that a person?',in:'I moved furniture for ten years. Load me up.'},
+ {n:'Joan',v:7,gun:'auto',t:'Moves 10% faster.',hi:'Don\'t shoot! I\'m one of you!',in:'I outran them for a week. I would like to stop running.'},
+ {n:'Wes',v:8,gun:'magnum',t:'Pressing makes 1 more ammo.',hi:'About time somebody came!',in:'Keep your empty cases. I can make them count.'},
+ {n:'Tamsin',v:9,gun:'nail',t:'Finds 1 more on each floor.',hi:'Up here! Watch the windows!',in:'People hide things in the same five places. I know all five.'},
+ {n:'Sol',v:10,gun:'ar',t:'Has 25 more health.',hi:'Good. I was getting bored alone.',in:'It smells like a home in here. I had forgotten.'}];
+const MARTA=1,OWEN=2,PRIYA=3,THEO=4,NELL=5,REED=6,JOAN=7,WES=8,TAMSIN=9,SOL=10;
+/* where people stand or sit at home: tile, and the window they hold in an attack. The rest take a window of their own, see homeFolk.
+   IDLE is where they wander to by day, away from the table */
+const SPOTS=[[3,15,[2,15]],[9,20,[9,21]]],CORNER=[4,19],IDLE=[[3,15],[9,20],[11,15],[4,15],[4,19],[11,20],[5,4],[3,9],[9,9],[11,6]];
 MODES.dawn={...MODES.night,name:'Daybreak',save:'bu_dawn_best',camp:true,grenades:1,hp:r=>MODES.night.hp(Math.min(r,13)),count:r=>raiding()?raidSize():MODES.night.count(r%5?r:r+1)-(campBoss()?3:0),
  /* an attack comes in three waves, with a breath between them */
  gap:(r,h)=>raiding()&&S.left>0&&S.left%Math.ceil(S.total/3)===0?7:MODES.classic.gap(r,h),roundEnd(){campClear()}};
 const raiding=()=>!!S.camp&&(S.camp.step==='raid'||S.camp.step==='n1'&&S.camp.leg===4),athome=()=>!!S.camp&&S.camp.step==='day';
 const campBoss=()=>{const T=S.camp.trip;return S.camp.step==='trip'&&!!T&&!T.quick&&T.f===4};
-const raidSize=()=>{const C=S.camp;return C.step==='n1'?14:C.raids<2?14:14+4*(C.raids-1)+2*C.lit},raidHard=()=>{const C=S.camp;return C.step==='n1'?5:C.raids<2?4:Math.min(20,3+2*C.raids)};
+const raidSize=()=>{const C=S.camp;return C.step==='n1'?14:C.raids<2?16:14+4*(C.raids-1)+2*C.lit+3*Math.max(0,aliveFolk().length-3)},raidHard=()=>{const C=S.camp;return C.step==='n1'?5:C.raids<2?4:Math.min(20,3+2*C.raids)};
 const aliveFolk=()=>S.camp.folk.map((f,i)=>({f,i,...FOLK[i]})).filter(q=>q.f.alive),me=()=>S.camp.folk[S.camp.me],myName=i=>FOLK[i].n;
-/* Owen's leg needs until day 6, unless there is nobody else to go */
-const canWalk=i=>i!==2||S.camp.day>5||aliveFolk().length<2;
-const packCap=()=>S.camp.built.pack?16:CAMP.cap,packed=()=>S.camp.trip?GOODKEYS.reduce((n,k)=>n+(S.camp.trip.pack[k]||0),0):0,packRoom=()=>packCap()-packed();
+/* Owen's leg needs one night */
+const canWalk=i=>i!==OWEN||S.camp.day>0||aliveFolk().length<2,inHouse=i=>!!S.camp.folk[i]&&S.camp.folk[i].alive;
+/* out on a floor with a pack: a trip, or one of the first night's four floors */
+const onTrip=()=>!!S.camp&&(S.camp.step==='trip'||S.camp.step==='n1'&&S.camp.leg<4),firstPack=()=>({k:'first',f:0,quick:false,pack:{},gain:[],guns:[],from:0});
+const packCap=()=>(S.camp.built.pack?16:CAMP.cap)+(S.camp.me===REED?4:0),packed=()=>S.camp.trip?GOODKEYS.reduce((n,k)=>n+(S.camp.trip.pack[k]||0),0):0,packRoom=()=>packCap()-packed();
 const nightNo=()=>S.camp.day+1;
 function startCamp(){
  CFG.mode='night';newGame(MODES.dawn);
- S.camp={v:1,step:'n1',leg:0,day:0,me:0,points:0,food:2,scrap:6,ammo:5,fuel:1,noise:0,light:0,lit:0,built:{},rack:[],boards:[],folk:FOLK.map(q=>({alive:true,hp:100,c:{},guns:[mkGun('pistol'),...q.gun?[mkGun(q.gun)]:[]],armor:0,job:'rest'})),places:{hotel:0,cellars:0},trip:null,lost:null,raids:0,kills:0,trips:0,told:{}};
- S.hid=0;S.key=false;S.amm=1e9;wear(0);toFloor();
+ S.camp={v:1,step:'n1',leg:0,day:0,me:0,points:0,food:1,scrap:4,ammo:3,fuel:1,noise:0,light:0,lit:0,built:{},rack:[],boards:[],folk:FOLK.map((q,i)=>({alive:i<3,met:i<3,hp:100,c:{},guns:[mkGun('pistol'),...q.gun?[mkGun(q.gun)]:[]],armor:0,job:'rest'})),places:{hotel:0,cellars:0},trip:firstPack(),lost:null,sign:null,came:[],gone:[],raids:0,kills:0,trips:0,told:{}};
+ S.hid=0;S.key=false;S.amm=1e9;S.rolls=2;wear(0);toFloor();playScene('intro');
 }
 /* ----- one body, several people: what you carry belongs to the person you are ----- */
 function wear(i){
@@ -46,12 +60,12 @@ function wear(i){
 function putAway(){const f=me(),C=S.camp;f.hp=Math.max(0,S.p.hp);f.guns=S.guns;f.armor=S.armor;if(C.step==='n1')f.c={...S.c};C.points=S.points;C.kills=S.kills}
 /* ----- saving: at the start of every floor, day and attack ----- */
 let CAMPHELD=null;
-const goodCamp=q=>!!q&&q.v===1&&['n1','day','trip','raid'].includes(q.step)&&Array.isArray(q.folk)&&q.folk.length===FOLK.length&&q.folk.every(f=>f&&Array.isArray(f.guns)&&f.guns.length>0&&f.guns.length<3&&f.guns.every(w=>w&&Object.hasOwn(GUNS,w.id))&&isNum(f.hp)&&!!f.c)&&!!q.folk[q.me]&&q.folk[q.me].alive===true&&[...GOODKEYS,'day','noise','light','lit','raids','leg'].every(k=>isNum(q[k]))&&!!LIGHTSAT[q.lit]&&!!LIGHTSAT[q.light]&&Array.isArray(q.boards)&&!!q.built&&!!q.told&&!!q.places&&Object.keys(PLACES).every(k=>isNum(q.places[k]))&&(q.step!=='trip'||!!q.trip&&!!PLACES[q.trip.k]&&!!PLACES[q.trip.k].floors[q.trip.f]&&!!q.trip.pack&&Array.isArray(q.trip.gain));
+const goodCamp=q=>!!q&&q.v===1&&['n1','day','trip','raid'].includes(q.step)&&Array.isArray(q.folk)&&q.folk.length>2&&q.folk.length<=FOLK.length&&q.folk.every(f=>f&&Array.isArray(f.guns)&&f.guns.length>0&&f.guns.length<3&&f.guns.every(w=>w&&Object.hasOwn(GUNS,w.id))&&isNum(f.hp)&&!!f.c)&&!!q.folk[q.me]&&q.folk[q.me].alive===true&&[...GOODKEYS,'day','noise','light','lit','raids','leg'].every(k=>isNum(q[k]))&&!!LIGHTSAT[q.lit]&&!!LIGHTSAT[q.light]&&Array.isArray(q.boards)&&!!q.built&&!!q.told&&!!q.places&&Object.keys(PLACES).every(k=>isNum(q.places[k]))&&(q.step!=='trip'||!!q.trip&&!!PLACES[q.trip.k]&&!!PLACES[q.trip.k].floors[q.trip.f]&&!!q.trip.pack&&Array.isArray(q.trip.gain));
 try{const q=JSON.parse(localStorage.getItem('bu_dawn'));if(goodCamp(q))CAMPHELD=q}catch(e){}
 function campSave(){putAway();S.camp.gren=S.gren;S.camp.rolls=S.rolls;S.camp.amm=S.amm;try{CAMPHELD=JSON.parse(JSON.stringify(S.camp));localStorage.setItem('bu_dawn',JSON.stringify(CAMPHELD))}catch(e){}}
 function campDrop(){CAMPHELD=null;try{localStorage.removeItem('bu_dawn')}catch(e){}}
 function campLoad(){
- const q=JSON.parse(JSON.stringify(CAMPHELD));CFG.mode='night';newGame(MODES.dawn);S.hid=0;S.key=false;S.camp=q;const guns=l=>(Array.isArray(l)?l:[]).filter(w=>w&&Object.hasOwn(GUNS,w.id)).map(w=>({id:w.id,up:!!w.up,mag:clamp(isNum(w.mag)?w.mag:0,0,300),m:counts(w.m,k=>MODS.includes(k))}));/* saves from before the rack have none */q.rack=guns(q.rack);if(q.trip)q.trip.guns=guns(q.trip.guns);if(q.lost)q.lost.guns=guns(q.lost.guns);
+ const q=JSON.parse(JSON.stringify(CAMPHELD));CFG.mode='night';newGame(MODES.dawn);S.hid=0;S.key=false;S.camp=q;const guns=l=>(Array.isArray(l)?l:[]).filter(w=>w&&Object.hasOwn(GUNS,w.id)).map(w=>({id:w.id,up:!!w.up,mag:clamp(isNum(w.mag)?w.mag:0,0,300),m:counts(w.m,k=>MODS.includes(k))}));/* saves from before the rack have none */q.rack=guns(q.rack);/* nor has one from before the others could be found */while(q.folk.length<FOLK.length)q.folk.push({alive:false,met:false,hp:100,c:{},guns:[mkGun('pistol'),mkGun(FOLK[q.folk.length].gun)],armor:0,job:'rest'});q.folk.forEach((f,i)=>{if(i<3)f.met=true});q.came=(Array.isArray(q.came)?q.came:[]).filter(i=>FOLK[i]);q.gone=(Array.isArray(q.gone)?q.gone:[]).filter(i=>FOLK[i]);if(q.sign&&!(PLACES[q.sign.k]&&FOLK[q.sign.i]&&isNum(q.sign.f)))q.sign=null;q.points=0;if(q.step==='n1'&&q.leg<4&&!(q.trip&&q.trip.pack))q.trip=firstPack();if(q.trip)q.trip.guns=guns(q.trip.guns);if(q.lost)q.lost.guns=guns(q.lost.guns);
  for(const f of q.folk){f.c=counts(f.c,k=>Object.hasOwn(CARDS,k)&&!CAMPOUT.has(k));f.guns=guns(f.guns)}
  if(q.trip)q.trip.gain=q.trip.gain.filter(k=>Object.hasOwn(CARDS,k)&&!CAMPOUT.has(k));S.kills=q.kills|0;S.points=q.points|0;S.gren=isNum(q.gren)?q.gren:2;S.rolls=isNum(q.rolls)?q.rolls:0;S.amm=isNum(q.amm)?q.amm:q.ammo;wear(q.me);
  q.step==='day'?toDay():raiding()?toRaid():toFloor();
@@ -70,27 +84,56 @@ function toFloor(){
 /* the last thing layFloor does */
 function campLaid(){
  const C=S.camp;S.cans=null;S.loose=[];S.heap={};S.heapAt=null;S.scan=null;S.lag=0;S.quiet=CAMP.quiet;if(MP.hide)return homeLaid();
- if(C.step==='trip')placeCans();
+ if(onTrip())placeCans();placeStray();
 }
-/* the rooms that have light are the rooms you have */
+/* a room that was opened stays open, also when the fuel runs out. Attacks only come to the rooms with light */
 function homeLaid(){
- const C=S.camp,n=C.lit;S.open={c:n>1,b:n>2,d:n>2};S.rooms=[true,true,n>1,n>2];S.power=true;WINS.forEach((w,i)=>{w.boards=clamp(isNum(C.boards[i])?C.boards[i]:6,0,6)});campLight();grid();flow(true);
+ const C=S.camp,n=C.lit,o=C.light;S.open={c:o>1,b:o>2,d:o>2};S.rooms=[true,true,n>1,n>2];S.power=true;WINS.forEach((w,i)=>{w.boards=clamp(isNum(C.boards[i])?C.boards[i]:6,0,6)});campLight();grid();flow(true);
 }
 function campLight(){
  const C=S.camp,L=HIDELIGHT,n=C.lit,day=athome()||S.sun>0;MP.notorch=day;MP.amb=day?.62:n?.2:.15;MP.tone=S.sun>0||day&&C.day<2?[1.35,1.02,.82]:day?[1.12,1.04,.94]:[.86,.92,1.2];
  MP.fires=day?L.day:[...n?L.bulb:L.candle,...n>1?L.ward:[],...n>2?L.shop:[]];MP.glows=day?[]:[['#ff8a2a',11.5,13.9,34,.3],...n?[]:[['#ffa84a',7.9,16.6,28,.3],['#ffa84a',4.5,9.5,20,.25]]];LIGHTS=[];
 }
 const homePerson=(i,x,y,w,sit)=>{const f=S.camp.folk[i],W=w||{nx:0,ny:-1},q=person(sit?1:0,FOLK[i].n,FOLK[i].v,y*COLS+x,W,0);q.id=i;q.max=fullOf(f);q.hp=clamp(f.hp,1,q.max);q.w=w;q.down=0;q.up=0;return q};
-const fullOf=f=>(f.c.glass?60:100)+25*(f.c.hearty||0);
-/* the others, at their places. In an attack the first one on their feet takes the window by the lobby's door */
+const fullOf=f=>f.c.glass?60:100+25*(f.c.hearty||0)+(f===S.camp.folk[SOL]?25:0);
+/* the others, at their places. In an attack everybody who can stand holds a window: the two by the lobby first, then one each in the rooms with light */
 function homeFolk(fight){
- const l=aliveFolk().filter(q=>q.i!==S.camp.me),out=[];let n=0;
- for(const q of l){const sit=!canWalk(q.i);if(sit&&(!fight||l.length>1)){out.push(homePerson(q.i,...CORNER,null,true));continue}const s=SPOTS[n++%2],w=WINS.find(w=>w.x===s[2][0]&&w.y===s[2][1]);out.push(homePerson(q.i,s[0],s[1],w,false))}
- return out;
+ const l=aliveFolk().filter(q=>q.i!==S.camp.me),out=[],win=([x,y])=>WINS.find(w=>w.x===x&&w.y===y),used=new Set(SPOTS.map(s=>win(s[2])));let n=0;
+ for(const q of l){if(!canWalk(q.i)){out.push(homePerson(q.i,...CORNER,null,true));continue}
+  if(n<SPOTS.length){const s=SPOTS[n++];out.push(homePerson(q.i,s[0],s[1],win(s[2]),false));continue}
+  const w=fight?WINS.find(w=>S.rooms[w.room]&&!used.has(w)&&!WALK[tile(w.cx+w.nx*TS,w.cy+w.ny*TS)]):null;
+  if(w){used.add(w);const t=tile(w.cx+w.nx*TS,w.cy+w.ny*TS);out.push(homePerson(q.i,t%COLS,t/COLS|0,w,false))}else{const s=IDLE[2+n++%(IDLE.length-2)];out.push(homePerson(q.i,s[0],s[1],null,false))}}
+ if(!fight)for(const q of out)q.calm=true;return out;
 }
+/* ----- walking. One step towards e.to, by the shortest way. True when there */
+const sendTo=(e,x,y,v=62)=>{const t=y*COLS+x;e.to={x:X_(t),y:Y_(t),F:wayTo(t),v,t:0}};
+function stroll(e,dt){
+ const q=e.to;if(!q)return true;q.t+=dt;let x=q.x,y=q.y;if(!clearWalk(e.x,e.y,x,y)&&hyp(x-e.x,y-e.y)>8){const i=tile(e.x,e.y);let n=i,b=q.F[i]<0?999:q.F[i];for(const d of[1,-1,COLS,-COLS])if(q.F[i+d]>=0&&q.F[i+d]<b){b=q.F[i+d];n=i+d}x=X_(n);y=Y_(n)}
+ const m=hyp(x-e.x,y-e.y),k=q.v*dt;/* never stuck for good */if(hyp(q.x-e.x,q.y-e.y)<=k||q.t>14){e.x=q.x;e.y=q.y;e.to=null;e.moving=false;return true}
+ if(m>0){const s=Math.min(1,k/m);e.x+=(x-e.x)*s;e.y+=(y-e.y)*s;e.moving=true;e.anim=(e.anim||0)+dt*8;if(Math.abs(x-e.x)>1||Math.abs(y-e.y)>1){face(e,x-e.x,y-e.y);e.ang=Math.atan2(y-e.y,x-e.x)}}return false;
+}
+/* by day everybody finds something to do every now and then */
+function wander(dt){
+ for(const q of S.pair.folk){if(q.i||q.dead)continue;if(q.to){stroll(q,dt);continue}if((q.idle=(q.idle===undefined?2+rnd()*8:q.idle)-dt)>0||hyp(q.x-S.p.x,q.y-S.p.y)<44)continue;q.idle=7+rnd()*9;
+  const l=IDLE.filter(([x,y])=>S.rooms[roomOf(x,y)]&&!WALK[y*COLS+x]&&!S.pair.folk.some(o=>hyp((o.to||o).x-x*TS-12,(o.to||o).y-y*TS-12)<30));if(l.length)sendTo(q,...l[ri(l.length)],46)}
+}
+/* ----- somebody else alive. A light on one floor of a place tells you by day. They hold a window there and come home if you ask them to ----- */
+function lookOut(){
+ const C=S.camp;if(C.sign&&(C.day>C.sign.until||C.folk[C.sign.i].met||C.places[C.sign.k]>C.sign.f&&C.places[C.sign.k]<5)){if(!C.folk[C.sign.i].met&&C.day>C.sign.until)C.report.push(`The light at ${PLACES[C.sign.k].s} has gone out.`);C.sign=null}
+ const l=C.folk.map((f,i)=>i).filter(i=>i>2&&!C.folk[i].met);if(C.sign||C.day<2||!l.length||aliveFolk().length>=CAMP.house||C.day>2&&rnd()>CAMP.sign)return;
+ const k=C.day===2?'hotel':Object.keys(PLACES)[ri(2)],n=C.places[k];C.sign={k,i:l[ri(l.length)],f:n>4?9:C.day===2?1:Math.min(3,n+(n<3?ri(2):0)),until:C.day+CAMP.signs};
+}
+const signHere=()=>{const C=S.camp,T=C.trip,s=C.sign;return C.step==='trip'&&!!s&&s.k===T.k&&(s.f===T.f||s.f===9&&T.quick)&&!C.folk[s.i].met};
+function placeStray(){
+ if(!signHere())return;const i=S.camp.sign.i,l=pairSpots(),w=l.length?WINS[l[0].w]:WINS[0],t=l.length?l[0].g:tile(w.cx+w.nx*TS,w.cy+w.ny*TS);if(!l.length&&WALK[t])return;
+ const q=person(0,FOLK[i].n,FOLK[i].v,t,w,0);q.hp=q.max=120+14*S.round;w.boards=3;S.pair={w,stray:i,hello:FOLK[i].hi,sent:0,came:0,theirs:0,t:0,over:false,gift:false,folk:[q]};
+}
+const stray=()=>S.pair&&S.pair.stray>0&&!S.pair.asked?S.pair.folk.find(q=>!q.dead):null;
+/* they go ahead, and stand in the door the next morning. From now on they count as one of the house, also if you don't make it back */
+function bringHome(){const C=S.camp,q=stray();if(!q)return;const i=S.pair.stray,f=C.folk[i];S.pair.asked=true;f.met=f.alive=true;f.hp=Math.round(clamp(100*q.hp/q.max,40,100));f.job='rest';C.came.push(i);C.sign=null;tell(q.n,'A stove? A door that shuts? I will find my way. See you at sunrise.',6);sfx('up');const E=DOORS.a.t[1];sendTo(q,E.x,E.y+1,80);q.leave=true}
 /* ----- the days ----- */
 function toDay(){
- const C=S.camp;C.step='day';C.trip=null;S.at='hide';S.round=1;S.sun=0;S.gren=2;S.points=0;S.amm=C.ammo;wear(C.me);settleFloor();S.phase='day';S.calm=0;S.p.x=6.5*TS;S.p.y=15.2*TS;
+ const C=S.camp;C.step='day';C.trip=null;S.sayT=0;S.at='hide';S.round=1;S.sun=0;S.gren=2;S.points=0;S.amm=C.ammo;wear(C.me);settleFloor();S.phase='day';S.calm=0;S.p.x=6.5*TS;S.p.y=15.2*TS;
  if(C.day===1&&!C.told.boards){/* the first morning shows what boards are for */C.told.boards=1;let n=0;for(const w of WINS)if(S.rooms[w.room]&&n<3){w.boards=0;n++}C.boards=WINS.map(w=>w.boards)}
  S.pair={safe:true,home:true,ws:[],folk:homeFolk(false),hello:'',theirs:0,t:0};campSave();flow(true);camera();hud();
 }
@@ -98,36 +141,37 @@ const say=(i,t,s=7)=>{S.who=FOLK[i].n;S.said=S.line=t;S.sayT=s;S.pa=S.own=S.crac
 const talker=(...l)=>l.find(i=>S.camp.folk[i].alive&&i!==S.camp.me);
 /* sunrise: eat, sleep, count the noise. slept says whether everybody was at home */
 function toMorning(){
- const C=S.camp,L=LIGHTSAT[C.lit],l=()=>aliveFolk();C.report=[];
+ const C=S.camp,L=LIGHTSAT[C.lit],l=()=>aliveFolk(),came=C.came.filter(i=>i!==C.me),gone=C.gone;C.report=[];
  if(C.day>1){C.fuel=Math.max(0,C.fuel-L.fuel);C.noise+=Math.max(1,L.noise-(C.built.muffler?1:0))}if(C.raided){C.noise=0;C.raided=false}
  C.day++;
- if(C.day>2){const need=Math.ceil(l().length/(C.built.stove?3:2));if(C.food>=need){C.food-=need;C.hungry=false;C.report.push(`Everyone ate, for ${need} food, and slept off 15 damage.`)}else{C.food=0;C.hungry=true;C.report.push('There was not enough to eat, so nobody healed.')}}
+ if(C.day>2){const need=foodNeed();if(C.food>=need){C.food-=need;C.hungry=false;C.report.push(`Everyone ate, for ${need} food, and slept off 15 damage.`)}else{C.food=0;C.hungry=true;C.report.push('There was not enough to eat, so nobody healed.')}}
  for(const q of l())if(!C.hungry)q.f.hp=Math.min(fullOf(q.f),q.f.hp+15);else q.f.hp=Math.max(1,q.f.hp);
  if(C.lit&&C.fuel<LIGHTSAT[C.lit].fuel){while(C.lit&&C.fuel<LIGHTSAT[C.lit].fuel)C.lit--;C.report.push('The fuel is too low for that much light, so it is '+LIGHTSAT[C.lit].n.toLowerCase()+' again.')}
  for(const q of l())q.f.job='rest';if(C.day>campBest()){C.record=true;try{localStorage.setItem('bu_dawn_best',C.day)}catch(e){}}
- toDay();openCamp('dawn');
+ lookOut();C.came=[];C.gone=[];toDay();if(C.day<3)return playScene(C.day<2?'sunrise':'day2',C.day<2?null:()=>openCamp('dawn'));
+ const next=()=>openCamp('dawn'),then=came.length?()=>playScene('came',next,came):next;gone.length?playScene('gone',then,gone):then();
 }
 /* ----- jobs: one a day for each person. Scrap for them is set aside at once, and they are done as night falls ----- */
-const damaged=()=>WINS.some((w,i)=>S.rooms[w.room]&&(S.camp.boards[i]??6)<6),jobCost=(i,k)=>k==='board'?i===1?0:1:k==='press'?2:k==='light'?LIGHTSAT[S.camp.light+1].cost-(i===2?1:0):FIXUPS[k]?FIXUPS[k].cost-(i===2?1:0):0;
-const setAside=(but=-1)=>aliveFolk().reduce((n,q)=>n+(q.i===but?0:jobCost(q.i,q.f.job)),0),spare=(but)=>S.camp.scrap-setAside(but);
-const pressed=()=>S.camp.lit>2?2:1,rested=()=>S.camp.lit>1?50:25;
+const damaged=()=>WINS.some((w,i)=>S.rooms[w.room]&&(S.camp.boards[i]??6)<6),/* Marta and Owen make things cheaper for the whole house, whoever does the work, so two builds cost what the cards say */jobCost=k=>k==='board'?inHouse(MARTA)?0:1:k==='press'?2:k==='light'?LIGHTSAT[S.camp.light+1].cost-(inHouse(OWEN)?1:0):FIXUPS[k]?FIXUPS[k].cost-(inHouse(OWEN)?1:0):0;
+const setAside=(but=-1)=>aliveFolk().reduce((n,q)=>n+(q.i===but?0:jobCost(q.f.job)),0),spare=(but)=>S.camp.scrap-setAside(but);
+const pressed=()=>(S.camp.lit>2?2:1)+(inHouse(WES)?1:0),rested=()=>(S.camp.lit>1?50:25)+(inHouse(PRIYA)?15:0),handsUp=()=>Math.min(CAMP.jobs,aliveFolk().length);
 const jobSay=(i,k)=>k==='rest'?['Rest',`Heals ${rested()}.`]:k==='board'?['Board up','Every window gets all its boards back.']:k==='press'?['Press ammo',`Makes ${pressed()} ammo.`]:k==='light'?[S.camp.light?LIGHTSAT[S.camp.light+1].n:'Fix the generator',LIGHTSAT[S.camp.light+1].d]:[FIXUPS[k].n,FIXUPS[k].d];
 /* what this person could do today. One is enough for a job that is done once */
 const jobsToday=()=>['board','press','light',...Object.keys(FIXUPS)].filter(k=>(k!=='board'||damaged())&&(k!=='light'||S.camp.light<3)&&(!FIXUPS[k]||!S.camp.built[k]));
 const jobList=()=>aliveFolk().map(q=>q.f.job).filter(k=>k!=='rest');
-/* the day is one list of jobs, as many as there are people. The game picks who does what: Marta boards, Owen builds, and of the others the healthiest works, so whoever is hurt rests */
+/* the day is one list of jobs, as many as there are people, three at most. The game picks who does what: Marta boards, Owen builds, and of the others the healthiest works, so whoever is hurt rests */
 function assign(l){
  const f=aliveFolk().sort((a,b)=>(a.i===S.camp.me?S.p.hp:a.f.hp)-(b.i===S.camp.me?S.p.hp:b.f.hp)).reverse();for(const q of f)q.f.job='rest';
- for(const k of['board','light',...Object.keys(FIXUPS),'press'])for(const j of l){if(j!==k)continue;const o=f.filter(q=>q.f.job==='rest'),later=q=>q.i===1&&k!=='board'&&l.includes('board')||q.i===2&&k==='press';const q=o.find(q=>q.i===(k==='board'?1:k==='press'?-1:2))||o.find(q=>!later(q))||o[0];if(q)q.f.job=k}
+ for(const k of['board','light',...Object.keys(FIXUPS),'press'])for(const j of l){if(j!==k)continue;const o=f.filter(q=>q.f.job==='rest'),later=q=>q.i===1&&k!=='board'&&l.includes('board')||q.i===2&&k==='press';const q=o.find(q=>q.i===(k==='board'?1:k==='press'?WES:2))||o.find(q=>!later(q))||o[0];if(q)q.f.job=k}
 }
 /* one tap on a job: on, or off again. Ammo can be pressed more than once. False when there are no hands or no scrap for it */
 function toggleJob(k,dry){
  const l=jobList(),n=l.filter(j=>j===k).length,more=[...l,k],was=aliveFolk().map(q=>[q.f,q.f.job]),back=()=>was.forEach(([f,j])=>f.job=j);
- if(!n||k==='press'){if(more.length<=aliveFolk().length){assign(more);if(spare()>=0){if(dry)back();return true}back()}if(!n)return false}
+ if(!n||k==='press'){if(more.length<=handsUp()){assign(more);if(spare()>=0){if(dry)back();return true}back()}if(!n)return false}
  if(!dry)assign(l.filter(j=>j!==k));return true;
 }
 /* how many mornings the food lasts */
-const foodNeed=()=>Math.ceil(aliveFolk().length/(S.camp.built.stove?3:2)),foodDays=n=>Math.floor(n/foodNeed());
+const foodNeed=()=>Math.max(1,Math.ceil((aliveFolk().length-(inHouse(THEO)&&aliveFolk().length>1?1:0))/(S.camp.built.stove?3:2))),foodDays=n=>Math.floor(n/foodNeed());
 function doJobs(){
  const C=S.camp;C.scrap-=setAside();for(const q of aliveFolk()){const k=q.f.job;if(k==='rest')q.f.hp=Math.min(fullOf(q.f),q.f.hp+(C.hungry?0:rested()));else if(k==='board')C.boards=C.boards.map(()=>6);else if(k==='press')C.ammo+=pressed();else if(k==='light'){C.light++;C.lit=C.fuel>=LIGHTSAT[C.light].fuel?C.light:C.lit}else if(FIXUPS[k])C.built[k]=true}
 }
@@ -138,35 +182,40 @@ function goOut(k,who,ammo,look){
 }
 function stayIn(){const C=S.camp;putAway();doJobs();if(!C.hungry)for(const q of aliveFolk())q.f.hp=Math.min(fullOf(q.f),q.f.hp+25);C.quietNight=true;toMorning()}
 function toRaid(first){
- const C=S.camp;if(!first&&C.step==='day'){putAway();doJobs();C.step='raid'}S.at='hide';S.round=raidHard()-1;S.sun=0;S.amm=C.step==='n1'||C.day<2?1e9:C.ammo;if(C.step!=='n1'){S.gren=2;wear(C.me)}campSave();settleFloor();S.calm=C.step==='n1'?3.5:4.5;
+ const C=S.camp;if(first&&C.trip){for(const k of GOODKEYS)C[k]+=C.trip.pack[k]||0;C.brought={...C.trip.pack};C.trip=null}if(!first&&C.step==='day'){putAway();doJobs();C.step='raid'}S.at='hide';S.round=raidHard()-1;S.sun=0;S.amm=C.step==='n1'||C.day<2?1e9:C.ammo;if(C.step!=='n1'){S.gren=2;wear(C.me)}campSave();settleFloor();S.calm=C.step==='n1'?3.5:4.5;
  const folk=homeFolk(true),w=(folk.find(q=>q.w)||{}).w||WINS[0];S.p.x=7.5*TS;S.p.y=14.6*TS;if(C.step==='n1'){w.boards=3;S.p.x=9.5*TS;S.p.y=3.6*TS}
- S.pair={home:true,safe:false,w,folk,hello:C.step==='n1'?'In here, quick. I have this window. Owen can\'t walk, so nobody gets past us.':C.raids<2?'They saw the light. Of course they did.':'Here they come. Same windows as last time.',sent:0,came:0,theirs:0,t:0,over:false,gift:false};flow(true);camera();hud();
+ S.pair={home:true,safe:false,w,folk,hello:C.step==='n1'?'I have this window. You take the rest.':C.raids<2?'They saw the light. Of course they did.':'Here they come. Same windows as last time.',sent:0,came:0,theirs:0,t:0,over:false,gift:false};flow(true);camera();hud();if(first)playScene('arrive');
 }
 /* ----- the last zombie of a fight has fallen ----- */
 function campClear(){
- const C=S.camp;S.phase='exit';S.quiet=CAMP.quiet;S.lag=0;
+ const C=S.camp;S.phase='exit';S.quiet=CAMP.quiet;S.lag=0;if(S.pair&&S.pair.stray){S.pair.over=true;if(stray())tell(S.pair.folk[0].n,'That was all of them. Do you have a place? Somewhere with a door?',8)}
  if(raiding()){S.pair.over=true;S.sun=5;campLight();say(talker(1,2,0)??C.me,C.step==='n1'?'Listen. Nothing. Is that the sun?':'That was all of them. Look, it\'s getting light.',5);return}
  if(C.step==='n1'){if(C.leg<3)S.deal=1.2;else openExit();return}
  if(!C.trip.quick)C.places[C.trip.k]=Math.max(C.places[C.trip.k],C.trip.f+1);S.deal=1.2;
 }
 /* the sun is up after an attack */
 function raidOver(){
- const C=S.camp;putAway();if(C.step==='n1')C.cash=S.points;for(const q of S.pair.folk){const f=C.folk[q.id];if(q.gone){f.alive=false;C.rack.push(...f.guns.splice(1))}else f.hp=q.dead?25:q.hp;if(q.dead&&!q.gone&&f.guns)f.job='rest'}if(me().hp<1)me().hp=25;
+ const C=S.camp;putAway();for(const q of S.pair.folk){const f=C.folk[q.id];if(q.gone){f.alive=false;C.gone.push(q.id);C.rack.push(...f.guns.splice(1))}else f.hp=q.dead?25:q.hp;if(q.dead&&!q.gone&&f.guns)f.job='rest'}if(me().hp<1)me().hp=25;
  C.boards=WINS.map(w=>w.boards);if(C.step!=='n1'&&C.day>1)C.ammo=Math.max(0,Math.floor(S.amm*10)/10);C.raids++;C.raided=true;toMorning();
 }
 /* ----- searching. A few containers hold what the place is for, and each has a small light that blinks until it is empty ----- */
 function placeCans(){
- const C=S.camp,T=C.trip,P=PLACES[T.k];let n=3+ri(2),at=[];while(n&&!(at=wallSpots(n)).length)n--;
- const all=T.quick?CAMP.quick:CAMP.haul[T.f];S.cans=at.map(([x,y],i)=>({x:x*TS+12,y:y*TS+12,k:P.get,n:Math.floor(all/n)+(i<all%n?1:0),t:0,full:0,v:i}));
+ if(S.camp.step==='n1')return firstCans();const C=S.camp,T=C.trip,P=PLACES[T.k];let n=3+ri(2),at=[];while(n&&!(at=wallSpots(n)).length)n--;
+ const all=(T.quick?CAMP.quick:CAMP.haul[T.f])+(C.me===TAMSIN?1:0);S.cans=at.map(([x,y],i)=>({x:x*TS+12,y:y*TS+12,k:P.get,n:Math.floor(all/n)+(i<all%n?1:0),t:0,full:0,v:i}));
  /* one or two loose things of the other kinds, to walk over */
  const free=[];for(let i=0;i<FLOW.length;i++)if(FLOW[i]>5&&at_(i)==='.'&&!WINS.some(w=>hyp(w.x-i%COLS,w.y-(i/COLS|0))<2.2))free.push(i);
  for(let i=1+ri(2);i--&&free.length;){const q=free[ri(free.length)],o=GOODKEYS.filter(k=>k!==P.get);S.loose.push({x:X_(q),y:Y_(q),k:C.fuel<3&&rnd()<.5?'fuel':o[ri(o.length)],n:1})}
  /* whoever died here still has their pack */
  if(C.lost&&C.lost.k===T.k&&free.length){const far=free.filter(i=>FLOW[i]>8),q=(far.length?far:free)[ri((far.length?far:free).length)];S.cans.push({x:X_(q),y:Y_(q),lost:C.lost,k:'food',n:1,t:0,full:0,v:9})}
 }
+/* the first night: two or three containers a floor, one of each kind it holds at least */
+function firstCans(){
+ const F=FIRST[S.camp.leg],l=[];for(const k in F)for(let n=F[k];n>0;n-=2)l.push([k,Math.min(2,n)]);S.cans=wallSpots(l.length).map(([x,y],i)=>({x:x*TS+12,y:y*TS+12,k:l[i][0],n:l[i][1],t:0,full:0,v:i}));
+ if(S.camp.leg&1){const f=[];for(let i=0;i<FLOW.length;i++)if(FLOW[i]>3&&at_(i)==='.')f.push(i);if(f.length){const q=f[ri(f.length)];S.loose.push({x:X_(q),y:Y_(q),k:'aid',n:1})}}
+}
 const at_=i=>at(i%COLS,i/COLS|0);
 /* puts things in the pack and gives back what doesn't fit */
-function stow(k,n,x,y){const T=S.camp.trip,a=Math.min(n,Math.floor(packRoom()+1e-6));if(a>0){T.pack[k]=(T.pack[k]||0)+a;sfx('buy');float(x,y-30,'+'+a+' '+GOODS[k][0].toUpperCase(),GOODS[k][1],1)}if(a<n&&!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR PACK IS FULL','#ff8a5a',1)}return n-Math.max(0,a)}
+function stow(k,n,x,y){if(k==='aid')return heal(35)?(sfx('up'),0):n;const T=S.camp.trip,a=Math.min(n,Math.floor(packRoom()+1e-6));if(a>0){T.pack[k]=(T.pack[k]||0)+a;sfx('buy');float(x,y-30,'+'+a+' '+GOODS[k][0].toUpperCase(),GOODS[k][1],1)}if(a<n&&!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR PACK IS FULL','#ff8a5a',1)}return n-Math.max(0,a)}
 /* one thing out of the pack or back in. What you drop lies on this floor until you leave it */
 const nearCan=k=>(S.cans||[]).find(q=>q.seen&&q.n>0&&!q.lost&&q.k===k&&hyp(q.x-S.p.x,q.y-S.p.y)<44),here=k=>(S.heap[k]||0)+((nearCan(k)||{n:0}).n);
 function dropOne(k){const T=S.camp.trip;if(!(T.pack[k]>0))return;T.pack[k]--;S.heap[k]=(S.heap[k]||0)+1;S.heapAt=S.heapAt||{x:S.p.x,y:S.p.y+4}}
@@ -179,28 +228,29 @@ function searched(q){
 function stepCamp(dt){
  const C=S.camp,p=S.p;S.scan=null;const by=q=>hyp(q.x-p.x,q.y-p.y);
  if(S.sun>0&&(S.sun-=dt)<=0){raidOver();return true}
- if(C.step==='trip'){
+ if(S.pair&&S.pair.stray)for(const q of S.pair.folk)if(q.leave&&!q.gone&&stroll(q,dt))q.gone=true;
+ if(onTrip()){
   if(!p.moving&&S.phase!=='calm')for(const q of S.cans)if(q.n>0&&by(q)<30&&(packRoom()>=1||!q.seen)){S.scan=q;q.t+=dt;sfx('tick',200);if(q.t>=CAMP.scan){searched(q);/* no room for all of it: the pack opens, once it is quiet */if(packRoom()<1&&(q.n>0||q.lost)&&S.phase==='exit'&&!(S.deal>0)&&GOODKEYS.some(here)){openCamp('pack');return true}}break}
   for(const q of S.loose)if(q.n&&by(q)<18)q.n=stow(q.k,q.n,q.x,q.y);keep(S.loose,q=>q.n>0);
   /* a cleared floor stays quiet for a while. Then they climb back in, two at a time */
-  if(S.phase==='exit'&&!(S.deal>0)&&(S.quiet-=dt)<=0&&alive()<2&&(S.lag-=dt)<=0){if(!S.told){S.told=true;float(p.x,p.y-34,'MORE ARE COMING IN','#ff8a5a',1)}S.lag=3;spawnZ()}
+  if(C.step==='trip'&&S.phase==='exit'&&!(S.deal>0)&&(S.quiet-=dt)<=0&&alive()<2&&(S.lag-=dt)<=0){if(!S.told){S.told=true;float(p.x,p.y-34,'MORE ARE COMING IN','#ff8a5a',1)}S.lag=3;spawnZ()}
  }
  if(raiding()&&S.pair&&!(S.sun>0))for(const q of S.pair.folk){if(!q.dead||q.gone)continue;q.down-=dt;if(C.day<2)q.down=Math.max(q.down,8);
   if(!p.moving&&by(q)<30){S.scan=q;q.up+=dt;sfx('step',300);if(q.up>=CAMP.help){q.dead=false;q.down=q.up=0;q.hp=q.max/2;sfx('up');float(q.x,q.y-34,q.n.toUpperCase()+' IS UP','#7dffa0',1);continue}}
   if(q.down<=0){q.gone=true;C.folk[q.id].alive=false;sfx('no');float(q.x,q.y-34,(q.id?q.n.toUpperCase():'YOUR FRIEND')+' IS DEAD','#ff5a4a',1)}}
- if(athome()&&S.pair){S.pair.t+=dt;if(C.day===1&&!C.told.ready&&!WINS.some(w=>S.rooms[w.room]&&w.boards<6)){C.told.ready=1;C.boards=WINS.map(w=>w.boards);campSave();const i=talker(1,2)??0;say(i,'That will hold for now. They will come back tonight. Tell me when you are ready.',9)}}
+ if(athome()&&S.pair){S.pair.t+=dt;wander(dt);if(C.day===1&&!C.told.ready&&!WINS.some(w=>S.rooms[w.room]&&w.boards<6)){C.told.ready=1;C.boards=WINS.map(w=>w.boards);campSave();const i=talker(1,2)??0;say(i,'That will hold for now. They will come back tonight. Tell me when you are ready.',9)}}
  return false;
 }
 /* somebody at home went down */
-function campFallen(q){q.dead=true;q.hp=0;q.down=CAMP.down;q.up=0;sfx('no');S.shake=Math.max(S.shake,4);stain(q.x,q.y,8);float(q.x,q.y-34,q.n.toUpperCase()+' IS DOWN','#ff5a4a',1);const o=livePair()[0];if(o)tell(o.n,q.n+' is down! Stand still beside '+(q.i?'Owen':q.n)+' to help.',4)}
+function campFallen(q){q.dead=true;q.hp=0;q.down=CAMP.down;q.up=0;sfx('no');S.shake=Math.max(S.shake,4);stain(q.x,q.y,8);float(q.x,q.y-34,q.n.toUpperCase()+' IS DOWN','#ff5a4a',1);const o=livePair()[0];if(o)tell(o.n,q.n+' is down! Stand still beside '+q.n+' to help.',4)}
 /* you ran out of health. True when somebody else can carry on */
 function campDown(){
  const C=S.camp,p=S.p;
  if(raiding()){const q=S.pair.folk.find(q=>!q.dead);if(!q)return false;const was=C.me;p.hp=0;putAway();const o=homePerson(was,p.x/TS|0,p.y/TS|0,null,false);o.x=p.x;o.y=p.y;o.n=myName(was)==='You'?'Your friend':myName(was);o.dead=true;o.hp=0;o.down=CAMP.down;S.pair.folk=S.pair.folk.filter(e=>e!==q).concat(o);
   C.folk[q.id].hp=q.hp;wear(q.id);p.x=q.x;p.y=q.y;p.inv=2.5;S.warp=.3;resolve(p);flow(true);sfx('dead');float(p.x,p.y-40,'YOU ARE '+q.n.toUpperCase()+' NOW','#8fd0ff',1);hud();return true}
  if(C.step!=='trip')return false;
- const f=me(),n=myName(C.me),guns=[...C.trip.guns,...f.guns.splice(1)];f.alive=false;f.hp=0;C.kills=S.kills;const o=aliveFolk();C.lost=packed()||guns.length?{k:C.trip.k,pack:C.trip.pack,guns,n:n==='You'?'Your friend':n}:C.lost;sfx('dead');if(!o.length)return false;
- C.gone={i:C.me,k:C.trip.k,f:C.trip.f,pack:packed()||guns.length};C.me=o[0].i;C.trip=null;C.step='day';openCamp('lost');return true;
+ C.gone.push(C.me);const f=me(),n=myName(C.me),guns=[...C.trip.guns,...f.guns.splice(1)];f.alive=false;f.hp=0;C.kills=S.kills;const o=aliveFolk();C.lost=packed()||guns.length?{k:C.trip.k,pack:C.trip.pack,guns,n:n==='You'?'Your friend':n}:C.lost;sfx('dead');if(!o.length)return false;
+ C.fell={i:C.me,k:C.trip.k,f:C.trip.f,pack:packed()||guns.length};C.me=o[0].i;C.trip=null;C.step='day';openCamp('lost');return true;
 }
 /* ----- guns. Everybody carries the pistol and one more. The others hang on the rack at home, and attachments go along to whichever gun is taken up, as far as they fit ----- */
 function moveMods(from,to){to.m=to.m||{};for(const k of MODS)while(mod(from,k)&&takes(to,k)){to.m[k]=mod(to,k)+1;from.m[k]--;if(!from.m[k])delete from.m[k]}to.mag=maxMag(to);from.mag=Math.min(from.mag,maxMag(from))}
@@ -218,7 +268,7 @@ function canLoad(w){
 function loaded(w){if(freeAmmo(w))return maxMag(w);const need=ammoFor(w);if(S.amm>=need){S.amm-=need;return maxMag(w)}const n=Math.floor(S.amm*CAMP.per[w.id]*maxMag(w));S.amm=0;return Math.min(maxMag(w),w.mag+n)}
 /* ----- what you can use at home ----- */
 function campInfo(){
- if(S.camp.step==='trip'&&S.phase==='exit'&&!(S.deal>0)){const o=GOODKEYS.filter(here);return{t:'Open pack',sub:packRoom()<1?o.length?'Full, more is here':'Full':'Room for '+packRoom(),ok:true,go(){openCamp('pack')}}}
+ if(onTrip()&&S.phase==='exit'&&!(S.deal>0)){const w=stray();if(w&&hyp(w.x-S.p.x,w.y-S.p.y)<46)return aliveFolk().length>=CAMP.house?{t:'The house is full',sub:`${CAMP.house} people is all it holds`,ok:false}:{t:'Bring '+w.n+' home',sub:FOLK[S.pair.stray].t,ok:true,go:bringHome};const o=GOODKEYS.filter(here);return{t:'Open pack',sub:packRoom()<1?o.length?'Full, more is here':'Full':'Room for '+packRoom(),ok:true,go(){openCamp('pack')}}}
  if(!athome()||!S.pair)return null;const p=S.p,d=(x,y)=>hyp(x*TS-p.x,y*TS-p.y),C=S.camp,set=WINS.every(w=>!S.rooms[w.room]||w.boards>5);
  const q=S.pair.folk.map(q=>[hyp(q.x-p.x,q.y-p.y),q]).sort((a,b)=>a[0]-b[0])[0];
  if(C.day===1)return q&&q[0]<40||d(8,17)<62||d(9.5,3.4)<44?set?{t:'Wait for dark',sub:'Night 2 begins',ok:true,go(){toRaid()}}:{t:'Not yet',sub:'Board up the windows first',ok:false}:null;
@@ -227,15 +277,15 @@ function campInfo(){
  if(d(9.5,3.4)<44)return{t:attacked()?'Wait for them':'Go out tonight',ok:true,go(){openCamp('night')}};
  return null;
 }
-const CHAT={0:['I had a better chair at the front desk.','Bring back something that isn\'t beans.'],1:['I was a nurse on this floor. The coffee was worse then.','I count the boards at night. It helps.','If you see a red scarf out there, leave it where it is.','The ward still smells the same.'],2:['I used to fix elevators. Nobody has asked me about elevators in a while.','The leg is better. Don\'t tell Marta I walked on it.','A generator is just an engine that stays home.','Forty of us went to that hotel. I only came for the bar.']};
-function chat(i){const C=S.camp,l=CHAT[i],n=C.told['c'+i]|0,low=C.food<Math.ceil(aliveFolk().length/2);C.told['c'+i]=n+1;say(i,low&&n%2===0?'We don\'t have enough food for tomorrow. Somebody has to go out.':l[n%l.length],6)}
+const CHAT={3:['Let me see that arm. The other one.','Sleep is medicine too. The cheap kind.'],4:['Somebody ate the good beans. I am not angry.','Salt. If you see salt, bring salt.'],5:['Third window from the stove. That is the good one.','You breathe too much when you aim.'],6:['I could carry that stove, you know. Not far.','Ten years of pianos. This is easier.'],7:['I still wake up running.','The trail is quicker if you don\'t look back.'],8:['Brass, powder, patience. Mostly patience.','Don\'t smoke near my bench.'],9:['Behind the third shelf. It\'s always behind the third shelf.','I found this place twice before you did.'],10:['I sang in a choir. No, I won\'t.','Quiet night. I don\'t trust it.'],0:['I had a better chair at the front desk.','Bring back something that isn\'t beans.'],1:['I was a nurse on this floor. The coffee was worse then.','I count the boards at night. It helps.','If you see a red scarf out there, leave it where it is.','The ward still smells the same.'],2:['I used to fix elevators. Nobody has asked me about elevators in a while.','The leg is better. Don\'t tell Marta I walked on it.','A generator is just an engine that stays home.','Forty of us went to that hotel. I only came for the bar.']};
+function chat(i){const C=S.camp,l=CHAT[i],n=C.told['c'+i]|0,low=C.food<foodNeed();C.told['c'+i]=n+1;say(i,low&&n%2===0?'We don\'t have enough food for tomorrow. Somebody has to go out.':l[n%l.length],6)}
 /* ----- in the room: containers, loose things, who is down, and the shut doors ----- */
 const DOORSET='bcd';
 function drawCamp(ox,oy){
- if(!S.camp)return;if(MP.hide)for(const k of DOORSET)if(!S.open[k]&&DOORS[k])drawDoor(g,DOORS[k],ox,oy);
+ if(!S.camp)return;if(MP.hide){drawStores(ox,oy);for(const k of DOORSET)if(!S.open[k]&&DOORS[k])drawDoor(g,DOORS[k],ox,oy)}
  const ring=(x,y,q,c)=>{g.strokeStyle='#0009';g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,0,TAU);g.stroke();g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,-PI/2,-PI/2+TAU*Math.min(1,q));g.stroke()};
  for(const q of S.cans||[]){const X=q.x-12-ox|0,Y=q.y-38-oy|0,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X+x,Y+y,w,h)},open=q.n<=0;if(X<-40||X>VW+20||Y<-50||Y>VH+20)continue;
-  if(q.lost||q.v===9)drawBody(q,q.x-ox|0,q.y-oy|0,open);else(S.camp.trip&&S.camp.trip.k==='hotel'?q.v&1?drawCupboard:drawFridge:q.v&1?drawLocker2:drawToolbox)(R,open);
+  if(q.lost||q.v===9)drawBody(q,q.x-ox|0,q.y-oy|0,open);else(S.camp.trip&&(S.camp.trip.k==='hotel'||q.k==='food')?q.v&1?drawCupboard:drawFridge:q.v&1?drawLocker2:drawToolbox)(R,open);
   if(S.scan===q)ring(q.x-ox,q.y-oy,q.t/CAMP.scan,GOODS[q.k][1])}
  if(S.heapAt){let i=0;for(const k of GOODKEYS)if(S.heap[k]>0){const x=S.heapAt.x-ox+(i++*15)-12|0,y=S.heapAt.y-oy|0;g.fillStyle='#0006';g.fillRect(x-7,y+2,14,3);drawGood(k,x,y)}}
  for(const q of S.loose||[]){const x=q.x-ox|0,y=q.y-oy-4+Math.sin(S.t*4+q.x)*2|0;g.fillStyle='#0006';g.fillRect(x-6,(q.y-oy|0)+3,12,3);drawGood(q.k,x,y)}
@@ -243,6 +293,12 @@ function drawCamp(ox,oy){
 }
 /* the light that says there is something in it. Drawn over the dark, on for half of every second */
 function campGlow(ox,oy){for(const q of S.cans||[])if(q.n>0&&(S.t*2+q.v*.35|0)%2===0){const x=q.x-ox|0,y=q.y-oy-(q.v===9?14:q.v&1?33:27)|0,c='#ffd257';spot(c,x,y,13,.38);g.globalAlpha=1;g.fillStyle='#fff3b8';g.fillRect(x-1,y-1,3,3)}g.globalAlpha=1}
+/* what is left of the food and the fuel, where you can see it: one tin on the shelf for each food, and a can by the generator for each fuel */
+function drawStores(ox,oy){
+ const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)},X=3*TS+2,Y=13*TS-6,n=Math.min(18,plainN(C.food));
+ for(let i=0;i<n;i++){const s=i<6?1:i<12?0:-1,x=X+3+i%6*6.6|0,y=Y+3+s*12;R(x,y,6,9,'#0d0b10');R(x,y+1,5,7,['#c8402c','#d8a83a','#5f8a4a','#8fa0b0'][(i*3+(i/6|0))%4]);R(x,y+3,5,2,'#f0ead8')}
+ for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=6*TS+66+i%3*15,y=6*TS+20+(i/3|0)*17,c=i&1?'#a8402c':'#c23b2c';R(x+1,y+17,13,3,'#0006');R(x,y,13,18,'#0d0b10');R(x+1,y+1,11,16,c);R(x+1,y+1,2,16,shade(c,1.3));R(x+3,y-3,6,4,'#0d0b10');R(x+4,y-2,4,3,shade(c,.7));R(x+3,y+6,7,4,'#f0dc9a')}
+}
 function drawFridge(R,o){R(-1,33,27,5,'#0006');R(0,0,24,36,'#0d0b10');R(1,1,22,34,'#c3ccca');R(1,1,22,2,'#eef4f2');R(21,2,2,33,'#8f9b9a');if(o){R(3,5,17,28,'#171a1e');for(const y of[12,20,28])R(3,y,17,1,'#5f6a6c');R(-6,3,7,32,'#0d0b10');R(-5,4,5,30,'#aab4b4')}else{R(1,13,22,1,'#6b7675');R(4,6,2,5,'#5f6a6c');R(4,17,2,8,'#5f6a6c');R(12,18,6,5,'#e0b83a')}}
 function drawCupboard(R,o){R(-1,33,27,5,'#0006');R(0,6,24,30,'#0d0b10');R(1,7,22,28,'#8a5a34');R(1,7,22,2,'#b98050');if(o){R(4,11,16,21,'#1c120a');R(4,21,16,1,'#5a3c22');R(-5,10,6,24,'#0d0b10');R(-4,11,4,22,'#6f482a')}else{R(3,11,8,21,'#6f482a');R(13,11,8,21,'#6f482a');R(9,20,2,3,'#ffd257');R(13,20,2,3,'#ffd257')}}
 function drawToolbox(R,o){R(-1,33,27,5,'#0006');R(0,12,24,24,'#0d0b10');R(1,13,22,22,'#a33327');R(1,13,22,2,'#d0584a');if(o){R(2,5,20,9,'#0d0b10');R(3,6,18,6,'#7a241b');R(3,14,18,6,'#15110f')}else{R(8,8,8,5,'#0d0b10');R(9,9,6,2,'#c9cfd8')}for(const y of[21,28])R(2,y,20,1,'#6a1d15'),R(9,y+2,6,2,'#c9cfd8')}
@@ -250,17 +306,18 @@ function drawLocker2(R,o){R(-1,33,27,5,'#0006');R(1,0,22,36,'#0d0b10');R(2,1,20,
 function drawBody(q,x,y,open){g.fillStyle='#0007';g.fillRect(x-14,y-3,28,8);g.save();g.translate(x,y);g.rotate(PI/2);g.drawImage(chr('lost',4,0,0).c,-15,-22);g.restore();g.fillStyle='#0d0b10';g.fillRect(x-6,y-9,13,12);g.fillStyle=open?'#2a2016':'#6b7a3c';g.fillRect(x-5,y-8,11,10)}
 function drawGood(k,x,y){
  const R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};
- if(k==='food'){R(-6,-10,12,13,'#0d0b10');R(-5,-9,10,11,'#c8402c');R(-5,-9,10,2,'#d8dcde');R(-5,-4,10,3,'#f0ead8')}
+ if(k==='aid'){R(-8,-10,16,13,'#0d0b10');R(-7,-9,14,11,'#e8e2cf');R(-2,-8,4,9,'#c23b2c');R(-5,-5,10,3,'#c23b2c')}
+ else if(k==='food'){R(-6,-10,12,13,'#0d0b10');R(-5,-9,10,11,'#c8402c');R(-5,-9,10,2,'#d8dcde');R(-5,-4,10,3,'#f0ead8')}
  else if(k==='scrap'){R(-8,-7,16,10,'#0d0b10');R(-7,-6,14,8,'#8a939c');R(-7,-6,14,2,'#c9d2da');R(-3,-3,5,4,'#4a525a')}
  else if(k==='ammo'){R(-8,-8,16,11,'#0d0b10');R(-7,-7,14,9,'#5f6a3c');R(-7,-7,14,2,'#8a9858');R(-4,-3,8,3,'#e0c04a')}
  else{R(-6,-12,12,15,'#0d0b10');R(-5,-9,10,11,'#c23b2c');R(-5,-9,2,11,'#e8705c');R(-3,-11,5,3,'#7a241b');R(-2,-5,6,3,'#f0dc9a')}
 }
 /* ----- the readouts ----- */
 const campNo=()=>{const C=S.camp;return C.step==='n1'?C.leg<4?C.leg+1:1:C.step==='trip'?C.trip.f+1:C.step==='day'?C.day:nightNo()};
-const plainN=n=>Math.floor(n+1e-6),campBar=()=>{const C=S.camp;return C.step==='trip'?`Pack ${packed()}/${packCap()}`:C.step==='day'&&C.day>1?`Noise ${Math.min(C.noise,CAMP.noise)}/${CAMP.noise}`:C.step==='n1'&&C.leg<4?'$'+S.points:''};
+const plainN=n=>Math.floor(n+1e-6),campBar=()=>{const C=S.camp;return onTrip()?`Pack ${packed()}/${packCap()}`:C.step==='day'&&C.day>1?`Noise ${Math.min(C.noise,CAMP.noise)}/${CAMP.noise}`:''};
 function campChips(){
  const C=S.camp,b=(t,c)=>`<b style="background:${c}">${t}</b>`;
- if(C.step==='trip'){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')}
+ if(onTrip()){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')+(S.pair&&S.pair.stray&&!S.pair.asked?b(S.pair.folk[0].n.toUpperCase()+(stray()?' ALIVE':' IS DEAD'),stray()?'#24506a':'#6a2420'):'')}
  if(raiding())return S.phase==='fight'&&S.total?b(`WAVE ${clamp(4-Math.ceil(S.left/Math.ceil(S.total/3)),1,3)} OF 3`,'#6a2420')+(magsLeft()>=0?b(magsLeft()+' MAGS','#4a4a2a'):''):'';
  if(C.step==='day')return C.day===1?b(C.told.ready?'WAIT FOR DARK':`WINDOWS ${WINS.filter(w=>S.rooms[w.room]&&w.boards>5).length}/${WINS.filter(w=>S.rooms[w.room]).length}`,'#5a4a1c'):GOODKEYS.map(k=>b(GOODS[k][0].toUpperCase()+' '+plainN(C[k]),'#1c212c')).join('');
  return'';

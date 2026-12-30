@@ -31,6 +31,7 @@ function screen(k){
  if(k==='title')add(titleScreen()),stand(0);
  if(k==='pick')add(pickScreen()),pickInfo();
  if(k==='camp')add(campScreen());
+ if(k==='scene')add(sceneScreen());
  if(k==='look'){
   add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+
   Object.keys(LABEL).map(q=>`<div class="opt"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}">`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="${CFG.look[q]===i}"${v[0]==='#'?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:'>'+(v||'None')}</button>`).join('')+'</div></div>').join(''))}
@@ -40,7 +41,7 @@ function screen(k){
  if(k==='help')add(helpScreen());
  if(k==='runs')add(runsScreen());
  if(k==='risk'){dealtAt=performance.now();add(riskScreen());sel=null;riskBar()}
- if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?(S.risk?'You cleared it in the dark':'You opened the safe')+': take two cards':dark()?'Take one card, then turn the power back on':'Take one card, then find the '+(MP.way||'stairs')}</p><p class="have">${stallText(S.round+1)}</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go f-steel" data-c="none" aria-pressed="false">Take nothing</button><button class="go f-steel" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
+ if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?(S.risk?'You cleared it in the dark':'You opened the safe')+': take two cards':dark()?'Take one card, then turn the power back on':'Take one card, then find the '+(MP.way||'stairs')}</p><p class="have">${stallText(S.round+1)}</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go f-steel" data-c="none" aria-pressed="false">Take nothing</button><button class="go f-steel" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>${S.camp&&S.rolls<1?'No rerolls left':`Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})`}</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
  if(k==='shop')add(shopScreen()),takeBar()
  if(k==='end')add(endScreen());
  if(k==='pause'){add('<h1>Paused</h1><p>'+(S.camp?campWhere()+', ':S.M.deep?'Floor '+(S.phase==='calm'?S.round+1:S.round)+', ':'')+MP.name+': '+MP.rooms[roomOf(S.p.x/TS|0,S.p.y/TS|0)][0]+'</p>'+(S.key?'<p class="have">You carry a key. It opens a door on this place\'s last floor.</p>':'')+(S.M.cards?chips():'')+'<div class="row">'+btn('resume','Resume')+btn('settings','Settings',1)+'</div>'+(S.M.deep&&S.line?'<p class="heard">'+(S.camp?S.who:'Radio')+': '+S.line+'</p>':''));o.append(miniMap());
@@ -49,6 +50,7 @@ function screen(k){
  if(k==='dead')add(S.camp?campDead():`<h1>You died</h1>${S.daily?`<p class="rec">Daily run, ${dayName(S.daily)}${S.scored?'':'. Only the first try counts'}</p>`:''}${S.record?'<p class="rec">'+(S.M.deep?'Deepest yet!':'New best round!')+'</p>':''}${gotNow()}<div class="st">${S.M.deep?`<span>Floor</span><b>${S.round||1}</b><span>${S.daily?'Today\'s score':'Deepest floor'}</span>`:`<span>Round</span><b>${S.round}</b><span>Best round</span>`}<b>${S.daily?'Floor '+(DAYS[S.daily]||{r:1}).r:B}</b><span>Kills</span><b>${S.kills}</b>${S.M.deep?'':`<span>Points earned</span><b>${S.earned}</b>`}</div>${S.M.cards?chips():''}${S.daily?btn('share','Share result')+btn('daily','Play it again',1):btn('start','Play again')}${btn('quit','Main menu',1)}`);
 }
 $('ov').addEventListener('click',e=>{
+ if(mode==='scene')return sceneTap(e.target.closest('[data-k=skip]')?'skip':'');
  if(VIEW.then)return skipDoor();if(performance.now()-swiped<250)return;
  const b=e.target.closest('button');if(!b)return;audio();const a=b.dataset.a;
  if(scr==='dead'&&performance.now()-deadAt<1400)return;
@@ -86,4 +88,4 @@ function sure(b){
  const reset=()=>{for(const q of document.querySelectorAll('#ov .sure')){q.textContent=q.dataset.was;delete q.dataset.sure;q.classList.remove('sure')}};
  reset();b.dataset.was=b.textContent;b.dataset.sure=performance.now();b.classList.add('sure');b.textContent=b.dataset.a==='quit'&&(S.camp?CAMPHELD:mySave())?'Saved: '+(S.camp?campSaid(CAMPHELD):saveName(slotOf())).toLowerCase()+'. Tap again':'End this run? Tap again';sfx('step');clearTimeout(sureT);sureT=setTimeout(reset,4000);return false;
 }
-function pause(){if(mode==='camp')return campBack();if(mode==='shop')return closeShop();if(mode==='play'){mode='pause';joyEnd();for(const k in keys)keys[k]=false;screen('pause')}else if(mode==='pause'){mode='play';screen();acc=0}}
+function pause(){if(mode==='scene')return sceneTap('skip');if(mode==='camp')return campBack();if(mode==='shop')return closeShop();if(mode==='play'){mode='pause';joyEnd();for(const k in keys)keys[k]=false;screen('pause')}else if(mode==='pause'){mode='play';screen();acc=0}}
