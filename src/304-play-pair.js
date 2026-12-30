@@ -32,7 +32,7 @@ const tell=(who,t,s=5)=>{S.who=who;S.said=S.line=t;S.sayT=s;S.pa=S.own=S.crackle
 const livePair=()=>S.pair&&!S.pair.safe?S.pair.folk.filter(q=>!q.dead):[];
 /* their window gets a steady share for as long as one of them lives, so a floor with more windows is no safer for them */
 function pairTurn(){
- const P=S.pair;if(!P||!livePair().length)return null;P.came++;if(P.sent>=PAIR.share*P.came||S.z.filter(z=>z.w===P.w&&z.st!=='hunt').length>3)return null;P.sent++;return P.w}
+ const P=S.pair;if(P&&P.home)return raiding()?waveWindow():null;if(!P||!livePair().length)return null;P.came++;if(P.sent>=PAIR.share*P.came||S.z.filter(z=>z.w===P.w&&z.st!=='hunt').length>3)return null;P.sent++;return P.w}
 /* zombies. True when this has moved the zombie, false when it hunts you like any other */
 function pairZ(z,dt){
  if(z.st!=='hunt'||z.k==='boss'||z.loot)return false;const l=livePair().filter(q=>!q.leave),d=hyp(S.p.x-z.x,S.p.y-z.y);if(!l.length)z.prey=null;if(!l.length||d<PAIR.turn)return false;
@@ -82,18 +82,18 @@ function placeHolders(){
  if(folk.length)S.pair={safe:true,ws,hello:folk.length>1?'We said we would hold a side. It is ours. You take the tall one.':'This side is mine. You take the tall one.',folk,theirs:0,t:0};
 }
 /* a window nobody comes through, because they stand at it */
-const heldWindow=w=>!!S.pair&&(S.pair.safe?S.pair.ws.includes(w):S.pair.w===w&&livePair().length>0),helpers=()=>S.pair&&S.pair.safe?S.pair.folk.length:0;
+const heldWindow=w=>!!S.pair&&(S.pair.safe?S.pair.ws.includes(w):!S.pair.home&&S.pair.w===w&&livePair().length>0),helpers=()=>S.pair&&S.pair.safe?S.pair.folk.length:0;
 /* the labs keep the ones who died, in the tubes of floor 29 */
 const lostOnes=()=>(S.round+1)%NIGHT===29?metAll().filter(q=>!q.alive).slice(-4):[];
 /* the two of them, once a step: shoot what comes, and the guard boards up when nothing does */
 function stepPair(dt){
  const P=S.pair;P.t+=dt;if(P.hello&&S.sayT<=0){if(!P.over&&P.folk[0]&&!P.folk[0].dead)tell(P.folk[0].n,P.hello,7);P.hello=''}else if(P.hello&&!P.cry&&P.t>.8){P.cry=true;if(!P.safe&&P.folk[0])float(P.folk[0].x,P.folk[0].y-34,'OVER HERE!','#8fd0ff',1)}
- for(const q of P.folk){if(q.dead||q.leave)continue;q.muz-=dt;q.hurt-=dt;q.cd-=dt;let b=null,bs=1e9;
+ for(const q of P.folk){if(q.dead||q.leave)continue;q.muz-=dt;q.hurt-=dt;q.cd-=dt;let b=null,bs=1e9;const home=P.home&&!P.safe,walks=home&&fightMove(q,dt);
   for(const z of S.z){if(z.dead||z.k==='boss'||!targetable(z))continue;const d=hyp(z.x-q.x,z.y-q.y),v=d*(z.prey?.5:1);if(d>PAIR.range*TS||v>=bs||!sees(q.x,q.y,z.x,z.y))continue;bs=v;b=z}
-  if(!b){if(P.safe)continue;/* at home everyone minds a window of their own */const w=q.w||P.w;if(!q.i&&w.boards<6&&S.phase!=='exit'&&(q.fix+=dt)>=PAIR.fix){q.fix=0;w.boards++;sfx('board',120);burst(w.cx,w.cy,8,3,'#c9a06a',30)}
+  if(!b){if(P.safe)continue;/* at home everyone minds a window of their own */const w=q.w||P.w;if(walks)continue;if(!q.i&&w.boards<6&&(!home||hyp(w.cx-q.x,w.cy-q.y)<40)&&S.phase!=='exit'&&(q.fix+=dt)>=PAIR.fix){q.fix=0;w.boards++;sfx('board',120);burst(w.cx,w.cy,8,3,'#c9a06a',30)}
    if(!q.i){q.busy=w.boards<6&&S.phase!=='exit';q.ang=Math.atan2(-w.ny,-w.nx);face(q,-w.nx,-w.ny)}continue}
-  q.busy=false;q.ang=Math.atan2(b.y-q.y,b.x-q.x);face(q,b.x-q.x,b.y-q.y);if(q.cd>0)continue;q.cd=PAIR.wait[q.i]*(.85+rnd()*.3);q.muz=.06;sfx('s0',140);
-  const t=grab(FXP.tr);if(t)Object.assign(t,{x:q.x+Math.cos(q.ang)*14,y:q.y-12+Math.sin(q.ang)*14,x2:b.x,y2:b.y-12,t:.07,c:'#bfe0ff',w:1});const k=S.kills;hurtZ(b,S.M.hp(S.round)*PAIR.fire[q.i]*(P.safe?.75:1)*(q.id===NELL?1.5:1),{ally:true,a:q.ang,kb:8});P.theirs+=S.kills-k;
+  q.busy=false;q.ang=Math.atan2(b.y-q.y,b.x-q.x);face(q,b.x-q.x,b.y-q.y);if(q.cd>0)continue;q.cd=(home&&!q.i?FIGHT.wait:PAIR.wait[q.i])*(.85+rnd()*.3);q.muz=.06;sfx('s0',140);
+  const t=grab(FXP.tr);if(t)Object.assign(t,{x:q.x+Math.cos(q.ang)*14,y:q.y-12+Math.sin(q.ang)*14,x2:b.x,y2:b.y-12,t:.07,c:'#bfe0ff',w:1});const k=S.kills;hurtZ(b,S.M.hp(S.round)*(home?q.i?PAIR.fire[1]:theirHit(q):PAIR.fire[q.i]*(P.safe?.75:1)),{ally:true,a:q.ang,kb:8});P.theirs+=S.kills-k;
  }
 }
 const pairText=()=>{if(S.pair.home||S.pair.stray)return'';const P=S.pair,l=livePair();return P.over?P.gift?'THEY HAVE A GIFT':'':l.length>1?P.folk.map(q=>q.n.toUpperCase()).join(' AND ')+' ALIVE':l.length?'ONLY '+l[0].n.toUpperCase()+' IS LEFT':'THEY ARE GONE'};
@@ -102,7 +102,7 @@ const pairArrows=()=>S.pair.home?S.pair.safe?[]:S.pair.folk.filter(q=>!q.gone&&(
 function drawPerson(q,ox,oy){
  if(q.gone)return;const x=Math.round(q.x-ox),y=Math.round(q.y-oy);if(x<-40||x>VW+40||y<-20||y>VH+50)return;const a=((Math.round(q.ang/(TAU/16))%16)+16)%16,up=a>8,c=chr(q.v<0?'player':'friend',Math.max(0,q.v),q.i?q.face===1?2:q.face:q.face,q.moving?(q.anim|0)&3:0).c,R=(u,v,w,h,k)=>{g.fillStyle=k;g.fillRect(x+u,y+v,w,h)};
  if(q.dead){R(-13,-6,26,9,'#0007');g.save();g.translate(x,y);g.rotate(q.flip?PI/2:-PI/2);g.drawImage(c,-15,-22);g.restore();return}
- const j=q.busy?((S.t*7|0)&1):0,low=q.i?8:0,gun=()=>{if(q.busy||q.calm||q.leave)return;g.drawImage(gunAt('pistol',a),x-28,y-38+low);if(q.muz>0){g.fillStyle='#ffd86b';g.fillRect(x+Math.cos(q.ang)*13-2|0,y-12+low+Math.sin(q.ang)*13|0,5,4)}},put=(h,dy)=>{if(q.face===2&&q.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,0,0,30,h,-15,y-37+dy,30,h);g.restore()}else g.drawImage(c,0,0,30,h,x-15,y-37+dy,30,h)};
+ const j=q.busy?((S.t*7|0)&1):0,low=q.i?8:0,gun=()=>{if(q.busy||q.calm||q.leave)return;g.drawImage(gunAt(S.pair.home?S.camp.folk[q.id].guns.at(-1).id:'pistol',a),x-28,y-38+low);if(q.muz>0){g.fillStyle='#ffd86b';g.fillRect(x+Math.cos(q.ang)*13-2|0,y-12+low+Math.sin(q.ang)*13|0,5,4)}},put=(h,dy)=>{if(q.face===2&&q.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,0,0,30,h,-15,y-37+dy,30,h);g.restore()}else g.drawImage(c,0,0,30,h,x-15,y-37+dy,30,h)};
  if(q.i){/* sitting against the wall, legs out, one of them bandaged */
   const s=q.flip?-1:1,L=(u,v,w,h,k)=>R(s>0?u:-u-w,v,w,h,k),pants=FRIENDS[q.v][4];R(-12,-2,26,6,'#0007');L(-6,3,15,3,'#4a1512');if(up)gun();put(28,low);L(-6,-3,17,6,'#14100c');L(-5,-2,14,4,pants);L(1,-2,5,4,'#e8e2cf');L(3,-1,2,2,'#a8302a');L(9,-4,4,7,'#14100c');L(10,-3,2,5,'#3a2a20');if(!up)gun()}
  else{R(-8,-2,16,4,'#0007');if(up)gun();put(c.height,j);if(!up)gun();if(q.busy){R(q.flip?-13:9,-24+j*8,4,8,'#6f5238');R(q.flip?-15:7,-26+j*8,8,4,'#c8d0d4')}}

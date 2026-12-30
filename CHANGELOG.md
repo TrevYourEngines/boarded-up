@@ -2,6 +2,17 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.38.0 - 2026-12-30
+
+Daybreak:
+
+- The house has a new layout: a living room, kitchen, bedroom and garage around a hall, with the ward and the workshop at the end. Rooms differ in size, and you can always go round another way.
+- The other survivors now move in an attack. They go after zombies inside, step back from claws and help each other up, and you too.
+- They hit harder, with the gun they own. Give them a good one from the rack.
+- More zombies attack, and how many depends on how many people live in the house.
+- Each wave comes mostly through two rooms. The screen names them.
+- After an attack the sun comes up slowly, with warm beams through the windows.
+
 ## 1.37.0 - 2026-12-30
 
 A new start screen for three ways to play:
