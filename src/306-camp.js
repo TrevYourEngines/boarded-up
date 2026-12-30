@@ -105,15 +105,22 @@ function homeLaid(){
 const DUSK=[.86,.92,1.2],DAWN=[1.38,1.02,.78],goldDay=()=>S.camp.day<2||!S.camp.noise;
 /* the room goes from night to gold while S.sun runs down. The lamps give way halfway */
 function sunrise(){const k=clamp(1-S.sun/CAMP.sunup,0,1),a=S.camp.light?.2:.15,q=Math.min(1,k*1.5);MP.amb=a+(.62-a)*k;MP.tone=DUSK.map((v,i)=>v+(DAWN[i]*1.05-v)*q);if(!MP.notorch&&k>.5)campLight()}
-/* sunbeams through every window of an open room: three strips, one for each gap, as far as the wall behind. Dust hangs in them */
+/* the low sun. It stands in one place, so its light only comes straight in through the windows that face it, and always the same way.
+   Each of those puts the shape of its panes on the floor nearby, or thin slits when it is boarded up, with a faint shaft in the air between. The other windows only glow */
+const SUNWAY=[.74,-.67],PANE={from:24,to:66,soft:3};
 function drawBeams(ox,oy){
- if(!S.camp||!MP.hide)return;const k=S.sun>0?Math.min(1,(1-S.sun/CAMP.sunup)*1.4):athome()?goldDay()?.75:.34:0;if(k<=0)return;g.globalAlpha=1;
- for(const w of WINS){if(!S.rooms[w.room])continue;const X=w.cx-ox,Y=w.cy-oy;if(X<-190||X>VW+190||Y<-190||Y>VH+190)continue;
-  const dx=w.nx+(w.ny?.42:0),dy=w.ny+(w.nx?.42:0),m=hyp(dx,dy),u=dx/m,v=dy/m,x0=w.cx+w.nx*13,y0=w.cy+w.ny*13,L=Math.min(ray(x0,y0,Math.atan2(v,u),190),190);if(L<20)continue;
-  const G=g.createLinearGradient(x0-ox,y0-oy,x0-ox+u*L,y0-oy+v*L);G.addColorStop(0,`rgba(255,196,104,${.5*k})`);G.addColorStop(.55,`rgba(255,160,70,${.24*k})`);G.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=G;
-  const lx=w.ny?1:0,ly=w.nx?1:0;for(const o of[-9,-2,5]){const a=x0-ox+lx*o,b=y0-oy+ly*o,e=o*1.7;g.beginPath();g.moveTo(a,b);g.lineTo(a+lx*5,b+ly*5);g.lineTo(x0-ox+u*L+lx*(e+9),y0-oy+v*L+ly*(e+9));g.lineTo(x0-ox+u*L+lx*e,y0-oy+v*L+ly*e);g.closePath();g.fill()}
-  if(CFG.fx)for(let i=0;i<7;i++){const s=(i*.37+w.x*.13+S.t*(.012+i*.003))%1,a=Math.sin(S.t*.7+i*2.1)*9;g.globalAlpha=k*.7*Math.sin(s*PI);g.fillStyle='#ffe6b0';g.fillRect(x0-ox+u*L*s+lx*a|0,y0-oy+v*L*s+ly*a|0,1+(i&1),1+(i&1))}g.globalAlpha=1}
- if(S.sun>0){g.globalAlpha=.13*k;g.fillStyle='#ff9440';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
+ if(!S.camp||!MP.hide)return;const k=S.sun>0?Math.min(1,(1-S.sun/CAMP.sunup)*1.4):athome()?goldDay()?.8:.4:0,[u,v]=SUNWAY;
+ for(const w of WINS){if(!S.rooms[w.room])continue;const X=w.cx+w.nx*13-ox,Y=w.cy+w.ny*13-oy;if(X<-110||X>VW+110||Y<-110||Y>VH+110)continue;
+  if(k<1&&!athome()){/* the moon, until the sun is up */const G=g.createLinearGradient(X,Y,X+w.nx*46,Y+w.ny*46);G.addColorStop(0,'#28374a');G.addColorStop(1,'#000');g.globalAlpha=(1-k)*.6;g.fillStyle=G;const a=w.nx*46,b=w.ny*46,c=w.ny?1:0,d=w.nx?1:0;g.beginPath();g.moveTo(X-c*9,Y-d*9);g.lineTo(X+c*9,Y+d*9);g.lineTo(X+a+c*23,Y+b+d*23);g.lineTo(X+a-c*23,Y+b-d*23);g.fill()}
+  if(k<=0)continue;spot('#ffc070',X,Y,26,.3*k);const face=u*w.nx+v*w.ny;if(face<.2)continue;
+  const far=Math.min(PANE.to,ray(X+ox,Y+oy,Math.atan2(v,u),PANE.to)-4),near=PANE.from;if(far<near+10)continue;
+  /* a point on the floor: a along the light, c across the window */
+  const lx=w.ny?1:0,ly=w.nx?1:0,to=(a,c)=>g.lineTo(X+u*a+lx*c,Y+v*a+ly*c),quad=(a,b,c,d)=>{g.beginPath();to(a,c);to(b,c);to(b,d);to(a,d);g.closePath();g.fill()};
+  g.fillStyle='#ffb868';g.globalAlpha=.05*k;quad(0,far,-8,8);quad(0,near+8,-7,7);
+  const mid=(near+far)/2,panes=w.boards>0?[[near,far,-8,-6],[near,far,-1,1.5],[near,far,6,7.5]]:[[near,mid-2.5,-9.5,-1.8],[near,mid-2.5,1.8,9.5],[mid+2.5,far,-9.5,-1.8],[mid+2.5,far,1.8,9.5]];
+  g.fillStyle='#ffc983';for(let i=0;i<PANE.soft;i++){g.globalAlpha=(w.boards>0?.13:.14)*k;const e=i*1.1-.6;for(const[a,b,c,d]of panes)quad(a-e*1.6,b+e*1.6,c-e,d+e)}
+  if(CFG.fx)for(let i=0;i<4;i++){const q=(i*.27+w.x*.13+S.t*(.01+i*.003))%1;g.globalAlpha=k*.45*Math.sin(q*PI);g.fillStyle='#ffe6b0';g.fillRect(X+u*far*q+lx*Math.sin(S.t*.6+i*2.1)*7|0,Y+v*far*q+ly*Math.sin(S.t*.6+i*2.1)*7|0,1,1)}}
+ g.globalAlpha=1;if(S.sun>0){g.globalAlpha=.07*k;g.fillStyle='#ff9440';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
 }
 function campLight(){
  const C=S.camp,L=HIDELIGHT,n=C.light,up=S.sun>0,day=athome()||up&&S.sun<CAMP.sunup/2;MP.notorch=day;MP.amb=day?.62:n?.2:.15;MP.tone=day&&goldDay()?DAWN:day?[1.12,1.04,.94]:DUSK;if(up)sunrise();

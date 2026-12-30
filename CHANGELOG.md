@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.39.0 - 2026-12-30
+
+- Daybreak: the sunrise is softer. Low sun puts small patches of window light on the floor, or thin slits when the window is boarded up, and it all comes from one side. Moonlight fades as the sun comes up.
+
 ## 1.38.0 - 2026-12-30
 
 Daybreak:

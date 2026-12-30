@@ -60,7 +60,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Light is part of the house. A room that was opened stays open and lit, and nobody is asked to turn it down at night. Fuel is spent once, on opening rooms, and after that on grenades.
 - The house is a house: seven rooms of different sizes around a hall, with two ways out of every room that is open, and windows on every side. Nobody should be able to hold it from one spot. Each of the three waves of an attack comes mostly through two rooms, named on the screen, and never the same two again in the next wave.
 - The others fight. They leave their window for a zombie inside, step back from claws, help up whoever is down and shoot with the gun they own, so a gun from the rack is worth giving away. With bots they get about a third of the kills. The number of zombies follows the number of people, 10 for each, and they come faster too, so a full house is safer and never idle. If you stand still, the others lose people.
-- The sun coming up is the reward for an attack: seven seconds from night to gold, with beams through the boards, and a golden day after it.
+- The sun coming up is the reward for an attack: seven seconds from night to gold, and a golden day after it. The sun stands in one place, so only windows that face it put light on the floor, close by and in the shape of the panes or the gaps between boards. Long beams from every window looked fake.
 - At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
 - The pistol never runs out, so being out of ammo is bad and never hopeless.
 - Zombie health stops growing at about Night shift floor 20, because no later gun comes along here.

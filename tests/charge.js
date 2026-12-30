@@ -17,7 +17,8 @@ const run=(round,N)=>p.evaluate(([round,N])=>{
    const m=z.mode;G.step();if(m!=='tell'&&m!=='aim'||!runs(z))continue;
    const P=z.path,w=z.mode==='charge'?28:27;o.n++;done++;
    /* jump to a spot near the edge of the strip, inside or outside */
-   const e=P[Math.random()*P.length|0],a=Math.random()*6.283,r=w+(Math.random()<.5?-1:1)*(3+Math.random()*9),x=e[0]+Math.cos(a)*r,y=e[1]+Math.sin(a)*r;
+   /* always on the map: past its edge there is no floor, and nobody can get there */
+   let x,y;do{const e=P[Math.random()*P.length|0],a=Math.random()*6.283,r=w+(Math.random()<.5?-1:1)*(3+Math.random()*9);x=e[0]+Math.cos(a)*r;y=e[1]+Math.sin(a)*r}while(x<0||y<0||x>=G.MP.rows[0].length*24||y>=G.MP.rows.length*24);
    const d=Math.min(...P.slice(1).map(q=>Math.hypot(q[0]-x,q[1]-y))),h0=hurt();let last=[z.x,z.y];
    for(let j=0;j<200&&runs(z);j++){calm(z);S.p.x=x;S.p.y=y;S.p.inv=0;last=[z.x,z.y];G.step()}
    const hit=hurt()>h0,E=P[P.length-1];if(Math.abs(d-w)>.5){if(hit&&d>w)o.wrongHit++;if(!hit&&d<w)o.wrongMiss++}hit?o.hits++:o.safe++;

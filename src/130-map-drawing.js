@@ -63,8 +63,8 @@ function buildMap(power){
  const B=(x,y,w,h,col,k=1.25)=>{R(x,y,w,h,'#0d0b10');R(x+1,y+1,w-2,h-2,col);R(x+1,y+1,w-2,1,shade(col,k));R(x+1,y+h-3,w-2,2,shade(col,.6))};
  const gift=(x,y,w,h,a,b)=>{B(x,y,w,h,a,1.4);R(x+(w>>1)-1,y+1,2,h-2,b);R(x+1,y+(h>>1)-1,w-2,2,b);R(x+(w>>1)-4,y-2,3,3,b);R(x+(w>>1)+1,y-2,3,3,b)};
  K.B=B;K.gift=gift;turned(()=>MP.furn(K));
- /* moonlight through windows */
- if(!MP.under)for(const w of WINS){if(skyWall(w.x,w.y))continue;const px=w.ny!==0;for(let i=0;i<46;i++){g.fillStyle=`rgba(130,175,235,${.2*(1-i/46)})`;const h=9+i*.3|0,cx=w.cx+w.nx*(12+i),cy=w.cy+w.ny*(12+i);
+ /* moonlight through windows. The house in Daybreak has mornings, so drawBeams does it there */
+ if(!MP.under&&!MP.hide)for(const w of WINS){if(skyWall(w.x,w.y))continue;const px=w.ny!==0;for(let i=0;i<46;i++){g.fillStyle=`rgba(130,175,235,${.2*(1-i/46)})`;const h=9+i*.3|0,cx=w.cx+w.nx*(12+i),cy=w.cy+w.ny*(12+i);
   px?g.fillRect(cx-h,cy,h*2,1):g.fillRect(cx,cy-h,1,h*2)}}
  /* things hung on the walls */
  turned(()=>MP.hang(K));
