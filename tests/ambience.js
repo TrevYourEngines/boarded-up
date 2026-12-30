@@ -1,7 +1,7 @@
 // background sound: the right place's sound plays, it stays well under the fight, and it stops when it should. It measures loudness; how it sounds needs ears
 const {serve,chromium}=require('./lib');
 (async()=>{const GAME=await serve(),b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),er=[],bad=[];const ok=(n,v,x='')=>{if(!v)bad.push(n+' '+JSON.stringify(x))};
-const open=async()=>{const c=await b.newContext({viewport:{width:393,height:739},hasTouch:true}),p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto(GAME);await p.waitForTimeout(250);await p.tap('[data-a=start]');
+const open=async()=>{const c=await b.newContext({viewport:{width:393,height:739},hasTouch:true}),p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto(GAME);await p.waitForTimeout(250);await p.tap('[data-a=night]');await p.tap('[data-a=start]');
  await p.evaluate(()=>{window.tap_=(node,ms)=>new Promise(r=>{const{AC}=__game.SOUND,a=AC.createAnalyser();a.fftSize=2048;node.connect(a);const d=new Float32Array(2048);let s=0,n=0,pk=0;const t=setInterval(()=>{a.getFloatTimeDomainData(d);for(const v of d){s+=v*v;n++;pk=Math.max(pk,Math.abs(v))}},40);setTimeout(()=>{clearInterval(t);r({rms:Math.sqrt(s/n),peak:pk})},ms)});
   /* hold the run at the start of a floor, so only the background is heard */
   window.hold=setInterval(()=>{const S=__game.S;S.calm=9;S.p.inv=9;S.sayT=0},50)});return p};
@@ -21,5 +21,5 @@ const quiet=async(n,f,back)=>{await f();await p.waitForTimeout(900);const v=awai
 await quiet('mute',()=>p.tap('#bmute'),()=>p.tap('#bmute'));await quiet('pause',()=>p.tap('#bpause'),()=>p.tap('[data-a=resume]'));await quiet('setting',()=>p.evaluate(()=>{__game.CFG.air=false}),()=>p.evaluate(()=>{__game.CFG.air=true}));
 await p.tap('#bpause');await p.tap('[data-a=settings]');await p.tap('[data-t=air]');ok('kept',await p.evaluate(()=>JSON.parse(localStorage.bu_cfg).air===false));
 /* a browser with no sound at all */
-{const c=await b.newContext();await c.addInitScript(()=>{delete window.AudioContext;delete window.webkitAudioContext});const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto(GAME);await q.click('[data-a=start]');await q.waitForTimeout(800);ok('plays without sound',await q.evaluate(()=>__game.S.t>.2))}
+{const c=await b.newContext();await c.addInitScript(()=>{delete window.AudioContext;delete window.webkitAudioContext});const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto(GAME);await q.click('[data-a=night]');await q.click('[data-a=start]');await q.waitForTimeout(800);ok('plays without sound',await q.evaluate(()=>__game.S.t>.2))}
 console.log(bad.length?'BAD '+bad.join('\n BAD '):'all ok','errors',er);await b.close();process.exit(bad.length||er.length?1:0)})().catch(e=>{console.error(e);process.exit(1)})

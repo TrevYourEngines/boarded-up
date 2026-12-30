@@ -28,7 +28,7 @@ let upTo='';
 function screen(k){
  const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'||k==='risk'||k==='camp'?'cards '+k+(k==='shop'&&looting?' loot':''):k==='pick'?'title pick':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
  const B=bestOf(S.M);
- if(k==='title')add(titleScreen()),stand(0);
+ if(k==='title')add(titleScreen()),stand(HOME);
  if(k==='pick')add(pickScreen()),pickInfo();
  if(k==='camp'){add(campScreen());paintMap();paintHouse()}
  if(k==='scene')add(sceneScreen());
@@ -47,7 +47,7 @@ function screen(k){
  if(k==='pause'){add('<h1>Paused</h1><p>'+(S.camp?campWhere()+', ':S.M.deep?'Floor '+(S.phase==='calm'?S.round+1:S.round)+', ':'')+MP.name+': '+MP.rooms[roomOf(S.p.x/TS|0,S.p.y/TS|0)][0]+'</p>'+(S.key?'<p class="have">You carry a key. It opens a door on this place\'s last floor.</p>':'')+(S.M.cards?chips():'')+'<div class="row">'+btn('resume','Resume')+btn('settings','Settings',1)+'</div>'+(S.M.deep&&S.line?'<p class="heard">'+(S.camp?S.who:'Radio')+': '+S.line+'</p>':''));o.append(miniMap());
   if(!S.M.deep)add('<table>'+[1,2,3,4,5,6].map(i=>`<tr><td>${i}</td><td>${GUNS[WALLGUN[i]].n}</td><td>${GUNS[WALLGUN[i]].cost}</td></tr>`).join('')+Object.keys(PERK).map(c=>`<tr><td>${c}</td><td>${PERK[c].n}: ${PERK[c].d.toLowerCase()}</td><td>${PERK[c].cost}</td></tr>`).join('')+'<tr><td>G</td><td>Power switch</td><td>free</td></tr><tr><td>U</td><td>Upgrade bench</td><td>5000</td></tr><tr><td>A</td><td>Attachments</td><td>'+MODCOST.grip+' to '+MODCOST.crit+'</td></tr><tr><td>X</td><td>Mystery box</td><td>'+boxCost()+'</td></tr></table>');
   add('<div class="row ends">'+btn('start','Restart',1)+btn('quit','Main menu',1)+'</div>')}
- if(k==='dead')add(S.camp?campDead():`<h1>You died</h1>${S.daily?`<p class="rec">Daily run, ${dayName(S.daily)}${S.scored?'':'. Only the first try counts'}</p>`:''}${S.record?'<p class="rec">'+(S.M.deep?'Deepest yet!':'New best round!')+'</p>':''}${gotNow()}<div class="st">${S.M.deep?`<span>Floor</span><b>${S.round||1}</b><span>${S.daily?'Today\'s score':'Deepest floor'}</span>`:`<span>Round</span><b>${S.round}</b><span>Best round</span>`}<b>${S.daily?'Floor '+(DAYS[S.daily]||{r:1}).r:B}</b><span>Kills</span><b>${S.kills}</b>${S.M.deep?'':`<span>Points earned</span><b>${S.earned}</b>`}</div>${S.M.cards?chips():''}${S.daily?btn('share','Share result')+btn('daily','Play it again',1):btn('start','Play again')}${btn('quit','Main menu',1)}`);
+ if(k==='dead')add(S.camp?campDead():`<h1>You died</h1>${S.record?'<p class="rec">'+(S.M.deep?'Deepest yet!':'New best round!')+'</p>':''}${gotNow()}<div class="st">${S.M.deep?`<span>Floor</span><b>${S.round||1}</b><span>Deepest floor</span>`:`<span>Round</span><b>${S.round}</b><span>Best round</span>`}<b>${B}</b><span>Kills</span><b>${S.kills}</b>${S.M.deep?'':`<span>Points earned</span><b>${S.earned}</b>`}</div>${S.M.cards?chips():''}${btn('start','Play again')}${btn('quit','Main menu',1)}`);
 }
 $('ov').addEventListener('click',e=>{
  if(mode==='scene')return sceneTap(e.target.closest('[data-k=skip]')?'skip':'');
@@ -63,22 +63,23 @@ $('ov').addEventListener('click',e=>{
  if(a==='unpick'){sel=null;selGun=-1;takeBar();return}
  if(a==='leave'){if(performance.now()-dealtAt>350)closeShop();return}
  if(a==='take'){if(!sel||!picking())return;const k=sel,i=selGun;if(mode==='shop'){looting?takeLoot(k):buyMod(k,i);return}if(mode==='risk'){sel=null;sfx('step');takeRisk(k);return}if(k!=='none'&&asksGun(k)&&i<0)return;sel=null;sfx('buy');if(k==='reroll'){reroll();return}pickCard(k==='none'?undefined:k,i<0?undefined:i);return}
- if(b.dataset.m)return pickMap(b.dataset.m);if(a==='prev'||a==='next')return stepMap(a==='prev'?-1:1);if(a==='holdout')return openPick();
+ if(b.dataset.m)return pickMap(b.dataset.m);if(a==='prev'||a==='next')return stepMap(a==='prev'?-1:1);if(PLAYS[a])return openMode(a);
  if(a==='turn'){turn++;return}
  if(a==='random'){for(const k in CFG.look)CFG.look[k]=ri(OPT[k].length);apply('look');document.querySelectorAll('[data-o]').forEach(q=>q.setAttribute('aria-pressed',CFG.look[q.dataset.o]===+q.dataset.i));return}
  if(a==='help')helpOn='';if(b.dataset.key)return askKey(b.dataset.key);if(a==='defkeys'){CFG.keys={...DEFKEYS};waitKey='';saveCfg();capKeys();return showKeys()}
  if(a==='keys')waitKey='';if(a==='look'||a==='settings'||a==='help'||a==='runs'||a==='keys'){if(a==='runs'){runOn='';recTab='runs'}upTo=scr==='settings'?scr:'';return screen(a)}
  if(b.dataset.tab){recTab=b.dataset.tab;screen('runs');pad.on&&padFocus(document.querySelector(`[data-tab=${recTab}]`));return}
  if(b.dataset.run){runOn=runOn===b.dataset.run?'':b.dataset.run;const y=$('ov').scrollTop;screen('runs');$('ov').scrollTop=y;return}
- if(a==='resumerun'){const k=scr==='pick'?'classic':'night';return enter(()=>loadRun(k))}
+ if(a==='resumerun')return enter(PLAYS[picked].resume);
  if(b.dataset.h){helpOn=b.dataset.h;screen('help');pad.on&&padFocus(document.querySelector(`[data-h=${helpOn}]`));return}
  if(a==='back'){if(scr==='pick')return openTitle();const k=scr!=='settings'&&upTo;upTo='';return screen(k||(mode==='pause'?'pause':'title'))}
  if(a==='quit'){mode='title';CFG.mode='night';newGame();warm();return screen('title')}
- if(a==='share')return shareDaily(b);if(a==='copyrun'||a==='copyruns')return copyText(runsText(a==='copyruns'),ok=>{b.textContent=ok?'Copied':'Copying is blocked here'});
- if(a==='daily'&&scr==='title'&&SAVES.daily&&SAVES.daily.s.daily===today())return enter(()=>loadRun('daily'));
+ if(a==='copyrun'||a==='copyruns')return copyText(runsText(a==='copyruns'),ok=>{b.textContent=ok?'Copied':'Copying is blocked here'});
  if(a==='resume')return pause();
- if(a==='daily'||a==='start'&&S.daily)return enter(()=>{dropSave();startDaily()});
- if(a==='dawn'||a==='start'&&S.camp)return enter(()=>{if(a==='start')campDrop();CAMPHELD?campLoad():startCamp()});if(a==='start'){if(scr==='title')CFG.mode='night';enter(()=>{dropSave();newGame()})}});
+ if(a!=='start')return;
+ /* Daybreak saves as its first floor begins, so a new run there ends the saved one at once: ask first */
+ if(scr==='pick'){if(picked==='dawn'&&CAMPHELD&&!sure(b))return;return enter(PLAYS[picked].fresh)}
+ enter(S.camp?()=>{campDrop();startCamp()}:()=>{dropSave();newGame()})});
 $('ov').addEventListener('input',e=>{if(e.target.id==='vol'){CFG.vol=+e.target.value;apply('vol')}});
 $('ov').addEventListener('change',e=>{if(e.target.id==='vol')sfx('buy')});
 /* the first tap asks, the second one does it. The question goes away after 4 seconds */

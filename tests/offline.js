@@ -15,7 +15,7 @@ let p=await open();await p.waitForFunction(()=>navigator.serviceWorker.controlle
 const m=JSON.parse(fs.readFileSync(ROOT+'/manifest.webmanifest','utf8'));for(const i of m.icons){const z=fs.readFileSync(ROOT+'/'+i.src);ok(i.src+' size',z.readUInt32BE(16)+'x'+z.readUInt32BE(20)===i.sizes)}
 ok('iPhone icon',/rel="apple-touch-icon" href="apple-touch-icon.png\?[\d.]+"/.test(page)&&fs.readFileSync(ROOT+'/apple-touch-icon.png').readUInt32BE(16)===180);
 await p.evaluate(()=>{localStorage.bu_deep='7'});await p.close();
-up=false;for(const u of[U,U+'?from=link',U+'index.html']){p=await open(u);await p.tap('#ov [data-a=start]');await wait(1200);ok('server off, plays: '+(u.slice(U.length)||'./'),await p.evaluate(()=>__game.mode==='play'&&__game.S.t>.5));if(u===U){await p.screenshot({path:'offline.png'});ok('save kept',await p.evaluate(()=>localStorage.bu_deep)==='7')}await p.close()}
+up=false;for(const u of[U,U+'?from=link',U+'index.html']){p=await open(u);await p.tap('[data-a=night]');await p.tap('#ov [data-a=start]');await wait(1200);ok('server off, plays: '+(u.slice(U.length)||'./'),await p.evaluate(()=>__game.mode==='play'&&__game.S.t>.5));if(u===U){await p.screenshot({path:'offline.png'});ok('save kept',await p.evaluate(()=>localStorage.bu_deep)==='7')}await p.close()}
 ok('server really was off',await fetch(U).then(()=>false,()=>true));
 // a new release whose page hasn't arrived yet: the old copy must stay
 up=true;const next=page.replace('</title>',' 2</title>');swap['sw.js']=sw.replace(sha(page),sha(next));

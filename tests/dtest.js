@@ -9,7 +9,7 @@ console.log('reach',await p.evaluate(()=>{const G=__game,out=[];G.manual(true);f
  out.push(k+' '+n+' bad '+bad+' slowest '+worst.toFixed(0)+'s')}return out}));
 console.log('order',await p.evaluate(()=>{const G=__game;G.play();const S=G.S,seq=[];let same=0;for(let r=0;r<200;r++){S.round=r;const k=G.nextFloor(r);if(r&&k[1]===S.at[1])same++;S.at=k;seq.push(k)}const c={};seq.forEach(k=>c[k]=(c[k]||0)+1);return JSON.stringify({first:seq.slice(0,14),same,c})}));
 })(),
-(async()=>{const p=await mk();await p.click('[data-a=start]');await p.waitForTimeout(300);await p.screenshot({path:'e0.png'});
+(async()=>{const p=await mk();await p.click('[data-a=night]');await p.click('[data-a=start]');await p.waitForTimeout(300);await p.screenshot({path:'e0.png'});
 const st=()=>p.evaluate(()=>({m:__game.mode,f:__game.MP.name,r:__game.S.round,ph:__game.S.phase,open:!!__game.S.open.a,pts:__game.S.points,pu:__game.S.pu.length}));
 await p.evaluate(()=>{const S=__game.S;S.calm=0});await p.waitForTimeout(200);const locked=await p.evaluate(()=>{const t=__game.DOORS.a.t[1];return __game.WALK[t.y*__game.MP.rows[0].length+t.x]});
 await p.evaluate(()=>{const G=__game,S=G.S;S.left=0;for(const z of[...S.z])G.killZ(z)});await p.waitForTimeout(1700);await p.screenshot({path:'e1.png'});const a=await st();await p.click('.card');await p.waitForTimeout(100);console.log('one tap keeps the cards up:',await p.evaluate(()=>__game.mode));await p.screenshot({path:'e1b.png'});await p.click('[data-a=take]');await p.waitForTimeout(300);const c=await st();await p.screenshot({path:'e2.png'});

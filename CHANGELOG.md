@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.37.0 - 2026-12-30
+
+A new start screen for three ways to play:
+
+- Night shift, Daybreak and Holdout each have a sign that says what they are, how far you got, and if a run is saved.
+- Tap one to go there. Night shift takes you up to the hotel's door, Daybreak along the street to the hospital at sunrise, and Holdout to its five maps as before. Continue and New run are there now, no longer on the start screen.
+- Daybreak is marked as beta, because it is still being built.
+- A new run in Daybreak asks first if you have one saved, because it ends that one at once.
+- The daily run is gone, and so is its achievement. Daily runs you played are still in Records.
+
 ## 1.36.0 - 2026-12-30
 
 Daybreak:

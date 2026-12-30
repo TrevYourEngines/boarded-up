@@ -74,7 +74,6 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Cluster grenades are for later floors, where one grenade no longer kills. The card and Molotovs rule each other out.
 - Loaded dice, the random gun, is meant to be this strong.
 - Some stairs offer a danger: a harder floor for a named prize. Saying no is always free. Every danger must cost bots more than a plain floor: check with `tests/risksim.js`.
-- The daily run deals the same floors, offers and gift to everyone on a date, from the date alone, with no server. Anything new that is dealt at random goes through `dealt` in `src/212-daily.js`. It has its own score, only the first try counts, and it never touches the deepest floor.
 - A boss is not a big zombie in a uniform. Each has an outline of its own, shaped by its job, that you know at a glance. `src/205-boss-art.js` draws them with round shapes on the same pixel grid, with four walking frames and one pose for the moment before an attack. How big one looks never changes where it can be hit.
 - A red mark on the floor is a promise: off it you are safe. It must show the full reach of the hit. A charge is played ahead with the boss's own steps to draw it (`src/198-charge-line.js`), and `tests/charge.js` checks both the end and the edge.
 - Every fifth floor has a boss. Beating it leads somewhere new. Every run starts at the top.
@@ -89,8 +88,11 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Screens
 
-- The start screen has six buttons, or seven with a saved run. Daybreak, Holdout and the daily run share a row, because each is one short step from Night shift. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Records, with past runs and achievements, stays out, because you look at those right after playing. How to play takes its place until there is a first run.
-- The move through the door plays only from the start and map screens. A tap skips it, and it never stands between dying and playing again.
+- The start screen has five buttons: an equal sign for each of the three modes, then Records and Settings. A sign has the name, one line on what it is, and the saved run or the best so far. Nothing starts from here. Continue and New run are on the mode's own screen, which costs one more tap and makes every mode work the same way. Each mode's screen moves the picture to its own place: up to the hotel's door for Night shift, the hospital at sunrise for Daybreak, the five maps for Holdout. How to play takes the place of Records until there is a first run.
+- Daybreak is marked as beta until it has an ending. Take `beta` out of its row in `PLAYS` then.
+- A new run leaves a saved one alone until it has something to save. Daybreak saves as its first floor begins, so there New run asks first.
+- The game had a daily run until 1.36.0. It was dropped when the third mode came.
+- The move through the door plays only from a mode's screen. A tap skips it, and it never stands between dying and playing again.
 - Wood with nails is for the main thing to press, painted metal for the rest.
 - Achievements pay nothing, so scores stay comparable. They last from run to run on the device. Each says exactly what to do, works however you like to play, and never asks for luck alone. News of one shows for four seconds in the radio's place, after the radio, so nothing new covers the fight. A new one is a row in `src/214-achievements.js` and a call to `award`. Keep the list short: it had 20 at the start.
 - Records copies runs as text, for feedback only. Nothing reads them back in.

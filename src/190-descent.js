@@ -1,6 +1,6 @@
 /* ===== 5c. The descent: how one floor follows another ===== */
 function nextFloor(n){
- if(n<ROUTE.length)return S.daily?dailyFloor(n):ROUTE[n];
+ if(n<ROUTE.length)return ROUTE[n];
  /* a later night opens in the full-size kitchen, where the way up from the labs comes out. The lobby is too small for it */
  if(n%NIGHT===0)return'd2';
  /* later nights walk the same road, each place with its own floors in a new order. The stoker waits by his boilers */
@@ -27,14 +27,13 @@ function wideOf(k){
 }
 const bare=()=>{for(const w of WINS){w.boards=6;w.fix=0;w.trap=0}};
 function descend(){
- S.at=dealt('floor'+S.round,()=>nextFloor(S.round));hideKey();saveRun();settleFloor();sfx('step');
+ S.at=nextFloor(S.round);hideKey();saveRun();settleFloor();sfx('step');
 }
 /* everything a floor needs before you can walk on it. A saved run starts again from here */
-function settleFloor(){dealt('place'+S.round,layFloor)}
-function layFloor(){
+function settleFloor(){
  const p=S.p;loadMap(S.at,nightOf(S.round+1)>0);bare();for(const k in FXP)for(const o of FXP[k])o.on=false;
  S.z.length=S.nades.length=S.pu.length=S.oil.length=S.warn.length=S.boom.length=S.haz.length=S.pud.length=S.fire.length=0;S.boss=null;S.still=0;S.open={};S.seen={};S.inDoor=false;S.target=null;S.shake=0;S.rooms=MP.rooms.map(()=>true);
- S.pair=null;if(S.round%NIGHT===0)S.met='';p.x=START.x;p.y=START.y;S.phase='calm';S.calm=S.M.calm;S.warp=.55;if(has('dice'))dealt('dice'+S.round,rollDice);grid();flow(true);S.power=true;if(S.risk)S.job=null;else planJob();settleRisk();placeVault();placeMachine();placeLocker();placeBench();placeSmith();startFlood();startPush();startTower();startLabs();placeHolders();placeKey();speak();S.clear=0;readyBoss(S.round+1);if(S.camp)campLaid();camera();hud();
+ S.pair=null;if(S.round%NIGHT===0)S.met='';p.x=START.x;p.y=START.y;S.phase='calm';S.calm=S.M.calm;S.warp=.55;if(has('dice'))rollDice();grid();flow(true);S.power=true;if(S.risk)S.job=null;else planJob();settleRisk();placeVault();placeMachine();placeLocker();placeBench();placeSmith();startFlood();startPush();startTower();startLabs();placeHolders();placeKey();speak();S.clear=0;readyBoss(S.round+1);if(S.camp)campLaid();camera();hud();
 }
 function openExit(){if(theEnd()&&!(S.mic&&S.mic.done)){if(!S.mic)putMic();return}if(dark()){S.job.wait=true;float(S.p.x,S.p.y-34,'STAIRS NEED POWER','#ffd257',1);return}S.open.a=true;grid();flow(true);sfx('rip');S.shake=5;float(S.p.x,S.p.y-34,MP.woods?'THE TRAIL IS OPEN':MP.yard?'THE WAY OUT IS OPEN':MP.rail?'LAST DOOR IS OPEN':MP.lift?'SERVICE ELEVATOR IS OPEN':MP.lab&&MP.mic?'THE WAY UP IS OPEN':MP.tower?'STAIRS UP ARE OPEN':'STAIRS OPEN','#7dffa0',1)}
 function rollDice(){const old=S.guns[S.cur]||S.guns[0],own=old.id,l=Object.keys(GUNS).filter(k=>k!=='pistol'&&k!==own&&!GUNS[k].nodice),w=mkGun(l[ri(l.length)]);w.m=old.m;w.up=true;w.mag=maxMag(w);S.guns=[w];S.cur=0;S.reload=0}

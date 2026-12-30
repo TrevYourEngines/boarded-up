@@ -135,6 +135,14 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #ov .home h2{font-size:30px;line-height:1.1;color:#ffd257;text-shadow:0 3px 0 #000}#ov .home p{font-size:15px;font-weight:700;text-shadow:0 2px 0 #000}#ov .home .best{font-weight:400;color:#d8d3c2}
 #ov.pick,#ov.pick *{touch-action:none}
 #go{width:100%;display:grid;justify-items:center}.stops{display:flex;margin:-8px 0 -6px}.stops button{width:44px;height:44px;display:grid;place-items:center;touch-action:manipulation}.stops i{width:12px;height:12px;background:#4a5268;border:2px solid #000;box-sizing:content-box}.stops [aria-pressed=true] i{background:#ffd257}
+#ov.title:not(.pick) .home{padding-top:20px;gap:8px}#ov.title:not(.pick) .low .go{min-height:44px}
+/* a sign for each mode, and the page of one */
+.modes{width:min(100%,360px);display:grid;gap:8px}#ov .mode{display:grid;grid-template-columns:auto 1fr;align-items:baseline;justify-items:start;text-align:left;gap:1px 8px;width:100%;min-height:58px;padding:0 18px;line-height:1.15}#ov .mode b{font-size:21px;white-space:nowrap}#ov .mode small{grid-column:1/-1;font-size:13px}#ov .mode .far{grid-area:1/2;justify-self:end;font-size:13px;color:#ffe9ad}
+.beta{font-style:normal;font-size:11px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:#1a1208;background:#ffd257;padding:2px 5px;vertical-align:middle;text-shadow:none}
+#stop{max-width:360px}#ov .home h1{font-size:30px;line-height:1.1;color:#ffd257;text-shadow:0 3px 0 #000}#ov .home .more{font-weight:400;line-height:1.35;margin:6px 0}
+@media(max-height:620px) and (max-width:599px){.modes{gap:5px}#ov .mode{min-height:50px;padding:0 12px}#ov .mode b{font-size:18px}#ov .mode small{font-size:12px}}
+@media(max-height:460px) and (min-width:600px){#ov.title:not(.pick) .home{grid-template-columns:1fr;gap:8px}.modes{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}#ov .mode{padding:0 12px;min-height:76px;align-content:center}#ov .mode b{font-size:18px}#ov .mode .far{grid-area:3/1/4/-1;justify-self:start}#ov .mode small{font-size:12px}#ov .home .low .go{min-height:42px}#ov.pick .home.one{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}#ov.pick .home.one{padding-inline:16px;gap:20px}#ov .home.one #stop{max-width:none;text-align:left}}
+@media(max-width:350px){#ov .mode small,#ov .mode .far{font-size:11.5px;letter-spacing:-.5px}#ov .mode{padding:0 14px}}
 /* on the way through the door only the picture shows */
 #ov .home,#ov .bar,#ov .arrow{transition:opacity .2s}.going #ov .home,.going #ov .bar,.going #ov .arrow{opacity:0;pointer-events:none}
 @media(max-height:620px) and (max-width:599px){#ov .home{padding:24px 14px 12px;gap:7px}#ov .home .main{min-height:62px;font-size:21px}#ov .again .main{font-size:19px}#ov .two .go{min-height:54px;font-size:16px}#ov .low .go{min-height:44px;font-size:14px}#ov .home h2{font-size:25px}#ov .home p{font-size:14px}}

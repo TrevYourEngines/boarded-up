@@ -21,14 +21,13 @@ await p.reload();await p.waitForTimeout(250);ok('kept',await p.evaluate(()=>Obje
 p=await fresh();await p.evaluate(()=>{const G=__game;G.play();G.S.c.molo=1;G.S.p.inv=1e9;fight(3);heap(6,60,90);G.S.guns[0].mag=0;G.S.guns[0].id='pistol';G.S.cd=99;G.S.reload=99;G.ignite(G.S.p.x+90,G.S.p.y);for(let i=0;i<150;i++)G.step()});ok('fire',await p.evaluate(()=>got())==='nade5',await p.evaluate(()=>[got(),__game.S.kills]));
 /* one shot through four */
 p=await fresh();await p.evaluate(()=>{const G=__game;G.play();const S=G.S;S.p.inv=1e9;fight(3);S.guns=[{id:'bolt',up:true,mag:5}];S.cur=0;heap(4,10,50);for(let i=0;i<200&&S.z.length;i++)G.step()});ok('one shot',/shot4/.test(await p.evaluate(()=>got())),await p.evaluate(()=>[got(),__game.S.kills]));
-/* floors: clean, close, harder ones, the pistol, the bosses, the daily */
+/* floors: clean, close, harder ones, the pistol, the bosses */
 const clear=(p,r,o={})=>p.evaluate(([r,o])=>{const G=__game;if(o.play)G.play();const S=G.S;S.job=null;S.p.hp=100;fight(r);S.job=null;S.p.inv=0;if(o.hurt)G.hurtP(o.hurt,0);if(o.hp)S.p.hp=o.hp;if(o.risk)S.risk='full';S.p.inv=1e9;G.step();G.step();const f=S.phase;S.risk='';S.deal=0;return f+' '+got()},[r,o]);
 p=await fresh();v=[await clear(p,9,{play:1}),await clear(p,11,{hurt:20}),await clear(p,11)];ok('clean from floor 10 on',v.join('|')==='exit |exit |exit clean',v);
 v=[await clear(p,3,{hp:11}),await clear(p,3,{hp:10})];ok('close call',v[0]==='exit clean'&&v[1]==='exit clean,close',v);
 v=[await clear(p,6,{play:1,risk:1}),await clear(p,7,{risk:1}),await clear(p,8,{risk:1})];ok('three harder floors',!/dares/.test(v[1])&&/dares/.test(v[2]),v);
 p=await fresh();v=await p.evaluate(()=>{const G=__game,o=[];G.play();const S=G.S;S.p.inv=1e9;for(const r of[5,10,15,20,25,30,35]){S.round=r;S.phase='fight';if(r===10)S.guns.push({id:'ar',mag:9});const z=Object.assign(G.mkZ(),{k:'boss',b:0,x:S.p.x+90,y:S.p.y,st:'hunt',kx:0,ky:0});S.z.push(z);S.boss=z;G.killZ(z);S.z.length=0;o.push(got())}return o});
 ok('bosses',v[0]==='boss1,pistol'&&v[4]==='boss1,boss2,boss3,boss4,boss5,pistol'&&v[5]==='boss1,boss2,boss3,boss4,boss5,boss6,pistol'&&v[6]===v[5],v);
-p=await fresh();v=await p.evaluate(()=>{const G=__game;G.play();fight(6);const a=got();G.startDaily();fight(5);const c=got();fight(6);return[a,c,got()]});ok('daily',v.join('|')==='||daily',v);
 /* the locked door */
 p=await fresh();v=await p.evaluate(()=>{const G=__game;G.play();const S=G.S;S.vault={x:S.p.x,y:S.p.y,used:false};S.key=true;S.phase='exit';G.openVault();const a=got();G.takeLoot('hearty');return[a,got()]});ok('door',v.join('|')==='|door',v);
 /* lifetime kills */
@@ -41,9 +40,9 @@ v=await p.evaluate(()=>{const G=__game;G.S.round=19;G.startRound();return got()}
 await p.evaluate(()=>{const S=__game.S;S.perks={};S.p.inv=0;S.armor=0;__game.hurtP(9999,0)});await p.waitForSelector('#ov.dead');ok('death screen',/New achievements: .*Still standing/.test(await p.textContent('#ov.dead')),await p.textContent('#ov.dead'));
 /* what someone did before this version counts, quietly */
 const f=(r,k,x='')=>[r,'d0',30,0,0,0,k,0,'','',x,'pistol'],old=[{id:'a',at:1,r:3,end:'died',key:[1,1,0],f:[f(1,50),f(3,60,'!full+20'),f(4,70,'!dogs+20'),f(5,70,'!fast+20')]},{id:'b',at:2,r:1,end:'died',f:[f(1,800)]}];
-p=await open({bu_deep:'16',bu_best_hotel:'12',bu_best_water:'21',bu_daily:{'2026-12-26':{r:7,k:80,id:'x'}},bu_runs:old});v=await p.evaluate(()=>[got(),__game.ACH.kills,__game.NEWS.length,Object.values(__game.ACH.got).every(t=>t===0)]);
-ok('earned before',v[0]==='boss1,boss2,boss3,daily,dares,door,hold10,hold20,k1000'&&v[1]===1050&&!v[2]&&v[3],v);
-await p.tap('[data-a=runs]');ok('runs first',/last 2 runs/.test(await p.textContent('#ov')));await p.tap('[data-tab=ach]');const t=await p.textContent('#ov');ok('list',/9 of 21 done/.test(t)&&/1,050 of 10,000/.test(t)&&/2 of 5/.test(t)&&await p.$$eval('.ach.on',l=>l.length)===9,t);await p.screenshot({path:'ach-list.png'});
+p=await open({bu_deep:'16',bu_best_hotel:'12',bu_best_water:'21',bu_runs:old});v=await p.evaluate(()=>[got(),__game.ACH.kills,__game.NEWS.length,Object.values(__game.ACH.got).every(t=>t===0)]);
+ok('earned before',v[0]==='boss1,boss2,boss3,dares,door,hold10,hold20,k1000'&&v[1]===1050&&!v[2]&&v[3],v);
+await p.tap('[data-a=runs]');ok('runs first',/last 2 runs/.test(await p.textContent('#ov')));await p.tap('[data-tab=ach]');const t=await p.textContent('#ov');ok('list',/8 of 20 done/.test(t)&&/1,050 of 10,000/.test(t)&&/2 of 5/.test(t)&&await p.$$eval('.ach.on',l=>l.length)===8,t);await p.screenshot({path:'ach-list.png'});
 await p.tap('[data-a=back]');ok('back',await p.evaluate(()=>__game.scr)==='title');
 /* what is stored may be broken, or come from a newer version */
 p=await open({bu_ach:'{"got":{"nade5":5,"later9":7,"bad key":1,"clean":"x"},"kills":"zz"}'});v=await p.evaluate(()=>{const G=__game;G.play();fight(3);heap(8,1);G.explode(G.S.p.x+60,G.S.p.y);return JSON.parse(localStorage.bu_ach)});ok('keeps what it does not know',v.got.nade5===5&&v.got.later9===7&&v.got.nade8>0&&Object.keys(v.got).length===3&&v.kills===8,v);

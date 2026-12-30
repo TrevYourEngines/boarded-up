@@ -26,8 +26,6 @@ v=await p.evaluate(()=>{const G=__game,o={};let S=floor(3);S.job=null;o.map=G.S.
 ok('pick up, carry, save, lose',v.got==='true,,1,0,0'&&v.hud&&v.keep&&v.saved&&v.boss&&v.next==='false,true,'&&v.again,v);
 /* a save from before there were keys */
 v=await p.evaluate(()=>{const G=__game;floor(5);G.saveRun();const s=G.SAVES.night.s;delete s.key;delete s.hid;delete s.keyFor;delete s.log.key;G.loadRun('night');const S=G.S;return[S.key,!!S.vault,S.log.key.join(),S.round].join()});ok('an older save',v==='false,true,0,0,0,4',v);
-/* the daily run hides it in the same place for everyone */
-v=await p.evaluate(()=>{const G=__game,run=()=>{G.startDaily();const S=G.S,o=[S.hid,S.lost&&[S.lost.x,S.lost.y]];for(let f=2;f<=10;f++){S.round=f-1;G.descend();o.push(S.hid,S.lost&&[S.lost.x,S.lost.y],S.vault&&S.vault.x)}return JSON.stringify(o)};return[run(),run()]});ok('the same every time on one day',v[0]===v[1],v);
 /* the door by hand */
 const stand=(key,phase,guns,c={})=>p.evaluate(([key,phase,guns,c])=>{const G=__game,S=floor(5);S.guns=guns;S.cur=0;S.c=c;S.key=key;S.phase=phase;S.z.length=0;S.p.x=S.vault.x;S.p.y=S.vault.y+8;S.deal=0;G.render();G.hud()},[key,phase,guns,c]);
 const use=()=>p.$eval('#use',e=>e.hidden?'':e.innerText.replace(/\s+/g,' ')+'|'+e.className),two=[{id:'smg',mag:3},{id:'bolt',mag:5,m:{ext:1}}];

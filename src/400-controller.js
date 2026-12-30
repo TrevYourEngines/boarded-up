@@ -25,7 +25,7 @@ const padList=()=>[...$('ov').querySelectorAll('button:not(:disabled),input,a')]
 function padFocus(e){if(!e)return;e.focus({preventScroll:true});pad.key=padKey(e);if(!e.closest('.take'))e.scrollIntoView({block:'center'})}
 function padHome(){
  const l=padList(),q=s=>l.find(e=>e.matches(s));
- return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(picking()&&sel?mode==='cards'&&q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':picking()?'[data-c]':scr==='settings'?'input':scr==='help'||scr==='runs'?'[data-a=back]':'[data-a=resumerun]')||q('[data-a=start]')||l[0];
+ return pad.scr===scr&&l.find(e=>padKey(e)===pad.key)||(picking()&&sel?mode==='cards'&&q('.guns button')||q('[data-a=take]'):null)||q(scr==='end'?'[data-r]':scr==='pause'?'[data-a=resume]':picking()?'[data-c]':scr==='settings'?'input':scr==='help'||scr==='runs'?'[data-a=back]':'[data-a=resumerun]')||q('[data-a=start]')||q('.mode')||l[0];
 }
 function padMove(d){
  const cur=document.activeElement,o=$('ov');

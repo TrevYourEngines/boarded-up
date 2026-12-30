@@ -22,7 +22,9 @@ All the files in `src/` share one scope, so a `const` must come before the file 
 
 ## The start screen
 
-`src/368-title-scene.js` draws one long street with six stops: Night shift's hotel, then one stop for each Holdout map. `src/372-start-screen.js` has the buttons and the moves, and `VIEW` says where the camera stands. A new Holdout map needs a row in `STOPS`, its building in `buildStreet`, and a line of holiday lights in `EAVES`.
+`src/368-title-scene.js` draws one long street with seven stops: Daybreak's hospital, Night shift's hotel, where the start screen stands (`HOME`), then one stop for each Holdout map. `src/372-start-screen.js` has the buttons and the moves, and `VIEW` says where the camera stands. `near` in it is the step up to the hotel's door. A new Holdout map needs a row in `STOPS`, its building and its ground in `buildStreet`, and a line of holiday lights in `EAVES`.
+
+`PLAYS` has a row for each mode: its texts, what is saved, its best, and how it starts and continues. A new mode needs a row there and a stop.
 
 Button faces are drawn in `src/369-buttons.js`. Give a button the class `f-wood` for the main action, or `f-steel`, `f-teal` or `f-slate`.
 
@@ -55,7 +57,7 @@ Don't add `viewport-fit=cover` or a see-through status bar without trying them o
 
 ## Saved data
 
-The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_dawn` (one unfinished run of Daybreak) and `bu_dawn_best` (its most nights), `bu_daily` (the score of each day's daily run), `bu_ach` (achievements and lifetime kills, see `src/214-achievements.js`), `bu_test` (tries on Test floors in 1.25.0 and 1.26.0; nothing reads it now), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
+The game writes only to `localStorage`: `bu_cfg` (settings and look), `bu_best*` (Holdout's best rounds: `bu_best` is the hospital, the others end in the map's `sfx`) and `bu_deep` (Night shift's deepest floor), `bu_biome` (places reached, from when a run could start further on; nothing reads it now), `bu_runs` (the last 40 runs, for balance work), `bu_save` (one unfinished run for each mode, see `src/215-saves.js`), `bu_dawn` (one unfinished run of Daybreak) and `bu_dawn_best` (its most nights), `bu_daily` (the scores of the daily run, which the game had until 1.36.0; nothing reads it now), `bu_ach` (achievements and lifetime kills, see `src/214-achievements.js`), `bu_test` (tries on Test floors in 1.25.0 and 1.26.0; nothing reads it now), `bu_story`, `bu_msg` and `bu_mute`. Never rename a key, or players lose what it holds. For the same reason Holdout is still `classic` in the code and in `bu_cfg`, and the hospital stays in the code though the start screen doesn't offer it.
 
 ## Tuning from real play
 

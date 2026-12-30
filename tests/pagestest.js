@@ -5,7 +5,7 @@ const s=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=D+u.replac
 s.listen(0,async()=>{const U=`http://localhost:${s.address().port}/boarded-up/`,b=await chromium.launch();let bad=0;const ok=(k,v,x='')=>{if(!v)bad++;console.log(v?'ok ':'BAD',k,x)};
 for(const[w,h]of[[393,739],[1280,800]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true}),er=[],rq=[];const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));p.on('request',q=>rq.push(q.url()));p.on('response',r=>r.status()>=400&&er.push(r.status()+' '+r.url()));
  await p.goto(U);await p.waitForTimeout(600);ok(w+' start screen',await p.evaluate(()=>__game.mode)==='title');await p.screenshot({path:`site-${w}.png`});
- await p.tap('#ov [data-a=start]');await p.waitForTimeout(1200);ok(w+' plays',await p.evaluate(()=>__game.mode)==='play');await p.screenshot({path:`site-${w}-play.png`});
+ await p.tap('[data-a=night]');await p.tap('#ov [data-a=start]');await p.waitForTimeout(1200);ok(w+' plays',await p.evaluate(()=>__game.mode)==='play');await p.screenshot({path:`site-${w}-play.png`});
  await p.waitForFunction(()=>__game.S.log.f.length>0,null,{timeout:20000}); // a run is only logged once its first round has started
  await p.evaluate(()=>{const G=__game;G.S.round=4;G.S.p.inv=0;G.S.p.hp=1;G.S.p.armor=0;G.hurtP(5000,0)});await p.waitForTimeout(300);
  const save=()=>p.evaluate(()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage[k]])));const a=await save();ok(w+' run saved',/bu_runs/.test(a)&&/bu_(best|deep)/.test(a),a.length+' characters');

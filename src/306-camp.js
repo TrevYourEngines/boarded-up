@@ -86,7 +86,7 @@ function toFloor(){
  const C=S.camp;if(C.step==='n1'){S.at=LEGS[C.leg];S.round=C.leg}else{const P=PLACES[C.trip.k];S.at=P.floors[C.trip.f];S.round=P.at+C.trip.f-1+Math.min(9,Math.max(0,C.day-2)/CAMP.harder|0)}
  campSave();S.sun=0;settleFloor();sfx('step');
 }
-/* the last thing layFloor does */
+/* the last thing settleFloor does */
 function campLaid(){
  const C=S.camp;S.cans=null;S.loose=[];S.heap={};S.heapAt=null;S.scan=null;S.lag=0;S.quiet=CAMP.quiet;if(MP.hide)return homeLaid();
  if(onTrip())placeCans();placeStray();

@@ -24,7 +24,6 @@ const ACHIEVE={
  door:['night','Room service','Find a hidden key and take what is behind its door.',{has:()=>RUNS.some(l=>l.key&&l.key[1]+l.key[2]>0)}],
  dares:['night','The hard way','Clear 3 harder floors in one run.',{has:()=>RUNS.some(l=>goodRun(l)&&daresIn(l)>2)}],
  close:['night','Close call','Clear a floor with 10 health or less left.'],
- daily:['night','Daily bread','Reach floor 6 in a daily run.',{has:()=>Object.values(DAYS).some(q=>q.r>5)}],
  hold10:['classic','Holding on','Reach round 10 on any map.',{has:()=>HOLDMAPS.some(k=>holdBest(k)>9)}],
  hold20:['classic','Still standing','Reach round 20 on any map.',{has:()=>HOLDMAPS.some(k=>holdBest(k)>19)}],
  holdall:['classic','Grand tour','Reach round 10 on all five maps.',{has:()=>HOLDMAPS.every(k=>holdBest(k)>9),at:()=>[HOLDMAPS.filter(k=>holdBest(k)>9).length,HOLDMAPS.length]}],
@@ -56,7 +55,7 @@ function clearedOne(){
 function beatBoss(){if(S.camp)return;award('boss'+((S.round/5-1)%6+1));if(S.guns.length===1&&S.guns[0].id==='pistol')award('pistol')}
 /* as a floor or round begins, after its number has been saved as a best */
 function reachedOne(){
- if(S.M.deep){if(S.daily&&S.round>5)award('daily');return}
+ if(S.M.deep)return;
  if(!MP.pick)return;if(S.round>9)award('hold10');if(S.round>19)award('hold20');if(ACHIEVE.holdall[3].has())award('holdall');
 }
 function openedAll(){if(!S.M.deep&&MP.pick&&S.power&&Object.keys(DOORS).every(k=>S.open[k]))award('doors')}
