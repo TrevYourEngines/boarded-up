@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.34.0 - 2026-12-30
+
+Daybreak:
+
+- You choose where to go on a map. An icon on each place shows what it holds most of, and every place holds a little of everything.
+- Two new places: the woods, mostly fuel, and the stalled train, mostly ammo.
+- Every trip starts on floor 1. To beat a boss you clear five floors in one go, and what it guards is worth more.
+- A floor gives a card the first time you clear it. After that it holds less each time, and fills up again over some days.
+- A lost pack now stays on the floor where it fell, and the map says which.
+
 ## 1.33.0 - 2026-12-30
 
 Daybreak, from the second round of feedback:

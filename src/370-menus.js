@@ -30,7 +30,7 @@ function screen(k){
  const B=bestOf(S.M);
  if(k==='title')add(titleScreen()),stand(0);
  if(k==='pick')add(pickScreen()),pickInfo();
- if(k==='camp')add(campScreen());
+ if(k==='camp'){add(campScreen());paintMap()}
  if(k==='scene')add(sceneScreen());
  if(k==='look'){
   add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+

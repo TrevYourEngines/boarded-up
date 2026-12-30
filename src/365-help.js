@@ -22,7 +22,7 @@ const HELP={classic:()=>['Holdout',[
   ['Get there.','The first night is four floors, from the hotel to an old hospital. Take what you can find on the way. There is no money.'],
   ['Search','by standing still for two seconds beside anything with a blinking light. Your gun is silent while you do. Every blinking light holds something, and nothing else does.'],
   ['By day','you pick up to three jobs at the table: boards, ammo, light and things to build. Food goes every morning, and one food feeds two people.'],
-  ['By night','one person goes out while the others stay in. The hotel has food, the flooded under has scrap. Go home from any stairs, or go deeper with a fuller pack and more to lose.'],
+  ['By night','one person goes out while the others stay in. Pick the place on the map. Its icon shows what it holds most of. Every trip starts on floor 1, and a boss waits on floor 5. Go home from any stairs, or go deeper with more to lose.'],
   ['Find people.','The morning tells you when somebody is alive out there, and on which floor. Clear that floor with them alive, then ask them home. Everybody is good at something, and everybody eats.'],
   ['Noise','grows every night, faster with more light. At 10 they attack the house. Help anybody who goes down within 20 seconds.'],
   ['If you die','on a trip, that person is gone, and you carry on as somebody else. Their pack stays where they fell.']]],

@@ -1,10 +1,10 @@
 /* ===== 9b2. Daybreak's screens: one for the morning, the day's jobs, tonight, the stairs of a trip, and coming home. =====
    All of them are screen('camp') with a view of their own, and every button names what it does in data-k. Nothing is spent until night falls */
-let campView='',campFrom='',campGo={k:'',who:0,ammo:0,look:false},campLeave='';
+let campView='',campFrom='',campGo={k:'',who:0,ammo:0},campLeave='';
 const TRAILGLYPH='0808087f3e1c0800',HOMEGLYPH='183c7effe7e7e7ff',PACKGLYPH='3c42ffc3dbc3ffff',NIGHTGLYPH='0c183060fe0c1830',JOBGLYPH={rest:'187e66c3c3667e18',board:'3c7e5bdfdb5b7e3c',press:'081c3e1c1c1c1c3e',light:'3c7ec3dbdb7e3c18',stove:'0c18183c7e7e7e3c',pack:PACKGLYPH,muffler:'183c7effe7e7e7ff'};
 function openCamp(v){
  if(v==='pack')campFrom=mode==='camp'?campView:'';campView=v;mode='camp';joyEnd();for(const k in keys)keys[k]=false;dealtAt=performance.now();
- if(v==='night')campGo={k:attacked()?'raid':wanted(),who:canWalk(S.camp.me)?S.camp.me:(aliveFolk().find(q=>canWalk(q.i))||{i:S.camp.me}).i,ammo:0,look:false},attacked()&&(campGo.who=S.camp.me),fitAmmo();if(v==='home')campLeave='';screen('camp');
+ if(v==='night')campGo={k:attacked()?'raid':wanted(),who:canWalk(S.camp.me)?S.camp.me:(aliveFolk().find(q=>canWalk(q.i))||{i:S.camp.me}).i,ammo:0},attacked()&&(campGo.who=S.camp.me),fitAmmo();if(v==='home')campLeave='';screen('camp');
 }
 function closeCamp(){mode='play';screen();acc=0;hud()}
 const cBtn=(k,t,kind='wood',off)=>`<button class="go f-${kind}" data-k="${k}"${off?' disabled':''}>${t}</button>`;
@@ -18,7 +18,7 @@ const healthOf=q=>`${Math.ceil(q.i===S.camp.me&&athome()&&campView!=='lost'?S.p.
 const nameOf=q=>q.i===S.camp.me?q.i?q.n+' (you)':'You':q.i?q.n:'Your friend',dayText=n=>n===1?'1 day':n+' days';
 const folkLine=()=>aliveFolk().map(q=>`${nameOf(q)}: ${Math.ceil(q.i===S.camp.me?S.p.hp:q.f.hp)} health`).join('. ')+'.';
 /* where most people would go tonight: for food when it runs low, else for scrap */
-const wanted=()=>S.camp.day===2||foodDays(S.camp.food)<4?'hotel':'cellars';
+const wanted=()=>{const C=S.camp;return C.day===2||foodDays(C.food)<3?'hotel':C.scrap<3?'cellars':C.ammo<3?'train':C.fuel<2?'woods':C.sign?C.sign.k:foodDays(C.food)<5?'hotel':'cellars'};
 /* the cards of this trip that could stay with you. Attachments and guns stay anyway */
 const keepable=()=>S.camp.trip?[...new Set(S.camp.trip.gain)]:[];
 /* what the bar under the cards asks about a new gun */
@@ -39,30 +39,58 @@ const CV={
   <div class="packs">${GOODKEYS.map(k=>{const n=T.pack[k]||0,h=here(k),m=plainN(C[k]);return`<div class="pk" style="--c:${GOODS[k][1]}"><b>${n}</b><span><strong>${GOODS[k][0]}</strong><small>${C.step==='n1'?'Marta has':'Home has'} ${m}${k==='food'?`, enough for ${dayText(foodDays(C.food))}`:''}${h?`<em>${h} more here</em>`:''}</small></span><button data-k="drop${k}" aria-label="Drop one ${k}"${n?'':' disabled'}>Drop</button><button data-k="take${k}" aria-label="Take one ${k}"${h&&room>0?'':' disabled'}>Take</button></div>`}).join('')}</div>
   <p class="lab">What you drop stays on this floor until you leave it.</p>${cBtn('packok',stairs?'Back to the stairs':'Close')}`},
  night(){const C=S.camp;if(attacked())return`<h1>Night ${nightNo()}</h1><p>They heard you. Three waves will come to the windows of every room you have light in.</p><p class="have">If somebody goes down, stand still beside them within ${CAMP.down} seconds. If you go down, you carry on as somebody else.</p>${campJobs()}${gunRow(C.me)}<div class="duo">${cBtn('ok','Not yet','steel')}${cBtn('raid','Hold the house')}</div>`;
-  const G=campGo,l=aliveFolk(),w=gunOf(G.who),lit=C.lit,ks=C.day===2?['hotel']:Object.keys(PLACES),ammo=[...new Set([0,2,4,6].map(n=>Math.min(n,Math.floor(C.ammo+1e-6))))];
+  const G=campGo,l=aliveFolk(),w=gunOf(G.who),lit=C.lit,ammo=[...new Set([0,2,4,6].map(n=>Math.min(n,Math.floor(C.ammo+1e-6))))];
   return`<h1>Night ${nightNo()}</h1><div class="chips goods">${goodsLine(C,setAside())}</div><p class="have">Food at home lasts ${dayText(foodDays(C.food))}.</p>
-  ${ks.map(k=>placeCard(k,G.k===k)).join('')}${C.day>2?cCard('gostay',HOMEGLYPH,'Stay in','Everyone heals 25 more.','','#7de08a',G.k==='stay'):''}
-  ${C.places[G.k]>0&&C.places[G.k]<5?`<p class="lab">How far in</p><div class="guns" role="group" aria-label="How far in"><button data-k="far0" aria-pressed="${!G.look}"><b>Floor ${C.places[G.k]+1}</b><small>${C.places[G.k]===4?'Something big lives there':'You haven\'t been there yet'}</small></button><button data-k="far1" aria-pressed="${G.look}"><b>A quick look</b><small>A floor you cleared. ${CAMP.quick} ${PLACES[G.k].get}</small></button></div>`:''}
+  <div class="cmap"><canvas id="cmap" width="360" height="248" aria-hidden="true"></canvas>${Object.keys(PLACES).map(k=>`<button data-k="go${k}" style="left:${PINS_AT[k][0]}%;top:${PINS_AT[k][1]}%" aria-pressed="${G.k===k}"${C.day===2&&k!=='hotel'?' disabled':''} aria-label="${PLACES[k].n}, mostly ${PLACES[k].get}">${PLACES[k].pin}</button>`).join('')}<button data-k="gostay" style="left:35%;top:33%" aria-pressed="${G.k==='stay'}"${C.day===2?' disabled':''}>Home</button></div>
+  ${G.k==='stay'?'<p>Stay in. Everyone heals 25 more.</p>':G.k?placeText(G.k):''}
   ${G.k==='stay'?'':`<p class="lab">Who goes out?</p><div class="guns trio" role="group" aria-label="Who goes out">${l.map(q=>`<button data-k="out${q.i}" aria-pressed="${q.i===G.who}"${canWalk(q.i)?'':' disabled'}><b>${q.i===C.me&&!q.i?'You':q.n}</b><small>${canWalk(q.i)?Math.ceil(dusk(q))+' health'+(outText[q.i]?', '+outText[q.i]:''):'Can\'t walk yet'}</small></button>`).join('')}</div>`}
   ${G.k==='stay'?'':gunRow(G.who)}
   ${w&&G.k!=='stay'?`<p class="lab">Ammo for the ${gname(w)}. What you don't use comes home.</p><div class="guns trio" role="group" aria-label="Ammo to take">${ammo.map(n=>`<button data-k="amm${n}" aria-pressed="${n===G.ammo}"><b>${n}</b><small>${Math.floor(n*CAMP.per[w.id])} mags</small></button>`).join('')}</div>`:''}
   ${C.light?`<p class="lab">Light at home</p><div class="guns trio" role="group" aria-label="Light at home">${LIGHTSAT.slice(0,C.light+1).map((L,i)=>`<button data-k="lit${i}" aria-pressed="${i===lit}"${C.fuel<L.fuel?' disabled':''}><b>${L.n}</b><small>${L.fuel?L.fuel+' fuel, ':''}noise ${Math.max(1,L.noise-(C.built.muffler?1:0))}</small></button>`).join('')}</div>`:''}
   <p class="have">${noiseText(tonightNoise(lit))}</p><div class="take"><div class="duo">${cBtn('ok','Not yet','steel')}${cBtn('go',G.k==='stay'?'Stay in':G.k?'Go to '+PLACES[G.k].s.replace('the flooded under','the pipes'):'Pick a place','wood',!G.k)}</div></div>`},
  guns(){const C=S.camp,i=campGo.who,w=gunOf(i),q={i,...FOLK[i]},row=(k,w,on)=>cCard(k,JOBGLYPH.press,gname(w),GUNS[w.id].say,modList(w),'#ffb14a',on);return`<h1>${nameOf(q)==='You'?'Your gun':nameOf(q)+': gun'}</h1><p class="have">Attachments move along to the gun you take, as far as they fit. The pistol is always there.</p>${w?row('gunback',w,true):''}${C.rack.map((g,n)=>row('rack'+n,g,false)).join('')}${cBtn('gunback','Back','steel')}`},
- stairs(){const C=S.camp,T=C.trip,P=PLACES[T.k],last=T.quick||T.f>3,left=S.cans.filter(q=>q.n>0).length,room=packRoom(),hp=S.p.hp/S.p.maxHp,n=S.camp.trip.gain.length,m=magsLeft(),big=T.f===3,days=foodDays(C.food+(T.pack.food||0));
+ stairs(){const C=S.camp,T=C.trip,P=PLACES[T.k],last=T.f>3,left=S.cans.filter(q=>q.n>0).length,room=packRoom(),hp=S.p.hp/S.p.maxHp,n=S.camp.trip.gain.length,m=magsLeft(),big=T.f===3&&C.places[T.k]<5,days=foodDays(C.food+(T.pack.food||0));
   /* one plain sentence of advice, the most pressing thing first */
-  const w=stray(),tip=w?`${w.n} is still here. Talk to them before you leave, or they stay behind.`:last?'':signHere()||!C.sign||C.sign.k!==T.k||C.sign.f!==T.f+1||hp<.4||m===0?last?'':hp<.4?'You are badly hurt. Going home is the safe choice.':m===0?'You are out of ammo. Going home is the safe choice.':room<1?'Your pack is full, so going deeper only wins you a card and a cleared floor. Go home, unless you would swap something.':big&&hp<.8?'Something big is next, and you are hurt. Going home is the safe choice.':left?`${left} ${left>1?'places':'place'} here still ${left>1?'blink':'blinks'}. Search ${left>1?'them':'it'} before you leave.`:big?'Something big is next. You can come back for it another night.':`You are in good shape, and there is room for ${room} more.`:'Somebody is alive on the next floor.';
+  const w=stray(),tip=w?`${w.n} is still here. Talk to them before you leave, or they stay behind.`:last?'':signHere()||!C.sign||C.sign.k!==T.k||C.sign.f!==T.f+1||hp<.4||m===0?last?'':hp<.4?'You are badly hurt. Going home is the safe choice.':m===0?'You are out of ammo. Going home is the safe choice.':room<1?'Your pack is full, so going deeper only wins you cards. Go home, unless you would swap something.':big&&hp<.8?'Something big is next, and you are hurt. Going home is the safe choice.':left?`${left} ${left>1?'places':'place'} here still ${left>1?'blink':'blinks'}. Search ${left>1?'them':'it'} before you leave.`:big?`${BOSS[P.boss].n} is next. Go home, and it is five floors again to get back here.`:`You are in good shape, and there is room for ${room} more.`:'Somebody is alive on the next floor.';
   return`<h1>${last?'That was all of it':'Go home?'}</h1><div class="facts"><span${hp<.4?' class="bad"':''}><b>${Math.ceil(S.p.hp)}</b>health</span><span${room<1?' class="bad"':''}><b>${packed()}/${packCap()}</b>pack</span>${m>=0?`<span${m<2?' class="bad"':''}><b>${m}</b>${m===1?'mag':'mags'}</span>`:''}</div>${tip?`<p class="have">${tip}</p>`:''}
-  ${cCard('home',HOMEGLYPH,'Go home',(packed()?`Brings home ${GOODKEYS.filter(k=>T.pack[k]>0).map(k=>T.pack[k]+' '+k).join(', ')}.`:'Your pack is empty.')+` Food then lasts ${dayText(days)}.`,n?`Keep ${n>1?n-1+' of your '+n+' new cards':'your new card'}`:'','#7de08a')}${last?'':cCard('deeper',TRAILGLYPH,'One floor deeper',`${MAPS[P.floors[T.f+1]].name}, floor ${T.f+2} of 5. About ${CAMP.haul[T.f+1]} ${P.get}, and it is harder.${big?' Something big lives there.':''}`,room<1?'No room for what you find':'If you die there, your pack stays there','#ff8a5a')}<div class="duo">${cBtn('ok','Stay here','steel')}${cBtn('pack','Open pack','steel')}</div>`},
+  ${cCard('home',HOMEGLYPH,'Go home',(packed()?`Brings home ${GOODKEYS.filter(k=>T.pack[k]>0).map(k=>T.pack[k]+' '+k).join(', ')}.`:'Your pack is empty.')+` Food then lasts ${dayText(days)}.`,n?`Keep ${n>1?n-1+' of your '+n+' new cards':'your new card'}`:'','#7de08a')}${last?'':cCard('deeper',TRAILGLYPH,'One floor deeper',`${MAPS[P.floors[T.f+1]].name}, floor ${T.f+2} of 5. About ${haulOf(T.k,T.f+1)} to find, mostly ${P.get}. ${T.f+1<C.places[T.k]?'No new card.':'A new card.'}${big?` ${BOSS[P.boss].n} waits there.`:''}`,room<1?'No room for what you find':'If you die there, your pack stays there','#ff8a5a')}<div class="duo">${cBtn('ok','Stay here','steel')}${cBtn('pack','Open pack','steel')}</div>`},
  home(){const C=S.camp,T=C.trip,l=keepable(),n=T.gain.length;return`<h1>Home</h1><p>You are back before sunrise.</p><div class="chips goods">${goodsLine(T.pack)}</div>${T.guns.length?`<p>For the rack: ${list(T.guns.map(gname))}.</p>`:''}${l.length?`<p class="have">${n>1?`Pick one card to leave behind. You keep the other${n>2?' '+(n-1):''} for good.`:'You took one card, and you keep it for good.'}</p>${l.map(k=>{const c=card(k);const x=T.gain.filter(q=>q===k).length;return cCard('leave'+k,CARDS[k][3],c[1]+(x>1?' x'+x:''),c[2],k===campLeave?x>1?'One of them stays behind':'Stays behind':'',FAM[c[0]][1],n>1?k===campLeave:undefined,n<2)}).join('')}`:''}<div class="take">${cBtn('unpack',campLeave?'Leave '+card(campLeave)[1]:n>1?'Pick a card to leave':'Go in','wood',n>1&&!campLeave)}</div>`},
  lost(){const C=S.camp,G=C.fell,o=aliveFolk(),n=G.i?myName(G.i):'You',P=PLACES[G.k];return`<h1>${n==='You'?'You are':n+' is'} not coming home</h1><p class="tale">${n==='You'?'You':n} died on floor ${G.f+1} of ${P.s}, with everything ${n==='You'?'you':'they'} carried.${G.pack?` The pack and the guns are still there. Whoever goes back can find them.`:''}</p>${o.map(q=>cCard('be'+q.i,JOBGLYPH.rest,'Carry on as '+q.n,healthOf(q)+(gunOf(q.i)?', '+gname(gunOf(q.i)):', pistol only'),q.t,'#8fd0ff',q.i===C.me)).join('')}${cBtn('mourn','Go on')}`}};
 /* the light somebody left on, and how long it is likely to last */
-const signText=()=>{const s=S.camp.sign,n=s.until-S.camp.day+1;return`Somebody is alive ${s.f===9?'in':'on floor '+(s.f+1)+' of'} ${PLACES[s.k].s}. ${n>1?'You have about '+n+' nights to find them.':'Tonight is the last chance to find them.'}`};
+const signText=()=>{const s=S.camp.sign,n=s.until-S.camp.day+1;return`Somebody is alive ${'on floor '+(s.f+1)+' of'} ${PLACES[s.k].s}. ${n>1?'You have about '+n+' nights to find them.':'Tonight is the last chance to find them.'}`};
 /* what the day's jobs come to, in a line */
 const campJobs=()=>`<p>${aliveFolk().map(q=>`${q.i===S.camp.me&&!q.i?'You':q.n}: ${jobSay(q.i,q.f.job)[0].toLowerCase()}`).join('. ')}.</p>`;
 /* health at nightfall, once a day's rest is counted */
 const dusk=q=>Math.min(fullOf(q.f),(q.i===S.camp.me?S.p.hp:q.f.hp)+(q.f.job==='rest'&&!S.camp.hungry?rested():0));
-function placeCard(k,on){const C=S.camp,P=PLACES[k],n=C.places[k],out=n>4;return cCard('go'+k,k==='hotel'?JOBGLYPH.stove:JOBGLYPH.board,P.n,out?`Picked clean. A quick look still gives ${CAMP.quick} ${P.get}.`:`${GOODS[P.get][0]}. Floor ${n+1} of 5, ${MAPS[P.floors[n]].name.toLowerCase()}.${k==='cellars'?' Harder than the hotel.':''}`,[C.sign&&C.sign.k===k?C.sign.f===9?'Somebody is alive in there':'Somebody is alive on floor '+(C.sign.f+1):'',C.lost&&C.lost.k===k?C.lost.n+'\'s pack is there':''].filter(Boolean).join('. '),GOODS[P.get][1],on)}
+/* what a place is worth tonight, under the map */
+function placeText(k){
+ const C=S.camp,P=PLACES[k],n=C.places[k],q=stock(k),on=[C.sign&&C.sign.k===k?`Somebody is alive on floor ${C.sign.f+1}`:'',C.lost&&C.lost.k===k?`${C.lost.n}'s pack is on floor ${(C.lost.f||0)+1}`:''].filter(Boolean);
+ return`<p><b>${P.n}.</b> Mostly ${P.get}, and a little of everything. ${q>.8?'Plenty to find.':q>.5?'Less to find after your last trips.':'Almost picked clean. Give it some days.'} ${P.say}</p>${on.length?`<p class="have">${on.join('. ')}.</p>`:''}<p class="lab">${n>4?'You beat its boss. No new cards here.':n?`You start on floor 1. New cards from floor ${n+1} on, and ${BOSS[P.boss].n} waits on floor 5.`:`Five floors in a row, a card on each, and ${BOSS[P.boss].n} on the last. Go home from any stairs.`}</p>`;
+}
+/* ----- the map: home in the middle, the four places around it. PINS_AT is each button's corner in percent. The picture is drawn once a screen, with a trail to the place you picked ----- */
+const PINS_AT={hotel:[1,2],woods:[69,2],cellars:[1,64],train:[69,64]};
+function paintMap(){
+ const c=$('cmap');if(!c)return;const K=c.getContext('2d'),R=(x,y,w,h,q)=>{K.fillStyle=q;K.fillRect(x|0,y|0,w,h)},rs=(i,m)=>(i*7919+i*i*31)%m,C=S.camp;
+ R(0,0,360,248,'#18221d');for(let i=0;i<420;i++)R(rs(i,180)*2,rs(i+77,124)*2,2,2,i%3?'#1f2c25':'#131b17');
+ /* streets, and the creek */
+ for(const[x,y,w,h]of[[0,116,360,16],[150,0,14,248],[232,116,14,132]]){R(x,y,w,h,'#2a2c33');if(w>h)for(let i=6;i<w;i+=16)R(x+i,y+h/2-1,8,2,'#54565e');else for(let i=6;i<h;i+=16)R(x+w/2-1,y+i,2,8,'#54565e')}
+ for(let y=0;y<248;y+=4){const x=206+Math.sin(y/26)*9;if(y<114||y>132)R(x,y,9,4,'#24485a'),R(x+3,y,2,2,'#3f7488')}
+ /* the old town: roofs, a few with a light on */
+ for(const[x,y,w,h,q]of[[116,8,28,24,'#33303a'],[116,74,28,30,'#3a3230'],[170,8,26,30,'#30353a'],[8,102,40,12,'#30353a'],[70,102,40,12,'#3a3230'],[116,140,28,26,'#30353a'],[116,204,28,30,'#3a3230'],[172,150,40,26,'#33303a'],[172,204,46,30,'#30353a']]){R(x+2,y+3,w,h,'#0c100e');R(x,y,w,h,'#0d0b10');R(x+2,y+2,w-4,h-6,q);R(x+2,y+2,w-4,2,'#4c4a55')}
+ /* the hotel */
+ R(28,20,62,54,'#0d0b10');R(30,22,58,50,'#6a2a2a');R(30,22,58,4,'#94443e');for(let i=0;i<4;i++)for(let j=0;j<3;j++)R(36+i*13,31+j*11,7,7,(i*3+j*5)%7===2?'#ffd257':'#2a1518');R(52,62,14,10,'#1a0d10');R(24,14,70,9,'#0d0b10');R(26,16,66,5,'#c9a04e');
+ /* the woods */
+ for(let i=0;i<13;i++){const x=252+(i%5)*20+(i/5|0)*8,y=10+(i/5|0)*19+i%2*5;R(x+7,y+20,4,6,'#4a3322');R(x+3,y+12,12,10,'#0f2016');R(x+4,y+11,10,9,'#24523a');R(x+6,y+3,6,9,'#2f6a49');R(x+7,y,4,4,'#3f8a5f')}
+ /* the way down to the pipes */
+ R(26,166,68,42,'#0d0b10');R(28,168,64,38,'#46505a');R(28,168,64,4,'#6b7885');K.fillStyle='#0a0d10';K.beginPath();K.arc(60,190,16,0,TAU);K.fill();R(46,192,28,9,'#2f6f78');R(50,194,9,2,'#6fc0c4');R(62,197,8,2,'#6fc0c4');for(let i=0;i<4;i++)R(49+i*7,176,2,28,'#6b7885');
+ /* the train on its line */
+ for(let i=0;i<116;i+=8)R(246+i,198,4,14,'#4a3a2a');R(246,200,114,2,'#8a9298');R(246,208,114,2,'#8a9298');for(const x of[256,304]){R(x,170,44,34,'#0d0b10');R(x+2,172,40,28,'#7a3a24');R(x+2,172,40,4,'#b0603c');for(let i=0;i<4;i++)R(x+5+i*9,180,6,8,i===1?'#ffd257':'#241d1c');R(x+6,200,8,5,'#22252c');R(x+30,200,8,5,'#22252c')}
+ /* the trail, then home on top of it */
+ const at={hotel:[59,74],woods:[300,76],cellars:[60,164],train:[300,168]}[campGo.k];if(at){const l=[[180,124],[at[0],124],at];K.fillStyle='#ffd257';for(let i=0;i<2;i++){const[a,b]=l[i],[u,v]=l[i+1],m=hyp(u-a,v-b);for(let d=i?0:26;d<m;d+=9)K.fillRect(a+(u-a)*d/m-2|0,b+(v-b)*d/m-2|0,4,4)}}
+ R(152,92,56,44,'#0d0b10');R(154,94,52,40,'#8f8468');R(154,94,52,5,'#b8ac8a');R(173,102,14,14,'#e8e2cf');R(178,104,4,10,'#c23b2c');R(175,107,10,4,'#c23b2c');for(const x of[159,194])R(x,106,8,8,'#ffd257');R(172,122,16,12,'#4a3322');
+ /* what is most common there, the light somebody left on, and a lost pack */
+ for(const k in PLACES){const x=PINS_AT[k][0]*3.6+82|0,y=(PINS_AT[k][1]>50?160:6)|0;R(x-3,y,22,24,'#0d0b10');R(x-1,y+2,18,20,'#ece6d4');drawGood(PLACES[k].get,x+8,y+17,K);if(C.sign&&C.sign.k===k){R(x-3,y+28,22,22,'#0d0b10');R(x-1,y+30,18,18,'#24506a');R(x+5,y+32,6,6,'#ffe9b0');R(x+3,y+39,10,7,'#ffe9b0')}if(C.lost&&C.lost.k===k){R(x-3,y+54,22,18,'#0d0b10');R(x-1,y+56,18,14,'#6b7a3c');R(x+3,y+59,10,3,'#9aac5a')}}
+}
 const outText={[REED]:'carries 4 more',[JOAN]:'10% faster',[TAMSIN]:'finds 1 more'};
 const campScreen=()=>CV[campView]();
 /* one tap on any of them */
@@ -77,11 +105,10 @@ function campTap(k){
  if(k==='guns'){sfx('step');return openCamp('guns')}
  if(k==='gunback'||k.startsWith('rack')){if(k!=='gunback'){takeRack(campGo.who,num(4));if(campGo.k!=='raid')fitAmmo();sfx('buy')}else sfx('step');campView='night';dealtAt=performance.now();return screen('camp')}
  if(k.startsWith('out')){campGo.who=num(3);campGo.ammo=0;fitAmmo();return again()}
- if(k.startsWith('far')){campGo.look=k==='far1';return again()}
  if(k.startsWith('amm')){campGo.ammo=clamp(num(3),0,Math.floor(C.ammo+1e-6));return again()}
  if(k.startsWith('lit')){C.lit=num(3);return again()}
- if(k==='go'){const G=campGo;if(!G.k)return;if(G.k==='stay')return stayIn();closeCamp();goOut(G.k,G.who,G.ammo,G.look);return hud()}
- if(k.startsWith('go')){campGo.k=k.slice(2);campGo.look=false;return again()}
+ if(k==='go'){const G=campGo;if(!G.k)return;if(G.k==='stay')return stayIn();closeCamp();goOut(G.k,G.who,G.ammo);return hud()}
+ if(k.startsWith('go')){campGo.k=k.slice(2);return again()}
  if(k==='raid'){closeCamp();return toRaid()}
  if(k==='deeper'){C.trip.f++;closeCamp();return toFloor()}
  if(k==='home'){putAway();return openCamp('home')}
