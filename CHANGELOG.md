@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.31.0 - 2026-12-30
+
+- New mode: Daybreak. It starts with a longer night, and it saves by itself between floors. It has its own button on the start screen and its own record.
+- Daybreak is an early version, and more of it is on the way. Night shift, Holdout and the daily run play as before, and their saved runs and records stay.
+- The start screen's middle row now has three buttons.
+
 ## 1.30.1 - 2026-12-29
 
 - With Auto reload off, an empty gun now reloads by itself. The setting only stops the gun from topping up a magazine that still has shots in it.

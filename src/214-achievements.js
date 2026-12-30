@@ -49,11 +49,11 @@ function oneThrow(n){if(n>4)award('nade5');if(n>7)award('nade8')}
 function oneShot(n){if(n>3)award('shot4')}
 /* the last zombie of a floor or round has fallen, and nothing has been paid or healed for it yet */
 function clearedOne(){
- const q=row();if(q&&S.round>9&&!q[4])award('clean');
+ const q=row();if(S.camp)return saveAch();if(q&&S.round>9&&!q[4])award('clean');
  if(S.M.deep){if(S.p.hp<=10)award('close');if(daresIn(S.log)+(RISKS[S.risk]?1:0)>2)award('dares')}
  saveAch();
 }
-function beatBoss(){award('boss'+((S.round/5-1)%6+1));if(S.guns.length===1&&S.guns[0].id==='pistol')award('pistol')}
+function beatBoss(){if(S.camp)return;award('boss'+((S.round/5-1)%6+1));if(S.guns.length===1&&S.guns[0].id==='pistol')award('pistol')}
 /* as a floor or round begins, after its number has been saved as a best */
 function reachedOne(){
  if(S.M.deep){if(S.daily&&S.round>5)award('daily');return}

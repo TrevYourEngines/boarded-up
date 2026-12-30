@@ -52,7 +52,7 @@ function steer(z,F,tx,ty,dt){
  z.x+=(vx+z.kx)*dt;z.y+=(vy+z.ky)*dt;z.kx*=.86;z.ky*=.86;resolve(z);
 }
 function fallen(q){
- const P=S.pair;q.dead=true;q.hp=0;stain(q.x,q.y,10);sfx('no');S.shake=Math.max(S.shake,4);float(q.x,q.y-34,q.n.toUpperCase()+' IS DEAD','#ff5a4a',1);
+ const P=S.pair;if(P.home)return campFallen(q);q.dead=true;q.hp=0;stain(q.x,q.y,10);sfx('no');S.shake=Math.max(S.shake,4);float(q.x,q.y-34,q.n.toUpperCase()+' IS DEAD','#ff5a4a',1);
  const o=livePair()[0];if(o)tell(o.n,o.i?q.n+'! No! Get them off me!':q.n+' is gone. I should have stood closer.',5);
 }
 /* the floor is clear. Both alive: an attachment, handed over in person. One: cash. S.met keeps who lived, for the floors at the end of the night */
@@ -87,20 +87,20 @@ const heldWindow=w=>!!S.pair&&(S.pair.safe?S.pair.ws.includes(w):S.pair.w===w&&l
 const lostOnes=()=>(S.round+1)%NIGHT===29?metAll().filter(q=>!q.alive).slice(-4):[];
 /* the two of them, once a step: shoot what comes, and the guard boards up when nothing does */
 function stepPair(dt){
- const P=S.pair;P.t+=dt;if(P.hello&&S.sayT<=0){if(!P.over&&!P.folk[0].dead)tell(P.folk[0].n,P.hello,7);P.hello=''}else if(P.hello&&!P.cry&&P.t>.8){P.cry=true;if(!P.safe)float(P.folk[0].x,P.folk[0].y-34,'OVER HERE!','#8fd0ff',1)}
+ const P=S.pair;P.t+=dt;if(P.hello&&S.sayT<=0){if(!P.over&&P.folk[0]&&!P.folk[0].dead)tell(P.folk[0].n,P.hello,7);P.hello=''}else if(P.hello&&!P.cry&&P.t>.8){P.cry=true;if(!P.safe&&P.folk[0])float(P.folk[0].x,P.folk[0].y-34,'OVER HERE!','#8fd0ff',1)}
  for(const q of P.folk){if(q.dead)continue;q.muz-=dt;q.hurt-=dt;q.cd-=dt;let b=null,bs=1e9;
   for(const z of S.z){if(z.dead||z.k==='boss'||!targetable(z))continue;const d=hyp(z.x-q.x,z.y-q.y),v=d*(z.prey?.5:1);if(d>PAIR.range*TS||v>=bs||!sees(q.x,q.y,z.x,z.y))continue;bs=v;b=z}
-  if(!b){if(P.safe)continue;if(!q.i&&P.w.boards<6&&S.phase!=='exit'&&(q.fix+=dt)>=PAIR.fix){q.fix=0;P.w.boards++;sfx('board',120);burst(P.w.cx,P.w.cy,8,3,'#c9a06a',30)}
-   if(!q.i){q.busy=P.w.boards<6&&S.phase!=='exit';q.ang=Math.atan2(-P.w.ny,-P.w.nx);face(q,-P.w.nx,-P.w.ny)}continue}
+  if(!b){if(P.safe)continue;/* at home everyone minds a window of their own */const w=q.w||P.w;if(!q.i&&w.boards<6&&S.phase!=='exit'&&(q.fix+=dt)>=PAIR.fix){q.fix=0;w.boards++;sfx('board',120);burst(w.cx,w.cy,8,3,'#c9a06a',30)}
+   if(!q.i){q.busy=w.boards<6&&S.phase!=='exit';q.ang=Math.atan2(-w.ny,-w.nx);face(q,-w.nx,-w.ny)}continue}
   q.busy=false;q.ang=Math.atan2(b.y-q.y,b.x-q.x);face(q,b.x-q.x,b.y-q.y);if(q.cd>0)continue;q.cd=PAIR.wait[q.i]*(.85+rnd()*.3);q.muz=.06;sfx('s0',140);
   const t=grab(FXP.tr);if(t)Object.assign(t,{x:q.x+Math.cos(q.ang)*14,y:q.y-12+Math.sin(q.ang)*14,x2:b.x,y2:b.y-12,t:.07,c:'#bfe0ff',w:1});const k=S.kills;hurtZ(b,S.M.hp(S.round)*PAIR.fire[q.i]*(P.safe?.75:1),{ally:true,a:q.ang,kb:8});P.theirs+=S.kills-k;
  }
 }
-const pairText=()=>{const P=S.pair,l=livePair();return P.over?P.gift?'THEY HAVE A GIFT':'':l.length>1?P.folk.map(q=>q.n.toUpperCase()).join(' AND ')+' ALIVE':l.length?'ONLY '+l[0].n.toUpperCase()+' IS LEFT':'THEY ARE GONE'};
+const pairText=()=>{if(S.pair.home)return'';const P=S.pair,l=livePair();return P.over?P.gift?'THEY HAVE A GIFT':'':l.length>1?P.folk.map(q=>q.n.toUpperCase()).join(' AND ')+' ALIVE':l.length?'ONLY '+l[0].n.toUpperCase()+' IS LEFT':'THEY ARE GONE'};
 /* the edge arrow: as you arrive, while one of them is being hurt, and when they have something for you */
-const pairArrows=()=>livePair().filter(q=>S.pair.over?S.pair.gift&&!q.i:q.hurt>-1.5&&q.hp<q.max||!q.i&&S.pair.t<8).map(q=>[...via(q.x,q.y),'#8fd0ff']);
+const pairArrows=()=>S.pair.home?S.pair.safe?[]:S.pair.folk.filter(q=>!q.gone&&(q.dead||q.hurt>-1.5&&q.hp<q.max)).map(q=>[q.x,q.y,q.dead?'#ff5a4a':'#8fd0ff']):livePair().filter(q=>S.pair.over?S.pair.gift&&!q.i:q.hurt>-1.5&&q.hp<q.max||!q.i&&S.pair.t<8).map(q=>[...via(q.x,q.y),'#8fd0ff']);
 function drawPerson(q,ox,oy){
- const x=Math.round(q.x-ox),y=Math.round(q.y-oy);if(x<-40||x>VW+40||y<-20||y>VH+50)return;const a=((Math.round(q.ang/(TAU/16))%16)+16)%16,up=a>8,c=chr('friend',q.v,q.i?q.face===1?2:q.face:q.face,0).c,R=(u,v,w,h,k)=>{g.fillStyle=k;g.fillRect(x+u,y+v,w,h)};
+ if(q.gone)return;const x=Math.round(q.x-ox),y=Math.round(q.y-oy);if(x<-40||x>VW+40||y<-20||y>VH+50)return;const a=((Math.round(q.ang/(TAU/16))%16)+16)%16,up=a>8,c=chr(q.v<0?'player':'friend',Math.max(0,q.v),q.i?q.face===1?2:q.face:q.face,0).c,R=(u,v,w,h,k)=>{g.fillStyle=k;g.fillRect(x+u,y+v,w,h)};
  if(q.dead){R(-13,-6,26,9,'#0007');g.save();g.translate(x,y);g.rotate(q.flip?PI/2:-PI/2);g.drawImage(c,-15,-22);g.restore();return}
  const j=q.busy?((S.t*7|0)&1):0,low=q.i?8:0,gun=()=>{if(q.busy)return;g.drawImage(gunAt('pistol',a),x-28,y-38+low);if(q.muz>0){g.fillStyle='#ffd86b';g.fillRect(x+Math.cos(q.ang)*13-2|0,y-12+low+Math.sin(q.ang)*13|0,5,4)}},put=(h,dy)=>{if(q.face===2&&q.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,0,0,30,h,-15,y-37+dy,30,h);g.restore()}else g.drawImage(c,0,0,30,h,x-15,y-37+dy,30,h)};
  if(q.i){/* sitting against the wall, legs out, one of them bandaged */

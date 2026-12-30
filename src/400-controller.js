@@ -42,6 +42,7 @@ function padBack(){
  if(scr==='look'||scr==='settings'||scr==='keys'||scr==='help'||scr==='runs'||scr==='pick')$('ov').querySelector('[data-a=back]').click();
  else if(scr==='pause')pause();
  else if(picking()&&sel){const k=sel;sel=null;if(mode==='cards')selGun=-1;takeBar();padFocus($('ov').querySelector(`[data-c="${k}"]`))}
+ else if(mode==='camp')campBack();
  else closeShop();
 }
 function padTick(now){
@@ -70,5 +71,5 @@ function padTick(now){
  if(VIEW.then){if(p.hit.length)skipDoor();return}
  if(scr==='pick'&&(hit(4)||hit(5)))return stepMap(hit(4)?-1:1);
  if(hit(0)){const e=document.activeElement,k=e.dataset.c;if($('ov').contains(e)&&e.tagName==='BUTTON'){e.click();if(k&&picking()&&sel)padFocus(mode==='cards'&&$('ov').querySelector('.guns button:not(:disabled)')||$('ov').querySelector('[data-a=take]'));else if(e.dataset.w&&mode==='cards')padFocus($('ov').querySelector('[data-a=take]'))}}
- else if(hit(1))padBack();else if(hit(9)){if(mode==='pause'||mode==='shop')pause();else if(scr==='title'||scr==='pick')padHome().click()}
+ else if(hit(1))padBack();else if(hit(9)){if(mode==='pause'||mode==='shop'||mode==='camp')pause();else if(scr==='title'||scr==='pick')padHome().click()}
 }

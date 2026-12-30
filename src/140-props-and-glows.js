@@ -19,6 +19,7 @@ const glow=(()=>{const c=mkc(64,64),g=c.getContext('2d'),q=g.createRadialGradien
 /* cached low-resolution light masks (1/4 scale), one per power state */
 const light=p=>LIGHTS[p]||(LIGHTS[p]=(()=>{const c=mkc(MW/4,MH/4),g=c.getContext('2d');const L=(x,y,r,a,q=LAMPC())=>{g.globalAlpha=a;if(CFG.fx)g.drawImage(lampArt(x,y,r,q),(x-r)/4,(y-r)/4);else g.drawImage(tint(q),(x-r)/4,(y-r)/4,r/2,r/2)};g.globalCompositeOperation='lighter';if(CFG.fx)for(const[q,x,y,r,a]of MP.glows)L(x*TS,y*TS,r*1.7,Math.min(.8,a*2),q);
  for(const w of WINS)L(w.cx+w.nx*20,w.cy+w.ny*20,70,MP.under?.25:.55,'#a9c8f4');
+ if(MP.fires)for(const[x,y,r,a,q]of MP.fires)L(x*TS,y*TS,r,a,q);
  for(const [x,y,bad] of LAMPS)if(!bad)L(x*TS,y*TS,150,p?.52:MP.lit.includes(roomOf(x|0,y|0))?.3:.12);
  for(const it of ITEMS)if(p||it.c==='R'||WALLGUN[it.c]||it.c==='G'||it.c==='A')L(it.cx,it.cy,WALLGUN[it.c]?30:46,.6,PERK[it.c]?pale(PERK[it.c].c):undefined);return c})());
 /* colored glows, tinted once per color */
@@ -43,6 +44,6 @@ function drawArms(g,z,ox,oy){
 function drawDoor(g,d,ox,oy){
  for(const t of d.t){const X=t.x*TS-ox,Y=t.y*TS-oy;if(CFG.holiday){g.fillStyle='#0d0b10';g.fillRect(X,Y,TS,TS);g.fillStyle='#a82e2a';g.fillRect(X+1,Y+1,22,22);g.fillStyle='#d0534a';g.fillRect(X+1,Y+1,22,2);g.fillStyle='#f0e2b8';g.fillRect(X+10,Y+1,4,22);g.fillRect(X+1,Y+15,22,3);continue}g.fillStyle='#0d0b10';g.fillRect(X,Y,TS,TS);g.fillStyle='#6d4a2c';g.fillRect(X+1,Y+1,22,22);g.fillStyle='#8a6240';g.fillRect(X+1,Y+1,22,2);
   g.fillStyle='#4a311c';for(let i=0;i<3;i++)g.fillRect(X+7+i*6,Y+3,1,20);g.fillStyle='#8f6a42';for(let i=0;i<8;i++)g.fillRect(X+i*3,Y+4+i*2,4,4);g.fillStyle='#b9b3a2';g.fillRect(X+2,Y+6,1,1);g.fillRect(X+21,Y+20,1,1)}
- const m=d.t[0],n=d.t[1];num(g,d.cost,(m.cx+n.cx)/2-ox,(m.cy+n.cy)/2-3-oy)
+ const m=d.t[0],n=d.t[1];if(d.cost)num(g,d.cost,(m.cx+n.cx)/2-ox,(m.cy+n.cy)/2-3-oy)
 }
 

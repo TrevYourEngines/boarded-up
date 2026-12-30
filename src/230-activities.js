@@ -13,7 +13,7 @@ function wallSpots(n,far){
  for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}
  for(let gap=9;gap>1;gap--){const o=[];for(const q of a)if(o.every(p=>hyp(p[0]-q[0],p[1]-q[1])>=gap)){o.push(q);if(o.length===n)return o}}return[]}
 function planJob(k){
- S.job=null;const r=S.round+1;if(!k){if(r<2||bossFloor(r))return;if(!S.idleFloors&&rnd()>.8){S.idleFloors=1;return}S.idleFloors=0;
+ S.job=null;if(S.camp)return;const r=S.round+1;if(!k){if(r<2||bossFloor(r))return;if(!S.idleFloors&&rnd()>.8){S.idleFloors=1;return}S.idleFloors=0;
   if(MP.rail)return;if(MP.woods)k=rnd()<.6?'fires':['safe','radio','pair','fuse','runner'][ri(5)];else{if(!S.jobs.length){S.jobs=['power','valve','safe','radio','pair','fuse','runner'];for(let i=6;i>0;i--){const j=ri(i+1);[S.jobs[i],S.jobs[j]]=[S.jobs[j],S.jobs[i]]}}k=S.jobs.pop();/* a run saved before 1.27.0 can still have the locker's survivor in its bag */if(!JOBS[k])k='pair'}
   /* two people are too much to look after on floor 2, and the floor under the roof has a voice of its own */
   if(k==='pair'&&(r<3||r%NIGHT===24))k='safe'}

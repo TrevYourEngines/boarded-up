@@ -17,7 +17,7 @@ function riskHand(){
 }
 /* on the stairs. Asks once, then goes down */
 function takeStairs(){
- S.risk='';const l=dealt('risk'+S.round,riskHand);if(!l)return goDown();
+ S.risk='';if(S.camp)return campStairs();const l=dealt('risk'+S.round,riskHand);if(!l)return goDown();
  S.risks=l;mode='risk';joyEnd();for(const k in keys)keys[k]=false;screen('risk');sfx('radio');
 }
 const goDown=()=>descend();

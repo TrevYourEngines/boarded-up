@@ -5,7 +5,7 @@ const open=async(motion,vp={width:393,height:739},cfg)=>{const c=await b.newCont
  p.v=()=>p.evaluate(()=>({mode:__game.mode,scr:__game.scr,map:__game.CFG.map,m:__game.CFG.mode,at:__game.VIEW.at,to:__game.VIEW.to,going:!!__game.VIEW.then}));p.at=i=>p.waitForFunction(i=>__game.VIEW.at===i,i,{timeout:5000});
  p.swipe=async(dx,y=250)=>{const s=await c.newCDPSession(p),x=196-dx/2,T=(type,l)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:l});await T('touchStart',[{x,y}]);for(let i=1;i<5;i++)await T('touchMove',[{x:x+dx*i/4,y}]);await T('touchEnd',[])};return p};
 const moves=async()=>{const p=await open('no-preference');
- ok('five buttons',await p.$$eval('#ov button',l=>l.length)===5);
+ ok('six buttons',await p.$$eval('#ov button',l=>l.length)===6);
  await p.tap('[data-a=holdout]');let v=await p.v();ok('slides from the hotel front',v.scr==='pick'&&v.to===1&&v.at<1,v);await p.at(1);ok('no map before the first',await p.$eval('[data-a=prev]',e=>e.disabled));
  await p.swipe(-160);v=await p.v();ok('swipe left goes on',v.map==='water'&&v.to===2,v);await p.swipe(160);v=await p.v();ok('swipe right goes back',v.map==='hotel',v);
  {const y=await p.$eval('[data-a=start]',e=>{const r=e.getBoundingClientRect();return r.top+r.height/2});await p.swipe(-200,y);v=await p.v();ok('a swipe over Play is not a tap',v.map==='water'&&!v.going,v)}

@@ -9,16 +9,16 @@ function step(){
  if(p.moving){const v=3.6*TS*(S.perks.F?1.15:1)*(has('adren')&&p.hp<p.maxHp/2?1.25:1)*(G.slow||1)*(isWet(p)?.76:1)*Math.min(1,im*1.25)*dt;p.x+=ix/im*v;p.y+=iy/im*v;p.anim+=dt*9;resolve(p);const i=tile(p.x,p.y);if(LINK[i]>=0){travel(p,i);S.warp=.3;sfx('step');if(has('shove'))shoveAll()}}
  camera();flow();p.inv-=dt;p.hurtT+=dt;p.hurtShow-=dt;if(!S.M.deep&&p.hurtT>4&&p.hp<p.maxHp)p.hp=Math.min(p.maxHp,p.hp+45*dt);
  /* target and fire */
- const range=rangeOf(G);let T=byMouse()?mouseAim():CFG.twin?aimAt(range):autoTarget(range);if(holding())T=null;
+ const range=rangeOf(G);let T=byMouse()?mouseAim():CFG.twin?aimAt(range):autoTarget(range);if(holding()||searching())T=null;
  const td=T?hyp(T.x-p.x,T.y-p.y):range;S.target=T;S.cd-=dt;let ready=lockOn(byHand()?null:T,w,dt);
  if(T&&byHand()){ready=true;p.ang=Math.atan2(T.y-p.y,T.x-p.x)}else if(!T&&p.moving&&!byMouse())p.ang=Math.atan2(iy,ix);
  face(p,Math.cos(p.ang),Math.sin(p.ang));
- if(S.reload>0){S.reload-=dt;{const q=row();if(q)q[18]=(q[18]||0)+dt}if(S.reload<=0){w.mag=maxMag(w);if(mod(w,'dmag'))w.turned=!w.turned;if(has('mag'))S.magT=2;sfx('rel')}}
+ if(S.reload>0){S.reload-=dt;{const q=row();if(q)q[18]=(q[18]||0)+dt}if(S.reload<=0){w.mag=S.camp?loaded(w):maxMag(w);if(mod(w,'dmag'))w.turned=!w.turned;if(has('mag'))S.magT=2;sfx('rel')}}
  else if(T){S.idle=0;if(w.mag<=0)reload();else if(ready&&S.cd<=0)shoot()}
  else{S.idle+=dt;if(S.idle>.5&&selfReload()&&w.mag<maxMag(w)&&(S.lookT=(S.lookT||0)-dt)<=0){S.lookT=.1;if(timeToReload(w,p.moving?ix/im:0,p.moving?iy/im:0)){S.top=true;if(S.log)S.log.rl[0]++;reload()}}}
  if(S.top){if(T){S.top=false;if(S.log&&S.reload>0){S.log.rl[1]++;if(td<4*TS)S.log.rl[2]++}}else if(S.reload<=0)S.top=false}
  /* windows repair themselves while you stand by them */
- for(const q of WINS){if(q.boards<6&&byWindow(q,REACH*(has('reach')?2:1))){if(S.M.deep&&(S.target||S.t-S.shotT<.45))continue;q.fix+=dt*(S.perks.Q?2:1)*(has('quick')?2:1);if(q.fix>=.7){q.fix=0;q.boards++;if(S.log&&row())row()[7]++;if(has('nurse'))heal(2);sfx('board');burst(q.cx,q.cy,8,3,'#c9a06a',30);if(S.fixPay<100){S.fixPay+=10;pay(10,q.cx,q.cy+10)}}}else q.fix=0}
+ if(!athome()||S.camp.day<2)for(const q of WINS){if(q.boards<6&&byWindow(q,REACH*(has('reach')?2:1))){if(S.M.deep&&(S.target||S.t-S.shotT<.45))continue;q.fix+=dt*(S.perks.Q?2:1)*(has('quick')?2:1);if(q.fix>=.7){q.fix=0;q.boards++;if(S.log&&row())row()[7]++;if(has('nurse'))heal(2);sfx('board');burst(q.cx,q.cy,8,3,'#c9a06a',30);if(S.fixPay<100){S.fixPay+=10;pay(10,q.cx,q.cy+10)}}}else q.fix=0}
  if(S.M.cards){stepCards(dt);if(mode!=='play')return;if(S.deal>0&&(S.deal-=dt)<=0){S.hand=dealCards();mode='cards';joyEnd();for(const k in keys)keys[k]=false;screen('cards');sfx('up');return}}
  else{stepPlace(dt);if(mode!=='play')return;S.still=p.moving?0:S.still+dt;const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!p.moving)q[3]+=dt}}
  /* rounds */

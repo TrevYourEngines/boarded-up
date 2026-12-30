@@ -150,3 +150,9 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #ov .maps.tabs{grid-template-columns:1fr 1fr}#ov.runs h2{font-size:18px;color:#ffd257;margin-top:8px}
 .ach{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center}.ach svg{width:28px;height:28px;fill:#4a5268}.ach.on svg{fill:#ffd257}#ov .ach em{margin-top:2px;font-size:13px;color:#c9c5b4}#ov .ach.on em{color:#ffd257}
 #say.news{border-left-color:#ffd257}#say.news b{color:#ffd257}
+/* Daybreak: supplies on the screen, a table of choices, and three buttons in one row of the start screen */
+#ov .three.two{grid-template-columns:repeat(3,1fr);gap:7px}#ov .three.two .go{font-size:15px;padding:0 2px}#ov .three.two .go small{font-size:12px}
+#ov [data-k][aria-pressed=true]{outline:3px solid #ffd257;outline-offset:0;background-color:#2b3344}#ov .card:disabled{opacity:.5}
+#ov .goods{gap:7px}#ov .goods span{font-size:15px;padding:3px 9px}#ov .lab{font-size:14px;margin-top:2px}#ov .guns.trio{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}#ov .guns.trio button{min-height:50px;padding:4px 4px 7px}#ov .guns.trio small{font-size:12px}
+.camp #fx{flex-wrap:wrap;max-width:calc(100% - 130px)}
+@media(max-height:460px) and (min-width:600px){#ov.camp>p{flex:0 0 100%;max-width:none;text-align:center}#ov.camp>.guns{flex:none;width:min(100%,560px);margin:0 calc(50% - 280px)}#ov.camp>.card{min-width:240px}}

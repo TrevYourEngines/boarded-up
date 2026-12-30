@@ -7,6 +7,7 @@
    S.lost, S.hook and S.vault, the key, the wall tile with its hook and the door, are made again with the floor. */
 const KEYGLYPH='60909f9560000000';
 function hideKey(){
+ if(S.camp){S.key=false;S.hid=0;return}
  const r=S.round+1,b=(r-1)/5|0;if(S.keyFor===b)return;S.keyFor=b;S.key=false;
  S.hid=r%5===0?0:dealt('key'+b,()=>r+ri(b*5+5-r));
 }
@@ -34,7 +35,7 @@ const covered=(X,Y)=>!!MP.woods&&MP.f.some(([k,x,y,w])=>k==='oak'&&Math.abs((x+w
 function placeKey(){S.lost=S.hook=null;if(S.key||S.hid!==S.round+1)return;const l=dealt('spot'+S.round,()=>{const a=keySpots();return a.length?a[ri(a.length)]:null});if(!l)return;S.lost={x:l.x,y:l.y};S.hook={x:l.x/TS|0,y:(l.y/TS|0)-1};BGS.length=0}
 /* the door goes in first, so the stalls keep clear of it. In the biggest room, where the boss is */
 function placeVault(){
- S.vault=null;if((S.round+1)%5)return;S.mach=S.bench=S.smith=null;
+ S.vault=null;if(S.camp||(S.round+1)%5)return;S.mach=S.bench=S.smith=null;
  const big=MP.rooms.reduce((b,q,i)=>q[3]*q[4]>MP.rooms[b][3]*MP.rooms[b][4]?i:b,0),E=DOORS.a.t[1],a=[];
  for(let y=1;y<ROWS;y++)for(let x=1;x<COLS;x++)if(at(x,y)==='.'&&at(x,y-1)==='#'&&FLOW[y*COLS+x]>=0&&at(x-1,y)!==':'&&at(x+1,y)!==':'&&!(Math.abs(x-E.x)<3&&Math.abs(y-E.y)<4)&&!WINS.some(w=>hyp(w.x-x,w.y-y)<2)&&!byTube(x,y)&&!(MP.yard||[]).some(c=>Math.abs(c*TS-x*TS-12)<44))a.push({x:x*TS+12,y:y*TS+12,in:roomOf(x,y)===big,flat:[-1,1].filter(d=>at(x+d,y-1)==='#'&&at(x+d,y)==='.').length});
  const m=a.some(q=>q.in)?a.filter(q=>q.in):a,w=Math.max(...m.map(q=>q.flat)),l=m.filter(q=>q.flat===w);if(l.length){const q=l[dealt('vault'+S.round,()=>ri(l.length))];S.vault={x:q.x,y:q.y,used:false}}

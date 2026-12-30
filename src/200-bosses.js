@@ -2,7 +2,7 @@
    A boss comes up the stairs every fifth floor. It walks and swings like any zombie, and bossAct adds what is its own.
    Each one gives a warning first, and each one punishes standing still in a different way. */
 const BOSS=[{n:'The Night Manager',hp:18,sp:1.7,gap:3.4},{n:'The Stoker',hp:13,sp:1.5,gap:2.5},{n:'The Bellhop',hp:14,sp:2,gap:6.5}];
-const bossFloor=r=>r%5===0,bossAt=r=>[nightOf(r)&1?2:0,nightOf(r)&1?1:3,4,5,6,7][(r/5-1)%6],nightOf=r=>(r-1)/NIGHT|0,bossLap=nightOf;
+const bossFloor=r=>S&&S.camp?campBoss():r%5===0,bossAt=r=>S&&S.camp&&S.camp.trip?PLACES[S.camp.trip.k].boss:[nightOf(r)&1?2:0,nightOf(r)&1?1:3,4,5,6,7][(r/5-1)%6],nightOf=r=>(r-1)/NIGHT|0,bossLap=nightOf;
 const PUD={acid:{c:'#7ddc3a',d:'#2f5a1a',hit:16,tick:8,life:4},steam:{c:'#dfe9ee',d:'#6f7c84',hit:14,tick:5,life:1.5},coal:{c:'#ff8a2a',d:'#5a2210',hit:24,tick:9,life:3.6}};
 function enterBoss(){
  const e=DOORS.a.t[1],b=bossAt(S.round),L=bossLap(S.round),hp=S.M.hp(S.round)*BOSS[b].hp;

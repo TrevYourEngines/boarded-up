@@ -13,12 +13,12 @@ const slotOf=()=>S.daily?'daily':S.M.deep?'night':'classic';
 /* the save that belongs to the run being played. A new run leaves an older save alone until it makes its own */
 const mySave=()=>{const q=SAVES[slotOf()];return q&&q.s.log.id===S.log.id?q:null};
 function saveRun(){
- if(!S.round)return;const s={},p=S.p,q={v:1,at:Date.now(),s,p:{hp:p.hp,maxHp:p.maxHp,x:p.x,y:p.y}};for(const k in S)if(!UNSAVED.has(k))s[k]=S[k];
+ if(!S.round||S.camp)return;const s={},p=S.p,q={v:1,at:Date.now(),s,p:{hp:p.hp,maxHp:p.maxHp,x:p.x,y:p.y}};for(const k in S)if(!UNSAVED.has(k))s[k]=S[k];
  if(!S.M.deep){q.map=CFG.map;q.boards=WINS.map(w=>w.boards);if(S.glass)q.glass=S.glass.map(c=>c.on?c.hp:0)}
  /* a copy, so the save doesn't change while you play on */
  try{SAVES[slotOf()]=JSON.parse(JSON.stringify(q));writeSaves()}catch(e){}
 }
-function dropSave(){if(mySave()){delete SAVES[slotOf()];writeSaves()}}
+function dropSave(){if(S.camp)return campDrop();if(mySave()){delete SAVES[slotOf()];writeSaves()}}
 const isNum=v=>typeof v==='number'&&isFinite(v),counts=(o,ok)=>{const r={};for(const k in o||{})if(ok(k)&&(isNum(o[k])||o[k]===true))r[k]=o[k];return r};
 /* a night had 25 floors before version 1.23.0. A run saved past the tower goes on in the place that now has its floor's number */
 function rightPlace(){const b=BIOMES[S.round%NIGHT/5|0],k=S.at.slice(0,2);if(b.floors.some(f=>f.slice(0,2)===k))return;S.bag=[];S.at=nextFloor(S.round)}

@@ -54,7 +54,7 @@ const has=k=>S.c[k]>0,haste=()=>(has('keys')?1.12:1)*(S.risk==='fast'?1.2:1),bot
 const owned=()=>Object.keys(S.c),pairOf=k=>PAIRS.filter(q=>q[0]===k||q[1]===k);
 const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.hearty||0);
 /* the gun crate, the gunsmith and the free perk say what they hold */
-function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GUNS[S.roll.gun].say+(S.guns.length>1?' It replaces a gun you choose.':' Goes in your empty slot.'),c[3]];
+function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GUNS[S.roll.gun].say+(S.guns.length>1?S.camp?' It replaces your '+gname(S.guns[1])+'.':' It replaces a gun you choose.':' Goes in your empty slot.'),c[3]];
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];
  if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+', for the rest of the run.',c[3]]}
  if(has('molo')&&k==='bang')return[c[0],'Bigger fires','The fire from a Molotov reaches 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]]; if(k==='sight'){const l=sightNames(),n=l.length===1?l[0]:c[1],q=GUNS[(S.guns.find(w=>takes(w,k))||S.guns[0]).id].sights||[];
@@ -62,9 +62,9 @@ function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GU
  return aimNote(k)?[c[0],c[1],c[2]+aimNote(k),c[3]]:c}
 const GUNPOOL=[['bolt','semi','pump','magnum'],['pump','smg','ar','nail'],['ar','auto','lmg','arc']];
 /* a new gun takes the pistol's place first, then the gun in your hands */
-const outSlot=()=>{const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<0?S.cur:i};
+const outSlot=()=>{if(S.camp)return S.guns.length-1;const i=S.guns.findIndex(q=>q.id==='pistol'&&!q.up);return i<0?S.cur:i};
 function inDeck(k){
- if(forGun(k)&&!S.guns.some(w=>takes(w,k)))return false;if(MODS.includes(k))return true;if(k==='molo')return!has(k)&&!has('cluster');if(k==='cluster')return!has(k)&&!has('molo')&&S.round>4;
+ if(S.camp&&CAMPOUT.has(k))return false; if(forGun(k)&&!S.guns.some(w=>takes(w,k)))return false;if(MODS.includes(k))return true;if(k==='molo')return!has(k)&&!has('cluster');if(k==='cluster')return!has(k)&&!has('molo')&&S.round>4;
  if(!CARDS[k][4])return!S.c[k]&&!(k==='swap'&&has('dice'))&&!(k==='dice'&&(has('swap')||S.guns.length<2))&&!(k==='glass'&&(S.c.hearty||0)>1);
  if(k==='gun')return!!S.roll.gun&&!has('dice');if(k==='up')return false; /* the bench after each boss does this now, see 317-upgrades.js. Old runs still name the card */
  if(k==='free')return!!S.roll.perk;if(k==='wind')return S.round>2&&!S.perks.R;if(k==='sharp')return S.round>4;if(k==='armor')return S.round>1&&S.armor<2;if(k==='deal')return S.round>1&&S.rolls<2;if(k==='pack')return true;if(k==='pad')return S.round>2;return!has('glass')}
@@ -94,7 +94,7 @@ function takeCard(k,i=anyGun(k)){
  else if(k==='armor')S.armor=2;
  else if(k==='deal')S.rolls+=2;
  else S.c[k]=(S.c[k]||0)+1;
- if(k==='hearty'){p.maxHp=full();p.hp=Math.min(p.maxHp,p.hp+25)}
+ if(S.camp)campCard(k);if(k==='hearty'){p.maxHp=full();p.hp=Math.min(p.maxHp,p.hp+25)}
  if(k==='glass'){p.maxHp=60;p.hp=Math.min(p.hp,60)}
  if(k==='pack')S.gren=maxGren();
  if(k==='dice')rollDice();
@@ -125,7 +125,7 @@ function windowBlast(w){
  for(const z of S.z)if(!z.dead&&targetable(z)&&hyp(z.x-x,z.y-y)<58)hurtZ(z,120+70*S.round,{pay:true});if(has('wire')&&w.trap!==S.round){w.trap=S.round;w.boards=3}
 }
 /* everything cards do over time. Runs once a step, only when the run has cards */
-function stepCards(dt){stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')return}if(MP.lab)stepLabs(dt);if(S.mic&&stepMic(dt))return;stepFlood(dt);stepWoods(dt);stepFire(dt);stepHaz(dt);stepKey();stepJob(dt);if(mode!=='play')return;{const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!S.p.moving)q[3]+=dt}}
+function stepCards(dt){if(S.camp&&stepCamp(dt))return;stepPush(dt);if(MP.tower){stepTower(dt);if(mode!=='play')return}if(MP.lab)stepLabs(dt);if(S.mic&&stepMic(dt))return;stepFlood(dt);stepWoods(dt);stepFire(dt);stepHaz(dt);stepKey();stepJob(dt);if(mode!=='play')return;{const q=row();if(q&&S.phase==='fight'){q[2]+=dt;if(!S.p.moving)q[3]+=dt}}
  if(S.phase==='exit'&&S.open.a&&at(S.p.x/TS|0,S.p.y/TS|0)==='a'){takeStairs();return}
  const p=S.p,c=at(p.x/TS|0,p.y/TS|0),room=roomOf(p.x/TS|0,p.y/TS|0);
  if(p.moving){S.run+=dt;S.idleT=0}else if((S.idleT+=dt)>.25)S.run=0;S.shoveT-=dt;S.magT-=dt;

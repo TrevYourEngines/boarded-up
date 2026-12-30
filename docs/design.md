@@ -39,6 +39,19 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - They are Night shift's five gun mods, for sale at a workbench in both modes. One goes on one gun, stays there, and is lost with that gun. Say so before a swap. From the tower on, only the bench sells a second Extended mag and a fourth Headhunter, at half as much again, because by then cash has little else to go on.
 - The game waits while the shop is open. Buying takes a pick and then a Buy tap, like cards. You choose the gun first, and Leave is always beside Buy.
 
+## Daybreak
+
+- It opens like a long Night shift floor or two, and what follows is a surprise. The start screen, How to play, achievements and the changelog never say what comes after the first night.
+- Every night is a choice between staying and going out, and each place has one purpose: the hotel has food, the flooded under has scrap. A place has five floors that stay cleared, and an emptied one still gives a little, so nobody can get stuck.
+- There is no cash after the first night. Food, scrap, ammo and fuel are the only things that count, and the screen for tonight shows what each choice costs before anything is spent.
+- Only a few containers on a floor are worth searching, and each has a small light that blinks until it is empty. Never make a player try every cupboard. Searching takes two seconds of standing still, and the gun keeps firing meanwhile.
+- A cleared floor stays quiet for 20 seconds. After that zombies come in two at a time, so greed has a price but no clock on the screen.
+- Going home keeps everything, and one card for good. Dying out there costs the person and leaves the pack where it fell, once, for whoever goes back.
+- An attack comes when noise reaches 10, never by surprise: the morning says so. More light opens rooms and makes more noise. At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
+- The pistol never runs out, so being out of ammo is bad and never hopeless.
+- Zombie health stops growing at about Night shift floor 20, because no later gun comes along here.
+- `tests/daybreaksim.js` plays whole runs with bots. In the first version the median run lasts 10 nights and most people are lost to the flooded under's boss.
+
 ## Night shift
 
 - It has no last floor. One floor is one round, and doors lock behind you.
@@ -65,7 +78,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Screens
 
-- The start screen has five buttons, or six with a saved run. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Records, with past runs and achievements, stays out, because you look at those right after playing. How to play takes its place until there is a first run.
+- The start screen has six buttons, or seven with a saved run. Daybreak, Holdout and the daily run share a row, because each is one short step from Night shift. Night shift starts from it in one tap, because it is the standard mode. Holdout's maps have a screen of their own, and anything that isn't about starting a run goes in Settings. Only Records, with past runs and achievements, stays out, because you look at those right after playing. How to play takes its place until there is a first run.
 - The move through the door plays only from the start and map screens. A tap skips it, and it never stands between dying and playing again.
 - Wood with nails is for the main thing to press, painted metal for the rest.
 - Achievements pay nothing, so scores stay comparable. They last from run to run on the device. Each says exactly what to do, works however you like to play, and never asks for luck alone. News of one shows for four seconds in the radio's place, after the radio, so nothing new covers the fight. A new one is a row in `src/214-achievements.js` and a call to `award`. Keep the list short: it had 20 at the start.

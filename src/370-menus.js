@@ -26,10 +26,11 @@ function takeBar(){
 /* Your look and How to play open from Settings, and go back there */
 let upTo='';
 function screen(k){
- const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'||k==='risk'?'cards '+k+(k==='shop'&&looting?' loot':''):k==='pick'?'title pick':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
+ const o=$('ov');scr=k||null;dirty=true;document.body.classList.toggle('menu',!!k&&mode==='title');document.body.classList.toggle('over',!!k);o.className=k?'on '+(k==='shop'||k==='risk'||k==='camp'?'cards '+k+(k==='shop'&&looting?' loot':''):k==='pick'?'title pick':k):'';o.innerHTML='';o.scrollTop=0;if(!k)return;const add=h=>o.insertAdjacentHTML('beforeend',h);
  const B=bestOf(S.M);
  if(k==='title')add(titleScreen()),stand(0);
  if(k==='pick')add(pickScreen()),pickInfo();
+ if(k==='camp')add(campScreen());
  if(k==='look'){
   add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+
   Object.keys(LABEL).map(q=>`<div class="opt"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}">`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="${CFG.look[q]===i}"${v[0]==='#'?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:'>'+(v||'None')}</button>`).join('')+'</div></div>').join(''))}
@@ -42,17 +43,17 @@ function screen(k){
  if(k==='cards'){dealtAt=performance.now();add(`<h1>${MP.name+' cleared'}</h1><p>${S.extra?(S.risk?'You cleared it in the dark':'You opened the safe')+': take two cards':dark()?'Take one card, then turn the power back on':'Take one card, then find the '+(MP.way||'stairs')}</p><p class="have">${stallText(S.round+1)}</p>`+S.hand.map(q=>{const c=card(q),m=pairOf(q).filter(e=>S.c[e[0]===q?e[1]:e[0]]);return`<button class="card" data-c="${q}" aria-pressed="false" style="--c:${FAM[c[0]][1]}">${icon(q)}<span><b>${c[1]}</b>${c[2]} <small>${FAM[c[0]][0]}</small>${onlyFits(q)}${m.map(e=>`<em>With ${CARDS[e[0]===q?e[1]:e[0]][1]}: ${e[3]}</em>`).join('')}</span></button>`}).join('')+`<div class="duo"><button class="go f-steel" data-c="none" aria-pressed="false">Take nothing</button><button class="go f-steel" data-c="reroll" aria-pressed="false"${S.points>=rollCost()?'':' disabled'}>Reroll (${S.rolls>0?S.rolls+' free':'$'+rollCost()})</button></div>`+chips()+'<div class="take" id="take"></div>');sel=null;selGun=-1;takeBar()}
  if(k==='shop')add(shopScreen()),takeBar()
  if(k==='end')add(endScreen());
- if(k==='pause'){add('<h1>Paused</h1><p>'+(S.M.deep?'Floor '+(S.phase==='calm'?S.round+1:S.round)+', ':'')+MP.name+': '+MP.rooms[roomOf(S.p.x/TS|0,S.p.y/TS|0)][0]+'</p>'+(S.key?'<p class="have">You carry a key. It opens a door on this place\'s last floor.</p>':'')+(S.M.cards?chips():'')+'<div class="row">'+btn('resume','Resume')+btn('settings','Settings',1)+'</div>'+(S.M.deep&&S.line?'<p class="heard">Radio: '+S.line+'</p>':''));o.append(miniMap());
+ if(k==='pause'){add('<h1>Paused</h1><p>'+(S.camp?campWhere()+', ':S.M.deep?'Floor '+(S.phase==='calm'?S.round+1:S.round)+', ':'')+MP.name+': '+MP.rooms[roomOf(S.p.x/TS|0,S.p.y/TS|0)][0]+'</p>'+(S.key?'<p class="have">You carry a key. It opens a door on this place\'s last floor.</p>':'')+(S.M.cards?chips():'')+'<div class="row">'+btn('resume','Resume')+btn('settings','Settings',1)+'</div>'+(S.M.deep&&S.line?'<p class="heard">'+(S.camp?S.who:'Radio')+': '+S.line+'</p>':''));o.append(miniMap());
   if(!S.M.deep)add('<table>'+[1,2,3,4,5,6].map(i=>`<tr><td>${i}</td><td>${GUNS[WALLGUN[i]].n}</td><td>${GUNS[WALLGUN[i]].cost}</td></tr>`).join('')+Object.keys(PERK).map(c=>`<tr><td>${c}</td><td>${PERK[c].n}: ${PERK[c].d.toLowerCase()}</td><td>${PERK[c].cost}</td></tr>`).join('')+'<tr><td>G</td><td>Power switch</td><td>free</td></tr><tr><td>U</td><td>Upgrade bench</td><td>5000</td></tr><tr><td>A</td><td>Attachments</td><td>'+MODCOST.grip+' to '+MODCOST.crit+'</td></tr><tr><td>X</td><td>Mystery box</td><td>'+boxCost()+'</td></tr></table>');
   add('<div class="row ends">'+btn('start','Restart',1)+btn('quit','Main menu',1)+'</div>')}
- if(k==='dead')add(`<h1>You died</h1>${S.daily?`<p class="rec">Daily run, ${dayName(S.daily)}${S.scored?'':'. Only the first try counts'}</p>`:''}${S.record?'<p class="rec">'+(S.M.deep?'Deepest yet!':'New best round!')+'</p>':''}${gotNow()}<div class="st">${S.M.deep?`<span>Floor</span><b>${S.round||1}</b><span>${S.daily?'Today\'s score':'Deepest floor'}</span>`:`<span>Round</span><b>${S.round}</b><span>Best round</span>`}<b>${S.daily?'Floor '+(DAYS[S.daily]||{r:1}).r:B}</b><span>Kills</span><b>${S.kills}</b>${S.M.deep?'':`<span>Points earned</span><b>${S.earned}</b>`}</div>${S.M.cards?chips():''}${S.daily?btn('share','Share result')+btn('daily','Play it again',1):btn('start','Play again')}${btn('quit','Main menu',1)}`);
+ if(k==='dead')add(S.camp?campDead():`<h1>You died</h1>${S.daily?`<p class="rec">Daily run, ${dayName(S.daily)}${S.scored?'':'. Only the first try counts'}</p>`:''}${S.record?'<p class="rec">'+(S.M.deep?'Deepest yet!':'New best round!')+'</p>':''}${gotNow()}<div class="st">${S.M.deep?`<span>Floor</span><b>${S.round||1}</b><span>${S.daily?'Today\'s score':'Deepest floor'}</span>`:`<span>Round</span><b>${S.round}</b><span>Best round</span>`}<b>${S.daily?'Floor '+(DAYS[S.daily]||{r:1}).r:B}</b><span>Kills</span><b>${S.kills}</b>${S.M.deep?'':`<span>Points earned</span><b>${S.earned}</b>`}</div>${S.M.cards?chips():''}${S.daily?btn('share','Share result')+btn('daily','Play it again',1):btn('start','Play again')}${btn('quit','Main menu',1)}`);
 }
 $('ov').addEventListener('click',e=>{
  if(VIEW.then)return skipDoor();if(performance.now()-swiped<250)return;
  const b=e.target.closest('button');if(!b)return;audio();const a=b.dataset.a;
  if(scr==='dead'&&performance.now()-deadAt<1400)return;
  if(scr==='pause'&&(a==='start'||a==='quit')&&!sure(b))return;
- if(b.dataset.o){CFG.look[b.dataset.o]=+b.dataset.i;for(const q of b.parentNode.children)q.setAttribute('aria-pressed',q===b);apply('look');return}
+ if(b.dataset.k)return campTap(b.dataset.k);if(b.dataset.o){CFG.look[b.dataset.o]=+b.dataset.i;for(const q of b.parentNode.children)q.setAttribute('aria-pressed',q===b);apply('look');return}
  if(b.dataset.t){const k=b.dataset.t;CFG[k]=!CFG[k];b.setAttribute('aria-checked',CFG[k]);apply(k);return}
  if(b.dataset.c){if(performance.now()-dealtAt<350||!picking())return;sel=b.dataset.c;if(mode!=='shop')selGun=-1;sfx('step');takeBar();return}
  if(b.dataset.r){if(performance.now()-dealtAt>500)record(+b.dataset.r);return}
@@ -75,7 +76,7 @@ $('ov').addEventListener('click',e=>{
  if(a==='daily'&&scr==='title'&&SAVES.daily&&SAVES.daily.s.daily===today())return enter(()=>loadRun('daily'));
  if(a==='resume')return pause();
  if(a==='daily'||a==='start'&&S.daily)return enter(()=>{dropSave();startDaily()});
- if(a==='start'){if(scr==='title')CFG.mode='night';enter(()=>{dropSave();newGame()})}});
+ if(a==='dawn'||a==='start'&&S.camp)return enter(()=>{if(a==='start')campDrop();CAMPHELD?campLoad():startCamp()});if(a==='start'){if(scr==='title')CFG.mode='night';enter(()=>{dropSave();newGame()})}});
 $('ov').addEventListener('input',e=>{if(e.target.id==='vol'){CFG.vol=+e.target.value;apply('vol')}});
 $('ov').addEventListener('change',e=>{if(e.target.id==='vol')sfx('buy')});
 /* the first tap asks, the second one does it. The question goes away after 4 seconds */
@@ -83,6 +84,6 @@ let sureT=0;
 function sure(b){
  if(b.dataset.sure)return performance.now()-b.dataset.sure>300;
  const reset=()=>{for(const q of document.querySelectorAll('#ov .sure')){q.textContent=q.dataset.was;delete q.dataset.sure;q.classList.remove('sure')}};
- reset();b.dataset.was=b.textContent;b.dataset.sure=performance.now();b.classList.add('sure');b.textContent=b.dataset.a==='quit'&&mySave()?'Saved: '+saveName(slotOf()).toLowerCase()+'. Tap again':'End this run? Tap again';sfx('step');clearTimeout(sureT);sureT=setTimeout(reset,4000);return false;
+ reset();b.dataset.was=b.textContent;b.dataset.sure=performance.now();b.classList.add('sure');b.textContent=b.dataset.a==='quit'&&(S.camp?CAMPHELD:mySave())?'Saved: '+(S.camp?campSaid(CAMPHELD):saveName(slotOf())).toLowerCase()+'. Tap again':'End this run? Tap again';sfx('step');clearTimeout(sureT);sureT=setTimeout(reset,4000);return false;
 }
-function pause(){if(mode==='shop')return closeShop();if(mode==='play'){mode='pause';joyEnd();for(const k in keys)keys[k]=false;screen('pause')}else if(mode==='pause'){mode='play';screen();acc=0}}
+function pause(){if(mode==='camp')return campBack();if(mode==='shop')return closeShop();if(mode==='play'){mode='pause';joyEnd();for(const k in keys)keys[k]=false;screen('pause')}else if(mode==='pause'){mode='play';screen();acc=0}}

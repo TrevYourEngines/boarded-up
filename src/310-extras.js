@@ -7,7 +7,7 @@ Object.assign(JOBS,{radio:{n:1,need:10,c:'#8fd0d8',say:'STAND BY THE RADIO TO LI
 const STORY=['Day 1. The hotel has beds and a bar. Forty of us. It almost feels like a holiday.','Day 2. The manager locked the front doors. He says it\'s for our safety.','Day 3. The pumps stopped. Nobody wants to go down and look.','Day 4. Nine went down. Two came back, and they won\'t say what\'s in the pool.','Day 5. We left through the pipe. I carry the radio. Somebody has to.','Day 6. There\'s a sound in the fog. Hooves, I think. We lit every fire we could.','Day 7. We found a train. A man asked for our tickets. We laughed.','Day 8. Six of us now. We can see the tower. The guard kept the light on.','Day 9. It\'s me and the guard, and he doesn\'t sleep. I\'m going to leave this running.','If you found all of these, you know nobody\'s up here. Come anyway. Somebody should.'];
 let heard=0;const storyAt=()=>{try{heard=Math.max(heard,+localStorage.getItem('bu_story')||0)}catch(e){}return heard};
 function hearStory(){const n=storyAt();heard=n+1;try{localStorage.setItem('bu_story',heard)}catch(e){}S.own=false;S.line='('+(n%STORY.length+1)+' of '+STORY.length+') '+STORY[n%STORY.length];S.sayT=11;sfx('radio')}
-const prize=()=>60+10*(S.round||1),holding=()=>!!S.job&&S.job.k==='fuse'&&S.job.hold;
+const prize=()=>60+10*(S.round||1),holding=()=>!!S.job&&S.job.k==='fuse'&&S.job.hold,searching=()=>!!S.camp&&!!S.scan;
 /* true when the job is one of these four and has been dealt with */
 function stepExtra(J,dt){
  const p=S.p,K=JOBS[J.k];if(J.k==='pair')return true;if(!['radio','fuse','runner'].includes(J.k))return false;
