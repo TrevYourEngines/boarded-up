@@ -21,7 +21,7 @@ const forGun=k=>k==='up'||MODS.includes(k),modNames=w=>MODS.filter(k=>mod(w,k)).
 /* everything on a gun, for the lists that name it */
 const extras=w=>[...w.two?[TWO[w.two].n]:[],...modNames(w)];
 /* a card that needs a gun picked before you can confirm it. With one gun there is nothing to pick */
-const asksGun=k=>S.guns.length>1&&(forGun(k)||(k==='gun'&&!has('dice')&&!S.camp));
+const asksGun=k=>S.guns.length>1&&(forGun(k)||(k==='gun'&&!has('dice')&&(!S.camp||S.camp.step==='trip')));
 /* with two guns, a card that suits only one of them says so before you pick it */
 const onlyFits=k=>{const l=forGun(k)&&S.guns.length>1?S.guns.filter(w=>takes(w,k)):[];return l.length===1?`<em>Only for your ${gname(l[0])}</em>`:''};
 /* the gun used when nobody picked one: only tests and old saves get here */

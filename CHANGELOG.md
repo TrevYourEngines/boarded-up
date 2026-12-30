@@ -2,6 +2,17 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.32.0 - 2026-12-30
+
+Daybreak, from the first round of feedback:
+
+- You can open your pack, see what is in it, and drop or swap things. When it is full, it opens by itself and shows what you found.
+- The stairs say how you are doing and whether it is worth going on.
+- Planning is one list where you pick up to three jobs. The right person does each one.
+- A new gun no longer costs you the old one. You choose whether to use it now or carry it back, and attachments that fit move over.
+- When you may keep one card, none is picked for you anymore.
+- The start of each night suggests where to go.
+
 ## 1.31.0 - 2026-12-30
 
 - New mode: Daybreak. It starts with a longer night, and it saves by itself between floors. It has its own button on the start screen and its own record.

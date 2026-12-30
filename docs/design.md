@@ -47,6 +47,9 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Only a few containers on a floor are worth searching, and each has a small light that blinks until it is empty. Never make a player try every cupboard. Searching takes two seconds of standing still, and the gun is silent meanwhile, so it is a risk in a fight.
 - A cleared floor stays quiet for 20 seconds. After that zombies come in two at a time, so greed has a price but no clock on the screen.
 - Going home keeps everything, and one card for good. Dying out there costs the person and leaves the pack where it fell, once, for whoever goes back.
+- A full pack must lead to a choice, never to a guess. Searching with a full pack opens it, every row says what home has, and the stairs give one sentence of advice with the most pressing reason first.
+- The day is one list of jobs for the whole house, with as many picks as there are people. The game decides who does what, so the player decides what, not who.
+- A gun is never thrown away. Everybody carries the pistol and one more, the others hang on the rack, and attachments move to the gun that is taken up. A dead person's guns wait with their pack.
 - An attack comes when noise reaches 10, never by surprise: the morning says so. More light opens rooms and makes more noise. At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
 - The pistol never runs out, so being out of ammo is bad and never hopeless.
 - Zombie health stops growing at about Night shift floor 20, because no later gun comes along here.

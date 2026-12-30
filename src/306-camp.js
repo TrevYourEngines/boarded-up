@@ -35,7 +35,7 @@ const packCap=()=>S.camp.built.pack?16:CAMP.cap,packed=()=>S.camp.trip?GOODKEYS.
 const nightNo=()=>S.camp.day+1;
 function startCamp(){
  CFG.mode='night';newGame(MODES.dawn);
- S.camp={v:1,step:'n1',leg:0,day:0,me:0,points:0,food:2,scrap:6,ammo:5,fuel:1,noise:0,light:0,lit:0,built:{},boards:[],folk:FOLK.map(q=>({alive:true,hp:100,c:{},guns:[mkGun('pistol'),...q.gun?[mkGun(q.gun)]:[]],armor:0,job:'rest'})),places:{hotel:0,cellars:0},trip:null,lost:null,raids:0,kills:0,trips:0,told:{}};
+ S.camp={v:1,step:'n1',leg:0,day:0,me:0,points:0,food:2,scrap:6,ammo:5,fuel:1,noise:0,light:0,lit:0,built:{},rack:[],boards:[],folk:FOLK.map(q=>({alive:true,hp:100,c:{},guns:[mkGun('pistol'),...q.gun?[mkGun(q.gun)]:[]],armor:0,job:'rest'})),places:{hotel:0,cellars:0},trip:null,lost:null,raids:0,kills:0,trips:0,told:{}};
  S.hid=0;S.key=false;S.amm=1e9;wear(0);toFloor();
 }
 /* ----- one body, several people: what you carry belongs to the person you are ----- */
@@ -51,7 +51,8 @@ try{const q=JSON.parse(localStorage.getItem('bu_dawn'));if(goodCamp(q))CAMPHELD=
 function campSave(){putAway();S.camp.gren=S.gren;S.camp.rolls=S.rolls;S.camp.amm=S.amm;try{CAMPHELD=JSON.parse(JSON.stringify(S.camp));localStorage.setItem('bu_dawn',JSON.stringify(CAMPHELD))}catch(e){}}
 function campDrop(){CAMPHELD=null;try{localStorage.removeItem('bu_dawn')}catch(e){}}
 function campLoad(){
- const q=JSON.parse(JSON.stringify(CAMPHELD));CFG.mode='night';newGame(MODES.dawn);S.hid=0;S.key=false;S.camp=q;for(const f of q.folk){f.c=counts(f.c,k=>Object.hasOwn(CARDS,k)&&!CAMPOUT.has(k));f.guns=f.guns.map(w=>({id:w.id,up:!!w.up,mag:clamp(isNum(w.mag)?w.mag:0,0,300),m:counts(w.m,k=>MODS.includes(k))}))}
+ const q=JSON.parse(JSON.stringify(CAMPHELD));CFG.mode='night';newGame(MODES.dawn);S.hid=0;S.key=false;S.camp=q;const guns=l=>(Array.isArray(l)?l:[]).filter(w=>w&&Object.hasOwn(GUNS,w.id)).map(w=>({id:w.id,up:!!w.up,mag:clamp(isNum(w.mag)?w.mag:0,0,300),m:counts(w.m,k=>MODS.includes(k))}));/* saves from before the rack have none */q.rack=guns(q.rack);if(q.trip)q.trip.guns=guns(q.trip.guns);if(q.lost)q.lost.guns=guns(q.lost.guns);
+ for(const f of q.folk){f.c=counts(f.c,k=>Object.hasOwn(CARDS,k)&&!CAMPOUT.has(k));f.guns=guns(f.guns)}
  if(q.trip)q.trip.gain=q.trip.gain.filter(k=>Object.hasOwn(CARDS,k)&&!CAMPOUT.has(k));S.kills=q.kills|0;S.points=q.points|0;S.gren=isNum(q.gren)?q.gren:2;S.rolls=isNum(q.rolls)?q.rolls:0;S.amm=isNum(q.amm)?q.amm:q.ammo;wear(q.me);
  q.step==='day'?toDay():raiding()?toRaid():toFloor();
 }
@@ -68,7 +69,7 @@ function toFloor(){
 }
 /* the last thing layFloor does */
 function campLaid(){
- const C=S.camp;S.cans=null;S.loose=[];S.scan=null;S.lag=0;S.quiet=CAMP.quiet;if(MP.hide)return homeLaid();
+ const C=S.camp;S.cans=null;S.loose=[];S.heap={};S.heapAt=null;S.scan=null;S.lag=0;S.quiet=CAMP.quiet;if(MP.hide)return homeLaid();
  if(C.step==='trip')placeCans();
 }
 /* the rooms that have light are the rooms you have */
@@ -112,14 +113,28 @@ const setAside=(but=-1)=>aliveFolk().reduce((n,q)=>n+(q.i===but?0:jobCost(q.i,q.
 const pressed=()=>S.camp.lit>2?2:1,rested=()=>S.camp.lit>1?50:25;
 const jobSay=(i,k)=>k==='rest'?['Rest',`Heals ${rested()}.`]:k==='board'?['Board up','Every window gets all its boards back.']:k==='press'?['Press ammo',`Makes ${pressed()} ammo.`]:k==='light'?[S.camp.light?LIGHTSAT[S.camp.light+1].n:'Fix the generator',LIGHTSAT[S.camp.light+1].d]:[FIXUPS[k].n,FIXUPS[k].d];
 /* what this person could do today. One is enough for a job that is done once */
-const jobsFor=i=>['rest','board','press','light',...Object.keys(FIXUPS)].filter(k=>(k==='rest'||k==='press'||!aliveFolk().some(q=>q.i!==i&&q.f.job===k))&&(k!=='board'||damaged())&&(k!=='light'||S.camp.light<3)&&(!FIXUPS[k]||!S.camp.built[k]));
+const jobsToday=()=>['board','press','light',...Object.keys(FIXUPS)].filter(k=>(k!=='board'||damaged())&&(k!=='light'||S.camp.light<3)&&(!FIXUPS[k]||!S.camp.built[k]));
+const jobList=()=>aliveFolk().map(q=>q.f.job).filter(k=>k!=='rest');
+/* the day is one list of jobs, as many as there are people. The game picks who does what: Marta boards, Owen builds, and of the others the healthiest works, so whoever is hurt rests */
+function assign(l){
+ const f=aliveFolk().sort((a,b)=>(a.i===S.camp.me?S.p.hp:a.f.hp)-(b.i===S.camp.me?S.p.hp:b.f.hp)).reverse();for(const q of f)q.f.job='rest';
+ for(const k of['board','light',...Object.keys(FIXUPS),'press'])for(const j of l){if(j!==k)continue;const o=f.filter(q=>q.f.job==='rest'),later=q=>q.i===1&&k!=='board'&&l.includes('board')||q.i===2&&k==='press';const q=o.find(q=>q.i===(k==='board'?1:k==='press'?-1:2))||o.find(q=>!later(q))||o[0];if(q)q.f.job=k}
+}
+/* one tap on a job: on, or off again. Ammo can be pressed more than once. False when there are no hands or no scrap for it */
+function toggleJob(k,dry){
+ const l=jobList(),n=l.filter(j=>j===k).length,more=[...l,k],was=aliveFolk().map(q=>[q.f,q.f.job]),back=()=>was.forEach(([f,j])=>f.job=j);
+ if(!n||k==='press'){if(more.length<=aliveFolk().length){assign(more);if(spare()>=0){if(dry)back();return true}back()}if(!n)return false}
+ if(!dry)assign(l.filter(j=>j!==k));return true;
+}
+/* how many mornings the food lasts */
+const foodNeed=()=>Math.ceil(aliveFolk().length/(S.camp.built.stove?3:2)),foodDays=n=>Math.floor(n/foodNeed());
 function doJobs(){
  const C=S.camp;C.scrap-=setAside();for(const q of aliveFolk()){const k=q.f.job;if(k==='rest')q.f.hp=Math.min(fullOf(q.f),q.f.hp+(C.hungry?0:rested()));else if(k==='board')C.boards=C.boards.map(()=>6);else if(k==='press')C.ammo+=pressed();else if(k==='light'){C.light++;C.lit=C.fuel>=LIGHTSAT[C.light].fuel?C.light:C.lit}else if(FIXUPS[k])C.built[k]=true}
 }
 /* ----- the evening ----- */
 const attacked=()=>S.camp.day===1||S.camp.noise>=CAMP.noise;
 function goOut(k,who,ammo,look){
- const C=S.camp;putAway();doJobs();C.me=who;const n=C.places[k],quick=n>4||!!look&&n>0;C.ammo-=ammo;S.amm=ammo;C.trip={k,f:quick?ri(Math.min(4,n)):n,quick,pack:{},gain:[],from:n};C.trips++;C.step='trip';S.gren=2;S.rolls=1;wear(who);toFloor();
+ const C=S.camp;putAway();doJobs();C.me=who;const n=C.places[k],quick=n>4||!!look&&n>0;C.ammo-=ammo;S.amm=ammo;C.trip={k,f:quick?ri(Math.min(4,n)):n,quick,pack:{},gain:[],guns:[],from:n};C.trips++;C.step='trip';S.gren=2;S.rolls=1;wear(who);toFloor();
 }
 function stayIn(){const C=S.camp;putAway();doJobs();if(!C.hungry)for(const q of aliveFolk())q.f.hp=Math.min(fullOf(q.f),q.f.hp+25);C.quietNight=true;toMorning()}
 function toRaid(first){
@@ -136,7 +151,7 @@ function campClear(){
 }
 /* the sun is up after an attack */
 function raidOver(){
- const C=S.camp;putAway();if(C.step==='n1')C.cash=S.points;for(const q of S.pair.folk){const f=C.folk[q.id];if(q.gone)f.alive=false;else f.hp=q.dead?25:q.hp;if(q.dead&&!q.gone&&f.guns)f.job='rest'}if(me().hp<1)me().hp=25;
+ const C=S.camp;putAway();if(C.step==='n1')C.cash=S.points;for(const q of S.pair.folk){const f=C.folk[q.id];if(q.gone){f.alive=false;C.rack.push(...f.guns.splice(1))}else f.hp=q.dead?25:q.hp;if(q.dead&&!q.gone&&f.guns)f.job='rest'}if(me().hp<1)me().hp=25;
  C.boards=WINS.map(w=>w.boards);if(C.step!=='n1'&&C.day>1)C.ammo=Math.max(0,Math.floor(S.amm*10)/10);C.raids++;C.raided=true;toMorning();
 }
 /* ----- searching. A few containers hold what the place is for, and each has a small light that blinks until it is empty ----- */
@@ -152,8 +167,12 @@ function placeCans(){
 const at_=i=>at(i%COLS,i/COLS|0);
 /* puts things in the pack and gives back what doesn't fit */
 function stow(k,n,x,y){const T=S.camp.trip,a=Math.min(n,Math.floor(packRoom()+1e-6));if(a>0){T.pack[k]=(T.pack[k]||0)+a;sfx('buy');float(x,y-30,'+'+a+' '+GOODS[k][0].toUpperCase(),GOODS[k][1],1)}if(a<n&&!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR PACK IS FULL','#ff8a5a',1)}return n-Math.max(0,a)}
+/* one thing out of the pack or back in. What you drop lies on this floor until you leave it */
+const nearCan=k=>(S.cans||[]).find(q=>q.seen&&q.n>0&&!q.lost&&q.k===k&&hyp(q.x-S.p.x,q.y-S.p.y)<44),here=k=>(S.heap[k]||0)+((nearCan(k)||{n:0}).n);
+function dropOne(k){const T=S.camp.trip;if(!(T.pack[k]>0))return;T.pack[k]--;S.heap[k]=(S.heap[k]||0)+1;S.heapAt=S.heapAt||{x:S.p.x,y:S.p.y+4}}
+function takeOne(k){const T=S.camp.trip;if(packRoom()<1||!here(k))return;const q=nearCan(k);if(q)q.n--;else S.heap[k]--;T.pack[k]=(T.pack[k]||0)+1}
 function searched(q){
- q.t=CAMP.scan;if(q.lost){const L=q.lost;let left=0;for(const k of GOODKEYS){const n=L.pack[k]||0;if(n)left+=stow(k,n,q.x+ri(30)-15,q.y-ri(20))}S.camp.lost=null;q.n=0;float(q.x,q.y-50,L.n.toUpperCase()+'\'S PACK','#8fd0ff',1);return}
+ q.t=CAMP.scan;q.seen=true;if(q.lost){const L=q.lost;let left=0;for(const k of GOODKEYS){const n=L.pack[k]||0;if(n){left=stow(k,n,q.x+ri(30)-15,q.y-ri(20));if(left>0){S.heap[k]=(S.heap[k]||0)+left;S.heapAt=S.heapAt||{x:q.x+16,y:q.y+6}}}}S.camp.trip.guns.push(...L.guns||[]);S.camp.lost=null;q.n=0;float(q.x,q.y-50,L.n.toUpperCase()+'\'S PACK','#8fd0ff',1);return}
  q.n=stow(q.k,q.n,q.x,q.y);if(q.n>0)q.t=CAMP.scan-.6;else burst(q.x,q.y-10,10,5,['#ffd86b','#fff6c8'],40,1);
 }
 /* ----- once a step. True when a screen has opened ----- */
@@ -161,7 +180,7 @@ function stepCamp(dt){
  const C=S.camp,p=S.p;S.scan=null;const by=q=>hyp(q.x-p.x,q.y-p.y);
  if(S.sun>0&&(S.sun-=dt)<=0){raidOver();return true}
  if(C.step==='trip'){
-  if(!p.moving&&S.phase!=='calm')for(const q of S.cans)if(q.n>0&&by(q)<30&&packRoom()>=1){S.scan=q;q.t+=dt;sfx('tick',200);if(q.t>=CAMP.scan)searched(q);break}
+  if(!p.moving&&S.phase!=='calm')for(const q of S.cans)if(q.n>0&&by(q)<30&&(packRoom()>=1||!q.seen)){S.scan=q;q.t+=dt;sfx('tick',200);if(q.t>=CAMP.scan){searched(q);/* no room for all of it: the pack opens, once it is quiet */if(packRoom()<1&&(q.n>0||q.lost)&&S.phase==='exit'&&!(S.deal>0)&&GOODKEYS.some(here)){openCamp('pack');return true}}break}
   for(const q of S.loose)if(q.n&&by(q)<18)q.n=stow(q.k,q.n,q.x,q.y);keep(S.loose,q=>q.n>0);
   /* a cleared floor stays quiet for a while. Then they climb back in, two at a time */
   if(S.phase==='exit'&&!(S.deal>0)&&(S.quiet-=dt)<=0&&alive()<2&&(S.lag-=dt)<=0){if(!S.told){S.told=true;float(p.x,p.y-34,'MORE ARE COMING IN','#ff8a5a',1)}S.lag=3;spawnZ()}
@@ -180,9 +199,15 @@ function campDown(){
  if(raiding()){const q=S.pair.folk.find(q=>!q.dead);if(!q)return false;const was=C.me;p.hp=0;putAway();const o=homePerson(was,p.x/TS|0,p.y/TS|0,null,false);o.x=p.x;o.y=p.y;o.n=myName(was)==='You'?'Your friend':myName(was);o.dead=true;o.hp=0;o.down=CAMP.down;S.pair.folk=S.pair.folk.filter(e=>e!==q).concat(o);
   C.folk[q.id].hp=q.hp;wear(q.id);p.x=q.x;p.y=q.y;p.inv=2.5;S.warp=.3;resolve(p);flow(true);sfx('dead');float(p.x,p.y-40,'YOU ARE '+q.n.toUpperCase()+' NOW','#8fd0ff',1);hud();return true}
  if(C.step!=='trip')return false;
- const f=me(),n=myName(C.me);f.alive=false;f.hp=0;C.kills=S.kills;const o=aliveFolk();C.lost=packed()?{k:C.trip.k,pack:C.trip.pack,n:n==='You'?'Your friend':n}:C.lost;sfx('dead');if(!o.length)return false;
- C.gone={i:C.me,k:C.trip.k,f:C.trip.f,pack:packed()};C.me=o[0].i;C.trip=null;C.step='day';openCamp('lost');return true;
+ const f=me(),n=myName(C.me),guns=[...C.trip.guns,...f.guns.splice(1)];f.alive=false;f.hp=0;C.kills=S.kills;const o=aliveFolk();C.lost=packed()||guns.length?{k:C.trip.k,pack:C.trip.pack,guns,n:n==='You'?'Your friend':n}:C.lost;sfx('dead');if(!o.length)return false;
+ C.gone={i:C.me,k:C.trip.k,f:C.trip.f,pack:packed()||guns.length};C.me=o[0].i;C.trip=null;C.step='day';openCamp('lost');return true;
 }
+/* ----- guns. Everybody carries the pistol and one more. The others hang on the rack at home, and attachments go along to whichever gun is taken up, as far as they fit ----- */
+function moveMods(from,to){to.m=to.m||{};for(const k of MODS)while(mod(from,k)&&takes(to,k)){to.m[k]=mod(to,k)+1;from.m[k]--;if(!from.m[k])delete from.m[k]}to.mag=maxMag(to);from.mag=Math.min(from.mag,maxMag(from))}
+/* a gun card. i 0 leaves your gun in your hands and carries the new one home */
+function campGun(id,i=1){const T=S.camp.trip,g=mkGun(id),old=S.guns[1];if(!old)return give(id);if(T&&i===0){g.m={};T.guns.push(g);return}moveMods(old,g);S.guns[1]=g;S.cur=1;S.reload=0;S.cd=.25;(T?T.guns:S.camp.rack).push(old)}
+/* the n-th gun on the rack for this person. Theirs takes its place */
+function takeRack(i,n){const C=S.camp,f=C.folk[i],[g]=C.rack.splice(n,1),old=f.guns[1];if(!g)return;if(old){moveMods(old,g);C.rack.splice(n,0,old)}else g.mag=maxMag(g);f.guns[1]=g;if(i===C.me){S.guns=f.guns;S.cur=1;S.reload=0}}
 /* ----- ammo. The pistol never needs any. A reload pays for the bullets it puts in ----- */
 const freeAmmo=w=>w.id==='pistol'||S.amm>1e6,ammoFor=w=>(1-w.mag/maxMag(w))/CAMP.per[w.id],magsLeft=()=>{const w=S.guns.find(q=>q.id!=='pistol');return w&&S.amm<1e6?Math.floor(S.amm*CAMP.per[w.id]+1e-6):-1};
 function canLoad(w){
@@ -193,6 +218,7 @@ function canLoad(w){
 function loaded(w){if(freeAmmo(w))return maxMag(w);const need=ammoFor(w);if(S.amm>=need){S.amm-=need;return maxMag(w)}const n=Math.floor(S.amm*CAMP.per[w.id]*maxMag(w));S.amm=0;return Math.min(maxMag(w),w.mag+n)}
 /* ----- what you can use at home ----- */
 function campInfo(){
+ if(S.camp.step==='trip'&&S.phase==='exit'&&!(S.deal>0)){const o=GOODKEYS.filter(here);return{t:'Open pack',sub:packRoom()<1?o.length?'Full, more is here':'Full':'Room for '+packRoom(),ok:true,go(){openCamp('pack')}}}
  if(!athome()||!S.pair)return null;const p=S.p,d=(x,y)=>hyp(x*TS-p.x,y*TS-p.y),C=S.camp,set=WINS.every(w=>!S.rooms[w.room]||w.boards>5);
  const q=S.pair.folk.map(q=>[hyp(q.x-p.x,q.y-p.y),q]).sort((a,b)=>a[0]-b[0])[0];
  if(C.day===1)return q&&q[0]<40||d(8,17)<62||d(9.5,3.4)<44?set?{t:'Wait for dark',sub:'Night 2 begins',ok:true,go(){toRaid()}}:{t:'Not yet',sub:'Board up the windows first',ok:false}:null;
@@ -211,6 +237,7 @@ function drawCamp(ox,oy){
  for(const q of S.cans||[]){const X=q.x-12-ox|0,Y=q.y-38-oy|0,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X+x,Y+y,w,h)},open=q.n<=0;if(X<-40||X>VW+20||Y<-50||Y>VH+20)continue;
   if(q.lost||q.v===9)drawBody(q,q.x-ox|0,q.y-oy|0,open);else(S.camp.trip&&S.camp.trip.k==='hotel'?q.v&1?drawCupboard:drawFridge:q.v&1?drawLocker2:drawToolbox)(R,open);
   if(S.scan===q)ring(q.x-ox,q.y-oy,q.t/CAMP.scan,GOODS[q.k][1])}
+ if(S.heapAt){let i=0;for(const k of GOODKEYS)if(S.heap[k]>0){const x=S.heapAt.x-ox+(i++*15)-12|0,y=S.heapAt.y-oy|0;g.fillStyle='#0006';g.fillRect(x-7,y+2,14,3);drawGood(k,x,y)}}
  for(const q of S.loose||[]){const x=q.x-ox|0,y=q.y-oy-4+Math.sin(S.t*4+q.x)*2|0;g.fillStyle='#0006';g.fillRect(x-6,(q.y-oy|0)+3,12,3);drawGood(q.k,x,y)}
  if(raiding()&&S.pair)for(const q of S.pair.folk)if(q.dead&&!q.gone){const x=q.x-ox,y=q.y-oy;ring(x,y,q.up>0?q.up/CAMP.help:q.down/CAMP.down,q.up>0?'#7dffa0':(S.t*4|0)&1?'#ff5a4a':'#ff9a8a')}
 }

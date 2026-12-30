@@ -54,7 +54,7 @@ const has=k=>S.c[k]>0,haste=()=>(has('keys')?1.12:1)*(S.risk==='fast'?1.2:1),bot
 const owned=()=>Object.keys(S.c),pairOf=k=>PAIRS.filter(q=>q[0]===k||q[1]===k);
 const boxCost=()=>950,full=()=>has('glass')?60:(S.perks.H?200:100)+25*(S.c.hearty||0);
 /* the gun crate, the gunsmith and the free perk say what they hold */
-function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GUNS[S.roll.gun].say+(S.guns.length>1?S.camp?' It replaces your '+gname(S.guns[1])+'.':' It replaces a gun you choose.':' Goes in your empty slot.'),c[3]];
+function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GUNS[S.roll.gun].say+(S.guns.length>1?S.camp?S.camp.step==='trip'?' Use it now, or carry it home.':' It replaces your '+gname(S.guns[1])+'. Attachments that fit move over.':' It replaces a gun you choose.':' Goes in your empty slot.'),c[3]];
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];
  if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+', for the rest of the run.',c[3]]}
  if(has('molo')&&k==='bang')return[c[0],'Bigger fires','The fire from a Molotov reaches 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]]; if(k==='sight'){const l=sightNames(),n=l.length===1?l[0]:c[1],q=GUNS[(S.guns.find(w=>takes(w,k))||S.guns[0]).id].sights||[];
@@ -88,7 +88,7 @@ function deal(){
 function takeCard(k,i=anyGun(k)){
  if(MODS.includes(k)||k==='up'){fitMod(S.guns[i],k);return}
  const p=S.p;
- if(k==='gun')give(S.roll.gun,i);
+ if(k==='gun')S.camp?campGun(S.roll.gun,i):give(S.roll.gun,i);
  else if(k==='free'){S.perks[S.roll.perk]=true;if(S.roll.perk==='H'){p.maxHp=full();p.hp=p.maxHp}}
  else if(k==='wind')S.perks.R=true;
  else if(k==='armor')S.armor=2;
