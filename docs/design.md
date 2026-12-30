@@ -54,6 +54,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - What the house has can be seen in the house: a tin on the shelf for each food, a can by the generator for each fuel.
 - The story is told by people who walk and talk in the room, in scenes under a minute with Skip always there. An ordinary morning gets no scene. Nothing in a scene may matter to the rules.
 - The day is one list of jobs for the whole house, with a pick for each person, three at most. The game decides who does what, so the player decides what, not who.
+- A job is picked at the thing it is about: walk up to the generator, the stove, the press, a broken window. A sign floats over each, gold when there is enough scrap, grey when there isn't, green once picked. The plan on the table is the same house from above with the same signs, so nothing has to be learned twice. It shows locked rooms from the first day, with what they give and what opens them.
 - A gun is never thrown away. Everybody carries the pistol and one more, the others hang on the rack, and attachments move to the gun that is taken up. A dead person's guns wait with their pack.
 - An attack comes when noise reaches 10, never by surprise: the morning says so. Light opens rooms for good and makes more noise, and only rooms with light are attacked. At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
 - The pistol never runs out, so being out of ammo is bad and never hopeless.

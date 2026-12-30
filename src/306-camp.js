@@ -159,7 +159,7 @@ function toMorning(){
 const damaged=()=>WINS.some((w,i)=>S.rooms[w.room]&&(S.camp.boards[i]??6)<6),/* Marta and Owen make things cheaper for the whole house, whoever does the work, so two builds cost what the cards say */jobCost=k=>k==='board'?inHouse(MARTA)?0:1:k==='press'?2:k==='light'?LIGHTSAT[S.camp.light+1].cost-(inHouse(OWEN)?1:0):FIXUPS[k]?FIXUPS[k].cost-(inHouse(OWEN)?1:0):0;
 const setAside=(but=-1)=>aliveFolk().reduce((n,q)=>n+(q.i===but?0:jobCost(q.f.job)),0),spare=(but)=>S.camp.scrap-setAside(but);
 const pressed=()=>(S.camp.lit>2?2:1)+(inHouse(WES)?1:0),rested=()=>(S.camp.lit>1?50:25)+(inHouse(PRIYA)?15:0),handsUp=()=>Math.min(CAMP.jobs,aliveFolk().length);
-const jobSay=(i,k)=>k==='rest'?['Rest',`Heals ${rested()}.`]:k==='board'?['Board up','Every window gets all its boards back.']:k==='press'?['Press ammo',`Makes ${pressed()} ammo.`]:k==='light'?[S.camp.light?LIGHTSAT[S.camp.light+1].n:'Fix the generator',LIGHTSAT[S.camp.light+1].d]:[FIXUPS[k].n,FIXUPS[k].d];
+const jobSay=(i,k)=>k==='rest'?['Rest',`Heals ${rested()}.`]:k==='board'?['Board up','Every window gets all its boards back.']:k==='press'?['Press ammo',`Makes ${pressed()} ammo.`]:k==='light'?[['Fix the generator','Light the ward','Light the workshop'][S.camp.light],LIGHTSAT[S.camp.light+1].d]:[FIXUPS[k].n,FIXUPS[k].d];
 /* what this person could do today. One is enough for a job that is done once */
 const jobsToday=()=>['board','press','light',...Object.keys(FIXUPS)].filter(k=>(k!=='board'||damaged())&&(k!=='light'||S.camp.light<3)&&(!FIXUPS[k]||!S.camp.built[k]));
 const jobList=()=>aliveFolk().map(q=>q.f.job).filter(k=>k!=='rest');
@@ -271,12 +271,45 @@ function canLoad(w){
 }
 /* the magazine after a reload: full, or as full as the ammo left allows */
 function loaded(w){if(freeAmmo(w))return maxMag(w);const need=ammoFor(w);if(S.amm>=need){S.amm-=need;return maxMag(w)}const n=Math.floor(S.amm*CAMP.per[w.id]*maxMag(w));S.amm=0;return Math.min(maxMag(w),w.mag+n)}
+/* ----- the things in the house that jobs are done at. at: the middle of the thing in tiles and how near you stand to use it. top: where its sign floats. stand: the tile somebody works from.
+   A job on a sign can be picked there and then, and the plan of the house shows the same ones ----- */
+const SITES={light:{at:[8,7.2,64],top:[7.6,5.1],stand:[6,8]},muffler:{at:[5,3.6,34],top:[5,2.2],stand:[5,3]},pack:{at:[12.2,3.6,34],top:[12.2,2.2],stand:[12,3]},stove:{at:[11.9,14.4,44],top:[11.9,11.6],stand:[11,15]},press:{at:[6.4,13.6,32],top:[6.4,12],stand:[6,14]},board:{at:null,top:null,stand:[3,16]}};
+const brokenWin=near=>{let b=null,bd=near||1e9;WINS.forEach((w,i)=>{if(!S.rooms[w.room]||(S.camp.boards[i]??6)>5)return;const d=near?hyp(w.cx-S.p.x,w.cy-S.p.y):i;if(d<bd){bd=d;b=w}});return b};
+const siteTop=k=>{if(k!=='board')return SITES[k].top.map(v=>v*TS);const w=brokenWin();return w&&[w.cx,w.cy-22]};
+/* pick a job or take it back. Whoever got it walks over there. False when nobody is free or the scrap is short */
+function pickJob(k){
+ const was=jobList().filter(j=>j===k).length;if(!jobsToday().includes(k)||!toggleJob(k))return false;const on=jobList().filter(j=>j===k).length>was;sfx(on?'board':'step');if(on)for(const q of S.pair.folk)if(S.camp.folk[q.id].job===k&&!q.i){sendTo(q,...SITES[k].stand,64);q.idle=14}return true;
+}
+const noHands=k=>jobList().length>=handsUp()?'Everybody has a job already':'Not enough scrap',doing=k=>aliveFolk().filter(q=>q.f.job===k);
+function siteInfo(){
+ const p=S.p,C=S.camp,l=jobsToday();let b='',bd=1e9;for(const k of l){const q=SITES[k].at,d=q?hyp(q[0]*TS-p.x,q[1]*TS-p.y):brokenWin(36)?0:1e9;if(d<(q?q[2]:1)&&d<bd){bd=d;b=k}}
+ if(b){const w=doing(b),[t]=jobSay(0,b),c=jobCost(b),more=b==='press'&&w.length&&toggleJob(b,true)&&jobList().length<handsUp()&&spare()>=c;if(w.length&&!more)return{t:t+': picked',sub:'Tap to take it back',ok:true,go(){pickJob(b)}};
+  const can=toggleJob(b,true);return{t:t+(more?' x'+(w.length+1):'')+(c?', '+c+' scrap':', free'),sub:can?SITESAY[b]():noHands(b),ok:can,go(){pickJob(b);const n=doing(b).at(-1);if(n)float(p.x,p.y-34,(n.i===C.me?'YOU DO':n.i?n.n.toUpperCase()+' DOES':'YOUR FRIEND DOES')+' IT BY DARK','#7dffa0',1)}}}
+ for(const[x,y,n,o]of[[13.5,8,'The ward',2],[13.5,17,'The workshop',3]])if(C.light<o&&hyp(x*TS-p.x,y*TS-p.y)<42)return{t:n+' is dark',sub:'The generator opens it',ok:false};
+ return null;
+}
+const SITESAY={light:()=>['Two bright rooms, better aim','Opens the ward','Opens the workshop'][S.camp.light],muffler:()=>'1 less noise every night',pack:()=>'Packs carry 4 more',stove:()=>'1 food feeds three',press:()=>`Makes ${pressed()} ammo`,board:()=>'Every window, all boards'};
+/* the things themselves, as far as the room's picture doesn't have them, and the signs */
+function drawSites(ox,oy){
+ const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)};
+ {const X=5*TS-12,Y=3*TS-24;R(X+7,Y,10,30,'#0d0b10');R(X+8,Y,8,29,'#5a636e');R(X+8,Y,2,29,'#8a939c');if(C.built.muffler){R(X,Y+8,24,16,'#0d0b10');R(X+1,Y+9,22,14,'#8a939c');for(let i=0;i<4;i++)R(X+3+i*5,Y+11,2,10,'#3a3d44')}else R(X+5,Y+18,14,3,'#a8402c')}
+ {const X=12.2*TS-18,Y=3*TS-20;R(X,Y,36,4,'#0d0b10');R(X+1,Y+1,34,2,'#8a5a34');for(let i=0;i<2;i++){const b=C.built.pack?3:0,x=X+3+i*17-b/2;R(x,Y+4,13+b,16+b,'#0d0b10');R(x+1,Y+5,11+b,14+b,'#5f6a3c');R(x+1,Y+5,11+b,2,'#8a9858');R(x+3,Y+12,7+b,5+b,'#46502c')}}
+ {const X=6.4*TS-13,Y=13*TS-8;R(X,Y+20,27,4,'#0006');R(X,Y+4,26,18,'#0d0b10');R(X+1,Y+5,24,5,'#9c6a40');R(X+1,Y+10,24,11,'#6b4a2c');R(X+10,Y-6,8,12,'#0d0b10');R(X+11,Y-5,6,10,'#a33327');R(X+17,Y-8,9,3,'#0d0b10');R(X+18,Y-7,8,1,'#c9cfd8');for(let i=0;i<2;i++)R(X+3+i*3,Y+3,2,4,'#e0c04a')}
+ if(C.built.stove){const X=11*TS-26,Y=13*TS-2;R(X,Y,20,24,'#0d0b10');R(X+1,Y+1,18,22,'#4a4d55');R(X+4,Y+9,12,8,'#ff8a2a');R(X+4,Y-5,12,7,'#0d0b10');R(X+5,Y-4,10,5,'#8a939c')}
+}
+/* a sign over everything that can be done today: gold when there is enough scrap for it, green with a tick once it is picked, grey otherwise. Drawn over the dark */
+function drawSigns(ox,oy){
+ if(!athome()||S.camp.day<2||mode==='scene')return;g.globalCompositeOperation='source-over';g.globalAlpha=1;for(const k of jobsToday()){const q=siteTop(k);if(!q)continue;const on=doing(k).length>0,can=on||toggleJob(k,true),x=Math.round(q[0]-ox)-10,y=Math.round(q[1]-oy-8+Math.sin(S.t*2.4+q[0])*1.5),R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};
+  R(0,0,20,20,'#0d0b10');R(1,1,18,18,on?'#7dde8a':can?'#ffc14a':'#6b7078');R(8,20,4,3,'#0d0b10');if(on){for(const[a,b]of[[4,9],[6,11],[8,13],[10,11],[12,9],[14,7]])R(a,b,3,3,'#0d0b10')}else for(let r=0;r<8;r++){const v=parseInt(JOBGLYPH[k].substr(r*2,2),16);for(let c=0;c<8;c++)if(v>>7-c&1)R(2+c*2,2+r*2,2,2,'#15110f')}}
+ g.globalCompositeOperation='lighter';
+}
 /* ----- what you can use at home ----- */
 function campInfo(){
  if(onTrip()&&S.phase==='exit'&&!(S.deal>0)){const w=stray();if(w&&hyp(w.x-S.p.x,w.y-S.p.y)<46)return aliveFolk().length>=CAMP.house?{t:'The house is full',sub:`${CAMP.house} people is all it holds`,ok:false}:{t:'Bring '+w.n+' home',sub:FOLK[S.pair.stray].t,ok:true,go:bringHome};const o=GOODKEYS.filter(here);return{t:'Open pack',sub:packRoom()<1?o.length?'Full, more is here':'Full':'Room for '+packRoom(),ok:true,go(){openCamp('pack')}}}
  if(!athome()||!S.pair)return null;const p=S.p,d=(x,y)=>hyp(x*TS-p.x,y*TS-p.y),C=S.camp,set=WINS.every(w=>!S.rooms[w.room]||w.boards>5);
  const q=S.pair.folk.map(q=>[hyp(q.x-p.x,q.y-p.y),q]).sort((a,b)=>a[0]-b[0])[0];
  if(C.day===1)return q&&q[0]<40||d(8,17)<62||d(9.5,3.4)<44?set?{t:'Wait for dark',sub:'Night 2 begins',ok:true,go(){toRaid()}}:{t:'Not yet',sub:'Board up the windows first',ok:false}:null;
+ const site=siteInfo();if(site)return site;
  if(q&&q[0]<38)return{t:'Talk to '+q[1].n,ok:true,go(){chat(q[1].id)}};
  if(d(8,17)<66)return{t:'Plan the day',sub:'Jobs, light and tonight',ok:true,go(){openCamp('plan')}};
  if(d(9.5,3.4)<44)return{t:attacked()?'Wait for them':'Go out tonight',ok:true,go(){openCamp('night')}};
@@ -287,7 +320,7 @@ function chat(i){const C=S.camp,l=CHAT[i],n=C.told['c'+i]|0,low=C.food<foodNeed(
 /* ----- in the room: containers, loose things, who is down, and the shut doors ----- */
 const DOORSET='bcd';
 function drawCamp(ox,oy){
- if(!S.camp)return;if(MP.hide){drawStores(ox,oy);for(const k of DOORSET)if(!S.open[k]&&DOORS[k])drawDoor(g,DOORS[k],ox,oy)}
+ if(!S.camp)return;if(MP.hide){drawStores(ox,oy);drawSites(ox,oy);for(const k of DOORSET)if(!S.open[k]&&DOORS[k])drawDoor(g,DOORS[k],ox,oy)}
  const ring=(x,y,q,c)=>{g.strokeStyle='#0009';g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,0,TAU);g.stroke();g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,-PI/2,-PI/2+TAU*Math.min(1,q));g.stroke()};
  for(const q of S.cans||[]){const X=q.x-12-ox|0,Y=q.y-38-oy|0,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X+x,Y+y,w,h)},open=q.n<=0;if(X<-40||X>VW+20||Y<-50||Y>VH+20)continue;
   if(q.lost||q.v===9)drawBody(q,q.x-ox|0,q.y-oy|0,open);else(S.camp.trip&&(S.camp.trip.k==='hotel'||q.k==='food')?q.v&1?drawCupboard:drawFridge:q.v&1?drawLocker2:drawToolbox)(R,open);
@@ -297,7 +330,7 @@ function drawCamp(ox,oy){
  if(raiding()&&S.pair)for(const q of S.pair.folk)if(q.dead&&!q.gone){const x=q.x-ox,y=q.y-oy;ring(x,y,q.up>0?q.up/CAMP.help:q.down/CAMP.down,q.up>0?'#7dffa0':(S.t*4|0)&1?'#ff5a4a':'#ff9a8a')}
 }
 /* the light that says there is something in it. Drawn over the dark, on for half of every second */
-function campGlow(ox,oy){for(const q of S.cans||[])if(q.n>0&&(S.t*2+q.v*.35|0)%2===0){const x=q.x-ox|0,y=q.y-oy-(q.v===9?14:q.v&1?33:27)|0,c='#ffd257';spot(c,x,y,13,.38);g.globalAlpha=1;g.fillStyle='#fff3b8';g.fillRect(x-1,y-1,3,3)}g.globalAlpha=1}
+function campGlow(ox,oy){drawSigns(ox,oy);for(const q of S.cans||[])if(q.n>0&&(S.t*2+q.v*.35|0)%2===0){const x=q.x-ox|0,y=q.y-oy-(q.v===9?14:q.v&1?33:27)|0,c='#ffd257';spot(c,x,y,13,.38);g.globalAlpha=1;g.fillStyle='#fff3b8';g.fillRect(x-1,y-1,3,3)}g.globalAlpha=1}
 /* what is left of the food and the fuel, where you can see it: one tin on the shelf for each food, and a can by the generator for each fuel */
 function drawStores(ox,oy){
  const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)},X=3*TS+2,Y=13*TS-6,n=Math.min(18,plainN(C.food));

@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.35.0 - 2026-12-30
+
+Daybreak:
+
+- You can walk up to things at home to do the day's jobs: the generator, the stove, the press, the packs, the exhaust and the windows. A sign floats over each. Gold can be done, grey can't yet, green is picked.
+- Whoever gets a job walks over to it.
+- The list of jobs is now a plan of the house with the same signs. It shows the ward and the workshop from the start, what they give and what it takes to open them.
+- What you build can be seen in the house.
+
 ## 1.34.0 - 2026-12-30
 
 Daybreak:
