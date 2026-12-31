@@ -463,10 +463,16 @@ function drawCamp(ox,oy){
 /* the light that says there is something in it. Drawn over the dark, on for half of every second */
 function campGlow(ox,oy){radioGlow(ox,oy);drawBeams(ox,oy);drawSigns(ox,oy);for(const q of S.cans||[])if(q.n>0&&(S.t*2+q.v*.35|0)%2===0){const x=q.x-ox|0,y=q.y-oy-canLamp(q)|0,c='#ffd257';spot(c,x,y,13,.38);g.globalAlpha=1;g.fillStyle='#fff3b8';g.fillRect(x-1,y-1,3,3)}g.globalAlpha=1}
 /* what is left of the food and the fuel, where you can see it: one tin on the shelf for each food, and a can by the generator for each fuel */
+/* a fuel can, 11 wide and 21 high: a handle of three bars and a spout on the top, then the front with its pressed cross */
+function jerrycan(R,x,y,c){const I='#0d0b10';R(x+2,y+18,12,4,'#0007');R(x,y+3,11,18,I);R(x-1,y+5,13,15,I);
+ R(x,y+4,11,4,shade(c,1.35));R(x,y+4,11,1,shade(c,1.7));R(x,y+8,11,12,c);R(x,y+8,1,12,shade(c,1.4));R(x+9,y+8,2,12,shade(c,.6));R(x,y+18,11,2,shade(c,.5));R(x,y+8,11,1,shade(c,.7));
+ for(let i=0;i<7;i++){for(const a of[2+i,8-i]){R(x+a,y+10+i,1,1,shade(c,1.5));if(i<6)R(x+a,y+11+i,1,1,shade(c,.55))}}
+ R(x+1,y,7,5,I);R(x+2,y+1,5,1,shade(c,1.6));R(x+2,y+3,5,1,shade(c,.8));R(x+2,y+1,1,3,shade(c,1.3));R(x+6,y+1,1,3,shade(c,.8));
+ R(x+7,y+1,5,5,I);R(x+8,y+2,3,2,'#e0c060');R(x+8,y+2,3,1,'#fff0b0');R(x+8,y+4,3,1,'#8a6a20')}
 function drawStores(ox,oy){
  const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)},X=3*TS+2,Y=13*TS-6,n=Math.min(18,plainN(C.food));
  for(let i=n-1;i>=0;i--){const x=X+3+i%6*6.6|0,y=Y+3-(i/6|0)*6;R(x,y,6,9,'#0d0b10');R(x,y+1,5,7,['#c8402c','#d8a83a','#5f8a4a','#8fa0b0'][(i*3+(i/6|0))%4]);R(x,y+3,5,2,'#f0ead8')}
- for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=4*TS+61+i%3*11,y=5*TS+10+(i/3|0)*17,c=i&1?'#a8402c':'#c23b2c';R(x+1,y+17,13,3,'#0006');R(x,y,13,18,'#0d0b10');R(x+1,y+1,11,16,c);R(x+1,y+1,2,16,shade(c,1.3));R(x+3,y-3,6,4,'#0d0b10');R(x+4,y-2,4,3,shade(c,.7));R(x+3,y+6,7,4,'#f0dc9a')}
+ for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=4*TS+61+i%3*11,y=5*TS+7+(i/3|0)*17;jerrycan(R,x,y,i&1?'#a8402c':'#c23b2c')}
 }
 function drawBody(q,x,y,open){g.fillStyle='#0007';g.fillRect(x-14,y-3,28,8);g.save();g.translate(x,y);g.rotate(PI/2);g.drawImage(chr('lost',4,0,0).c,-15,-22);g.restore();g.fillStyle='#0d0b10';g.fillRect(x-6,y-9,13,12);g.fillStyle=open?'#2a2016':'#6b7a3c';g.fillRect(x-5,y-8,11,10)}
 function drawGood(k,x,y,K=g){

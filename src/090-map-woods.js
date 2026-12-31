@@ -16,7 +16,20 @@ const dirtway=(K,X,Y)=>{const{R,pick,r,X_}=K,Q=X_?['#85909b','#8f9aa4','#98a3ac'
 const pine=({R,r,X_},x,y,n,tall)=>{const h=(tall?62:28)+r()*(tall?34:14)|0,q=n?'#13221a':'#182c20';R(x-10,y-3,22,6,'#0006');R(x-2,y-8,5,9,'#2c2018');for(let k=0;k<4;k++){const w=(tall?19:13)-k*(tall?4:3),t=y-8-k*(h/4)|0;for(let i=0;i<h/3;i++){const s=Math.max(1,w-i*w/(h/3)|0);R(x-s,t-i,s*2+1,1,i<2?shade(q,.65):i%4===1?shade(q,1.3):q);if(X_&&i>h/6)R(x-s,t-i,s,1,'#7f97ac')}}};
 Object.assign(FURN,{
  bench({R,B},X,Y,w,h){R(X+4,Y+h-3,w-6,5,'#0005');for(const a of[1,h-11]){R(X+2,Y+a,w-4,9,'#0d0b10');R(X+3,Y+a+1,w-6,6,'#6f5238')}B(X,Y+11,w,h-24,'#8f6a46');for(let i=0;i<3;i++)R(X+2,Y+15+i*6,w-4,1,'#5f452c');R(X+12,Y+15,10,7,'#c8302c');R(X+44,Y+17,7,7,'#e8e2cf')},
- canoe({R},X,Y,w,h){R(X+3,Y+h-3,w-4,5,'#0006');for(let i=0;i<20;i++){const s=Math.sin((i+2)/24*PI)*w/2|0;R(X+w/2-s,Y+2+i,s*2,1,i<2||i>17?'#0d0b10':'#a8382c');if(i>4&&i<15)R(X+w/2-s+7,Y+2+i,s*2-14,1,'#5a2418')}R(X+18,Y+8,5,9,'#c9a04e');R(X+w-24,Y+8,5,9,'#c9a04e')},
+ /* a canoe tied up in the creek: you look down into it between two wooden rims, and past the near one at its side, which turns up at both ends. A paddle leans over the seats */
+ canoe(K,X,Y,w,h){const{R}=K,I='#0d0b10',c='#b03c2e',n=w-2,E=i=>Math.sqrt(Math.max(0,1-Math.pow(Math.abs((i+.5)/n*2-1),2))),up=i=>Math.pow(Math.abs((i+.5)/n*2-1),4)*8;
+  for(let i=4;i<n-4;i++)R(X+3+i,Y+17+E(i)*4|0,1,4,'#0006');
+  for(let i=0;i<n;i++){const e=E(i),x=X+1+i,m=Y+9-up(i),t=Math.round(m-e*7),b=Math.round(m+e*6),d=Math.round(2+e*5);R(x,t-1,1,b+d-t+2,I);
+   /* the side, darker towards the keel, with a lighter line painted along it */
+   for(let k=0;k<d;k++)R(x,b+k,1,1,shade(c,k<1?1.25:k===2?1.7:1.02-k/d*.55));
+   if(b-t>4){R(x,t,1,2,shade('#c9a04e',1));R(x,t,1,1,'#f0d488');R(x,t+2,1,b-t-3,'#4a1c14');R(x,t+2,1,Math.max(1,(b-t)*.35|0),'#2a100c');if(i%6===2)R(x,t+2,1,b-t-3,'#7a4a2a');R(x,b-2,1,2,'#d8b060');R(x,b-1,1,1,'#8a6428')}else R(x,t,1,Math.max(1,b-t),i<n/2?'#e0b860':'#b08438')}
+  /* two seats and the thwart between them */
+  for(const[a,l]of[[15,8],[w-23,8],[w/2-1,3]]){const y=Y+5;R(X+a-1,y-1,l+2,9,I);R(X+a,y,l,7,'#b98a4a');R(X+a,y,l,2,'#7a5a2c');R(X+a,y,1,7,'#dcb06c');if(l>4)R(X+a+4,y,1,7,'#8a6634');R(X+a,y+6,l,1,'#8a6634')}
+  /* the paddle */
+  for(let i=0;i<34;i++){const x=X+18+i,y=Y+10-i*.13|0;if(i<10){const o=i<1||i>8?1:0;R(x,y-2+o,1,6-o*2,I);R(x,y-1+o,1,4-o*2,'#d8a860');R(x,y-1+o,1,1,'#f4d49a')}else{R(x,y-1,1,4,I);R(x,y,1,2,'#a87840');R(x,y,1,1,'#e0b478')}}
+  R(X+51,Y+4,4,6,I);R(X+52,Y+5,2,4,'#d8a860');
+  /* a rope from the bow */
+  for(const[a,b]of[[-1,8],[-3,10],[-4,12],[-3,14],[-1,15],[1,16]]){R(X+a,Y+b+1,2,2,'#0006');R(X+a,Y+b,2,1,'#d8cfa8')}},
  pipe2({R},X,Y,w,h){R(X+2,Y+h-3,w,5,'#0006');R(X+1,Y,w-2,h-1,'#0d0b10');R(X+3,Y+2,w-6,h-6,'#7a7e84');R(X+3,Y+2,4,h-6,'#a0a4aa');for(let i=0;i<3;i++)R(X+3,Y+10+i*13,w-6,2,'#565a60')}});
 /* the outlet the run comes out of, or a worn patch where the trail comes in */
 const mouth=({R})=>{const X=START.x,Y=START.y+4;for(let i=0;i<9;i++)R(X-22+i,Y-8+i,44-i*2,1,'#3a2e2055')};

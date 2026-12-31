@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.58.0 - 2026-12-31
+
+The canoe in the woods and the fuel cans in Daybreak's garage look solid.
+
+- You look down into the canoe, at its seats, its ribs and the paddle somebody left in it.
+- The fuel cans have handles, spouts and a pressed cross.
+- Only the drawing changed.
+
 ## 1.57.0 - 2026-12-31
 
 The hotel lobby and the Holdout maps have a world around them too.
