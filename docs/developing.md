@@ -10,7 +10,7 @@
 | `tools/` | Map generators, picture sheets, the link preview, and `release.sh`. |
 | `index.html`, `sw.js` | The built game, which GitHub Pages serves, and the worker that keeps it for offline play. `build.py` makes both. |
 | `manifest.webmanifest`, `*.png` icons | The Home Screen name and icons. After a change to `icon.svg`, run `node tools/icons.js`. |
-| `out/` | Test pictures and the arcade copy. Git ignores it. |
+| `out/` | Test pictures. Git ignores it. |
 
 All the files in `src/` share one scope, so a `const` must come before the file that uses it while the page loads. The game loads nothing from the web to play, and it must still run when the browser blocks saving.
 
@@ -96,6 +96,32 @@ An idea that isn't ready for Night shift can go on a screen of its own first. 1.
 4. GitHub Pages rebuilds in a minute or two. Run `node tests/livecheck.js` to check the real page.
 
 To go back to an earlier version, revert its commit, which is named `Release` and the version.
+
+A change that leaves `index.html` and `sw.js` as they are, such as one to the docs or the tests, needs no version. Commit it to `main` with a plain message, in the same turn order as a release.
+
+### Releasing beside other threads
+
+Several people or Claude threads may work on the game at once.
+
+1. While you work, run only the checks your change touches.
+2. When you are ready, ask the other working threads whether one of them is releasing. If so, wait until it says it is done.
+3. Say that the turn is yours. Pull `main`, and only now pick the version number.
+4. Build, run every check, release and check the live page.
+5. Say that the turn is free, and name the version and the files you changed.
+
+Refresh the design guide only from the newest `main`.
+
+Two changelog entries with the same number merge without a conflict, so read the headings after a merge.
+
+Keep test pictures out of the repository.
+
+### Checks that can fail by chance
+
+- `holdout`, the "plays" line: a random bot needs more than 5 kills.
+- `jtest`, the "stairs shut" and "stairs open" lines.
+- `ambience`: random sounds against a tight limit.
+
+Run the one that failed alone. If it passes twice in a row and your change is nowhere near it, release. If a check that isn't listed fails by chance, repair the check instead of adding it here.
 
 ## Offline play
 

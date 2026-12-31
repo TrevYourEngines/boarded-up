@@ -2,7 +2,58 @@
 
 These are the choices behind the game. Change them on purpose, not by accident.
 
-## Both modes
+## House style
+
+Check every change against this list. The sections below give the reasons and the exceptions. If you change a rule there, change it here too.
+
+When two rules pull apart, this order decides: the player can read the fight, then the place is believable, then it is pretty.
+
+### Art
+
+- Everything is seen from above at a slant, from the south. Show the top and a little of the front.
+- Size things against the survivor. Beds, cars, doors and guns are close to true size.
+- Give solid things depth: a lit top edge, a dark lower edge and a shadow. Nothing solid looks like a sticker.
+- Every object stands where a person would put it and faces whoever uses it.
+- Nothing leads nowhere. Carpets, tracks, creeks, pipes and roads run on to something or off the map.
+- Fences, walls and rails are continuous lines, with diagonals where the ground curves.
+- What you can walk over looks flat. What blocks you looks solid. If a player could wonder, change it.
+- Light has one source and the shape of what it passes through. Keep it small.
+- Fire, water and fans move quietly, and less with Reduce motion on.
+- One pixel size for everything in play.
+- A thing keeps its look, side and scale from map to map and mode to mode.
+
+### Words
+
+- Plain words and numbers: "50% more zombies".
+- Say what helps with this choice, and nothing a picture or number beside it already says.
+- Prices are lines with have and need, "3/11".
+- If something can't be done, say why on the screen.
+- People in Daybreak talk tired and blunt.
+
+### Screens and controls
+
+- One thumb is enough, and nothing important sits under it.
+- The same readout sits in the same place in every mode.
+- A stray tap never spends, picks or ends anything.
+- Few buttons on each screen. The game decides what the player doesn't need to.
+
+### Fairness
+
+- Standing still must not win, and neither must running in circles.
+- A red mark shows the full reach of the hit.
+- Nothing appears next to you out of nowhere.
+- A person or a full pack is never something to miss. A hidden key may be.
+- No gun or attachment is lost without warning.
+- A new gun, card or zombie does something no other does.
+- Harder means new situations, not zombies that soak up bullets.
+
+### Before release
+
+- Is the same flaw in another level or mode?
+- Did you look at it at phone size, in the game?
+- Does it add a word, a button or a choice that could go?
+
+## All modes
 
 - One thumb is enough. The gun aims and fires by itself, and twin sticks are an option.
 - On a computer the mouse aims and a click fires, because people expect that there (`src/322-mouse.js`). Like twin sticks it has no wait and no wide shots, since the aim is your own. The gun never fires by itself while the mouse is in use. A finger or a controller switches back, and a setting brings back auto aim. Auto reload can be turned off there too. An empty gun still reloads, and the setting only counts with a mouse or keyboard, because touch and controllers have no reload button.
@@ -16,16 +67,27 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - The Magnum is the headshot gun and the Nail Gun is the one that slows a crowd. Neither slows or stops a boss, and neither comes out of Loaded dice, because they would lower its odds of a strong gun. A new gun must do something no other gun does.
 - The Arc Blaster is far ahead of the other guns. It is the rare prize.
 - You board up a window only from right beside it. A zombie there claws through once a board is missing, and its arm reaches as far as you do, so boarding up in its face costs health. It swings for less than a zombie in the room does, and it isn't tearing while it swings.
-- Decoration never blocks movement.
-- What lies outside the walls belongs to the place, and keeps its side. You always walk up the map, so a river on the right stays on the right on every floor of that place. A phone shows about four squares to each side of you, so anything worth seeing touches the wall or stands within two squares of it. It never looks like a way out, and zombies need a clear or broken way to each window.
-- A room should make sense as a place. Carpets, tracks and creeks lead somewhere: they line up with the doors and stairs they serve, end at a doorway, and never run into a wall. Two floors meet at the wall's edge, with no strip or line across the doorway. A place people walk into from the street has a front door, set with `front` on its map. The far wall shows its inside, the side walls a panelled strip, and the wall nearest to you its outside.
-- A fence is one line, not a row of tiles. `src/092-fences.js` works it out from the map: pickets always stand upright, corners and steps become diagonals, and it ends in a post at every opening. A railway is one line too: it comes from somewhere, leaves somewhere, and bends to go through doorways (`src/105-tracks.js`).
-- You look down on every room from the south, at a slant. Furniture shows its top and a little of its south side, at the size a person would need, and its doors and locks face whoever uses it, not the camera (`src/116-furniture.js`). What looks solid stays on the tiles that block you, so a chair is tucked in, not standing loose.
-- Fire burns, fans turn and machine lights blink, but quietly: small, slow, and only at the thing itself. What moves fast should be what can hurt you. With Reduce motion on, fires slow down and the rest stands still.
-- Keep the floor readable. Something you walk over must not look like something you'd bump into, so no pipes, ducts, cables or heaps across a floor. A machine stands on its own. Tracks, rugs, drains and puddles are fine because everyone knows them as flat.
-- A round room's wall runs diagonally across the steps in its tiles (`src/128-slants.js`). It is drawing only, so you can stop up to half a tile short of it. A roof has no walls or windows, only a ledge with gaps: list its rooms in `sky` (`src/129-roof-edge.js`).
 - In the bowling alley the zombies come in where the pins stand. The pins fall over when someone walks into them, but they are decoration: they block nobody and stop no shot.
 - Rooms should differ from each other in shape. Avoid levels that feel like one big square.
+
+## Art
+
+- You look down on every room from the south, at a slant. Furniture shows its top and a little of its south side, at the size a person would need, and its doors and locks face whoever uses it, not the camera (`src/116-furniture.js`). What looks solid stays on the tiles that block you, so a chair is tucked in, not standing loose.
+- A container is what people in that place would keep things in, and it stays recognizable from shut to searched. It shows its top and its front, which faces you because you open it from there (`src/309-containers.js`). Machines, benches and floor jobs follow the same rule (`src/312-machines.js`).
+- What hangs on a wall has depth: a lit edge at the top, a dark one at the bottom, and a shadow on the wall.
+- A room should make sense as a place. Carpets, tracks and creeks lead somewhere: they line up with the doors and stairs they serve, end at a doorway, and never run into a wall. Two floors meet at the wall's edge, with no strip or line across the doorway. A place people walk into from the street has a front door, set with `front` on its map. The far wall shows its inside, the side walls a panelled strip, and the wall nearest to you its outside.
+- What lies outside the walls belongs to the place, and keeps its side. You always walk up the map, so a river on the right stays on the right on every floor of that place. A phone shows about four squares to each side of you, so anything worth seeing touches the wall or stands within two squares of it. It never looks like a way out, and zombies need a clear or broken way to each window.
+- A fence is one line, not a row of tiles. `src/092-fences.js` works it out from the map: pickets always stand upright, corners and steps become diagonals, and it ends in a post at every opening. A railway is one line too: it comes from somewhere, leaves somewhere, and bends to go through doorways (`src/105-tracks.js`).
+- A round room's wall runs diagonally across the steps in its tiles (`src/128-slants.js`). It is drawing only, so you can stop up to half a tile short of it. A roof has no walls or windows, only a ledge with gaps: list its rooms in `sky` (`src/129-roof-edge.js`).
+- Keep the floor readable. Something you walk over must not look like something you'd bump into, so no pipes, ducts, cables or heaps across a floor. A machine stands on its own. Tracks, rugs, drains and puddles are fine because everyone knows them as flat.
+- Decoration never blocks movement.
+- Fire burns, fans turn and machine lights blink, but quietly: small, slow, and only at the thing itself. What moves fast should be what can hurt you. With Reduce motion on, fires slow down and the rest stands still.
+
+## Words
+
+- Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
+- Keep menus short: say what helps with the choice on that screen, and leave out what a number or picture beside it already says.
+- A price shows a line for each thing it takes, with what you have and what it needs, "3/11", red until there is enough.
 
 ## Holdout
 
@@ -51,8 +113,6 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Food has to stay a reason to go out. A container holds one food at most, the hotel has one or two of them on a floor, and other places seldom have any, so five floors of the hotel bring about 7 food. Three people eat 2 a day, or 1 with the second stove. Until 1.41 it was 16, and nobody was ever short. In every place, side finds lean away from what the house has 8 or more of. `CAMP='{"food":.3}' node tests/daybreaksim.js` tries other numbers, and prints how much food there is each morning.
 - There is no cash, not on the first night either. Food, scrap, ammo and fuel are the only things that count, and the screen for tonight shows what each choice costs before anything is spent.
 - Only a few containers on a floor are worth searching, and each has a small light that blinks until it is empty. Never make a player try every cupboard. Searching takes two seconds of standing still, and the gun is silent meanwhile, so it is a risk in a fight.
-- A container is what people in that place would keep things in, and it stays recognizable from shut to searched. It shows its top and its front, which faces you because you open it from there (`src/309-containers.js`). Machines, benches and floor jobs follow the same rule (`src/312-machines.js`).
-- What hangs on a wall has depth: a lit edge at the top, a dark one at the bottom, and a shadow on the wall.
 - A cleared floor stays quiet for 20 seconds. After that zombies come in two at a time, so greed has a price but no clock on the screen.
 - Going home keeps everything, every card of the trip too, for good, so a deeper trip makes a stronger person. Until 1.44.1 one card had to be left behind, which was one more screen and felt like a punishment. With bots it changed nothing: 12 of 42 runs won before and after. If it gets too easy, make the zombies tougher (`CAMP.tough`). Dying out there costs the person and leaves the pack where it fell, once, for whoever goes back.
 - A full pack must lead to a choice, never to a guess. Searching with a full pack opens it, every kind says what home has, and the stairs give one sentence of advice with the most pressing reason first.
@@ -119,11 +179,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Records copies runs as text, for feedback only. Nothing reads them back in.
 - The character screen keeps your character in view and scrolls only the choices. A shape shows as a picture of your own character with it on, a color as a square. A color that would do nothing isn't shown.
 - There is no backup code. Scores live on the device they were made on.
-- Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.
 - Menus hide the play readouts. The readouts are the same in every mode: place, health and cash or points in the top bar, clear of the moving thumb. Below it, your gun, its ammo and then its attachments on the left, what is going on on the right, and the radio under both. On a Daybreak trip the pack is a button at the top of the right side, in the style of the pause button above it, so the corner by the thumb is only for what stands next to you. They share one grid (`#hud`), so nothing can cover anything else. `tests/hud.js` checks the fullest case of each mode.
-- A price shows a line for each thing it takes, with what you have and what it needs, "3/11", red until there is enough.
-- Keep menus short: say what helps with the choice on that screen, and leave out what a number or picture beside it already says.
 - Buttons that would do nothing are dimmed.
 - The use button pops up in the corner across from the other buttons, and ammo sits at the top. With twin sticks it stays above the others, because a thumb rests in each corner. It works when a tap ends, and a finger that slides from it steers. A thumb that rests on it spends nothing. Read a touch on the window, never through pointer capture, which iPhones can get wrong.
 - Background sound stays well under guns and tearing boards, because those tell you where the danger is. `tests/ambience.js` measures it.

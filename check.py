@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Runs every check on index.html, four at a time (about 2 minutes). One line each, plus any line that reports trouble.
+"""Runs every check on index.html, four at a time (about 4 minutes). One line each, plus any line that reports trouble.
 Pictures the tests take go to out/shots/."""
 import os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOTS = os.path.join(HERE, 'out', 'shots')
 os.makedirs(SHOTS, exist_ok=True)
-JOBS = 'uitest dtest breach padtest itest ptest mtest ntest etest ctest btest jtest r3 sizes htest holdout stairs still fcheck bugsoak classicsoak pagestest offline help saves dangers upgrades second late ambience windows guns bowling lockon stalls start keys achievements bosslook labs pair mouse moving binds charge sights camp hud look'.split()
-if os.path.isdir(os.path.join(os.environ.get('ARCADE', '/home/user/arcade'), 'games')): JOBS += ['det', 'copytest']  # these compare with Model Arcade
+JOBS = 'uitest dtest breach padtest itest ptest mtest ntest etest ctest btest jtest r3 sizes htest holdout stairs still fcheck bugsoak classicsoak pagestest offline help saves dangers upgrades second late ambience windows guns bowling lockon stalls start keys achievements bosslook labs pair mouse moving binds charge sights camp hud look det'.split()
 if len(sys.argv) > 1: JOBS = sys.argv[1:]
 
 def run(name):

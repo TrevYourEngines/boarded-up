@@ -1,4 +1,4 @@
-/* ===== 8c. Offline copy, on the website only (the arcade copy has no ISSUES link). src/site/sw.js does the saving ===== */
+/* ===== 8c. Offline copy, on the website only. src/site/sw.js does the saving ===== */
 const WEB=!!ISSUES&&/^http/.test(location.protocol)&&'serviceWorker'in navigator;
 if(WEB){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>offLine(),()=>{});
  // from a Home Screen icon, ask the browser not to clear the copy and the saves when space runs low. In a tab this could show a question
