@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.47.1 - 2026-12-31
+
+- The pistol's ejection port is bigger again, square, and sits near the middle of the slide.
+
 ## 1.47.0 - 2026-12-31
 
 Fires, lights and machines move now, in every mode.
