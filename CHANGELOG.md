@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.45.2 - 2026-12-31
+
+- Start screens: your survivor holds the rifle by its grip, pointing up to the right.
+
 ## 1.45.1 - 2026-12-31
 
 - Start screens: your survivor carries the rifle upright in the right hand.
