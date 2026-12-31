@@ -13,7 +13,7 @@ function drawZ(z,ox,oy){
  const lunge=z.atk>0?Math.round(Math.sin(clamp(1-z.atk/.4,0,1)*PI)*4):0;
  if(z.st==='rise'&&!z.ride){const q=1-z.t/.8,h=Math.max(1,Math.round(40*q)),c=grow(chr(z.k,z.v,z.w.nx?2:z.w.ny<0?1:0,0).c,buildOf(z));if(z.w.nx<0){g.save();g.translate(x,0);g.scale(-1,1);x=0}g.drawImage(c,0,0,30,h,x-15,y-h+2,30,h);if(z.w.nx<0){g.restore();x=Math.round(z.x-ox)}g.fillStyle='#3a3026';g.fillRect(x-10,y-1,20,4);g.fillStyle='#51432f';g.fillRect(x-7,y-2,5,2);g.fillRect(x+2,y-2,6,2);return}
  if(lunge&&S){const a=Math.atan2(S.p.y-z.y,S.p.x-z.x);x+=Math.round(Math.cos(a)*lunge);y+=Math.round(Math.sin(a)*lunge)}
- const h=z.k==='hound',f=h?dog(CFG.holiday?1:0,(z.anim|0)&3):chr(z.k,z.v,z.face,(z.anim|0)&3),c=h?z.hit>0?f.w:f.c:grow(z.hit>0?f.w:f.c,buildOf(z)),W=c.width,H=c.height;
+ const h=z.k==='hound',f=h?dog(CFG.holiday?1:0,(z.anim|0)&3):chr(z.k,z.v,z.face,(z.anim|0)&3,swipeAt(z)>=0),c=h?z.hit>0?f.w:f.c:grow(z.hit>0?f.w:f.c,buildOf(z)),W=c.width,H=c.height;
  if(z.st==='hunt'){g.fillStyle='#0006';g.fillRect(x-8,y-2,16,4);g.fillRect(x-6,y-3,12,6)}
  if(z.flip&&(h||z.face===2)){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,-(W>>1),y-H+3);g.restore()}else g.drawImage(c,x-(W>>1),y-H+3);
  if(z.spit&&z.st!=='rise'){const w=z.wind>0?3:0;g.fillStyle='#2f5a1a';g.fillRect(x-4-w/3,y-20-w,8+w,7+w);g.fillStyle=z.wind>0?'#e0ffb0':'#8ae04a';g.fillRect(x-3-w/3,y-19-w,6+w,5+w)}
@@ -92,11 +92,12 @@ function render(){
  for(const q of S.warn){g.fillStyle=(q.t*16|0)&1?'#ffd86b':'#ff8a2a';const r=4+(1-q.t)*10|0,x=q.x-ox|0,y=q.y-oy|0;g.fillRect(x-r,y-1,r*2,2);g.fillRect(x-1,y-r,2,r*2)}
  for(const z of S.z)if(z.st!=='hunt'&&z.st!=='climb')drawZ(z,ox,oy);
  for(const w of WINS)drawWindow(g,w,ox,oy);
- for(const z of S.z)if(z.st==='tear'&&z.atk>0)drawArms(g,z,ox,oy);
+ const claws=S.z.filter(z=>swipeAt(z)>=0);for(const z of claws)drawArms(g,z,ox,oy);
  const B=S.box,bs=BOXES[B.spot]||NOBOX,bx=bs.cx-ox,by=bs.cy-oy;g.drawImage(BOX[CFG.holiday?1:0][B.state==='idle'?0:1],bx-17,by-14);if(B.state==='idle')num(g,boxCost(),bx,by+12);
  for(const z of S.z)if(z.stun>0){const a=S.t*8,x=z.x-ox,y=z.y-oy-36;g.fillStyle='#ffe36b';for(let i=0;i<3;i++)g.fillRect(x+Math.cos(a+i*2.1)*8|0,y+Math.sin(a+i*2.1)*3|0,2,2)}
  castShadows(ox,oy);SORT.length=0;for(const z of S.z)if(z.st==='hunt'||z.st==='climb')SORT.push(z);SORT.push(S.p);if(S.pair)for(const q of S.pair.folk)SORT.push(q);for(const q of PINS)if(!q.down)SORT.push(q);if(CFG.holiday)SORT.push(TREEAT);if(S.tubes)for(const q of S.tubes)if(q.st!==2)SORT.push(q);SORT.sort((a,b)=>a.y-b.y);
  for(const e of SORT)e.who?drawPerson(e,ox,oy):e.pin?drawPin(e,ox,oy):e.tube?drawTube(e,ox,oy):e.tree?g.drawImage(TREE,e.x-20-ox|0,e.y-60-oy|0):e===S.p?mode==='dead'?deadP(ox,oy):(drawP(ox,oy),drawFolk(ox,oy),wade(e,ox,oy)):(drawZ(e,ox,oy),wade(e,ox,oy));
+ for(const z of claws){if(z.w.ny<=0)drawArms(g,z,ox,oy,true);drawRakes(g,z,ox,oy)}
  for(const z of S.z)if(z.fire>0&&!z.dead){const x=z.x-ox|0,y=z.y-oy|0;flame(x-5,y-4,11,1);flame(x+5,y-9,13,2);flame(x,y-19,9,3)}
  for(const n of S.nades){const x=n.x-ox|0,y=n.y-oy-(n.z||0)|0;if(n.m){const k=(S.t*16|0)&1;g.fillStyle='#0d0b10';g.fillRect(x-4,y-9,8,12);g.fillStyle='#3f7a4a';g.fillRect(x-3,y-5,6,7);g.fillRect(x-1,y-8,2,3);g.fillStyle='#ff8a2a';g.fillRect(x-2,y-13-k,4,5+k);g.fillStyle='#ffd86b';g.fillRect(x-1,y-11,2,3);continue}g.fillStyle='#0006';g.fillRect(x-3,(n.y-oy|0)-1,6,2);g.fillStyle='#0d0b10';g.fillRect(x-4,y-7,8,9);g.fillStyle=n.t>.6&&(n.t*20|0)&1?'#ff6b5e':'#6f8a45';g.fillRect(x-3,y-5,6,6);g.fillStyle='#c9cfd8';g.fillRect(x-1,y-7,3,2)}
  drawCrowns(ox,oy);if(MP.yard||MP.track)drawCartsAir(ox,oy);drawHazAir(ox,oy);

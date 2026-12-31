@@ -421,25 +421,21 @@ const DOORSET='bcd';
 function drawCamp(ox,oy){
  if(!S.camp)return;drawRadio(ox,oy);if(MP.hide){drawStores(ox,oy);drawSites(ox,oy);for(const k of DOORSET)if(!S.open[k]&&DOORS[k])drawDoor(g,DOORS[k],ox,oy)}
  const ring=(x,y,q,c)=>{g.strokeStyle='#0009';g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,0,TAU);g.stroke();g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,-PI/2,-PI/2+TAU*Math.min(1,q));g.stroke()};
- for(const q of S.cans||[]){const X=q.x-12-ox|0,Y=q.y-38-oy|0,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X+x,Y+y,w,h)},open=q.n<=0;if(X<-40||X>VW+20||Y<-50||Y>VH+20)continue;
-  if(q.lost||q.v===9)drawBody(q,q.x-ox|0,q.y-oy|0,open);else(S.camp.trip&&(S.camp.trip.k==='hotel'||q.k==='food')?q.v&1?drawCupboard:drawFridge:q.v&1?drawLocker2:drawToolbox)(R,open);
+ for(const q of S.cans||[]){const X=q.x-ox|0,Y=q.y-oy|0;if(X<-30||X>VW+30||Y<-12||Y>VH+60)continue;
+  if(q.lost||q.v===9)drawBody(q,X,Y,q.n<=0);else drawCan(q,ox,oy);
   if(S.scan===q)ring(q.x-ox,q.y-oy,q.t/CAMP.scan,GOODS[q.k][1])}
  if(S.heapAt){let i=0;for(const k of GOODKEYS)if(S.heap[k]>0){const x=S.heapAt.x-ox+(i++*15)-12|0,y=S.heapAt.y-oy|0;g.fillStyle='#0006';g.fillRect(x-7,y+2,14,3);drawGood(k,x,y)}}
  for(const q of S.loose||[]){const x=q.x-ox|0,y=q.y-oy-4+Math.sin(S.t*4+q.x)*2|0;g.fillStyle='#0006';g.fillRect(x-6,(q.y-oy|0)+3,12,3);drawGood(q.k,x,y)}
  if(raiding()&&S.pair)for(const q of S.pair.folk)if(q.dead&&!q.gone){const x=q.x-ox,y=q.y-oy;ring(x,y,q.up>0?q.up/CAMP.help:q.down/CAMP.down,q.up>0?'#7dffa0':(S.t*4|0)&1?'#ff5a4a':'#ff9a8a')}
 }
 /* the light that says there is something in it. Drawn over the dark, on for half of every second */
-function campGlow(ox,oy){radioGlow(ox,oy);drawBeams(ox,oy);drawSigns(ox,oy);for(const q of S.cans||[])if(q.n>0&&(S.t*2+q.v*.35|0)%2===0){const x=q.x-ox|0,y=q.y-oy-(q.v===9?14:q.v&1?33:27)|0,c='#ffd257';spot(c,x,y,13,.38);g.globalAlpha=1;g.fillStyle='#fff3b8';g.fillRect(x-1,y-1,3,3)}g.globalAlpha=1}
+function campGlow(ox,oy){radioGlow(ox,oy);drawBeams(ox,oy);drawSigns(ox,oy);for(const q of S.cans||[])if(q.n>0&&(S.t*2+q.v*.35|0)%2===0){const x=q.x-ox|0,y=q.y-oy-canLamp(q)|0,c='#ffd257';spot(c,x,y,13,.38);g.globalAlpha=1;g.fillStyle='#fff3b8';g.fillRect(x-1,y-1,3,3)}g.globalAlpha=1}
 /* what is left of the food and the fuel, where you can see it: one tin on the shelf for each food, and a can by the generator for each fuel */
 function drawStores(ox,oy){
  const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)},X=3*TS+2,Y=13*TS-6,n=Math.min(18,plainN(C.food));
  for(let i=0;i<n;i++){const s=i<6?1:i<12?0:-1,x=X+3+i%6*6.6|0,y=Y+3+s*12;R(x,y,6,9,'#0d0b10');R(x,y+1,5,7,['#c8402c','#d8a83a','#5f8a4a','#8fa0b0'][(i*3+(i/6|0))%4]);R(x,y+3,5,2,'#f0ead8')}
  for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=4*TS+61+i%3*11,y=5*TS+10+(i/3|0)*17,c=i&1?'#a8402c':'#c23b2c';R(x+1,y+17,13,3,'#0006');R(x,y,13,18,'#0d0b10');R(x+1,y+1,11,16,c);R(x+1,y+1,2,16,shade(c,1.3));R(x+3,y-3,6,4,'#0d0b10');R(x+4,y-2,4,3,shade(c,.7));R(x+3,y+6,7,4,'#f0dc9a')}
 }
-function drawFridge(R,o){R(-1,33,27,5,'#0006');R(0,0,24,36,'#0d0b10');R(1,1,22,34,'#c3ccca');R(1,1,22,2,'#eef4f2');R(21,2,2,33,'#8f9b9a');if(o){R(3,5,17,28,'#171a1e');for(const y of[12,20,28])R(3,y,17,1,'#5f6a6c');R(-6,3,7,32,'#0d0b10');R(-5,4,5,30,'#aab4b4')}else{R(1,13,22,1,'#6b7675');R(4,6,2,5,'#5f6a6c');R(4,17,2,8,'#5f6a6c');R(12,18,6,5,'#e0b83a')}}
-function drawCupboard(R,o){R(-1,33,27,5,'#0006');R(0,6,24,30,'#0d0b10');R(1,7,22,28,'#8a5a34');R(1,7,22,2,'#b98050');if(o){R(4,11,16,21,'#1c120a');R(4,21,16,1,'#5a3c22');R(-5,10,6,24,'#0d0b10');R(-4,11,4,22,'#6f482a')}else{R(3,11,8,21,'#6f482a');R(13,11,8,21,'#6f482a');R(9,20,2,3,'#ffd257');R(13,20,2,3,'#ffd257')}}
-function drawToolbox(R,o){R(-1,33,27,5,'#0006');R(0,12,24,24,'#0d0b10');R(1,13,22,22,'#a33327');R(1,13,22,2,'#d0584a');if(o){R(2,5,20,9,'#0d0b10');R(3,6,18,6,'#7a241b');R(3,14,18,6,'#15110f')}else{R(8,8,8,5,'#0d0b10');R(9,9,6,2,'#c9cfd8')}for(const y of[21,28])R(2,y,20,1,'#6a1d15'),R(9,y+2,6,2,'#c9cfd8')}
-function drawLocker2(R,o){R(-1,33,27,5,'#0006');R(1,0,22,36,'#0d0b10');R(2,1,20,34,'#4f6a6e');R(2,1,20,2,'#7f9da0');if(o){R(4,4,16,29,'#10161a');R(4,14,16,1,'#6b7f82');R(-5,2,7,33,'#0d0b10');R(-4,3,5,31,'#3c5256')}else{for(let i=0;i<3;i++)R(6,5+i*3,12,1,'#2c3f42');R(17,18,2,5,'#d8dcde')}}
 function drawBody(q,x,y,open){g.fillStyle='#0007';g.fillRect(x-14,y-3,28,8);g.save();g.translate(x,y);g.rotate(PI/2);g.drawImage(chr('lost',4,0,0).c,-15,-22);g.restore();g.fillStyle='#0d0b10';g.fillRect(x-6,y-9,13,12);g.fillStyle=open?'#2a2016':'#6b7a3c';g.fillRect(x-5,y-8,11,10)}
 function drawGood(k,x,y,K=g){
  const R=(a,b,w,h,c)=>{K.fillStyle=c;K.fillRect(x+a,y+b,w,h)};

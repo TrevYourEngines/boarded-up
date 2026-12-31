@@ -49,7 +49,7 @@ function drawHat(R,x0,y0,f,hat,own,H){
  if(hat==='Santa'){R(x0,y0-3,12,4,'#c8302c');R(x0+2,y0-6,8,3,'#c8302c');R(x0+2,y0-6,5,1,'#ec6a5c');R(x0+9,y0-5,3,3,'#a02420');R(x0+11,y0-3,4,4,'#f6f4ee');R(x0-1,y0+1,14,3,'#f6f4ee');R(x0-1,y0+3,14,1,'#c9cfd8')}
 }
 /* one character frame: k 'player' or a LOOKS key; f 0 down, 1 up, 2 side; fr walk frame; L colors. hold leaves out the right hand from behind, for carry to draw it on a gun */
-function drawChar(R,k,f,fr,L,hat,hold){
+function drawChar(R,k,f,fr,L,hat,hold,bare){
  const z=k!=='player'&&k!=='friend',b=z?[0,1,1,0][fr]:[0,-1,0,-1][fr]+1,st=[0,1,0,-1][fr];
  const T=(h,x,y,w,hh)=>{R(x,y,w,hh,h);R(x,y,1,hh,shade(h,1.22));R(x+w-1,y,1,hh,shade(h,.7));R(x,y+hh-1,w,1,shade(h,.75))};
  const her=L.body==='Female',arm=k==='player'?sleeve(L):L.top;
@@ -147,7 +147,7 @@ function drawChar(R,k,f,fr,L,hat,hold){
  if(hat)drawHat(R,x0,y0,f,hat,L.hatc,H);
  /* near arms */
  const u=[0,1,0,-1][fr];
- if(z){
+ if(bare)return;if(z){
   const slv=k==='mech'?'#c9823a':k==='punk'?S:L.top;
   if(f===0){T(slv,3,12+b,4,4);T(slv,17,12+b,4,4);T(S,3,15+b,3,6+u);T(S,18,15+b,3,6-u);R(3,20+b+u,4,2,Sl);R(17,20+b-u,4,2,Sl);R(3,18+b,2,1,blood)}
   if(f===1){T(slv,3,11+b,4,5);T(slv,17,11+b,4,5);T(Sd,2,7+b+u,3,5);T(Sd,19,7+b-u,3,5)}
@@ -162,11 +162,12 @@ function drawChar(R,k,f,fr,L,hat,hold){
 let CH={};
 /* people who are still people: one spare, then the pairs in DUOS. 'lost' is what the labs make of them */
 const FRIENDS=[['#d8a078','#3a2418','Long','#d8b04a','#4a5a78'],['#c88a5c','#2a1a14','Long','#e8e2cf','#3f4a5c'],['#e6c4a0','#8a5a30','Short','#4f7a58','#4a4038'],['#8a5a3c','#17110e','Long','#a8485a','#38405a'],['#6b4530','#1a1412','Short','#5a86a8','#5a4a3a'],['#e2b48c','#6a3018','Long','#5f7f4a','#3d3a34'],['#b07a50','#201814','Short','#b06a3a','#3f4652'],['#ecc8a4','#b8b0a4','Long','#6a5a8a','#4a4650'],['#7a4c34','#141010','Short','#8a8f5a','#3a4250'],['#c49070','#8a3a1c','Long','#3f7f86','#50443a'],['#dcb088','#c8a050','Short','#7a3f4a','#444c44']];
-function chr(k,v,f,fr){
- const i=v*12+f*4+fr,A=CH[k]||(CH[k]=[]);if(A[i])return A[i];
+/* bare: a zombie without its arms, for when 174 draws them */
+function chr(k,v,f,fr,bare){
+ const i=v*12+f*4+fr+(bare?500:0),A=CH[k]||(CH[k]=[]);if(A[i])return A[i];
  let L,hat;if(k==='friend'||k==='lost'){const[skin,hair,style,top,pants]=FRIENDS[v];L={skin:k==='lost'?'#8fa886':skin,hair,style,top,pants,pack:'',boot:'#3a2a20'};hat='None'}else if(k==='player'){L=lookOf(CFG.look);hat=L.hat}
  else{const B=LOOKS[k];L={...B,skin:shade(B.skin,ZSKIN[v%3]),top:B.alt[v%3]};hat=v>2?'Santa':''}
- const c=sprite(30,40,R=>drawChar((x,y,w,h,q)=>R(x+3,y+9,w,h,q),k,f,fr,L,hat,k==='player'&&v));return A[i]={c:form(c),w:whiten(c)};
+ const c=sprite(30,40,R=>drawChar((x,y,w,h,q)=>R(x+3,y+9,w,h,q),k,f,fr,L,hat,k==='player'&&v,bare));return A[i]={c:form(c),w:whiten(c)};
 }
 function dog(v,fr){
  const i=v*4+fr,A=CH.hound||(CH.hound=[]);if(A[i])return A[i];

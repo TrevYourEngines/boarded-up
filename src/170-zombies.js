@@ -48,7 +48,7 @@ const REACH=32,byWindow=(w,r)=>hyp(w.cx-S.p.x,w.cy-S.p.y)<r;
 function clawThrough(z,dt){
  const p=S.p,w=z.w;if(z.stun>0){z.stun-=dt;z.atk=0;return true}
  if(z.atk>0){z.atk-=dt;if(z.atk<=0){z.cd=1;if(byWindow(w,REACH+4))hurtP(20,Math.atan2(w.cy-p.y,w.cx-p.x),'window');else if(has('miss'))z.stun=1.6}return true}
- if(w.boards===6||z.cd>0||!byWindow(w,REACH))return false;z.atk=.4;return true;
+ if(w.boards===6||z.cd>0||!byWindow(w,REACH))return false;z.atk=.4;z.side=z.side>0?-1:1;return true;
 }
 function stepZ(z,dt){
  const p=S.p,w=z.w;z.hit-=dt;z.cd-=dt;if(z.st==='tube'||S.pair&&pairZ(z,dt))return;

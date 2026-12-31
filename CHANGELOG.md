@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.48.2 - 2026-12-31
+
+What you search in Daybreak looks like the real thing, and zombies swing at you through a window with real arms.
+
+- Containers have a top, a front and depth, and show what is inside once you have searched them: doors swing toward you, drawers slide out, lids lean back.
+- Each place keeps things its own way. Fridges and cupboards at the hotel, tool chests and lockers in the flooded under, wooden chests and bear-proof boxes in the woods, army crates on the train, filing cabinets in the tower.
+- At a window, a zombie holds on to the boards with one hand, rears back with the other and rakes across you, then pulls its arm out again. Its arms match its skin and clothes. When it hits, how hard and how far it reaches are the same as before.
+
 ## 1.48.1 - 2026-12-31
 
 - Daybreak: your pack is a backpack at the top right now, under the pause button, instead of a button at the bottom left. It shows how much you carry, turns red when it is full, and is dimmed until the floor is clear. With Left-handed on, it sits at the top left.
