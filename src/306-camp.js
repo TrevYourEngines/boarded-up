@@ -340,13 +340,16 @@ function takeRack(i,n){
  if(old){moveMods(old,g);C.rack.push(old)}else g.mag=maxMag(g);f.guns[1]=g;if(i===C.me){S.guns=f.guns;S.cur=1;S.reload=0}armUp(i);
 }
 /* ----- ammo. The pistol never needs any. A reload pays for the bullets it puts in ----- */
-const freeAmmo=w=>w.id==='pistol'||S.amm>1e6,ammoFor=w=>(1-w.mag/maxMag(w))/CAMP.per[w.id],magsLeft=()=>{const w=S.guns.find(q=>q.id!=='pistol');return w&&S.amm<1e6?Math.floor(S.amm*CAMP.per[w.id]+1e-6):-1};
+const freeAmmo=w=>w.id==='pistol'||S.amm>1e6,ammoFor=w=>(1-w.mag/maxMag(w))/CAMP.per[w.id],magsLeft=()=>{const w=S.guns.find(q=>q.id!=='pistol');return w&&S.amm<1e6?Math.floor(ammoOut()*CAMP.per[w.id]+1e-6):-1};
+/* ammo in the pack can be used at once. It leaves the pack one by one as a reload needs it, so what is left still goes home */
+const ammoOut=()=>S.amm+(S.camp.trip&&S.camp.trip.pack.ammo||0);
+function fromPack(need){const T=S.camp.trip;while(T&&S.amm<1e6&&S.amm<need-1e-6&&T.pack.ammo>0){T.pack.ammo--;S.amm++}}
 function canLoad(w){
- if(freeAmmo(w)||S.amm>=ammoFor(w)-1e-6)return true;if(S.amm>1e-6)return true;
+ if(freeAmmo(w)||ammoOut()>1e-6)return true;
  if(w.mag<=0&&S.guns.length>1){S.cur=0;S.reload=0;S.cd=Math.max(S.cd,.2);float(S.p.x,S.p.y-34,'OUT OF AMMO','#ff8a5a',1);hud()}return false;
 }
 /* the magazine after a reload: full, or as full as the ammo left allows */
-function loaded(w){if(freeAmmo(w))return maxMag(w);const need=ammoFor(w);if(S.amm>=need){S.amm-=need;return maxMag(w)}const n=Math.floor(S.amm*CAMP.per[w.id]*maxMag(w));S.amm=0;return Math.min(maxMag(w),w.mag+n)}
+function loaded(w){if(freeAmmo(w))return maxMag(w);const need=ammoFor(w);fromPack(need);if(S.amm>=need){S.amm-=need;return maxMag(w)}const n=Math.floor(S.amm*CAMP.per[w.id]*maxMag(w));S.amm=0;return Math.min(maxMag(w),w.mag+n)}
 /* ----- the things in the house that jobs are done at. at: the middle of the thing in tiles and how near you stand to use it. top: where its sign floats. stand: the tile somebody works from.
    A job on a sign can be picked there and then, and the plan of the house shows the same ones ----- */
 const SITES={fire:{at:[7.9,7,36],top:[7.9,3.9],stand:[8,7]},light:{at:[5.6,6.4,60],top:[5.6,4.1],stand:[5,7]},muffler:{at:[5,3.6,34],top:[5,2.2],stand:[5,3]},pack:{at:[10.7,10.6,34],top:[10.7,9.2],stand:[10,10]},stove:{at:[16.6,5.4,40],top:[16.7,2.6],stand:[15,5]},press:{at:[6.4,13.6,32],top:[6.4,12],stand:[6,14]},board:{at:null,top:null,stand:[3,16]}};

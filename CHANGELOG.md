@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.44.1 - 2026-12-31
+
+- Daybreak: ammo you find on a trip can be used right away, and the magazine count includes it. Whatever you don't fire still goes home.
+- Daybreak: you keep every card from a trip when you go home. Nothing is left behind, and there is one screen less.
+
 ## 1.44.0 - 2026-12-31
 
 - Your look: play as a man or a woman.

@@ -1,10 +1,10 @@
 /* ===== 9b2. Daybreak's screens: one for the morning, the day's jobs, tonight, the stairs of a trip, and coming home. =====
    All of them are screen('camp') with a view of their own, and every button names what it does in data-k. Nothing is spent until night falls */
-let campView='',campFrom='',campGo={k:'',who:0,ammo:0},campLeave='';
+let campView='',campFrom='',campGo={k:'',who:0,ammo:0};
 const TRAILGLYPH='0808087f3e1c0800',HOMEGLYPH='183c7effe7e7e7ff',PACKGLYPH='3c42ffc3dbc3ffff',NIGHTGLYPH='0c183060fe0c1830',JOBGLYPH={desk:'ff81bd81bd81bdff',rest:'187e66c3c3667e18',board:'3c7e5bdfdb5b7e3c',press:'081c3e1c1c1c1c3e',light:'3c7ec3dbdb7e3c18',fire:'1c083c7e7e7e7e3c',stove:'0c18183c7e7e7e3c',pack:PACKGLYPH,muffler:'183c7effe7e7e7ff'};
 function openCamp(v){
  if(v==='pack')campFrom=mode==='camp'?campView:'';campView=v;mode='camp';joyEnd();for(const k in keys)keys[k]=false;dealtAt=performance.now();
- if(v==='night')campGo={k:wanted(),who:canWalk(S.camp.me)?S.camp.me:(aliveFolk().find(q=>canWalk(q.i))||{i:S.camp.me}).i,ammo:0},fitAmmo();if(v==='home')campLeave='';if(v==='plan')planOn='';screen('camp');
+ if(v==='night')campGo={k:wanted(),who:canWalk(S.camp.me)?S.camp.me:(aliveFolk().find(q=>canWalk(q.i))||{i:S.camp.me}).i,ammo:0},fitAmmo();if(v==='plan')planOn='';screen('camp');
 }
 function closeCamp(){mode='play';screen();acc=0;hud()}
 const cBtn=(k,t,kind='wood',off)=>`<button class="go f-${kind}" data-k="${k}"${off?' disabled':''}>${t}</button>`;
@@ -20,8 +20,6 @@ const nameOf=q=>q.i===S.camp.me?q.i?q.n+' (you)':'You':q.i?q.n:'Your friend',day
 const folkLine=()=>aliveFolk().filter(q=>Math.ceil(q.i===S.camp.me?S.p.hp:q.f.hp)<fullOf(q.f)).map(q=>`${nameOf(q)}: ${Math.ceil(q.i===S.camp.me?S.p.hp:q.f.hp)} health.`).join(' ');
 /* where most people would go tonight: for food when it runs low, else for scrap */
 const wanted=()=>{const C=S.camp;return C.day>=ENDING.day&&!C.call&&C.fuel>=ENDING.fuel&&foodDays(C.food)>2&&C.ammo>=3?'tower':C.day===2||foodDays(C.food)<3?'hotel':C.scrap<3?'cellars':C.ammo<3?'train':C.light<3&&C.fuel<LIGHTSAT[C.light+1].fuel?'woods':C.sign?C.sign.k:foodDays(C.food)<5?'hotel':'cellars'};
-/* the cards of this trip that could stay with you. Attachments and guns stay anyway */
-const keepable=()=>S.camp.trip?[...new Set(S.camp.trip.gain)]:[];
 /* what the bar under the cards asks about a new gun */
 const modList=w=>modNames(w).join(', ')||'No attachments',campGunAsk=()=>{const w=S.guns[1],n=GUNS[S.roll.gun].n;return`<p>Nothing is lost. The other gun goes on the rack at home.</p><div class="guns" role="group" aria-label="What to do with it"><button data-w="1" aria-pressed="${selGun===1}"><b>Use it now</b><small>${modNames(w).length?'Attachments that fit move over':gname(w)+' goes home'}</small></button><button data-w="0" aria-pressed="${selGun===0}"><b>Carry it home</b><small>Keep using your ${gname(w)}</small></button></div>`};
 /* the gun of whoever goes out, and the way to the rack */
@@ -56,8 +54,7 @@ const CV={
   /* one plain sentence of advice, the most pressing thing first */
   const w=stray(),tip=w?`${w.n} is still here. Talk to them, or they stay behind.`:last?'':T.k==='tower'&&!C.call&&T.f<=ENDING.floor&&hp>=.4&&m!==0?T.f<ENDING.floor?`The radio is on floor ${ENDING.floor+1}.`:'The radio is still on this floor.':signHere()||!C.sign||C.sign.k!==T.k||C.sign.f!==T.f+1||hp<.4||m===0?last?'':hp<.4?'You are badly hurt. Home is safer.':m===0?'You are out of ammo. Home is safer.':room<1?'Your pack is full.':big&&hp<.8?'A boss is next, and you are hurt. Home is safer.':left?`${left} ${left>1?'places':'place'} left to search here.`:big?`${BOSS[P.boss].n} is next. From home it is five floors to get back here.`:'':'Somebody is alive on the next floor.';
   return`<h1>${last?'That was all of it':'Go home?'}</h1><div class="facts"><span${hp<.4?' class="bad"':''}><b>${Math.ceil(S.p.hp)}</b>health</span><span${room<1?' class="bad"':''}><b>${packed()}/${packCap()}</b>pack</span>${m>=0?`<span${m<2?' class="bad"':''}><b>${m}</b>${m===1?'mag':'mags'}</span>`:''}</div>${tip?`<p class="have">${tip}</p>`:''}
-  ${cCard('home',HOMEGLYPH,'Go home',(packed()?`Brings home ${GOODKEYS.filter(k=>T.pack[k]>0).map(k=>T.pack[k]+' '+k).join(', ')}.`:'Your pack is empty.')+`${riskAt(T.f+1)?` Attack risk ${riskAt(T.f+1)}%.`:''}`,n?`Keep ${n>1?n-1+' of your '+n+' new cards':'your new card'}`:'','#7de08a')}${last?'':cCard('deeper',TRAILGLYPH,'One floor deeper',`${MAPS[P.floors[T.f+1]].name}, floor ${T.f+2} of 5. About ${haulOf(T.k,T.f+1)} to find. ${T.f+1<C.places[T.k]?'No new card.':'A new card.'}${big?` ${BOSS[P.boss].n} waits there.`:''}${riskAt(1)?` ${CAMP.risk}% more attack risk.`:''}`,room<1?'No room for what you find':'If you die there, your pack stays there','#ff8a5a')}<div class="duo">${cBtn('ok','Stay here','steel')}${cBtn('pack','Open pack','steel')}</div>`},
- home(){const C=S.camp,T=C.trip,l=keepable(),n=T.gain.length;return`<h1>Home</h1><div class="chips goods">${goodsLine(T.pack)}</div>${T.guns.length?`<p>For the rack: ${list(T.guns.map(gname))}.</p>`:''}${l.length?`<p class="have">${n>1?`Leave one card behind. You keep the rest for good.`:'You keep this card for good.'}</p>${l.map(k=>{const c=card(k);const x=T.gain.filter(q=>q===k).length;return cCard('leave'+k,CARDS[k][3],c[1]+(x>1?' x'+x:''),c[2],k===campLeave?x>1?'One of them stays behind':'Stays behind':'',FAM[c[0]][1],n>1?k===campLeave:undefined,n<2)}).join('')}`:''}<div class="take">${cBtn('unpack',campLeave?'Leave '+card(campLeave)[1]:n>1?'Pick a card to leave':'Go in','wood',n>1&&!campLeave)}</div>`},
+  ${cCard('home',HOMEGLYPH,'Go home',(packed()?`Brings home ${GOODKEYS.filter(k=>T.pack[k]>0).map(k=>T.pack[k]+' '+k).join(', ')}.`:'Your pack is empty.')+(T.guns.length?` For the rack: ${list(T.guns.map(gname))}.`:'')+`${riskAt(T.f+1)?` Attack risk ${riskAt(T.f+1)}%.`:''}`,n?`Keep your ${n>1?n+' new cards':'new card'}`:'','#7de08a')}${last?'':cCard('deeper',TRAILGLYPH,'One floor deeper',`${MAPS[P.floors[T.f+1]].name}, floor ${T.f+2} of 5. About ${haulOf(T.k,T.f+1)} to find. ${T.f+1<C.places[T.k]?'No new card.':'A new card.'}${big?` ${BOSS[P.boss].n} waits there.`:''}${riskAt(1)?` ${CAMP.risk}% more attack risk.`:''}`,room<1?'No room for what you find':'If you die there, your pack stays there','#ff8a5a')}<div class="duo">${cBtn('ok','Stay here','steel')}${cBtn('pack','Open pack','steel')}</div>`},
  lost(){const C=S.camp,G=C.fell,o=aliveFolk(),n=G.i?myName(G.i):'You',P=PLACES[G.k];return`<h1>${n==='You'?'You are':n+' is'} not coming home</h1><p class="tale">${n==='You'?'You':n} died on floor ${G.f+1} of ${P.s}, with everything ${n==='You'?'you':'they'} carried.${G.pack?` The pack and the guns are still there.`:''}</p>${o.map(q=>cCard('be'+q.i,JOBGLYPH.rest,'Carry on as '+q.n,healthOf(q)+(gunOf(q.i)?', '+gname(gunOf(q.i)):', pistol only'),q.t,'#8fd0ff',q.i===C.me)).join('')}${cBtn('mourn','Go on')}`}};
 /* the light somebody left on, and how long it is likely to last */
 const signText=()=>{const s=S.camp.sign,n=s.until-S.camp.day+1;return`Somebody is alive ${'on floor '+(s.f+1)+' of'} ${PLACES[s.k].s}. ${n>1?'About '+n+' nights left.':'Tonight is the last chance.'}`};
@@ -129,9 +126,8 @@ function campTap(k){
  if(k==='go'){const G=campGo;if(!G.k)return;if(G.k==='stay')return stayIn();closeCamp();goOut(G.k,G.who,G.ammo);return hud()}
  if(k.startsWith('go')){campGo.k=k.slice(2);return again()}
  if(k==='deeper'){C.trip.f++;closeCamp();return toFloor()}
- if(k==='home'){putAway();return openCamp('home')}
- if(k.startsWith('leave')){campLeave=k.slice(5);return again()}
- if(k==='unpack'){const T=C.trip,f=me();if(T.gain.length>1&&!T.gain.includes(campLeave))return;for(const g of GOODKEYS)C[g]+=T.pack[g]||0;C.rack.push(...T.guns);C.ammo=Math.floor((C.ammo+Math.max(0,S.amm))*10)/10;if(T.gain.length>1)T.gain.splice(T.gain.indexOf(campLeave),1);for(const g of T.gain)f.c[g]=(f.c[g]||0)+1;f.hp=Math.min(f.hp,fullOf(f));campLeave='';sfx('buy');C.fire+=Math.max(0,S.gren-2);C.trip=null;return nightEnds(T.k,T.f+1)}
+ /* home: the pack is emptied, and every card of the trip stays */
+ if(k==='home'){putAway();const T=C.trip,f=me();for(const g of GOODKEYS)C[g]+=T.pack[g]||0;C.rack.push(...T.guns);C.ammo=Math.floor((C.ammo+Math.max(0,S.amm))*10)/10;for(const g of T.gain)f.c[g]=(f.c[g]||0)+1;f.hp=Math.min(f.hp,fullOf(f));sfx('buy');C.fire+=Math.max(0,S.gren-2);C.trip=null;return nightEnds(T.k,T.f+1)}
  if(k.startsWith('be')){C.me=num(2);return again()}
  if(k==='last')return startLast();
  /* no attack on top of a death */if(k==='mourn'){C.noise+=tonight()+(C.fell?C.fell.f+1:1);C.fell=null;return toMorning()}
