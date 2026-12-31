@@ -198,3 +198,51 @@ When two rules pull apart, this order decides: the player can read the fight, th
 - The guard usually falls first. The friend then has a few seconds alone, long enough to run back for.
 - Both alive is worth an attachment, one is worth cash, and nobody is worth nothing. The floor counts as cleared either way.
 - The night remembers them. Whoever lives speaks on the radio as floor 24 ends and holds a window on the roof. Whoever dies is in a tube on floor 29. Someone who never met them notices nothing. Their help on the roof has to stay a help: with four of them, bots win that fight about twice as often as alone, and they must not win it for you.
+
+## Tried and turned down
+
+Don't bring these back without a new reason.
+
+### The game as a whole
+
+- A daily run, a backup code for scores, a leaderboard, and runs sent to a server. The game needs no account and keeps everything on the device.
+- Easy, normal and hard, and power that carries over from run to run. A best floor would stop meaning anything.
+- Starting Night shift at a place you had reached before.
+
+### Places
+
+- A bridge as Night shift's fourth place. It looked wrong with its mixed cars and gates, and became the train.
+- A baggage car as the train's first level. It was too much like the coaches after it.
+- The last stand: four people, three barricades and 68 zombies on a floor of its own. The two survivors took its place.
+- Square rooms under the hotel, and every floor sized to its round.
+- Windows in the side wall of the bowling lanes.
+- Gas in the labs, and a labs map for Holdout.
+- The hospital as a sixth Holdout map. It became Daybreak's house.
+
+### Fights
+
+- Six tables on floor 5. A bot that keeps its distance lost about twice the health it did with none.
+- Healing by itself in Night shift. It made the mode too easy.
+- Grenades and Molotovs together.
+- A flamethrower. It does much the same as Molotovs.
+- Tougher tower zombies to go with the second upgrade. They cancelled much of the gain.
+- Guns that turn one full turn a second with auto aim. A bot that stood still lost about a quarter of its kills.
+- A sight, a grip and Headhunter that all steady the same aim. Together they made any gun perfect.
+- A key drawn as a few dull pixels on the floor. Nobody could find it.
+
+### Looks
+
+- Oversized guns in bright colors, and finer pixels for guns than for the rest.
+- Bosses drawn as large zombies in uniform.
+- A Conductor who is half engine. He looked like a train.
+- Moving grass, trees and wall lamps. There are too many, and they hide zombies.
+- A strip of floor across each doorway.
+- Pipes and cables from each machine to a wall.
+- Side walls with a plain painted top, thin ones and black ones.
+- Furniture that belongs against a wall was left where you circle around it: the hotel beds, the ranger's bed, the numbered drawers, the wash basins and the kitchen stoves. Moving it changes how six rooms play.
+
+### Daybreak
+
+- Losing the pack for good when somebody dies on a trip.
+- Leaving a card behind after each trip.
+- Recipes, farming, placing furniture, hunger bars, trading and moods. Each is a reason to be in a menu instead of the house.

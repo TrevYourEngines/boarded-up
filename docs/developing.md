@@ -7,6 +7,7 @@
 | `src/` | The game. `build.py` joins the `.js` files in name order into one script. The numbers go up in tens, so a new file fits between two others, for example `105-map-road.js`. `page.html` and `style.css` are the page around the script. |
 | `data/` | Tile maps and floor data. Don't edit them. Change `tools/plans.py` and run `tools/gen_floors.py`, or change `tools/gen_hotel.py` or `tools/gen_holdout.py` and run it. The last one makes Holdout's other four maps, and stops if a room can't be reached or is a dead end. `--show` prints them. |
 | `tests/` | `check.py` runs the ones that pass or fail. `*sim.js` compares balance with bots, and `*shots.js` takes pictures. |
+| `guide/` | The design guide: its page, its few texts of its own, and the command that builds it. See "Design guide". |
 | `tools/` | Map generators, picture sheets, the link preview, and `release.sh`. |
 | `index.html`, `sw.js` | The built game, which GitHub Pages serves, and the worker that keeps it for offline play. `build.py` makes both. |
 | `manifest.webmanifest`, `*.png` icons | The Home Screen name and icons. After a change to `icon.svg`, run `node tools/icons.js`. |
@@ -131,6 +132,17 @@ Keep test pictures out of the repository.
 - `ambience`: random sounds against a tight limit.
 
 Run the one that failed alone. If it passes twice in a row and your change is nowhere near it, release. If a check that isn't listed fails by chance, repair the check instead of adding it here.
+
+## Design guide
+
+A private page with pictures, numbers and rules, for looking at while the game is designed. It is built from the game, so nothing in it is kept up by hand that the game or `docs/` already says.
+
+- `node guide/build.js` makes it in `out/guide/` in about half a minute. Floor names, radio lines, prices, health, cards, damage by distance, blueprints, maps, gun pictures and Daybreak's pictures come from the game, the rules from `design.md`, and the list on its first page from `to-try.md`. `--play` also retakes the play views of the 30 floors, which come out different every time.
+- `node guide/build.js --last <folder>` compares it with the guide as last published, copies over the older pictures that aren't made here, and lists the files to publish. Those pictures (before and after, the art sheet) are kept with the published guide, not in the repository.
+- `node guide/check.js` opens every view at four sizes after a build. Run it before publishing.
+- Refresh the guide after a release that changes how something looks, a number or a rule. Skip it for fixes.
+- What the game can't say about itself is in `guide/texts/`: a line on each floor, a line on each gun, and the art sheet. When art is approved, add the piece to `guide/texts/art.js` with the version it replaced. When an idea is turned down, put it under "Tried and turned down" in `design.md`.
+- There is no list of decisions. A decision becomes a rule in `design.md`, with its reason.
 
 ## Offline play
 
