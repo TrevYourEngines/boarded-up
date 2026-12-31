@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.45.5 - 2026-12-31
+
+Eighteen pieces of furniture and scenery were redrawn to look real from above, in every mode. Nothing moved, so every place plays the same.
+
+- Woods: tents, boulders, campfires, logs, oak trunks, and the ranger's bed and truck.
+- Hotel and cellars: washing machines you could actually open, round wine casks, wine racks and a round chandelier.
+- Train and tower: luggage, tables and desks with chairs, server cabinets, and plants that grow out of their pots.
+- Labs: hospital beds at their real length, and the operating table.
+
 ## 1.45.4 - 2026-12-31
 
 - Start screens: the rifle your survivor holds is no longer stretched. It looks the same as in play.

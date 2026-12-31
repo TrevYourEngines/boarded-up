@@ -12,7 +12,6 @@ Object.assign(FURN,{
  kiosk({R},X,Y,w,h){R(X+3,Y+h-2,w,6,'#0006');R(X,Y-10,w,h+9,'#0d0b10');R(X+1,Y-9,w-2,h-28,'#5a2f2a');for(let i=0;i<(h-28)/7;i++)R(X+1,Y-9+i*7,w-2,1,'#7f463c');R(X+1,Y+h-37,w-2,3,'#c9a04e');R(X+1,Y+h-34,w-2,32,'#8a6240');for(let i=0;i<w/12;i++)R(X+1+i*12,Y+h-14,1,12,'#6b4630');R(X+1,Y+h-15,w-2,2,'#c9a04e');
   for(const a of[8,w/2+4]){R(X+a,Y+h-31,w/2-12,15,'#0d0b10');R(X+a+1,Y+h-30,w/2-14,13,'#ffd98a');for(let i=0;i<4;i++)R(X+a+6+i*8,Y+h-30,1,13,'#8a6a34')}R(X+w/2-3,Y+h-28,6,9,'#e8e2cf')},
  /* a table for one in the dining car */
- cafe({R},X,Y,w,h){R(X+3,Y+h-3,w-2,6,'#0006');R(X+1,Y-3,22,24,'#0d0b10');R(X+2,Y-2,20,17,'#ece6d6');R(X+2,Y+13,20,7,'#bdb49c');for(let i=0;i<4;i++)R(X+3+i*5,Y+16,3,4,'#d8d0bc');R(X+5,Y+4,9,7,'#9aa8b0');R(X+6,Y+5,7,5,'#fff');R(X+8,Y+6,3,2,'#a8402f');R(X+16,Y+1,4,7,'#0d0b10');R(X+17,Y+2,2,5,'#ffd98a')},
  /* a signal box's row of levers */
  levers({R},X,Y,w,h){R(X+3,Y+h-2,w-2,6,'#0006');R(X,Y+8,w,h-9,'#0d0b10');R(X+1,Y+9,w-2,h-20,'#4a5058');R(X+1,Y+9,w-2,2,'#7a828a');R(X+1,Y+h-12,w-2,10,'#33383f');for(let i=0;i<8;i++){const u=i%3===1?6:0,q=['#c8302c','#2f5f9c','#d8a82e','#c8302c'][i%4];R(X+5+i*8,Y-9+u,5,26-u,'#0d0b10');R(X+6+i*8,Y-3+u,3,20-u,'#b0b8c0');R(X+6+i*8,Y-8+u,3,7,q);R(X+4+i*8,Y+h-10,7,5,'#e8e2cf')}}});
 /* a flight of three-wide stairs, up into the light or down into the dark */
