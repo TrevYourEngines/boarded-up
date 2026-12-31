@@ -13,8 +13,8 @@ const AIR={
 const airOf=()=>MP.lab?'labs':MP.wet||MP.drains?'water':MP.woods?'woods':MP.rail||MP.yard||MP.track?'train':MP.tower||MP.lifts||MP.roof?'tower':'hotel';
 let BED=null,airT=0,airAt=0;
 /* a soft note into the bed's own volume, so pausing and the setting quiet these too */
-function hush(f,f2,d,v,type='sine',dl=0){const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime+dl;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+Math.min(.03,d*.2));a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(BED.out);o.start(t);o.stop(t+d+.02)}
-function puff(f,q,d,v,type='bandpass',dl=0){const s=AC.createBufferSource(),b=AC.createBiquadFilter(),a=AC.createGain(),t=AC.currentTime+dl;s.buffer=nbuf;b.type=type;b.frequency.value=f;b.Q.value=q;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+d*.3);a.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b).connect(a).connect(BED.out);s.start(t,Math.random()*.4,d+.02)}
+function hush(f,f2,d,v,type='sine',dl=0){const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime+dl;a.gain.value=0;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+Math.min(.03,d*.2));a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(BED.out);o.start(t);o.stop(t+d+.02)}
+function puff(f,q,d,v,type='bandpass',dl=0){const s=AC.createBufferSource(),b=AC.createBiquadFilter(),a=AC.createGain(),t=AC.currentTime+dl;a.gain.value=0;s.buffer=nbuf;b.type=type;b.frequency.value=f;b.Q.value=q;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+d*.3);a.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b).connect(a).connect(BED.out);s.start(t,Math.random()*.4,d+.02)}
 const NOW={
  creak:()=>{const f=130+ri(70);hush(f,f*1.5,.5,.018,'sawtooth');hush(f*1.4,f*1.1,.35,.012,'sawtooth',.5)},
  knock:()=>{const n=2+ri(2);for(let i=0;i<n;i++)hush(190,120,.12,.045,'sine',i*.22)},

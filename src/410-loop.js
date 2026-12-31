@@ -1,7 +1,8 @@
 /* ===== 11. Loop ===== */
 let acc=0,prev=performance.now(),manual=false,ticks=0;
 /* Full speed only while playing. A paused game is drawn once, and the menus tick at 12 frames a second, or at full speed while the start screen slides. */
-function frame(now){requestAnimationFrame(frame);if(!document.hidden){padTick(now);airTick(now)}const d=Math.min(.1,(now-prev)/1000);prev=now;if(document.hidden||manual||CW<2)return;
+function frame(now){requestAnimationFrame(frame);if(!document.hidden){padTick(now);airTick(now)}const gap=now-prev,d=Math.min(.1,gap/1000);prev=now;if(document.hidden||manual||CW<2)return;
+ if(mode==='play')clockFrame(gap);
  if(mode==='play'){acc+=d;let n=0;while(acc>=DT&&n++<6&&mode==='play'){step();acc-=DT}if(n>6)acc=0;if(!(ticks++%4)||mode!=='play')hud();render();return}
  if(mode==='scene'){stepScene(d);if(mode==='scene')render();return}
  if(mode==='dead'){if(now-deadAt<1000){if(now-deadAt<300){S.shake=Math.max(0,S.shake-d*22)}render()}else if(dirty){dirty=false;render()}return}

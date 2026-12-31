@@ -20,8 +20,8 @@ for(const m of MAPS){p=await open({bu_cfg:{mode:'classic',map:m}});
  console.log(m,r.name,'rooms without a window:',r.wroom.join(', ')||'none');
  /* a few rounds with a bot, doors shut, and then open with the power on */
  const q=await p.evaluate(()=>{const G=__game,o={nan:0};for(const pow of[0,1]){G.play();const S=G.S;S.points=0;if(pow){for(const k in G.DOORS)S.open[k]=true;S.rooms=S.rooms.map(()=>true);S.power=true;G.grid();G.flow(true)}
-  S.round=6;for(let i=0;i<60*70;i++){S.p.hp=S.p.maxHp;if(G.mode!=='play')break;G.step();if(i%90===0){G.render();G.hud()}if(S.z.some(z=>!isFinite(z.x+z.hp)))o.nan++}o['r'+pow]=S.round;o['k'+pow]=S.kills;o['w'+pow]=S.flood&&+S.flood.max.toFixed(2)}return o});
- ok(m+' plays',!q.nan&&q.k0+q.k1>5,q);if(m==='water')ok('pumps lower the water',q.w0>.35&&q.w1<=.2,q)}
+  S.round=6;for(let i=0;i<60*70;i++){S.p.hp=S.p.maxHp;S.p.inv=9;if(G.mode!=='play')break;G.step();if(i%90===0){G.render();G.hud()}if(S.z.some(z=>!isFinite(z.x+z.hp)))o.nan++}o['r'+pow]=S.round;o['k'+pow]=S.kills;o['w'+pow]=S.flood&&+S.flood.max.toFixed(2)}return o});
+ console.log(m,'kills',q.k0,q.k1);ok(m+' plays',!q.nan&&q.k0+q.k1>5,q);if(m==='water')ok('pumps lower the water',q.w0>.35&&q.w1<=.2,q)}
 /* fog */
 p=await open({bu_cfg:{mode:'classic',map:'woods'}});let v=await p.evaluate(()=>{const G=__game;G.play();G.S.guns=[{id:'bolt',mag:5}];G.S.cur=0;for(let i=0;i<120;i++)G.step();const a=G.rangeOf(G.GUNS.bolt);G.S.power=true;for(let i=0;i<180;i++)G.step();return[a,G.rangeOf(G.GUNS.bolt)]});ok('floodlights',v[0]<150&&v[1]>200,v);
 /* the fog's round picture meets the solid fog around it without a line, wherever the player stands */

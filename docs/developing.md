@@ -128,7 +128,7 @@ Keep test pictures out of the repository.
 
 ## Testing
 
-`check.py` runs every check, four at a time, in about four minutes. All of them must be clean before a release. While you work, run only the ones your change touches.
+`check.py` runs every check, four at a time, in about four minutes. `tools/release.sh` stops unless each of them passed on the very build it releases. While you work, run only the ones your change touches. If one fails in the full run, fix it and rerun that one: a check that passed stays passed until the build or the check changes.
 
 ### What each kind of change needs
 
@@ -144,7 +144,7 @@ Keep test pictures out of the repository.
 
 - Use `tests/lib.js` for the browser and the page. Print `BAD` and what went wrong, because `check.py` looks for that word and for a failed exit.
 - Drive the game through `__game` step by step, not by waiting for real time.
-- Fix the random numbers, or run enough tries that luck can't decide it.
+- `check.py` gives every page the same dice, so a failure comes back and can be looked into. A new version of the game still rolls them differently, so luck must not decide a check: deal the cards the test needs, clear away what could get in its way, or run enough tries. Try yours with `SEED=2`, `SEED=3` and so on.
 - Never loosen or remove a check to get a release out. If a rule changed on purpose, change the check and `design.md` together.
 
 ### What bots can and can't tell
@@ -155,21 +155,17 @@ Keep test pictures out of the repository.
 
 ### What only a phone can tell
 
-Stutter, sound, touch and how it feels aren't proven by a check here. Say in the report what wasn't tried on a real phone. If the answer matters to the design, add the question to `to-try.md`.
+Stutter, sound, touch and how it feels aren't proven by a check here. Say in the report what wasn't tried on a real phone. A run copied from Records shows how smoothly each floor ran on that phone.
 
-### Checks that can fail by chance
+### When a check fails by chance
 
-- `holdout`, the "plays" line: a random bot needs more than 5 kills.
-- `jtest`, the "stairs shut" and "stairs open" lines.
-- `ambience`: random sounds against a tight limit.
-
-Run the one that failed alone. If it passes twice in a row and your change is nowhere near it, release. If a check that isn't listed fails by chance, repair the check instead of adding it here.
+Run it alone with the same `SEED`. If it fails again, find out why: either the game is wrong or the check leaves something to luck. Repair it before you release, and don't rerun with other dice until it passes. `bugsoak` and `classicsoak` play something new every time on purpose, so what they find once is worth finding again.
 
 ## Design guide
 
 A private page with pictures, numbers and rules, for looking at while the game is designed. It is built from the game, so nothing in it is kept up by hand that the game or `docs/` already says.
 
-- `node guide/build.js` makes it in `out/guide/` in about half a minute. Floor names, radio lines, prices, health, cards, damage by distance, blueprints, maps, gun pictures and Daybreak's pictures come from the game, the rules from `design.md`, and the list on its first page from `to-try.md`. `--play` also retakes the play views of the 30 floors, which come out different every time.
+- `node guide/build.js` makes it in `out/guide/` in about half a minute. Floor names, radio lines, prices, health, cards, damage by distance, blueprints, maps, gun pictures and Daybreak's pictures come from the game, and the rules from `design.md`. `--play` also retakes the play views of the 30 floors, which come out different every time.
 - `node guide/build.js --last <folder>` compares it with the guide as last published, copies over the older pictures that aren't made here, and lists the files to publish. Those pictures (before and after, the art sheet) are kept with the published guide, not in the repository.
 - `node guide/check.js` opens every view at four sizes after a build. Run it before publishing.
 - Refresh the guide after a release that changes how something looks, a number or a rule. Skip it for fixes.

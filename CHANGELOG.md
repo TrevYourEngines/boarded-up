@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.61.2 - 2026-12-31
+
+- The rustling and snapping twigs in the woods no longer start with a small click.
+- A run copied from Records also says how smoothly each floor ran on your device.
+
 ## 1.61.1 - 2026-12-31
 
 - The woods no longer show a thin dark box around you where the fog begins. It was easiest to see on a computer.

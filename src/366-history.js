@@ -27,6 +27,7 @@ function floorLine(l,q,i){
  const n=l.f[i+1],has=v=>v!==undefined&&v!==null,o=[],job=String(q[10]||''),late=(a,b)=>Math.max(0,(n?n[a]:b)-q[a]);
  o.push(`${q[0]} ${MAPS[q[1]]?MAPS[q[1]].name:q[1]}: ${Math.round(q[2])} s, ${Math.round(q[3])} s still`,`${q[6]} kills`,`lost ${Math.round(q[4])} health`);
  if(has(q[19]))o.push(`began with ${Math.round(q[12])}/${q[13]} health and $${q[14]}`,`spent $${late(15,l.buy[1])}`,`threw ${late(16,l.th[0]+l.th[1])}`,`${q[17]||0} shots`,`${Math.round(q[18]||0)} s reloading`);
+ if(q[21])o.push(`${Math.round(q[20]/q[21]*1000)} frames a second, ${q[22]?q[22]+' slow, ':''}longest ${Math.round(q[23])} ms`);
  if(q[7])o.push(q[7]+' boards');
  if(job)o.push(job[0]==='!'?'danger: '+(RISKS[job.slice(1)]?RISKS[job.slice(1)].n:job.slice(1)):job.slice(0,4)==='pair'?'two survivors: '+(['both died','one lived','both lived'][job[4]]||'not finished'):'activity: '+job.replace(/\+(\d+)$/,(m,s)=>+s?` done at ${s} s`:' done'));
  return o.join(', ')+`. Guns: ${gunText(has(q[19])?q[19]:q[11])}.`+(q[9]?` Took ${handNames(q[9])}, from ${handNames(q[8])}.`:'')}

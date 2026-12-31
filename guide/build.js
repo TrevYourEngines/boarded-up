@@ -11,7 +11,7 @@ const p=await page(),{data,art}=await facts(p);data.version=VERSION;for(const k 
 const plans=await blueprints(p);await p.close();
 const jobs=[measure(b,URL),shots.maps(b,URL,save),shots.dawn(b,URL,save),shots.hands(b,URL,save)];if(arg.includes('--play'))jobs.push(shots.play(b,URL,save));const[dps]=await Promise.all(jobs);await b.close();
 const J=(n,v)=>`const ${n}=${JSON.stringify(v)};\n`;
-fs.writeFileSync(path.join(OUT,'data.js'),'// made by guide/build.js. Do not edit\n'+J('GAME',data)+J('DPS',dps)+J('PLANS',plans)+J('RULES',sections(read('docs/design.md')))+J('TOTRY',sections(read('docs/to-try.md')))+['floors','guns','daybreak','art'].map(f=>read(`guide/texts/${f}.js`)).join('')+read('src/042-gun-parts.js'));
+fs.writeFileSync(path.join(OUT,'data.js'),'// made by guide/build.js. Do not edit\n'+J('GAME',data)+J('DPS',dps)+J('PLANS',plans)+J('RULES',sections(read('docs/design.md')))+['floors','guns','daybreak','art'].map(f=>read(`guide/texts/${f}.js`)).join('')+read('src/042-gun-parts.js'));
 fs.copyFileSync(path.join(ROOT,'guide','page.html'),path.join(OUT,'index.html'));made.add('index.html').add('data.js');
 /* pictures the page asks for: made now, or kept from the last time */
 const src=read('guide/page.html')+read('guide/texts/art.js'),want=new Set([...src.matchAll(/img\/([\w-]+\.\w+)/g)].map(m=>'img/'+m[1]).concat([...read('guide/texts/art.js').matchAll(/(?:now|old):'([\w-]+)'/g)].map(m=>`img/${m[1]}.jpg`)));
