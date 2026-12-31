@@ -33,8 +33,7 @@ function screen(k){
  if(k==='camp'){add(campScreen());paintMap();paintHouse()}
  if(k==='scene')add(sceneScreen());
  if(k==='look'){
-  add(`<h1>Character</h1><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div class="row">${btn('random','Randomize',1)}${btn('back','Done')}</div>`+
-  Object.keys(LABEL).map(q=>`<div class="opt"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}">`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="${CFG.look[q]===i}"${v[0]==='#'?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:'>'+(v||'None')}</button>`).join('')+'</div></div>').join(''))}
+  add(lookScreen());showLook()}
  if(k==='settings')add(`<h1>Settings</h1><div class="two">${btn('look','Your look',1)}${btn('help','How to play',1)}</div><label class="set" for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="10" step="1" value="${CFG.vol}"></label>`+
   (hasMouse()?'<button class="set more" data-a="keys"><span>Mouse and keyboard<small>Mouse aiming, auto reload, and which key does what</small></span></button>':'')+TOG.map(toggle).join('')+'<div class="set"><span>Controller<small id="padst"></small></span></div>'+`<p class="ver">Version ${VERSION}${ISSUES?` <a href="${ISSUES}?body=${encodeURIComponent('Version '+VERSION+'\n\nWhat happened: ')}" target="_blank" rel="noopener">Report a problem</a>`:''}</p>`+(WEB?'<p class="ver" id="offst" role="status"></p>':'')+btn('back','Done')),padLine(),WEB&&offLine();
  if(k==='keys')add(keysScreen());
@@ -55,7 +54,8 @@ $('ov').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;audio();const a=b.dataset.a;
  if(scr==='dead'&&performance.now()-deadAt<1400)return;
  if(scr==='pause'&&(a==='start'||a==='quit')&&!sure(b))return;
- if(b.dataset.k)return campTap(b.dataset.k);if(b.dataset.o){CFG.look[b.dataset.o]=+b.dataset.i;for(const q of b.parentNode.children)q.setAttribute('aria-pressed',q===b);apply('look');return}
+ if(b.dataset.k)return campTap(b.dataset.k);if(b.dataset.o){CFG.look[b.dataset.o]=+b.dataset.i;apply('look');showLook();return}
+ if(b.dataset.lt){lookTab=b.dataset.lt;screen('look');pad.on&&padFocus(document.querySelector(`[data-lt=${lookTab}]`));return}
  if(b.dataset.t){const k=b.dataset.t;CFG[k]=!CFG[k];b.setAttribute('aria-checked',CFG[k]);apply(k);return}
  if(b.dataset.c){if(performance.now()-dealtAt<350||!picking())return;sel=b.dataset.c;if(mode!=='shop')selGun=-1;sfx('step');takeBar();return}
  if(b.dataset.r){if(performance.now()-dealtAt>500)record(+b.dataset.r);return}
@@ -65,7 +65,7 @@ $('ov').addEventListener('click',e=>{
  if(a==='take'){if(!sel||!picking())return;const k=sel,i=selGun;if(mode==='shop'){looting?takeLoot(k):buyMod(k,i);return}if(mode==='risk'){sel=null;sfx('step');takeRisk(k);return}if(k!=='none'&&asksGun(k)&&i<0)return;sel=null;sfx('buy');if(k==='reroll'){reroll();return}pickCard(k==='none'?undefined:k,i<0?undefined:i);return}
  if(b.dataset.m)return pickMap(b.dataset.m);if(a==='prev'||a==='next')return stepMap(a==='prev'?-1:1);if(PLAYS[a])return openMode(a);
  if(a==='turn'){turn++;return}
- if(a==='random'){for(const k in CFG.look)CFG.look[k]=ri(OPT[k].length);apply('look');document.querySelectorAll('[data-o]').forEach(q=>q.setAttribute('aria-pressed',CFG.look[q.dataset.o]===+q.dataset.i));return}
+ if(a==='random'){randomLook();apply('look');showLook();return}
  if(a==='help')helpOn='';if(b.dataset.key)return askKey(b.dataset.key);if(a==='defkeys'){CFG.keys={...DEFKEYS};waitKey='';saveCfg();capKeys();return showKeys()}
  if(a==='keys')waitKey='';if(a==='look'||a==='settings'||a==='help'||a==='runs'||a==='keys'){if(a==='runs'){runOn='';recTab='runs'}upTo=scr==='settings'?scr:'';return screen(a)}
  if(b.dataset.tab){recTab=b.dataset.tab;screen('runs');pad.on&&padFocus(document.querySelector(`[data-tab=${recTab}]`));return}

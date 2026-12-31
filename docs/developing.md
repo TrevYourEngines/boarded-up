@@ -30,6 +30,10 @@ Button faces are drawn in `src/369-buttons.js`. Give a button the class `f-wood`
 
 A device set to reduce motion gets no slides and no door. `tests/lib.js` asks for that in every test, so a tap on Play starts at once. Only `tests/start.js` tests the moves.
 
+## The character screen
+
+The choices are the lists in `OPT`, `src/020-choices.js`. A save keeps the place of each choice in its list, so add new ones at the end and never move one. `LOOKTABS` says which tab a list is on. `src/041-wear.js` draws tops, beards, glasses, the newer hair and hats, each from the front, the back and the side. A new hat that takes a color needs a row in `HATCOL`. The female body is the same drawing through `slim`, which narrows it, so a new top fits both. The screen is `src/373-look-screen.js`. `tests/look.js` checks that every choice looks different and stays inside its frame.
+
 ## Two survivors
 
 `src/304-play-pair.js` has all of it, with every number in `PAIR` and the people in `DUOS`. `pairSpots` finds a window and a corner on any map, so a new floor needs nothing. `S.met` keeps who lived this night, three characters for each pair met: the pair, then 1 or 0 for the guard and the friend. `tests/pair.js` checks it. `node tests/pairsim.js 20 typical 4,8,13` compares staying, helping and leaving with the same floor without them in under half a minute, and `PAIR='{"share":0.5}'` before it tries other numbers.

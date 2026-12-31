@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.44.0 - 2026-12-31
+
+- Your look: play as a man or a woman.
+- New for your face: stubble, a mustache, a beard, glasses, sunglasses, an eyepatch and a bandana.
+- New tops: a hoodie, a plaid shirt, a tank top, a leather vest, a raincoat and a police vest.
+- New hair: ponytail, braids, afro and slicked back, and 14 hair colors instead of 7.
+- New hats: headband, helmet, bucket hat and crown. Caps, beanies and most of the new hats come in nine colors.
+- Backpacks come in 13 colors instead of 5.
+- The character screen keeps you in view while you choose, and shows each choice as a picture of you with it on.
+
 ## 1.43.1 - 2026-12-31
 
 - Start screen: the order is now Holdout, Night shift, Daybreak. Each mode's own screen shows one short line instead of a paragraph.

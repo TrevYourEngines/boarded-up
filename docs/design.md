@@ -105,6 +105,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - Wood with nails is for the main thing to press, painted metal for the rest.
 - Achievements pay nothing, so scores stay comparable. They last from run to run on the device. Each says exactly what to do, works however you like to play, and never asks for luck alone. News of one shows for four seconds in the radio's place, after the radio, so nothing new covers the fight. A new one is a row in `src/214-achievements.js` and a call to `award`. Keep the list short: it had 20 at the start.
 - Records copies runs as text, for feedback only. Nothing reads them back in.
+- The character screen keeps your character in view and scrolls only the choices. A shape shows as a picture of your own character with it on, a color as a square. A color that would do nothing isn't shown.
 - There is no backup code. Scores live on the device they were made on.
 - Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.
