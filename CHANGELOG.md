@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.45.3 - 2026-12-31
+
+- The Conductor looks like a railwayman now, not a train: a tall old man in a caped greatcoat, with a lantern that turns red when he whistles a wagon in.
+- The sleeper's trunks are smaller and lie across the foot of each bed, with their locks toward the aisle.
+
 ## 1.45.2 - 2026-12-31
 
 - Start screens: your survivor holds the rifle by its grip, pointing up to the right.

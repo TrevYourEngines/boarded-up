@@ -115,25 +115,34 @@ const BOSSART=[
   for(const[u,v,l]of[[36,14,9],[42,15,7],[66,9,8],[52,6,5],[31,13,5]])for(let i=0;i<l;i++)dot(u+Math.round(Math.sin(i*.7+s*.8)*.8),v+e+i,i<l-2?2:1,1,i&1?'#4f6b3a':'#6c8a4c');
   /* the head is a skull */
   limb([[52,20+e,2],[47,17+e,1.2]],k);limb([[56,22+e,5.4],[62,26+e,4],[69,30+e,3]],B);limb([[59,30+e,2],[67,(a?36:34)+e,1.6]],'#a89a7c');ball(58,22+e,2.6,2.4,'#1a0c0c',{flat:1,ink:0});dot(58,22+e,2,2,'#ff5a3a');dot(58,22+e,1,1,'#ffd0a0');dot(68,28+e,3,2,'#1a0c0c');line(61,29+e,68,32+e,'#3a2420');for(let i=0;i<3;i++)dot(62+i*2,31+e+(i>>1),1,1,'#fff6dc');line(60,22+e,65,26+e,'#8a7a5e')},
- ({limb,ball,poly,dot,line,arc},s,b,a)=>{/* the conductor: half greatcoat, half engine. The lamp in his chest is the one you see coming */
-  const y=b,C='#30343e',I='#5a5f6a',k='#a8a88e',R='#a83038',G='#d8b04a';
-  /* funnels on the shoulders */
-  for(const[p,t]of[[22,-1],[58,1]]){for(let i=0;i<3;i++)ball(p+t*(i*2)+s,(a?8:12)-i*4+y+(i>1?2:0),(a?5:3.4)-i*.6,(a?4:3)-i*.5,i&1?'#8a8f98':'#a8adb4',{ink:0});limb([[p,28+y,3.4],[p,18+y,3.4]],'#3c404a');dot(p-5,15+y,11,3,'#6c727e')}
-  limb([[32+s*2,64,5],[31+s*3,72,4]],'#17171c');limb([[48-s*2,64,5],[49-s*3,72,4]],'#17171c');
-  /* the coat falls open over a cowcatcher */
-  poly([[25,30+y],[55,30+y],[60,52+y],[66,70],[61,68],[58,72],[53,68],[27,68],[23,72],[19,67],[14,70],[20,52+y]],C,{fold:.7,n:.3});
-  poly([[32,48+y],[48,48+y],[58,71],[40,75],[22,71]],'#22242c');for(let i=0;i<7;i++)line(35+i*1.8,50+y,24+i*5.3,71+(i===3?3:i===2||i===4?2:0),i&1?'#8a909c':'#a83038',i&1?1:2);dot(31,48+y,18,3,I);line(23,71,40,74,'#b8bec8');line(40,74,57,71,'#7a808c');
-  limb([[29,32+y,8],[40,29+y,10],[51,32+y,8]],C);poly([[26,30+y],[34,28+y],[36,48+y],[28,50+y]],'#3e4450');poly([[54,30+y],[46,28+y],[44,48+y],[52,50+y]],'#262932');for(let i=0;i<3;i++){dot(30,33+i*5+y,2,2,G);dot(49,33+i*5+y,2,2,G)}line(20,58,16,69,R);line(60,58,64,69,R);
-  /* the headlamp */
-  ball(40,40+y,8,8,'#8a7038');ball(40,40+y,6.4,6.4,'#d8c890');ball(40,40+y,5,5,a?'#fffbe0':'#ffe9a0',{flat:1,ink:0});ball(39,39+y,2.4,2.4,'#ffffff',{flat:1,ink:0});for(let i=0;i<8;i++){const u=i*Math.PI/4;dot(Math.round(40+Math.cos(u)*7),Math.round(40+y+Math.sin(u)*7),1,1,'#3a2c14')}
-  /* arms driven by rods, like wheels */
-  const u=s*3;limb([[24,33+y,7],[16,43+y,5.6],[15,54+u,5]],C);line(22,36+y,14,50+u,'#a8aeb8',2);ball(21,37+y,2.4,2.4,'#c8ccd4');ball(14,51+u,2.4,2.4,'#c8ccd4');dot(10,56+u,10,2,G);ball(15,60+u,4,4,k);for(let i=0;i<3;i++)line(12+i*2,63+u,12+i*2,66+u,k);
-  /* his lantern */
-  line(15,64+u,15,66+u,'#c8ccd4');dot(11,65+u,9,1,'#8a909c');dot(11,66+u,9,8,'#17171c');dot(12,67+u,7,6,'#3ac86a');dot(14,68+u,3,4,'#d8ffe0');
-  const w=a?-24:-u;limb([[56,33+y,7],[64,43+y+(a?-7:0),5.6],[65,54+w,5]],C);line(58,36+y,66,50+w,'#a8aeb8',2);ball(59,37+y,2.4,2.4,'#c8ccd4');ball(66,51+w,2.4,2.4,'#c8ccd4');dot(60,(a?51:56)+w,10,2,G);ball(65,(a?48:60)+w,4,4,k);if(a){dot(62,43+w,8,3,G);dot(60,43+w,3,2,'#fff0b0')}else for(let i=0;i<3;i++)line(63+i*2,63+w,63+i*2,66+w,k);
-  /* long jaw, white moustache, cap */
-  limb([[40,18+y,7],[40,25+y,5.4]],k);dot(34,16+y,4,4,'#120e14');dot(42,16+y,4,4,'#120e14');dot(35,17+y,2,2,'#ff5a4a');dot(43,17+y,2,2,'#ff5a4a');line(40,18+y,40,21+y,'#7a7a62');limb([[31,27+y,1.2],[36,23+y,2.2],[40,22+y,1.8],[44,23+y,2.2],[49,27+y,1.2]],'#dcd8c8');dot(37,25+y,7,a?4:2,'#22080c');
-  poly([[30,12+y],[31,5+y],[37,2+y],[46,3+y],[51,6+y],[50,12+y]],'#2a2e38');dot(30,10+y,21,2,R);limb([[31,13+y,1.4],[40,14+y,1.8],[49,13+y,1.4]],'#14141a');dot(37,4+y,7,4,G);dot(39,5+y,3,2,'#fff0b0')},
+ ({limb,ball,poly,dot,line,arc},s,b,a)=>{/* the conductor: a gaunt old railwayman in a caped greatcoat, stooped and far too long in the arm. His lantern turns red when he whistles a wagon in */
+  const y=b,C='#2c3a5c',D='#1f2942',k='#a8a88e',R='#a83038',G='#d8b04a',W='#dcd8c8',L=a?'#ff4a3a':'#3ac86a',l=a?'#ffd8c8':'#d8ffe0';
+  /* legs and boots */
+  limb([[36,52+y,5],[34+s*2,62,4.2],[33+s*3,70,3.6]],'#34343e');limb([[45,52+y,5],[47-s*2,62,4.2],[48-s*3,70,3.6]],'#34343e');limb([[29+s*3,72.5,2.4],[34+s*3,72,3]],'#17131a');limb([[47-s*3,72,3],[52-s*3,72.5,2.4]],'#17131a');
+  /* the coat hangs open, its hem in rags */
+  poly([[27,28+y],[53,28+y],[56,48+y],[60,66],[56,63],[54,68],[51,62],[48,65],[45,48+y],[36,48+y],[33,65],[30,62],[27,69],[25,63],[20,67],[24,48+y]],C,{fold:.8,n:.3});
+  line(35,50+y,32,63,R);line(46,50+y,49,63,R);
+  /* waistcoat, shirt, tie, watch and chain */
+  poly([[33,28+y],[48,28+y],[47,50+y],[41,53+y],[34,50+y]],'#6a2a30');poly([[36,26+y],[45,26+y],[41,36+y]],W);poly([[39,28+y],[42,28+y],[43,35+y],[41,38+y],[38,35+y]],'#17131a');for(let i=0;i<3;i++)dot(40,40+i*4+y,2,2,G);
+  arc(38,42+y,4,4,.2,2.6,G);limb([[34,46+y,1],[34,50+y+s,1]],G);ball(34,53+y+s,3,3,G);dot(33,52+y+s,3,3,'#f6f1e2');dot(34,52+y+s,1,2,'#17131a');
+  /* the lapels and two rows of buttons */
+  poly([[28,28+y],[35,27+y],[37,48+y],[29,52+y]],'#364770');poly([[52,28+y],[46,27+y],[44,48+y],[51,52+y]],D);for(let i=0;i<3;i++){dot(31,36+i*5+y,2,2,G);dot(48,36+i*5+y,2,2,G)}
+  /* arms: the sleeves gave out before the arms did */
+  const u=s*2,w=a?-8:0;limb([[25,31+y,6],[17,41+y,4.6],[14,51+u+w,4]],C);dot(10,51+u+w,9,2,G);dot(10,53+u+w,9,1,R);limb([[14,54+u+w,2.4],[14,58+u+w,2.6]],k);
+  /* the lantern: a wire handle, a lid, glass, a foot */
+  arc(14,64+u+w,4,5,3.14,6.28,'#c8ccd4');for(let i=0;i<3;i++)line(12+i*2,58+u+w,12+i*2,60+u+w,k);dot(12,62+u+w,5,2,'#5a5f6a');dot(10,64+u+w,9,2,'#8a909c');dot(10,66+u+w,9,7,'#17171c');dot(11,66+u+w,7,6,L);dot(13,67+u+w,3,4,l);dot(10,72+u+w,9,2,'#5a5f6a');
+  if(a){limb([[56,31+y,6],[65,36+y,4.6],[60,27+y,3.8]],D)}else{limb([[55,31+y,6],[63,42+y,4.6],[65,53-u,4]],D);dot(61,53-u,9,2,G);dot(61,55-u,9,1,R);limb([[65,56-u,2.4],[65,60-u,2.6]],k);for(let i=0;i<4;i++)line(62+i*2,61-u,62+i*2+(i>1),67-u-(i===3?2:0),k)}
+  /* a short cape over the shoulders, torn along the edge */
+  poly([[33,22+y],[48,22+y],[57,28+y],[63,38+y],[58,37+y],[56,41+y],[52,36+y],[47,31+y],[41,28+y],[35,31+y],[30,36+y],[26,42+y],[23,37+y],[18,39+y],[24,28+y]],'#364770',{fold:.6,n:.3});line(35,31+y,30,36+y,R);line(47,31+y,52,36+y,R);
+  /* a long, hollow face pushed forward on its neck */
+  limb([[40,24+y,4],[40,20+y,4]],k);limb([[40,13+y,6.6],[40,20+y,5.6],[40,26+y,4]],k);ball(33.4,16+y,1.6,2.6,k);ball(47,16+y,1.6,2.6,k);
+  dot(35,14+y,4,4,'#120e14');dot(42,14+y,4,4,'#120e14');dot(36,15+y,2,2,a?'#ff5a4a':'#ffe98a');dot(43,15+y,2,2,a?'#ff5a4a':'#ffe98a');line(40,15+y,40,19+y,'#c4c4a8',2);dot(39,19+y,4,1,'#6a6a54');line(35,19+y,36,22+y,'#7a7a62');line(46,19+y,45,22+y,'#7a7a62');
+  dot(37,23+y,8,a?4:3,'#22080c');for(let i=0;i<4;i++)dot(37+i*2,23+y,1,1,'#efe8d0');
+  limb([[31,24+y,1],[35,22+y,2],[40,20.5+y,1.7],[46,22+y,2],[50,24+y,1]],W);
+  /* the cap */
+  poly([[31,9+y],[29,3+y],[36,0+y],[46,0+y],[52,3+y],[50,9+y]],C);dot(31,7+y,20,3,D);dot(31,7+y,20,1,R);limb([[31,11+y,1.2],[40,12+y,1.8],[50,11+y,1.2]],'#14141a');dot(38,3+y,6,4,G);dot(40,4+y,2,2,'#fff0b0');
+  /* the whistle */
+  if(a){dot(56,24+y,8,2,G);dot(56,26+y,8,1,R);ball(53,24+y,3.4,3.4,k);dot(44,23+y,7,3,G);dot(47,22+y,4,2,'#fff0b0')}},
  ({limb,ball,poly,dot,line,arc},s,b,a)=>{/* the watchman: he climbed the mast to keep the signal going, and it kept him */
   const y=b,N='#2c3a56',k='#a2ab98',W='#15181f',M='#8a929c',on=a?'#e8f8ff':'#6fc8e8';
   /* the mast in his back, with a dish */
