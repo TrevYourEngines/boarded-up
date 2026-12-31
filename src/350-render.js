@@ -89,13 +89,13 @@ function render(){
  if(S.oil.length)drawOil(ox,oy);drawHazFloor(ox,oy);drawCreatureFloor(ox,oy);drawFire(ox,oy);
  for(const q of PINS)if(q.down)drawPin(q,ox,oy);
  for(const o of FXP.co)if(o.on)drawFall(o,ox,oy);
- if(MP.tower)drawTower(ox,oy);if(MP.tubes)drawTubesFloor(ox,oy);drawMic(ox,oy);if(MP.rail){drawGates(ox,oy);drawCarts(ox,oy)}if(MP.track)drawCarts(ox,oy);if(MP.deep)drawExit(DOORS.a,ox,oy);else for(const k in DOORS)if(!S.open[k])drawDoor(g,DOORS[k],ox,oy);
+ if(MP.tower)drawTower(ox,oy);if(MP.tubes)drawTubesFloor(ox,oy);drawMic(ox,oy);if(MP.rail){drawGates(ox,oy);drawCarts(ox,oy)}if(MP.track)drawCarts(ox,oy);if(MP.deep)drawExit(DOORS.a,ox,oy);else drawDoors(Object.keys(DOORS),ox,oy);
  drawKey(ox,oy);drawVault(ox,oy);drawJob(ox,oy);drawMachine(ox,oy);drawLocker(ox,oy);drawBench(ox,oy);drawSmith(ox,oy);drawCamp(ox,oy);
  for(const q of S.warn){g.fillStyle=(q.t*16|0)&1?'#ffd86b':'#ff8a2a';const r=4+(1-q.t)*10|0,x=q.x-ox|0,y=q.y-oy|0;g.fillRect(x-r,y-1,r*2,2);g.fillRect(x-1,y-r,2,r*2)}
  for(const z of S.z)if(z.st!=='hunt'&&z.st!=='climb')drawZ(z,ox,oy);
  for(const w of WINS)drawWindow(g,w,ox,oy);
  const claws=S.z.filter(z=>swipeAt(z)>=0);for(const z of claws)drawArms(g,z,ox,oy);
- const B=S.box,bs=BOXES[B.spot]||NOBOX,bx=bs.cx-ox,by=bs.cy-oy;g.drawImage(BOX[CFG.holiday?1:0][B.state==='idle'?0:1],bx-17,by-14);if(B.state==='idle')num(g,boxCost(),bx,by+12);
+ const B=S.box,bs=BOXES[B.spot]||NOBOX,bx=bs.cx-ox,by=bs.cy-oy;drawBox(CFG.holiday?1:0,B.state==='idle'?0:1,bx|0,by|0);if(B.state==='idle')num(g,boxCost(),bx,by+12);
  for(const z of S.z)if(z.stun>0){const a=S.t*8,x=z.x-ox,y=z.y-oy-36-(z.dip?z.hop:0);if(hiddenAt(z,y+oy))continue;g.fillStyle='#ffe36b';for(let i=0;i<3;i++)g.fillRect(x+Math.cos(a+i*2.1)*8|0,y+Math.sin(a+i*2.1)*3|0,2,2)}
  castShadows(ox,oy);SORT.length=0;for(const z of S.z)if(z.st==='hunt'||z.st==='climb')SORT.push(z);SORT.push(S.p);if(S.pair)for(const q of S.pair.folk)SORT.push(q);for(const q of PINS)if(!q.down)SORT.push(q);if(CFG.holiday)SORT.push(TREEAT);if(S.tubes)for(const q of S.tubes)if(q.st!==2)SORT.push(q);SORT.sort((a,b)=>a.y-b.y);
  for(const e of SORT)e.who?drawPerson(e,ox,oy):e.pin?drawPin(e,ox,oy):e.tube?drawTube(e,ox,oy):e.tree?g.drawImage(TREE,e.x-20-ox|0,e.y-60-oy|0):e===S.p?mode==='dead'?deadP(ox,oy):(drawP(ox,oy),drawFolk(ox,oy),wade(e,ox,oy)):(drawZ(e,ox,oy),wade(e,ox,oy));

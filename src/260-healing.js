@@ -30,9 +30,3 @@ function machineInfo(){
  const m=S.mach,p=S.p,e=m?hyp(m.x-p.x,m.y-p.y):99,f=m&&m.ax?hyp(m.ax-p.x,m.y-p.y):99,b=S.bench?hyp(S.bench.x-p.x,S.bench.y-p.y):99;if(Math.min(e,f,b)>1.5*TS)return null;if(b<Math.min(e,f))return benchInfo();if(m.ax?f<e:sells('armor',floorNo())&&p.hp>=p.maxHp)return armorInfo();const hurt=p.maxHp-p.hp>=1,c=healCost(),can=S.points>=c;
  return{t:'Heal '+AID,cost:c,sub:!hurt?'Your health is full':can?'You have $'+S.points:'You only have $'+S.points,ok:hurt&&can,go(){if(S.log){S.log.buy[0]++;S.log.buy[1]+=c}m.n++;heal(AID);sfx('up')}};
 }
-function drawMachine(ox,oy){
- const m=S.mach;if(!m)return;const X=m.x-13-ox|0,Y=m.y-44-oy|0,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(X+x,Y+y,w,h)};if(X<-40||X>VW+20||Y<-50||Y>VH+20)return;
- R(-1,34,29,5,'#0006');R(-1,-1,28,37,'#0d0b10');R(0,0,26,35,'#c9d2d6');R(0,0,26,2,'#f4f8fa');R(24,2,2,33,'#8f9aa0');R(2,3,22,11,'#a8242c');R(11,4,4,9,'#fff');R(8,7,10,3,'#fff');
- R(2,16,14,13,'#12303a');for(let j=0;j<2;j++)for(let i=0;i<3;i++){R(3+i*4,17+j*6,3,4,['#f4f0e0','#7dffa0','#ff8a7a'][(i+j)%3]);R(3+i*4,21+j*6,3,1,'#5f7f86')}
- R(18,17,5,4,(S.t*2|0)&1?'#7dffa0':'#3f8a5a');R(18,23,5,2,'#3a4048');R(19,27,3,3,'#d8a82e');R(3,30,13,4,'#1c2026');
-}

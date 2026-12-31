@@ -79,12 +79,12 @@ furn({g,R,B,gift,r,X_}){
  bed(16*TS+5,31*TS+3,38,X_?'#2f7a48':'#5f7ab0');stand(18*TS+2,31*TS+1);
  {const X=26*TS,Y=32*TS+3;stand(X+4,Y-2);stand(X+74,Y-2);bed(X+27,Y,42,X_?'#b8352f':'#7a3f66',{fold:'#c9a04e'});if(X_)gift(X+42,Y+22,11,9,'#2f7a48','#ffd257')}},
 hang(K){const{R,B,on}=K;
- const pic=(x,y,w,a,b,dx=3)=>on(x,y,(X,Y)=>{B(X+dx,Y-3,w,16,'#c09a4a');scene(R,X+dx+3,Y,w-6,pickAt(x>>1,y,5))});
- const face=(x,y)=>on(x,y,(X,Y)=>{B(X+3,Y-4,17,19,'#c09a4a');portrait(R,X+6,Y-1,x+y)});
+ const pic=(x,y,w,a,b,dx=3)=>on(x,y,(X,Y)=>framed(K,X+dx,Y-3,w,16,'#b08a40',(R,a,b,l)=>scene(R,a,b,l,pickAt(x>>1,y,5))));
+ const face=(x,y)=>on(x,y,(X,Y)=>framed(K,X+3,Y-5,17,19,'#b08a40',(R,a,b)=>portrait(R,a,b,x+y)));
  const drape=(x,y,q)=>on(x,y,(X,Y)=>{const u=K.up>>1;R(X-2,Y-6,28,2,'#d0a857');for(let i=0;i<4;i++){R(X+i*6,Y-4,6,16+u,i&1?q:shade(q,1.25));R(X+i*6,Y+12+u,4,2,q)}R(X,Y+7,TS,2,'#d0a857')});
  const door=(x,y,n)=>on(x,y,(X,Y)=>{/* a room door reaches the floor and stands a little over a person, as tall as the wall allows */
   const u=K.up>>1,T=Y-7,h=22+u;R(X+1,T,22,h,'#0d0b10');R(X+2,T+1,20,h-1,'#c9a04e');R(X+4,T+3,16,h-3,'#5f3420');R(X+6,T+5,12,h-19,'#74442a');R(X+6,T+h-12,12,10,'#74442a');R(X+6,T+h-12,12,1,'#8f5a3a');R(X+16,T+h-15,2,3,'#ffd257');R(X+8,T+6,8,4,'#d0a857');R(X+9+n,T+7,2,2,'#33261c');if(n===2)R(X+4,T+3,3,h-3,'#0a080c')});
- const sconce=(x,y)=>on(x,y,(X,Y)=>{R(X+9,Y-2,7,6,'#ffe9a0');R(X+10,Y-3,5,1,'#fff6c8');R(X+11,Y+4,3,6,'#c09a4a')});
+ const sconce=(x,y)=>on(x,y,(X,Y)=>{R(X+7,Y-3,11,9,'#0d0b10');R(X+8,Y-1,9,6,'#f0c878');R(X+9,Y-2,7,7,'#ffe9a0');R(X+10,Y-2,4,5,'#fffbe0');R(X+16,Y-1,1,6,'#c89a50');R(X+8,Y+5,9,1,'#a87c3a');R(X+10,Y+6,5,6,'#0d0b10');R(X+11,Y+6,3,5,'#c09a4a');R(X+11,Y+6,1,5,'#f0d488')});
  const arch=(x,y)=>on(x,y,(X,Y)=>{const u=K.up>>1,h=24+u;R(X-4,Y-8,80,h,'#0d0b10');R(X-3,Y-7,78,h-1,'#c9a04e');R(X,Y-4,72,h-4,'#1a1420');R(X+3,Y+1,66,h-9,'#3a2a20');R(X+14,Y+3,44,h-11,'#5c2026');for(let i=8;i<h-9;i+=7)R(X+3,Y+i,66,1,'#1a1420')});
  /* bar */ on(9,2,(X,Y)=>{B(X+3,Y-4,42,19,'#5f3c22');for(let j=0;j<2;j++){R(X+5,Y+4+j*8,38,1,'#c9a04e');for(let i=0;i<7;i++)R(X+7+i*5,Y-1+j*8,3,5,['#2f7a48','#c9962c','#8a3a2c','#5f9ac0'][(i+j*3)%4])}});pic(3,2,38,'#5a7a8c','#4a6a3a',0);sconce(7,2);
  /* kitchen */ on(13,2,(X,Y)=>{R(X+2,Y,18,1,'#c9cfd8');for(let i=0;i<3;i++){R(X+5+i*6,Y+1,1,5,'#c9cfd8');R(X+3+i*6,Y+6,5,5,i&1?'#a8622c':'#3a3f4a')}});on(17,2,(X,Y)=>{B(X+3,Y-3,17,17,'#dfe6ea');R(X+5,Y+3,13,1,'#8f9aa0');R(X+15,Y-1,1,3,'#5f6a72')});on(19,2,(X,Y)=>{for(let i=0;i<3;i++)R(X+3,Y+1+i*5,16,3,i&1?'#e8e2cf':'#b8c8d0')});

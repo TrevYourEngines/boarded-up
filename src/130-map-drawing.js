@@ -7,7 +7,7 @@ function openGround({R,r,pick,X_},X,Y){
 }
 /* static map, drawn once per power state and per set of looks */
 function buildMap(power){
- const c=mkc(MW,MH),g=c.getContext('2d'),r=seeded(77),X_=CFG.holiday;
+ const c=mkc(MW,MH);let g=c.getContext('2d');const r=seeded(77),X_=CFG.holiday;
  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
  const pick=a=>a[r()*a.length|0];
  const WC=MP.walls;
@@ -70,7 +70,7 @@ function buildMap(power){
  if(!MP.under&&!MP.hide)for(const w of WINS){if(skyWall(w.x,w.y))continue;const px=w.ny!==0;for(let i=0;i<46;i++){g.fillStyle=`rgba(130,175,235,${.2*(1-i/46)})`;const h=9+i*.3|0,cx=w.cx+w.nx*(12+i),cy=w.cy+w.ny*(12+i);
   px?g.fillRect(cx-h,cy,h*2,1):g.fillRect(cx,cy-h,1,h*2)}}
  /* things hung on the walls */
- turned(()=>MP.hang(K));
+ hung(MW,MH,l=>{const q=g;K.g=g=l;turned(()=>MP.hang(K));K.g=g=q},g);
  if(X_){
   const wreath=(x,y)=>{R(x-6,y-4,12,9,'#2f7a48');R(x-4,y-6,8,13,'#2f7a48');R(x-5,y-4,3,2,'#4fa368');R(x+1,y-5,3,2,'#4fa368');R(x-2,y-2,4,5,'#1b1820');R(x-3,y+4,6,3,'#c8302c');R(x-5,y,2,2,'#ff4a3d');R(x+4,y-1,2,2,'#ff4a3d')};
   turned(()=>MP.festive(K,wreath));
@@ -83,14 +83,10 @@ function buildMap(power){
  /* wall items */
  for(const it of ITEMS){const X=it.x*TS,Y=it.y*TS;
   if(WALLGUN[it.c]){R(X-2,Y+3,28,20,'#1c1a20');R(X-1,Y+4,26,18,'#2b2830');g.drawImage(chalk[WALLGUN[it.c]],0,0,28,16,X-2,Y+2,28,16);num(g,GUNS[WALLGUN[it.c]].cost,it.cx,Y+17)}
-  else if(PERK[it.c]){const p=PERK[it.c],on=power||it.c==='R',C=on?p.c:shade(p.c,.45);
-   B(X+1,Y-8,22,33,C,1.5);R(X+3,Y-6,18,9,on?'#fff2c4':'#4a4640');g.fillStyle=C;
-   const ic={H:[[8,-5,8,3],[9,-2,6,3],[11,1,2,1]],Q:[[7,-4,3,6],[11,-5,3,7],[15,-4,2,6]],D:[[7,-4,4,2],[7,-1,4,2],[13,-4,4,2],[13,-1,4,2]],F:[[7,-5,4,5],[7,0,9,2]],R:[[11,-5,2,7],[8,-3,8,2]]}[it.c];
-   for(const q of ic)g.fillRect(X+q[0],Y+q[1],q[2],q[3]);
-   R(X+4,Y+5,10,11,shade(C,.6));for(let i=0;i<3;i++)R(X+5+i*3,Y+7,2,7,on?'#e8f6ff':'#6a6f76');R(X+16,Y+6,4,5,'#1a1a20');if(on)R(X+17,Y+7,2,1,'#7dffa0');R(X+4,Y+18,16,3,'#15131a')}
-  else if(it.c==='G'){B(X+2,Y-4,20,28,'#6b7078');R(X+5,Y,14,3,'#d8b03a');R(X+7,Y,3,3,'#1a1a20');R(X+13,Y,3,3,'#1a1a20');R(X+10,Y+6,4,13,'#1c1f26');R(X+9,power?Y+5:Y+14,6,5,power?'#5dff8a':'#d23a2c')}
-  else if(it.c==='U'){B(X-2,Y-2,28,26,'#4a3a6b',1.5);R(X,Y+1,24,8,power?'#7a4fd0':'#352a4d');if(power){R(X+3,Y+3,4,4,'#ffd257');R(X+17,Y+3,4,4,'#6bffd8')}R(X+2,Y+12,20,3,'#9aa3b2');R(X+9,Y+9,6,3,'#c9cfd8');R(X+4,Y+17,4,5,'#2a2140');R(X+16,Y+17,4,5,'#2a2140')}
- else if(it.c==='A')benchArt((x,y,w,h,q)=>R(X-1+x,Y-9+y,w,h,q));
+  else if(PERK[it.c])g.drawImage(perkPic(it.c,power||it.c==='R'?1:0),X+1-12,Y-10-30);
+  else if(it.c==='G')g.drawImage(switchPic(power?1:0),X+2-12,Y-10-30);
+  else if(it.c==='U')g.drawImage(upgradePic(power?1:0),X-2-12,Y-9-30);
+  else if(it.c==='A')g.drawImage(benchPic(),X-1-12,Y-9-30);
  }
  return c;
 }

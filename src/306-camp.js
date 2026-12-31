@@ -390,10 +390,24 @@ const SITESAY={light:()=>['Two bright rooms, better aim','Opens the ward','Opens
 /* the things themselves, as far as the room's picture doesn't have them, and the signs */
 function drawSites(ox,oy){
  const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)};
- {const X=5*TS-12,Y=3*TS-24;R(X+7,Y,10,30,'#0d0b10');R(X+8,Y,8,29,'#5a636e');R(X+8,Y,2,29,'#8a939c');if(C.built.muffler){R(X,Y+8,24,16,'#0d0b10');R(X+1,Y+9,22,14,'#8a939c');for(let i=0;i<4;i++)R(X+3+i*5,Y+11,2,10,'#3a3d44')}else R(X+5,Y+18,14,3,'#a8402c')}
- {const X=10.7*TS-18,Y=10*TS-20;R(X,Y,36,4,'#0d0b10');R(X+1,Y+1,34,2,'#8a5a34');for(let i=0;i<2;i++){const b=C.built.pack?3:0,x=X+3+i*17-b/2;R(x,Y+4,13+b,16+b,'#0d0b10');R(x+1,Y+5,11+b,14+b,'#5f6a3c');R(x+1,Y+5,11+b,2,'#8a9858');R(x+3,Y+12,7+b,5+b,'#46502c')}}
- {const X=6.4*TS-13,Y=13*TS-8;R(X,Y+20,27,4,'#0006');R(X,Y+4,26,18,'#0d0b10');R(X+1,Y+5,24,5,'#9c6a40');R(X+1,Y+10,24,11,'#6b4a2c');R(X+10,Y-6,8,12,'#0d0b10');R(X+11,Y-5,6,10,'#a33327');R(X+17,Y-8,9,3,'#0d0b10');R(X+18,Y-7,8,1,'#c9cfd8');for(let i=0;i<2;i++)R(X+3+i*3,Y+3,2,4,'#e0c04a')}
- if(C.built.stove){const X=16*TS-2,Y=4*TS-6;R(X,Y,20,24,'#0d0b10');R(X+1,Y+1,18,22,'#4a4d55');R(X+4,Y+9,12,8,'#ff8a2a');R(X+4,Y-5,12,7,'#0d0b10');R(X+5,Y-4,10,5,'#8a939c')}
+ const cyl=[.6,1.2,1.55,1.25,1.05,.9,.75,.55],I=CANINK,done=C.built;
+ /* the generator's flue, and the muffler: a drum around it with two straps */
+ {const X=5*TS-12,Y=3*TS-24;R(X+6,Y,12,31,I);cyl.forEach((k,i)=>R(X+8+i,Y,1,30,shade('#66707a',k)));R(X+7,Y,1,30,'#3a424a');R(X+17,Y+4,3,26,'#0004');
+  if(done.muffler){R(X+1,Y+24,25,3,'#0006');R(X-1,Y+6,26,18,I);R(X-2,Y+8,28,14,I);for(let i=0;i<16;i++){const u=Math.sqrt(1-((i-6)/11)**2);R(X,Y+7+i,24,1,shade('#8a939c',.35+u*1.05))}for(const a of[-1,23])R(X+a,Y+9,2,12,shade('#8a939c',a<0?1.3:.6));for(const a of[4,17]){R(X+a,Y+7,3,16,'#3a3d44');R(X+a,Y+8,3,2,'#7a828a')}R(X+9,Y+13,6,4,I);R(X+10,Y+14,4,2,'#d8a82e')}
+  else{R(X+4,Y+17,16,5,I);R(X+5,Y+18,14,3,'#a8402c');R(X+5,Y+18,14,1,'#d86a50');R(X+17,Y+16,3,7,'#8a939c')}}
+ /* packs on their hooks: a bag with a flap, a pocket and straps. With the big ones comes a bedroll on top */
+ {const X=10.7*TS-18|0,Y=10*TS-20;R(X-1,Y-1,38,6,I);R(X,Y,36,4,'#8a5a34');R(X,Y,36,1,'#c08a58');R(X,Y+3,36,1,'#4a2f1c');R(X+3,Y+5,34,2,'#0004');
+  for(let i=0;i<2;i++){const b=done.pack?3:0,x=X+3+i*17-(b>>1),y=Y+4,w=13+b,h=16+b,c=i?'#6a5a38':'#5f6a3c';R(x+3,y+3,w,h,'#0005');R(x+w/2-2|0,y-3,4,5,I);R(x+w/2-1|0,y-3,2,4,'#c9ccd2');R(x+1,y,w-2,h,I);R(x,y+2,w,h-3,I);R(x+2,y+1,w-4,h-2,c);R(x+1,y+3,w-2,h-5,c);R(x+1,y+3,2,h-6,shade(c,1.35));R(x+w-3,y+3,2,h-5,shade(c,.62));R(x+2,y+1,w-4,6,shade(c,1.2));R(x+2,y+1,w-5,1,shade(c,1.6));R(x+2,y+7,w-4,1,shade(c,.45));
+   for(const a of[3,w-5]){R(x+a,y+1,2,9,'#4a3420');R(x+a,y+9,2,2,'#d8b860')}R(x+3,y+h-7,w-6,5,I);R(x+4,y+h-6,w-8,3,shade(c,1.1));R(x+4,y+h-6,w-8,1,shade(c,1.5));
+   if(b){R(x+1,y-3,w-2,6,I);[1.4,1.1,.85,.6].forEach((k,j)=>R(x+2,y-2+j,w-4,1,shade('#8a4038',k)));R(x+5,y-3,1,6,'#2a1a14');R(x+w-6,y-3,1,6,'#2a1a14')}}}
+ /* the ammo press on its own small table: a red frame, a ram, a long lever, and rounds in a tray */
+ {const X=6.4*TS-13|0,Y=13*TS-8;R(X+2,Y+21,27,4,'#0006');R(X-1,Y+1,28,13,I);R(X,Y+2,26,9,'#a8764a');for(const b of[5,8])R(X,Y+b,26,1,'#86592f');R(X,Y+2,1,9,'#c89868');R(X,Y+11,26,1,'#c89868');R(X,Y+12,26,2,'#6b4a2c');for(const a of[1,21]){R(X+a-1,Y+13,5,10,I);R(X+a,Y+13,3,9,'#7a5432');R(X+a,Y+13,1,9,'#a07448')}R(X+5,Y+14,15,5,'#0007');
+  R(X+11,Y+6,12,4,'#0005');R(X+8,Y-10,11,19,I);R(X+9,Y-9,9,3,'#c8483a');R(X+9,Y-9,9,1,'#f08a78');for(const a of[9,16]){R(X+a,Y-6,2,12,'#a33327');R(X+a,Y-6,1,12,'#d0584a')}R(X+11,Y-6,5,12,'#1c1014');R(X+12,Y-6,3,6,'#c9d0d6');R(X+12,Y-6,1,6,'#fff');R(X+12,Y+1,2,4,'#e0b84a');R(X+9,Y+5,9,3,'#7a241b');R(X+9,Y+5,9,1,'#c8483a');
+  R(X+17,Y-9,8,4,I);R(X+18,Y-8,6,2,'#c9cfd8');R(X+18,Y-8,6,1,'#fff');knob((a,b,w,h,c)=>R(X+a,Y+b,w,h,c),23,-9,'#2c3038',3);R(X+1,Y+2,7,8,I);R(X+2,Y+3,5,6,'#3a3428');for(let j=0;j<2;j++)for(let i=0;i<2;i++){R(X+2+i*3,Y+3+j*3,2,2,'#e8c050');R(X+2+i*3,Y+3+j*3,1,1,'#fff0b0')}}
+ /* the second stove: two rings and a pot you look down into, a fire behind the door */
+ if(done.stove){const X=16*TS-2,Y=4*TS-1;R(X+3,Y+23,24,4,'#0006');R(X,Y-6,24,31,I);R(X+1,Y-5,22,13,'#5a5e68');R(X+1,Y-5,22,1,'#4a4e58');R(X+1,Y-5,1,13,'#7a7e88');R(X+1,Y+8,22,1,'#9aa0aa');R(X+1,Y+9,22,14,'#3a3d45');R(X+1,Y+9,1,14,'#5a5e68');R(X+21,Y+9,2,14,'#26282e');
+  R(X+5,Y+11,13,10,I);R(X+6,Y+12,11,8,'#7a2a14');R(X+7,Y+14,9,5,(S.t*6|0)&1?'#ff8a2a':'#f07a22');R(X+9,Y+15,5,3,'#ffd86b');for(const a of[6,9,12])R(X+a+2,Y+12,1,8,I);R(X+17,Y+14,1,4,'#d8dee2');
+  R(X+15,Y-3,5,8,I);R(X+16,Y-2,3,6,'#d8602a');R(X+17,Y-1,1,4,'#2a2c32');R(X+4,Y-7,11,13,I);R(X+3,Y-5,13,8,I);R(X+5,Y-6,9,11,'#8a939c');R(X+4,Y-4,11,6,'#8a939c');R(X+5,Y-5,9,6,'#3a2014');R(X+6,Y-5,7,5,'#a8602c');R(X+7,Y-4,2,1,'#d89a58');R(X+10,Y-3,2,1,'#d8b060');R(X+5,Y+3,9,2,'#5a626a');R(X+4,Y-3,1,4,'#d8dee2')}
 }
 /* a sign over the desk, where the day is planned (green once every job is picked), and over everything that can be done today: gold when there is enough scrap for it, green with a tick once it is picked, grey otherwise. Drawn over the dark */
 function drawSigns(ox,oy){
@@ -436,7 +450,7 @@ function chat(i){const C=S.camp,l=CHAT[i],n=C.told['c'+i]|0,low=C.food<foodNeed(
 /* ----- in the room: containers, loose things, who is down, and the shut doors ----- */
 const DOORSET='bcd';
 function drawCamp(ox,oy){
- if(!S.camp)return;drawRadio(ox,oy);if(MP.hide){drawStores(ox,oy);drawSites(ox,oy);for(const k of DOORSET)if(!S.open[k]&&DOORS[k])drawDoor(g,DOORS[k],ox,oy)}
+ if(!S.camp)return;drawRadio(ox,oy);if(MP.hide){drawStores(ox,oy);drawSites(ox,oy);drawDoors(DOORSET,ox,oy)}
  const ring=(x,y,q,c)=>{g.strokeStyle='#0009';g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,0,TAU);g.stroke();g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.ellipse(x,y,17,12,0,-PI/2,-PI/2+TAU*Math.min(1,q));g.stroke()};
  for(const q of S.cans||[]){const X=q.x-ox|0,Y=q.y-oy|0;if(X<-30||X>VW+30||Y<-12||Y>VH+60)continue;
   if(q.lost||q.v===9)drawBody(q,X,Y,q.n<=0);else drawCan(q,ox,oy);
@@ -451,7 +465,7 @@ function campGlow(ox,oy){radioGlow(ox,oy);drawBeams(ox,oy);drawSigns(ox,oy);for(
 /* what is left of the food and the fuel, where you can see it: one tin on the shelf for each food, and a can by the generator for each fuel */
 function drawStores(ox,oy){
  const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)},X=3*TS+2,Y=13*TS-6,n=Math.min(18,plainN(C.food));
- for(let i=0;i<n;i++){const s=i<6?1:i<12?0:-1,x=X+3+i%6*6.6|0,y=Y+3+s*12;R(x,y,6,9,'#0d0b10');R(x,y+1,5,7,['#c8402c','#d8a83a','#5f8a4a','#8fa0b0'][(i*3+(i/6|0))%4]);R(x,y+3,5,2,'#f0ead8')}
+ for(let i=n-1;i>=0;i--){const x=X+3+i%6*6.6|0,y=Y+3-(i/6|0)*6;R(x,y,6,9,'#0d0b10');R(x,y+1,5,7,['#c8402c','#d8a83a','#5f8a4a','#8fa0b0'][(i*3+(i/6|0))%4]);R(x,y+3,5,2,'#f0ead8')}
  for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=4*TS+61+i%3*11,y=5*TS+10+(i/3|0)*17,c=i&1?'#a8402c':'#c23b2c';R(x+1,y+17,13,3,'#0006');R(x,y,13,18,'#0d0b10');R(x+1,y+1,11,16,c);R(x+1,y+1,2,16,shade(c,1.3));R(x+3,y-3,6,4,'#0d0b10');R(x+4,y-2,4,3,shade(c,.7));R(x+3,y+6,7,4,'#f0dc9a')}
 }
 function drawBody(q,x,y,open){g.fillStyle='#0007';g.fillRect(x-14,y-3,28,8);g.save();g.translate(x,y);g.rotate(PI/2);g.drawImage(chr('lost',4,0,0).c,-15,-22);g.restore();g.fillStyle='#0d0b10';g.fillRect(x-6,y-9,13,12);g.fillStyle=open?'#2a2016':'#6b7a3c';g.fillRect(x-5,y-8,11,10)}

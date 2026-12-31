@@ -35,9 +35,8 @@ function runAway(z,dt){
 const extraText=J=>J.k==='radio'?'RADIO '+Math.round(100*J.spots[0].t/JOBS.radio.need)+'%':J.k==='fuse'?J.hold?'TAKE IT TO THE BOX':'FIND THE FUSE':J.k==='runner'?J.z?'CASH BOX '+Math.ceil(Math.max(0,J.left))+'s':'':null;
 function dropFuse(){const J=S.job;if(!holding())return false;J.hold=false;J.wait2=1.2;J.spots[0].on=false;J.spots[0].x=S.p.x;J.spots[0].y=S.p.y;sfx('board');return true}
 function drawExtra(J,s,X,Y,R,on){
- if(J.k==='radio'){R(0,3,24,18,'#0d0b10');R(1,4,22,16,'#6a4428');R(1,4,22,2,'#94683c');R(3,8,9,9,'#2a1c12');for(let i=0;i<4;i++)R(4,9+i*2,7,1,'#8a6a44');R(14,8,7,4,on||(S.t*3|0)&1?'#ffd98a':'#a8803c');R(15,14,2,3,'#d8d0bc');R(19,14,2,3,'#d8d0bc');R(18,-8,1,12,'#c8ccd0');R(17,-10,3,3,'#ff4a3a');return true}
  if(J.k==='pair')return true;
- if(J.k==='fuse'){if(s===J.spots[0]){if(!J.done&&!J.hold){const y=20+Math.sin(S.t*4)*2|0;R(4,y,16,8,'#0d0b10');R(5,y+1,14,6,'#e8e0c8');R(5,y+1,3,6,'#d8a82e');R(16,y+1,3,6,'#d8a82e');R(9,y+3,6,1,'#a8402f')}return true}R(1,-4,22,26,'#0d0b10');R(2,-3,20,24,'#4a5a4c');R(2,-3,20,2,'#7a8e7c');R(5,1,14,14,'#1a1c20');for(let i=0;i<3;i++)R(7+i*4,3,3,10,i===1&&!J.live?'#0a090d':'#e8e0c8');R(9,17,6,2,J.live?'#5dff8a':'#ff4a3a');return true}
+ if(J.k==='fuse'){if(s===J.spots[0]){if(!J.done&&!J.hold){const y=20+Math.sin(S.t*4)*2|0;R(4,y,16,8,'#0d0b10');R(5,y+1,14,6,'#e8e0c8');R(5,y+1,3,6,'#d8a82e');R(16,y+1,3,6,'#d8a82e');R(9,y+3,6,1,'#a8402f')}return true}}
  return false}
 /* the fuse in your hands and the box on the runner's back */
 function drawFolk(ox,oy){
@@ -50,6 +49,5 @@ const armorCost=()=>5*Math.round((50+30*floorNo())*(1+.5*(S.mach?S.mach.k||0:0))
 /* the armor locker goes on whichever side of the machine has room */
 function placeLocker(){const m=S.mach;if(!m)return;const x=m.x/TS|0,y=m.y/TS|0,E=DOORS.a.t;m.k=0;m.ax=0;if(!sells('armor'))return;for(const s of[1,-1]){const X=x+s;if(at(X,y)==='.'&&at(X,y-1)==='#'&&!E.some(e=>Math.abs(e.x-X)<1&&Math.abs(e.y-y)<3)&&!(MP.lifts||[]).some(l=>y===l[1]+1&&X>=l[0]&&X<l[0]+2)&&!WINS.some(w=>w.x===X&&w.y===y-1)&&![...S.job?S.job.spots:[],...S.vault?[S.vault]:[]].some(q=>hyp(q.x-X*TS-12,q.y-m.y)<34)){m.ax=X*TS+12+s*3;return}}}
 function armorInfo(){const c=armorCost(),can=S.points>=c,full=S.armor>1;return{t:'Body armor',cost:c,sub:full?'You are wearing it':can?'Stops two hits. You have $'+S.points:'You only have $'+S.points,ok:!full&&can,go(){if(S.log){S.log.buy[3]++;S.log.buy[1]+=c}S.mach.k++;S.armor=2;sfx('board')}}}
-function drawLocker(ox,oy){const m=S.mach;if(!m||!m.ax)return;const X=m.ax-11-ox|0,Y=m.y-42-oy|0,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(X+x,Y+y,w,h)};R(-1,-1,24,35,'#0d0b10');R(0,0,22,33,'#3f5268');R(0,0,22,2,'#6a86a4');R(3,4,16,20,'#141a22');if(S.armor<2){R(5,7,12,14,'#8fc4f0');R(5,7,4,3,'#141a22');R(13,7,4,3,'#141a22');R(10,9,2,12,'#5f8ab0');R(5,15,12,1,'#5f8ab0')}R(3,26,16,4,'#d8a82e')}
 /* the floor you are standing on. S.round only moves up when its fight begins */
 const floorNo=()=>S.round+(S.phase==='calm'?1:0);

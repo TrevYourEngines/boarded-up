@@ -13,4 +13,8 @@ for(const motion of['no-preference','reduce']){const c=await b.newContext({viewp
    G.MP.f=own;G.MP.creek=creek;Math.random=r0;out[k+' '+m]=[moved,far,dice]}
   return out},KINDS);
  for(const k in R){const v=R[k];if(!v){ok(k+' is on its floor',false);continue}const fire=/hearth|stove|boiler|taste|pool|cube|culvert/.test(k);if(motion==='no-preference')ok(k+' moves',v[0]>0,v);else if(!fire)ok(k+' stands still with reduced motion',v[0]===0,v);ok(k+' stays at its place',v[1]===0,v);ok(k+' leaves the dice alone',v[2]===0,v)}}
+// a door swings aside when it opens, then it is gone. One that was open from the start doesn't
+{const p=await b.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto(GAME);const v=await p.evaluate(()=>{const G=__game;G.manual(true);G.CFG.shake=false;G.CFG.mode='classic';G.CFG.map='hotel';G.play();const S=G.S,k=Object.keys(G.DOORS)[0],d=G.DOORS[k].t[0];S.p.x=d.cx;S.p.y=d.cy+40;S.rooms=S.rooms.map(()=>true);S.power=true;
+ const pic=()=>{const r=Math.random;Math.random=()=>.5;const s=S.shake;S.shake=0;G.render();S.shake=s;Math.random=r;const x=Math.round(d.cx-S.cam.x)-20,y=Math.round(d.cy-S.cam.y)-20,a=G.wc.getContext('2d').getImageData(x,y,40,40).data;let n=0;for(let i=0;i<a.length;i+=4)n+=a[i]*3+a[i+1]*5+a[i+2]*7;return n};
+ const t=S.t,shut=pic();S.open[k]=true;pic();S.t=t+.12;const mid=pic();S.t=t+.5;const gone=pic();S.t=t+.12;S.t=t+.6;return[shut!==mid,mid!==gone,Object.keys(G.DOORS).length]}).catch(x=>[x.message]);ok('a door swings aside, then it is gone',v[0]===true&&v[1]===true,v)}
 console.log('errors',JSON.stringify(er));if(er.length)bad.push('errors');await b.close();process.exit(bad.length?1:0)})()

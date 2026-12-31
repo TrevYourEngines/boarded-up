@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.56.0 - 2026-12-31
+
+Machines, doors and everything on the walls look solid.
+
+- The healing machine, benches, gunsmith, armor locker, vending machines and mystery box have a top, a front and parts that stand out. So do the safe, valve, power box, fuse box and radio.
+- Whatever hangs on a wall throws a shadow on it. Paintings sit in deep frames behind glass, and the barrels in the wine cellar stick out of the wall.
+- Boarded-up doors in Holdout and in Daybreak's house look like wood, and they swing aside when they open. The locked door on the boss's floor is redrawn too.
+- Daybreak's house has a proper couch, with cushions and a blanket. The tables, sideboard, sink, ammo press, stove, muffler and packs match.
+- Only the drawing changed.
+
 ## 1.55.0 - 2026-12-31
 
 The labs are cut into rock, and look nothing like the hotel's basements anymore.

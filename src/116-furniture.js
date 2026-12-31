@@ -182,5 +182,11 @@ Object.assign(FURN,{
   P(0,-6,w,19,I);P(1,-5,w-2,13,'#8fa09f');P(1,8,w-2,4,'#4a5658');P(1,8,w-2,1,'#b4c2c2');for(const[a,l]of[[2,16],[19,30],[50,w-52]]){P(a,-4,l,11,'#2f5f5c');P(a,-4,l,2,'#5a918c');P(a,5,l,2,'#1f4442')}P(4,-2,11,7,'#e8ecea');P(5,-2,9,1,'#fff');
   for(const a of[23,54]){P(a,-6,4,18,'#6b4630');P(a+1,-1,2,4,'#d8d0b8')}if(CFG.blood){P(32,-1,12,4,'#6a2220');P(36,3,5,3,'#6a2220');P(39,8,2,3,'#5a1a18')}}
 });
-/* one barrel end, set into the cellar wall */
-PIN.cask=(K,X,Y)=>{painted(K,X,Y-8,24,24,({ball,line,dot,arc})=>{ball(12,12,10.4,10.4,'#6b4630');ball(12,12,8,8,'#93623e',{ink:0});arc(12,12,9,9,0,6.3,'#4a4a54');for(const a of[-4,0,4])line(12+a,5+Math.abs(a)*.4,12+a,19-Math.abs(a)*.4,'#6d452a');line(6,9,18,9,'#6d452a');dot(11,14,3,3,'#e0b850');dot(12,17,1,3,'#a8802f')})};
+/* a barrel that lies in a niche of the cellar wall and sticks out of it: its round back above, then the front with its hoop, the sunken lid and a tap that drips */
+PIN.cask=(K,X,Y)=>{const{R,tx,ty}=K,I='#0d0b10',k=pickAt(tx,ty,3);painted(K,X-1,Y-11,28,32,({ball,line,dot,arc})=>{ball(13,12,12,11.6,'#15100e',{flat:1,ink:0});
+ ball(13,12,10.4,10,'#6f4a2c',{n:.3});for(const a of[-7,-4,0,4,7])line(13+a,4+Math.abs(a)*.6,13+a,12,'#4a2f1c');arc(13,14,10.2,10,3.3,6.1,'#6a6a74');arc(13,15,10.2,10,3.3,6.1,'#3a3a42');
+ ball(13,18,10.6,10.4,'#7e5636',{n:.2});arc(13,18,9.8,9.6,0,6.3,'#565660');arc(13,18,9.8,9.6,3.5,5.2,'#a8a8b4');ball(13,18,8,7.8,'#3a2416',{ink:0,flat:1});ball(13,18.6,7.6,7.2,'#a06c44',{ink:0,n:.4});for(const a of[-4,-1,3,6])line(13+a,12+Math.abs(a)*.5,13+a,24-Math.abs(a)*.4,'#6f482a');line(7,15,18,15,'#6f482a');line(7,16,18,16,'#b98256');
+ if(k===1){dot(9,18,3,1,'#e8e2cf');dot(10,17,1,4,'#e8e2cf')}if(k===2)dot(15,18,4,3,'#2a1a10');
+ dot(11,20,5,5,I);dot(12,21,3,3,'#e0b850');dot(12,21,2,1,'#fff0b0');dot(11,18,5,2,I);dot(12,18,3,1,'#c9a04e');dot(12,24,3,4,I);dot(13,24,1,3,'#a8802f')});
+ /* two wedges hold it, and one in three has dripped for years */
+ for(const a of[2,18]){R(X+a,Y+15,6,4,I);R(X+a+1,Y+16,4,2,'#8a5a38');R(X+a+1,Y+16,4,1,'#b98256')}if(k===0){R(X+12,Y+17,1,2,'#c8304a');R(X+11,Y+19,3,2,'#5a1626')}};

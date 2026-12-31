@@ -2,11 +2,6 @@
 const TREE=sprite(40,62,R=>{R(17,52,6,7,'#6b4a2c');R(13,57,14,4,'#b8352f');for(const[y,w]of[[8,10],[16,18],[25,24],[35,30],[45,36]]){const n=w>>1;for(let i=0;i<9;i++){const q=Math.min(n,3+i*(n-2)/8|0);R(20-q,y+i-3,q*2,1,i>6?'#1f5a34':i&1?'#2f7a48':'#2a6f41')}R(20-n+2,y+1,4,2,'#4fa368')}
  R(18,1,4,5,'#ffd257');R(16,2,8,2,'#ffd257');R(19,2,2,2,'#fff6c8')},'#0d0b10');
 const TREEB=[[14,14],[23,20],[15,26],[26,31],[11,36],[21,38],[30,43],[9,47],[18,49],[27,51]];
-const box=(a,b,l)=>[0,1].map(o=>sprite(34,28,R=>{R(2,o?10:6,30,20-(o?4:0),a);R(2,o?10:6,30,2,shade(a,1.4));R(3,16,28,1,shade(a,.6));if(o){R(2,2,30,7,shade(a,1.15));R(4,9,26,4,'#ffe9a0')}
- if(l){R(15,o?10:6,4,18,b);R(2,17,30,3,b);if(!o){R(9,2,6,4,b);R(19,2,6,4,b);R(15,3,4,4,shade(b,.75))}}
- else for(const x of[5,26])R(x,o?10:6,3,18,b);
- if(!l||o){R(14,13,6,2,'#ffd257');R(18,14,2,4,'#ffd257');R(16,17,3,2,'#ffd257');R(16,21,2,2,'#ffd257')}}));
-const BOX=[box('#5a3b22','#c7a24a',0),box('#b8302c','#ffd257',1)];
 const PUS={
  atom:R=>{R(6,2,6,9,'#e8c93a');R(7,1,4,1,'#f8e88a');R(7,11,4,3,'#a88a1c');R(4,13,10,2,'#a88a1c');R(7,5,4,3,'#1a1a20')},
  insta:R=>{R(4,2,10,8,'#f0ead8');R(6,10,6,3,'#f0ead8');R(6,5,2,3,'#1a1a20');R(10,5,2,3,'#1a1a20');R(8,8,2,1,'#1a1a20');R(8,11,1,2,'#1a1a20')},
@@ -37,9 +32,25 @@ function drawWindow(g,w,ox,oy,one){
  if(one)return plank(0,24);for(let i=0;i<w.boards;i++)plank(i,24);
  if(w.boards<6&&w.fix>0)plank(w.boards,Math.round(24*Math.min(1,w.fix/.7)));
 }
-function drawDoor(g,d,ox,oy){
- for(const t of d.t){const X=t.x*TS-ox,Y=t.y*TS-oy;if(CFG.holiday){g.fillStyle='#0d0b10';g.fillRect(X,Y,TS,TS);g.fillStyle='#a82e2a';g.fillRect(X+1,Y+1,22,22);g.fillStyle='#d0534a';g.fillRect(X+1,Y+1,22,2);g.fillStyle='#f0e2b8';g.fillRect(X+10,Y+1,4,22);g.fillRect(X+1,Y+15,22,3);continue}g.fillStyle='#0d0b10';g.fillRect(X,Y,TS,TS);g.fillStyle='#6d4a2c';g.fillRect(X+1,Y+1,22,22);g.fillStyle='#8a6240';g.fillRect(X+1,Y+1,22,2);
-  g.fillStyle='#4a311c';for(let i=0;i<3;i++)g.fillRect(X+7+i*6,Y+3,1,20);g.fillStyle='#8f6a42';for(let i=0;i<8;i++)g.fillRect(X+i*3,Y+4+i*2,4,4);g.fillStyle='#b9b3a2';g.fillRect(X+2,Y+6,1,1);g.fillRect(X+21,Y+20,1,1)}
- const m=d.t[0],n=d.t[1];if(d.cost)num(g,d.cost,(m.cx+n.cx)/2-ox,(m.cy+n.cy)/2-3-oy)
+/* a boarded-up door, two tiles wide. In a wall across the screen it stands as tall as the wall and you see its front. In a wall that runs up the screen you look down on a barricade */
+function drawDoor(g,d,ox,oy,shut=1){
+ const m=d.t[0],n=d.t[1],x0=Math.min(m.x,n.x)*TS-ox,y0=Math.min(m.y,n.y)*TS-oy,wide=m.y===n.y,W=(Math.abs(m.x-n.x)+1)*TS,H=(Math.abs(m.y-n.y)+1)*TS,xmas=CFG.holiday,c=xmas?'#a82e2a':'#74502f';
+ g.save();g.translate(x0,y0);if(shut<1){/* it swings away on the left side, and what it loses in width it seems to gain in height */g.globalAlpha=Math.min(1,shut*3);wide?g.transform(Math.max(.08,shut),(1-shut)*.25,0,1,0,0):g.transform(1,0,0,Math.max(.08,shut),0,0)}
+ const I='#0d0b10',R=(a,b,w,h,q)=>{g.fillStyle=q;g.fillRect(a,b,w,h)},nail=(a,b)=>{R(a,b,1,1,'#d8d2c0');R(a+1,b+1,1,1,'#0008')};
+ if(wide){const T=-12,h=H-T;R(3,H,W-2,3,'#0006');R(0,T,W,h,I);R(1,T+1,W-2,4,shade(c,1.6));R(1,T+1,W-2,1,shade(c,1.25));R(1,T+5,W-2,1,shade(c,1.9));
+  for(let i=0;i<W/6;i++){const q=shade(c,[1,.88,1.08,.94][i%4]);R(1+i*6,T+6,Math.min(6,W-2-i*6),h-7,q);R(1+i*6,T+6,1,h-7,shade(q,1.3));R(6+i*6,T+6,1,h-7,shade(q,.5))}R(1,T+6,W-2,2,'#0005');
+  if(xmas){R(W/2-3,T+6,6,h-7,'#f0e2b8');R(W/2+2,T+6,1,h-7,'#b8a878');R(1,T+17,W-2,5,'#f0e2b8');R(1,T+21,W-2,1,'#b8a878')}
+  else{R(W/2-1,T+6,2,h-7,I);for(const[y,s]of[[T+9,1],[H-13,-1]]){for(const k of[1,0])for(let a=2;a<W-2;a+=2){const b=y+(s>0?a:W-a)*.14|0;if(k)R(a+1,b+2,2,7,'#0006');else{R(a,b-1,2,8,I);R(a,b,2,6,'#a87c4c');R(a,b,2,1,'#d8ac78');R(a,b+5,2,1,'#7a5430')}}for(const a of[4,W-7])for(const b of[1,4])nail(a,y+b+((s>0?a:W-a)*.14|0))}}
+  R(1,H-2,W-2,1,shade(c,.5))}
+ else{R(TS,3,4,H-1,'#0005');R(0,0,TS,H,I);for(let j=0;j<H/6;j++){const q=shade(c,[1.15,.95,1.25,1.02][j%4]);R(1,j*6+(j?0:1),TS-2,j?5:4,q);R(1,j*6+(j?0:1),TS-2,1,shade(q,1.35));R(1,j*6+5,TS-2,1,shade(q,.42))}
+  if(xmas){R(9,1,6,H-2,'#f0e2b8');R(14,1,1,H-2,'#b8a878');R(1,H/2-3,TS-2,5,'#f0e2b8')}
+  else for(const y of[4,H-19]){for(const k of[1,0])for(let a=1;a<TS-1;a+=2){const b=y+a*.4|0;if(k)R(a+1,b+2,2,7,'#0006');else{R(a,b-1,2,8,I);R(a,b,2,6,'#a87c4c');R(a,b,2,1,'#d8ac78');R(a,b+5,2,1,'#7a5430')}}nail(3,y+3);nail(19,y+9)}}
+ g.restore();if(d.cost&&shut===1)num(g,d.cost,(m.cx+n.cx)/2-ox,(m.cy+n.cy)/2-3-oy)
+}
+/* every shut door, and for a moment the one that has just been opened. Only a door this run has seen shut can swing */
+const SWINGS=new WeakMap();
+function drawDoors(l,ox,oy){
+ let q=SWINGS.get(S);if(!q||q.map!==MP)SWINGS.set(S,q={map:MP});
+ for(const k of l){const d=DOORS[k];if(!d)continue;if(!S.open[k]){q[k]=-1;drawDoor(g,d,ox,oy)}else if(q[k]!==undefined){if(q[k]<0)q[k]=S.t;const u=1-(S.t-q[k])/.35;if(u>0&&u<=1)drawDoor(g,d,ox,oy,Math.min(.99,u))}}
 }
 

@@ -33,10 +33,3 @@ const shopScreen=()=>{if(looting)return lootScreen();if(smithing)return smithScr
 function shopBar(){for(const b of document.querySelectorAll('#ov [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===sel);$('take').innerHTML=looting?lootBar():`<div class="duo"><button class="go f-steel" data-a="leave">Leave</button><button class="go f-wood" data-a="take"${sel?'':' disabled'}>${sel?(smithing?'Upgrade for ':'Buy for ')+price(modCost(sel)):smithing?S.guns[selGun].up?'Pick an upgrade':'You need '+price(smithCost()-S.points)+' more':'Pick an attachment'}</button></div>`}
 /* Night shift's bench, on the floors that sell attachments */
 function placeBench(){S.bench=null;const q=sells('bench')&&stallSpot(taken());if(q)S.bench={...q,k:0}}
-/* a pegboard with a scope and a magazine on it, over a bench with a vice. 26 by 34 pixels, the same in both modes */
-function benchArt(R){
- R(-1,-1,28,36,'#0d0b10');R(0,0,26,17,'#7a5a38');for(let j=0;j<3;j++)for(let i=0;i<6;i++)R(3+i*4,3+j*5,1,1,'#4a3420');R(0,0,26,2,'#a87c50');
- R(3,4,12,5,'#0d0b10');R(4,5,10,3,'#5f6a78');R(4,5,2,3,'#8fd4ff');R(12,4,3,5,'#3a424c');R(18,4,5,10,'#0d0b10');R(19,5,3,8,'#c8902c');R(19,5,3,1,'#ffd257');R(5,11,8,3,'#0d0b10');R(6,12,6,1,'#c9cfd8');
- R(0,18,26,6,'#93623e');R(0,18,26,1,'#c08a58');R(7,14,11,6,'#0d0b10');R(8,15,9,4,'#8a9298');R(11,13,3,3,'#c8302c');R(1,24,24,9,'#3a4048');R(3,26,9,5,'#565e68');R(14,26,9,5,'#565e68');R(6,28,3,1,'#c9cfd8');R(17,28,3,1,'#c9cfd8');
-}
-function drawBench(ox,oy){const b=S.bench;if(!b)return;const X=b.x-13-ox|0,Y=b.y-42-oy|0;g.fillStyle='#0006';g.fillRect(X-1,Y+34,29,4);benchArt((x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(X+x,Y+y,w,h)})}

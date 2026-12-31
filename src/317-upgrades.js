@@ -20,11 +20,3 @@ function smithScreen(){
  (w.up?Object.keys(TWO).map(k=>{const no=!takes(w,k)?'This gun already fires twice as fast':S.points<c?'You need '+price(c-S.points)+' more':'';return`<button class="card" data-c="${k}" aria-pressed="false" style="--c:#c8a8ff"${no?' disabled':''}>${glyph(TWO[k].i)}<span><b>${TWO[k].n} <i>${price(c)}</i></b>${no||TWO[k].d}</span></button>`}).join('')+'<p class="have">A gun takes one of these, for good.</p>':
  `<div class="card" style="--c:#c8a8ff">${icon('up')}<span><b>${G.up} <i>${price(smithCost())}</i></b>${G.n} with 2.2 times the damage. Holds 50% more bullets.${G.upSay?' '+G.upSay:''}${modNames(w).length?' Attachments stay on.':''}</span></div>`)+'<div class="take" id="take"></div>';
 }
-/* Holdout's upgrade bench, stood against a wall: a rifle on a lit panel over a steel top. 26 by 34 pixels */
-function drawSmith(ox,oy){
- const b=S.smith;if(!b)return;const X=b.x-13-ox|0,Y=b.y-42-oy|0,on=!b.used,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(X+x,Y+y,w,h)};if(X<-40||X>VW+20||Y<-50||Y>VH+20)return;
- R(-1,34,29,4,'#0006');R(-1,-1,28,36,'#0d0b10');R(0,0,26,17,'#4a3a6b');R(0,0,26,2,'#6b569a');R(2,3,22,12,'#0d0b10');R(3,4,20,10,on?'#7a4fd0':'#352a4d');
- /* a rifle hangs on the lit panel */
- const c=on?'#ffe08a':'#6a6078';R(4,8,15,2,c);R(18,8,4,1,c);R(4,9,4,3,c);R(10,10,2,3,c);R(13,10,2,2,c);R(9,6,5,1,c);if(on&&(S.t*2|0)&1)R(21,5,1,1,'#fff');
- R(0,18,26,6,'#9aa3b2');R(0,18,26,1,'#d5dbe4');R(3,15,5,4,'#0d0b10');R(4,16,3,3,'#c8302c');R(17,16,6,3,'#0d0b10');R(18,17,4,1,'#c9cfd8');R(1,24,24,9,'#2a2140');R(3,26,9,5,'#3f3260');R(14,26,9,5,'#3f3260');R(6,28,3,1,'#c9cfd8');R(17,28,3,1,'#c9cfd8');
-}

@@ -14,6 +14,18 @@ const SCENES=[
 const scene=(R,x,y,w,k)=>SCENES[k%SCENES.length](R,x,y,w);
 const FACES=[['#d8b48a','#1d1510','#5a2a30'],['#8a5a3c','#17110e','#3a4a5a'],['#e6c4a0','#a8a49a','#3f4a38'],['#b88a62','#5a3018','#5a4a2a'],['#e0b890','#8a4a24','#33456a']];
 const portrait=(R,x,y,k)=>{const[s,h,t]=FACES[k%5];R(x,y,11,12,k&1?'#2a3338':'#33261f');R(x+3,y+3,5,5,s);R(x+3,y+1,5,2,h);if(k%5===2||k%5===4)R(x+2,y+2,1,6,h),R(x+8,y+2,1,6,h);R(x+1,y+8,9,4,t);R(x+5,y+8,1,3,'#e8e2cf')};
+/* everything on the walls is drawn on a sheet of its own first, so that its outline can throw a soft shadow down and to the right, as deep as it stands out */
+function hung(w,h,draw,to){
+ const l=mkc(w,h),q=l.getContext('2d');draw(q);const s=mkc(w,h),p=s.getContext('2d');p.drawImage(l,0,0);p.globalCompositeOperation='source-in';p.fillStyle='#07060b';p.fillRect(0,0,w,h);
+ to.save();for(const[d,a]of[[3,.2],[2,.3],[1,.25]]){to.globalAlpha=a;to.drawImage(s,d,d)}to.restore();to.drawImage(l,0,0);
+}
+/* a picture in a frame: four strips that meet in the corners, a dark inner lip whose shadow falls on the canvas, and light on the glass. paint(R,x,y) fills w-6 by h-6. */
+function framed(K,x,y,w,h,c,paint){
+ const q=mkc(w,h),p=q.getContext('2d'),R=(a,b,l,t,f)=>{p.fillStyle=f;p.fillRect(a,b,l,t)};
+ R(0,0,w,h,'#0d0b10');R(1,1,w-2,h-2,shade(c,.62));R(1,1,w-3,1,shade(c,1.5));R(1,1,1,h-3,shade(c,1.3));R(2,2,w-4,h-4,c);R(2,h-3,w-3,1,shade(c,.72));R(w-3,2,1,h-4,shade(c,.78));for(const[a,b]of[[1,1],[w-3,1],[1,h-3],[w-3,h-3]])R(a,b,2,2,shade(c,b>1?.9:1.7));
+ R(3,3,w-6,h-6,'#1a1216');p.save();p.beginPath();p.rect(3,3,w-6,h-6);p.clip();paint(R,3,3,w-6,h-6);R(3,3,w-6,1,'#0008');R(3,4,w-6,1,'#0003');R(3,3,1,h-6,'#0007');for(let i=0;i<h-6;i++)R(w-6-(i>>1),3+i,2,1,'#ffffff2c');p.restore();
+ K.g.drawImage(q,x,y);
+}
 /* what lies on the floor, by place */
 const LITTER={
  paper(R,x,y){R(x,y,7,5,'#c9c2ae');R(x+1,y+1,4,1,'#8a8577');R(x+1,y+3,5,1,'#8a8577')},

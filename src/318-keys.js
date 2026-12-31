@@ -79,10 +79,15 @@ function drawKey(ox,oy){
 /* the door: timber in the woods, steel everywhere else. Unlocked, it stands open on a dark room */
 function drawVault(ox,oy){
  const v=S.vault;if(!v)return;const X=v.x-15-ox|0,Y=v.y-51-oy|0,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(X+x,Y+y,w,h)};if(X<-40||X>VW+10||Y<-50||Y>VH+10)return;
- const wood=MP.woods,a=wood?'#6f5238':'#5b626c',b=wood?'#8a6848':'#828a95',c=wood?'#4a3524':'#3d434c';
- R(-2,39,34,4,'#0006');R(-1,-1,32,41,'#0d0b10');R(0,0,30,39,b);R(0,0,30,1,shade(b,1.25));R(3,3,24,36,'#0a090d');
- if(v.used){R(5,8,20,31,'#15121a');R(8,24,14,2,'#2c2530');R(8,31,14,2,'#2c2530');R(3,3,5,36,a);R(7,3,1,36,c);return}
- R(4,4,22,35,a);R(4,4,22,1,b);if(wood)for(const x of[9,15,21])R(x,5,1,34,c);else{R(6,7,18,10,c);R(7,8,16,8,shade(a,.9));R(6,28,18,8,c);R(7,29,16,6,shade(a,.9))}
- for(const y of[9,30])R(3,y,7,3,'#1c1e24');
- R(18,19,7,8,'#0d0b10');R(19,20,5,6,'#c9a04e');R(19,20,5,1,'#ffe08a');R(21,22,1,1,'#1a120e');R(21,23,1,2,'#1a120e');
+ const wood=MP.woods,a=wood?'#7a5a3c':'#69717c',b=wood?'#8a6848':'#7c8590';
+ /* the frame stands out of the wall: a lintel lit from above, two posts and a sill */
+ R(-1,39,36,4,'#0006');R(31,3,4,36,'#0005');R(-2,-3,34,43,CANINK);R(-1,-2,32,3,shade(b,1.55));panel(R,-1,1,32,4,b);panel(R,-1,5,4,34,b);panel(R,27,5,4,34,b);if(!wood)for(const x of[0,28])for(const y of[2,14,26,36])R(x+1,y,1,1,'#2a2e34'),R(x+1,y-1,1,1,shade(b,1.6));R(3,5,24,34,CANINK);
+ if(v.used){/* open: a closet with shelves and a bare bulb, and the door against its side */
+  R(4,6,22,33,'#241c1a');R(4,6,22,5,'#120e0e');R(9,6,12,9,'#5a4426');R(12,6,6,7,'#c89a48');R(14,6,2,4,'#fff2c0');for(const y of[17,26]){R(8,y-2,17,2,'#6a4a30');R(8,y,17,1,'#b88a58');R(8,y+1,17,2,'#0008')}R(18,13,5,4,'#0d0b10');R(19,14,3,3,'#6a5a38');R(10,23,6,3,'#5f6a3c');R(10,23,6,1,'#8a9858');R(4,35,22,4,'#4a3a2e');
+  leaf(R,3,6,30,-1,a,8);return}
+ panel(R,5,7,20,32,a);R(4,5,22,2,'#0009');R(4,7,1,32,'#0007');
+ if(wood){for(const x of[9,14,19]){R(x,8,1,30,shade(a,.55));R(x+1,8,1,30,shade(a,1.25))}for(const y of[11,31]){R(5,y,20,5,CANINK);R(5,y+1,20,3,shade(a,1.25));R(5,y+1,20,1,shade(a,1.6))}}
+ else for(const[y,h]of[[9,9],[29,8]]){R(8,y,14,h,shade(a,.5));R(9,y+1,13,h-1,shade(a,1.4));R(9,y+1,12,h-2,shade(a,.95))}
+ for(const y of[12,31]){R(3,y,8,4,CANINK);R(4,y+1,6,2,'#9aa2ac');R(4,y+1,6,1,'#d0d6dc');R(3,y,2,4,'#4a5058')}
+ R(17,19,9,10,'#0005');R(16,18,9,10,CANINK);R(17,19,7,8,'#c09440');R(17,19,7,1,'#ffe08a');R(17,19,1,8,'#e8bc60');R(23,20,1,7,'#7a5a20');R(20,21,2,2,'#1a120e');R(20,23,1,3,'#1a120e');R(18,20,1,1,'#fff6d0')
 }
