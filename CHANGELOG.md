@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.46.2 - 2026-12-31
+
+- Start screens: your survivor's hand wraps around the pistol's grip, with a finger on the trigger.
+- The pistol's ejection port is smaller, square and further back, in play too.
+
 ## 1.46.1 - 2026-12-31
 
 Another fifteen pieces were redrawn to look real from above, in every mode. Nothing moved, so every place plays the same.
