@@ -24,7 +24,7 @@ TRAIN.unshift({...RAIL,key:'t1',name:'Train station',station:1,crowd:.85,way:'tr
  f:[['tickets',4,19,6,2],['vending',18,19,3,1],['longbench',6,24,4,1],['longbench',15,24,4,1],['newsstand',11,13,3,2],['bags',5,14,2,2],['porter',18,14,2,1],['sidebench',4,8,1,2],['sidebench',20,8,1,2]],
  /* ballast beside the train, paving in front of the station */
  ground(K,X,Y,x,y){const{R,r}=K;if(y>29){R(X,Y,TS,TS,'#2c2d32');for(let i=0;i<7;i++)R(X+r()*21|0,Y+6+r()*16|0,3,1,r()<.5?'#26272b':'#393a40');R(X,Y,TS,5,'#0d0b10');R(X,Y,TS,4,'#77736a');R(X,Y,TS,1,'#a09c90');return true}
-  if(y>28){for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade('#3b3c42',.86+r()*.24));return true}if(y>18)return false;return ballast(K,X,Y)},
+  if(y>28){R(X,Y,TS,TS,'#26272c');for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade('#3b3c42',.86+r()*.24));return true}if(y>18)return false;return ballast(K,X,Y)},
  floor(K,rm,X,Y){if(rm===0)return tiles(K,X,Y,12,'#b8a684','#7d5a48','#4a3a30');const{R,r}=K,q=shade('#6d6c70',.92+r()*.16);R(X,Y,TS,TS,'#3c3b40');R(X,Y,23,23,q);R(X,Y,23,1,shade(q,1.2));R(X,Y,1,23,shade(q,1.12))},
  /* the yellow line you wait behind, and the worn path from the front doors to the gate */
  flat({R}){for(const[x,y,w,h]of[[TAIL.x*TS-9,5*TS,4,6*TS+9],[(TAIL.x+TAIL.w)*TS+5,5*TS,4,6*TS+9],[TAIL.x*TS-9,11*TS+5,4*TS+9,4],[14*TS,11*TS+5,4*TS+9,4]])R(x,y,w,h,'#c8a030');

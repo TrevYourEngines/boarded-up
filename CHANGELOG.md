@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.55.0 - 2026-12-31
+
+The labs are cut into rock, and look nothing like the hotel's basements anymore.
+
+- Bedrock and a concrete shell surround every floor, with cable drums, props and vents the builders left behind.
+- A service tunnel runs along the left side of all five floors, and two cooling pipes along the right. The deeper you go, the more they leak, and it glows.
+- Fixed thin colored lines between the paving stones outside the tower and the train station.
+- Only the drawing changed.
+
 ## 1.54.0 - 2026-12-31
 
 The tower stands in a city, and it gets smaller below you as you climb.

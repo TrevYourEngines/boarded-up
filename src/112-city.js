@@ -47,7 +47,7 @@ function cityPic(){
 /* the ground floor: pavement round the tower, a street on both sides and in front, the lot behind it */
 const townGround=(K,X,Y,x,y)=>{const{R,r,X_}=K,side=x<1||x>COLS-2,front=y>ROWS-2;
  if(side||front){R(X,Y,TS,TS,'#25262c');for(let i=0;i<8;i++)R(X+r()*21|0,Y+r()*22|0,2+r()*2|0,1,r()<.5?'#1d1e23':'#33353c');if(front&&!side){R(X,Y,TS,4,'#0d0b10');R(X,Y,TS,3,'#8a8a84')}else if(!front){R(x<1?X+20:X,Y,4,TS,'#0d0b10');R(x<1?X+21:X,Y,3,TS,'#8a8a84')}return true}
- for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade(X_?'#8f9aa4':y<2?'#3e3f46':'#50535a',.84+r()*.2));if(r()<.2)R(X+r()*18|0,Y+r()*18|0,4,2,'#8a8468');return true};
+ R(X,Y,TS,TS,'#26272c');for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade(X_?'#8f9aa4':y<2?'#3e3f46':'#50535a',.84+r()*.2));if(r()<.2)R(X+r()*18|0,Y+r()*18|0,4,2,'#8a8468');return true};
 /* a car at the kerb, pointing up the map */
 const parked=({R,X_},x,y,c)=>{const I='#0d0b10';R(x+2,y+3,22,48,'#0006');for(const b of[6,34])for(const a of[-1,19])R(x+a,y+b,4,10,I);R(x,y,22,48,I);R(x+1,y+1,20,46,c);R(x+1,y+1,2,46,shade(c,1.35));R(x+3,y+12,16,8,'#22303a');R(x+4,y+13,6,2,'#6f8a9a');R(x+3,y+20,16,15,X_?'#e4eef5':shade(c,1.15));R(x+3,y+35,16,6,'#22303a');for(const a of[2,15]){R(x+a,y+45,5,2,'#d83a2c');R(x+a+1,y+1,4,2,'#ffe9a0')}};
 const dumpster=({R},x,y,q='#2f5a48')=>{R(x+2,y,44,5,'#0006');R(x,y-26,44,28,'#0d0b10');R(x+1,y-25,42,9,shade(q,1.3));R(x+21,y-25,1,9,'#0d0b10');R(x+1,y-15,42,15,q);for(let i=0;i<5;i++)R(x+5+i*8,y-13,2,11,shade(q,.7));R(x+4,y-29,12,6,'#0d0b10');R(x+5,y-28,10,5,'#26262c')};
