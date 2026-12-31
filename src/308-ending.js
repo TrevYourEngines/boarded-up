@@ -23,8 +23,8 @@ function drawRadio(ox,oy){
 }
 /* a light on it, blinking until somebody has answered */
 function radioGlow(ox,oy){if(!radioHere())return;const on=!!S.camp.call,x=RADIOAT[0]*TS+8-ox|0,y=RADIOAT[1]*TS-37-oy|0;if(on||(S.t*2|0)&1){spot(on?'#ffb14a':'#ff5a4a',x,y,on?22:16,.4);g.globalAlpha=1}}
-/* ----- mornings with news from outside: the tower opens, halfway, and the last day ----- */
-function newsScene(){const C=S.camp,n=nightsLeft(),k=n===1?'lastday':n===ENDING.half?'half':C.day>=ENDING.day&&!C.call?'mast':'';if(!k||C.told[k])return'';C.told[k]=1;return k}
+/* ----- mornings with a scene of their own: the tower opens, halfway, the last day, and what Marta says about the red scarf, on the first free morning from day 4 on. That one waits if somebody has just died ----- */
+function newsScene(sad){const C=S.camp,n=nightsLeft(),k=n===1?'lastday':n===ENDING.half?'half':C.day>=ENDING.day&&!C.call&&!C.told.mast?'mast':C.day>3&&!sad&&!C.told.scarf&&talker(MARTA)?'scarf':'';if(!k||C.told[k])return'';C.told[k]=1;return k}
 /* what the morning says about it */
 const outsideText=()=>{const C=S.camp,n=nightsLeft();return n===1?'The helicopter comes at sunrise. Tonight they all come, at every window.':n?`${n} nights until the helicopter. Every attack is bigger than the last.`:C.day>=ENDING.day?'There is a radio on floor '+(ENDING.floor+1)+` of the tower. It needs ${ENDING.fuel} fuel.`:''};
 /* the last night begins from the day, and nobody goes out */

@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.46.0 - 2026-12-31
+
+Daybreak has a new script.
+
+- Everybody talks shorter and plainer, in every scene, over the radio and around the house.
+- A new scene about day 4: Marta tells you about the man in the red scarf.
+- When somebody dies, the talk the next morning fits how it happened: out there, or in the house.
+
 ## 1.45.6 - 2026-12-31
 
 - Start screens: your survivor now holds the pistol that every run starts with.

@@ -25,14 +25,14 @@ const CAMPOUT=new Set('dice keys free wind swap fresh safe dress drain nurse up'
 /* everybody in the building. v is their look, -1 for yours */
 /* gun is what the others own when you meet them, t what they are good at. hi is what they call out on the floor where you find them, in what they say as they arrive. The first three start in the house */
 const FOLK=[{n:'You',v:-1,t:''},{n:'Marta',v:1,gun:'smg',t:'Boards cost no scrap.'},{n:'Owen',v:2,gun:'pump',t:'Everything you build costs 1 scrap less.'},
- {n:'Priya',v:3,gun:'smg',t:'Resting heals everyone 15 more.',hi:'Over here! I have this window.',in:'I was a doctor. I still am, if you have bandages.'},
- {n:'Theo',v:4,gun:'pump',t:'Cooks, so one person eats for free.',hi:'You\'re alive! Help me hold this!',in:'Give me the tins and a pan. You will not know they are tins.'},
- {n:'Nell',v:5,gun:'bolt',t:'Shoots half as hard again in an attack.',hi:'I can hold them. I can\'t hold them all night.',in:'I don\'t miss much. Give me the window with the best view.'},
- {n:'Reed',v:6,gun:'semi',t:'Carries 4 more.',hi:'Hey! Is that a person?',in:'I moved furniture for ten years. Load me up.'},
- {n:'Joan',v:7,gun:'auto',t:'Moves 10% faster.',hi:'Don\'t shoot! I\'m one of you!',in:'I outran them for a week. I would like to stop running.'},
- {n:'Wes',v:8,gun:'magnum',t:'Pressing makes 1 more ammo.',hi:'About time somebody came!',in:'Keep your empty cases. I can make them count.'},
- {n:'Tamsin',v:9,gun:'nail',t:'Finds 1 more on each floor.',hi:'Up here! Watch the windows!',in:'People hide things in the same five places. I know all five.'},
- {n:'Sol',v:10,gun:'ar',t:'Has 25 more health.',hi:'Good. I was getting bored alone.',in:'It smells like a home in here. I had forgotten.'}];
+ {n:'Priya',v:3,gun:'smg',t:'Resting heals everyone 15 more.',hi:'In here! I have this window.',in:'I was a doctor. Show me who\'s hurt.'},
+ {n:'Theo',v:4,gun:'pump',t:'Cooks, so one person eats for free.',hi:'Help me! I can\'t hold this alone!',in:'I can cook. It makes the food go further.'},
+ {n:'Nell',v:5,gun:'bolt',t:'Shoots half as hard again in an attack.',hi:'I have this side. Take the other!',in:'I\'m a good shot. Give me a window with a view.'},
+ {n:'Reed',v:6,gun:'semi',t:'Carries 4 more.',hi:'Hey! Over here!',in:'I moved furniture for ten years. I can carry.'},
+ {n:'Joan',v:7,gun:'auto',t:'Moves 10% faster.',hi:'Don\'t shoot! I\'m not one of them!',in:'I\'ve been running for a week. I\'m tired.'},
+ {n:'Wes',v:8,gun:'magnum',t:'Pressing makes 1 more ammo.',hi:'I\'m nearly out! Help me!',in:'Keep your empty cases. I can load them again.'},
+ {n:'Tamsin',v:9,gun:'nail',t:'Finds 1 more on each floor.',hi:'Up here! Watch the windows!',in:'I\'ve been living out of other people\'s cupboards. I know where to look.'},
+ {n:'Sol',v:10,gun:'ar',t:'Has 25 more health.',hi:'I thought I was the last one.',in:'It\'s warm in here. I forgot what that\'s like.'}];
 const MARTA=1,OWEN=2,PRIYA=3,THEO=4,NELL=5,REED=6,JOAN=7,WES=8,TAMSIN=9,SOL=10;
 /* where people stand or sit at home: tile, and the window they hold in an attack. The rest take a window of their own, see homeFolk.
    IDLE is where they wander to by day, away from the table */
@@ -43,7 +43,7 @@ MODES.dawn={...MODES.night,name:'Daybreak',save:'bu_dawn_best',camp:true,grenade
 /* which way each wave comes: most of it through two rooms, never the same two twice in a row, so there is somewhere to run to */
 const SIDES=['LIVING ROOM','GARAGE','WARD','WORKSHOP','KITCHEN','HALL','BEDROOM'],waveNo=()=>clamp(waves()+1-Math.ceil(S.left/Math.ceil(S.total/waves())),1,waves());
 function waveWindow(){
- const P=S.pair,n=waveNo();if(lastNight()){if(P.wave!==n){P.wave=n;const q=P.folk.find(q=>!q.dead);if(q&&n>1)tell(q.n,n===ENDING.waves?'This is the last of them. Hold on!':`That was ${n-1}. ${ENDING.waves+1-n} more until sunrise!`,4)}return null}if(P.wave!==n){const o=P.sides||[],l=[...new Set(WINS.filter(w=>S.rooms[w.room]).map(w=>w.room))].map(r=>[rnd()+(o.includes(r)?1:0),r]).sort((a,b)=>a[0]-b[0]).slice(0,2).map(q=>q[1]);P.wave=n;P.sides=l;const q=P.folk.find(q=>!q.dead);if(q&&n>1)tell(q.n,`Now the ${list(l.map(r=>SIDES[r].toLowerCase()))}!`,4)}
+ const P=S.pair,n=waveNo();if(lastNight()){if(P.wave!==n){P.wave=n;const q=P.folk.find(q=>!q.dead);if(q&&n>1)tell(q.n,n===ENDING.waves?'Last of them. Hold on!':`That was ${numLow(n-1)}. ${numUp(ENDING.waves+1-n)} more until sunrise.`,4)}return null}if(P.wave!==n){const o=P.sides||[],l=[...new Set(WINS.filter(w=>S.rooms[w.room]).map(w=>w.room))].map(r=>[rnd()+(o.includes(r)?1:0),r]).sort((a,b)=>a[0]-b[0]).slice(0,2).map(q=>q[1]);P.wave=n;P.sides=l;const q=P.folk.find(q=>!q.dead);if(q&&n>1)tell(q.n,`Now the ${list(l.map(r=>SIDES[r].toLowerCase()))}!`,4)}
  if(rnd()>CAMP.side)return null;const l=WINS.filter(w=>P.sides.includes(w.room)&&S.z.filter(z=>z.w===w&&z.st!=='hunt').length<4);return l.length?l[ri(l.length)]:null;
 }
 const raiding=()=>!!S.camp&&(S.camp.step==='raid'||S.camp.step==='n1'&&S.camp.leg===4),athome=()=>!!S.camp&&S.camp.step==='day';
@@ -182,7 +182,7 @@ function placeStray(){
 }
 const stray=()=>S.pair&&S.pair.stray>0&&!S.pair.asked?S.pair.folk.find(q=>!q.dead):null;
 /* they go ahead, and stand in the door the next morning. From now on they count as one of the house, also if you don't make it back */
-function bringHome(){const C=S.camp,q=stray();if(!q)return;const i=S.pair.stray,f=C.folk[i];S.pair.asked=true;f.met=f.alive=true;f.hp=Math.round(clamp(100*q.hp/q.max,40,100));f.job='rest';C.came.push(i);C.sign=null;tell(q.n,'A stove? A door that shuts? I will find my way. See you at sunrise.',6);sfx('up');const E=DOORS.a.t[1];sendTo(q,E.x,E.y+1,80);q.leave=true}
+function bringHome(){const C=S.camp,q=stray();if(!q)return;const i=S.pair.stray,f=C.folk[i];S.pair.asked=true;f.met=f.alive=true;f.hp=Math.round(clamp(100*q.hp/q.max,40,100));f.job='rest';C.came.push(i);C.sign=null;tell(q.n,'I know the place. I\'ll be there by sunrise.',6);sfx('up');const E=DOORS.a.t[1];sendTo(q,E.x,E.y+1,80);q.leave=true}
 /* ----- the days ----- */
 function toDay(){
  const C=S.camp;C.step='day';C.trip=null;S.sayT=0;S.at='hide';S.round=1;S.sun=0;S.gren=2;S.points=0;S.amm=C.ammo;const news=armUp();wear(C.me);settleFloor();S.phase='day';S.calm=0;S.p.x=6.5*TS;S.p.y=15.2*TS;
@@ -193,14 +193,14 @@ const say=(i,t,s=7)=>{S.who=FOLK[i].n;S.said=S.line=t;S.sayT=s;S.pa=S.own=S.crac
 const talker=(...l)=>l.find(i=>S.camp.folk[i].alive&&i!==S.camp.me);
 /* sunrise: eat, sleep. slept says whether everybody was at home */
 function toMorning(){
- const C=S.camp,l=()=>aliveFolk(),came=C.came.filter(i=>i!==C.me),gone=C.gone;C.report=[];
+ const C=S.camp,l=()=>aliveFolk(),came=C.came.filter(i=>i!==C.me),gone=C.gone;gone.home=C.raided;C.report=[];
  if(C.raided){C.noise=0;C.raided=false;C.near='';if(C.day>1){for(const k in CAMP.loot)C[k]+=CAMP.loot[k];C.report.push(`The house held. You found ${CAMP.loot.ammo} ammo and ${CAMP.loot.scrap} scrap.`)}}C.luck=rnd();
  C.day++;if(C.day%CAMP.back===0)for(const k in C.took)C.took[k]=C.took[k].map(n=>Math.max(0,n-1));
  if(C.day>2){const need=foodNeed();if(C.food>=need){C.food-=need;C.hungry=false;C.report.push(`Everyone ate ${need} food and healed 15.`)}else{C.food=0;C.hungry=true;C.report.push('Not enough to eat, so nobody healed.')}}
  for(const q of l())if(!C.hungry)q.f.hp=Math.min(fullOf(q.f),q.f.hp+15);else q.f.hp=Math.max(1,q.f.hp);
  for(const q of l())q.f.job='rest';if(C.day>campBest()){C.record=true;try{localStorage.setItem('bu_dawn_best',C.day)}catch(e){}}
  lookOut();C.came=[];C.gone=[];toDay();if(C.day<3)return playScene(C.day<2?'sunrise':'day2',C.day<2?null:()=>openCamp('dawn'));
- const open=()=>openCamp('dawn'),next=C.near?()=>playScene('passed',open):open,news=newsScene(),out=news?()=>playScene(news,next):next,then=came.length?()=>playScene('came',out,came):out;C.near='';gone.length?playScene('gone',then,gone):then();
+ const open=()=>openCamp('dawn'),next=C.near?()=>playScene('passed',open):open,news=newsScene(gone.length),out=news?()=>playScene(news,next):next,then=came.length?()=>playScene('came',out,came):out;C.near='';gone.length?playScene('gone',then,gone):then();
 }
 /* ----- jobs: one a day for each person. Scrap for them is set aside at once, and they are done as night falls ----- */
 const damaged=()=>WINS.some((w,i)=>S.rooms[w.room]&&(S.camp.boards[i]??6)<6),/* Marta and Owen make things cheaper for the whole house, whoever does the work, so two builds cost what the cards say */jobCost=k=>k==='board'?inHouse(MARTA)?0:1:k==='press'?2:k==='light'?LIGHTSAT[S.camp.light+1].cost-(inHouse(OWEN)?1:0):FIXUPS[k]?FIXUPS[k].cost-(inHouse(OWEN)?1:0):0;
@@ -247,12 +247,12 @@ function stayIn(){const C=S.camp;putAway();doJobs();if(!C.hungry)for(const q of 
 function toRaid(first){
  const C=S.camp;if(first&&C.trip){for(const k of GOODKEYS)C[k]+=C.trip.pack[k]||0;C.brought={...C.trip.pack};C.trip=null}if(!first&&C.step==='day'){putAway();doJobs();C.step='raid'}if(C.step==='raid')armUp();S.at='hide';S.round=raidHard()-1;S.sun=0;S.amm=C.step==='n1'||C.day<2?1e9:C.ammo;if(C.step!=='n1'){S.gren=2+C.fire;wear(C.me)}campSave();settleFloor();S.calm=C.step==='n1'?3.5:4.5;
  const folk=homeFolk(true),w=(folk.find(q=>q.w)||{}).w||WINS[0];S.p.x=7.5*TS;S.p.y=14.6*TS;if(C.step==='n1'){w.boards=3;S.p.x=9.5*TS;S.p.y=3.6*TS}
- S.pair={home:true,safe:false,w,folk,hello:C.step==='n1'?'I have this window. You take the rest.':lastNight()?'Every window. All of them. Go.':C.raids<2?'If somebody goes down, stand still beside them. You have 20 seconds.':'Here they come. Same windows as last time.',sent:0,came:0,theirs:0,t:0,over:false,gift:false};flow(true);camera();hud();if(first)playScene('arrive');
+ S.pair={home:true,safe:false,w,folk,hello:C.step==='n1'?'I have this window. Take the others.':lastNight()?'Everybody take a window.':C.raids<2?'If somebody goes down, stand still beside them. You have 20 seconds.':'Here they come. Same windows as last time.',sent:0,came:0,theirs:0,t:0,over:false,gift:false};flow(true);camera();hud();if(first)playScene('arrive');
 }
 /* ----- the last zombie of a fight has fallen ----- */
 function campClear(){
- const C=S.camp;S.phase='exit';S.quiet=CAMP.quiet;S.lag=0;if(S.pair&&S.pair.stray){S.pair.over=true;if(stray())tell(S.pair.folk[0].n,'That was all of them. Do you have a place? Somewhere with a door?',8)}
- if(raiding()){S.pair.over=true;S.sun=CAMP.sunup;campLight();say(talker(1,2,0)??C.me,lastNight()?'It\'s getting light. Listen. Do you hear that?':C.step==='n1'?'Listen. Nothing. Is that the sun?':'That was all of them. Look, it\'s getting light.',5);return}
+ const C=S.camp;S.phase='exit';S.quiet=CAMP.quiet;S.lag=0;if(S.pair&&S.pair.stray){S.pair.over=true;if(stray())tell(S.pair.folk[0].n,'That was the last one. Have you got somewhere to go?',8)}
+ if(raiding()){S.pair.over=true;S.sun=CAMP.sunup;campLight();say(talker(1,2,0)??C.me,lastNight()?'It\'s getting light. Do you hear that?':C.step==='n1'?'They\'ve stopped. It\'s getting light.':'That was the last one. It\'s getting light.',5);return}
  if(C.step==='n1'){if(C.leg<3)S.deal=1.2;else openExit();return}
  /* a floor gives its card the first time only */const T=C.trip,fresh=T.f>=C.places[T.k];if(MP.push)placeCans();C.took[T.k][T.f]++;if(fresh){C.places[T.k]=T.f+1;S.deal=1.2}else openExit();
 }
@@ -304,7 +304,7 @@ function stepCamp(dt){
  if(raiding()&&S.pair&&!(S.sun>0))for(const q of S.pair.folk){if(!q.dead||q.gone)continue;q.down-=dt;if(C.day<2)q.down=Math.max(q.down,8);
   const pal=S.pair.folk.some(o=>!o.dead&&!o.i&&hyp(o.x-q.x,o.y-q.y)<30);if(!p.moving&&by(q)<30||pal){if(!pal||by(q)<30)S.scan=q;q.up+=dt*(by(q)<30&&!p.moving?1:FIGHT.help);sfx('step',300);if(q.up>=CAMP.help){q.dead=false;q.down=q.up=0;q.hp=q.max/2;sfx('up');float(q.x,q.y-34,q.n.toUpperCase()+' IS UP','#7dffa0',1);continue}}
   if(q.down<=0){q.gone=true;C.folk[q.id].alive=false;sfx('no');float(q.x,q.y-34,(q.id?q.n.toUpperCase():'YOUR FRIEND')+' IS DEAD','#ff5a4a',1)}}
- if(athome()&&S.pair){S.pair.t+=dt;wander(dt);if(C.day===1&&!C.told.ready&&!WINS.some(w=>S.rooms[w.room]&&w.boards<6)){C.told.ready=1;C.boards=WINS.map(w=>w.boards);campSave();const i=talker(1,2)??0;say(i,'That will hold for now. They will come back tonight. Tell me when you are ready.',9)}}
+ if(athome()&&S.pair){S.pair.t+=dt;wander(dt);if(C.day===1&&!C.told.ready&&!WINS.some(w=>S.rooms[w.room]&&w.boards<6)){C.told.ready=1;C.boards=WINS.map(w=>w.boards);campSave();const i=talker(1,2)??0;say(i,'That\'ll hold. They\'ll be back tonight. Tell me when you\'re ready.',9)}}
  return false;
 }
 /* somebody at home went down */
@@ -395,8 +395,8 @@ function campInfo(){
  if(d(9.5,3.4)<44)return{t:lastNight()?'The last night':'Go out tonight',ok:true,go(){openCamp('night')}};
  return null;
 }
-const CHAT={3:['Let me see that arm. The other one.','Sleep is medicine too. The cheap kind.'],4:['Somebody ate the good beans. I am not angry.','Salt. If you see salt, bring salt.'],5:['Third window from the stove. That is the good one.','You breathe too much when you aim.'],6:['I could carry that stove, you know. Not far.','Ten years of pianos. This is easier.'],7:['I still wake up running.','The trail is quicker if you don\'t look back.'],8:['Brass, powder, patience. Mostly patience.','Don\'t smoke near my bench.'],9:['Behind the third shelf. It\'s always behind the third shelf.','I found this place twice before you did.'],10:['I sang in a choir. No, I won\'t.','Quiet night. I don\'t trust it.'],0:['I had a better chair at the front desk.','Bring back something that isn\'t beans.'],1:['I was a nurse on this floor. The coffee was worse then.','I count the boards at night. It helps.','If you see a red scarf out there, leave it where it is.','The ward still smells the same.'],2:['I used to fix elevators. Nobody has asked me about elevators in a while.','The leg is better. Don\'t tell Marta I walked on it.','A generator is just an engine that stays home.','Forty of us went to that hotel. I only came for the bar.']};
-function chat(i){const C=S.camp,l=CHAT[i],n=C.told['c'+i]|0,low=C.food<foodNeed();C.told['c'+i]=n+1;say(i,low&&n%2===0?'We don\'t have enough food for tomorrow. Somebody has to go out.':l[n%l.length],6)}
+const CHAT={3:['Show me that arm. The other one.','Get some sleep. I can\'t fix tired.'],4:['It\'s beans again. Sorry.','If you see salt, bring it.'],5:['Third window from the stove. I want that one.','You hold your breath when you shoot. Don\'t.'],6:['Give me something to do. I don\'t like sitting.','Everything here is lighter than a piano.'],7:['I still wake up running.','Don\'t look back out there. It slows you down.'],8:['Bring me brass. I can use all of it.','Don\'t smoke near my bench.'],9:['Check behind things. People hide the good stuff.','Somebody lived here before us. They left in a hurry.'],10:['It was just me for a while. This is better.','Quiet night. I don\'t like it.'],0:['I keep thinking about the bus.','Go careful. I\'ll watch the door.'],1:['I was a nurse here. This was my floor.','I count the boards at night. Then I count them again.','If you see a red scarf out there, leave it.','If somebody knocks, wake me.'],2:['I fixed elevators. Nobody needs one now.','The leg\'s better. Don\'t tell Marta I walked on it.','The generator runs rough. It\'ll last.','Forty of us at that hotel. I knew three names.']};
+function chat(i){const C=S.camp,l=CHAT[i],n=C.told['c'+i]|0,low=C.food<foodNeed();C.told['c'+i]=n+1;say(i,low&&n%2===0?'There\'s no food for tomorrow. Somebody has to go.':l[n%l.length],6)}
 /* ----- in the room: containers, loose things, who is down, and the shut doors ----- */
 const DOORSET='bcd';
 function drawCamp(ox,oy){
