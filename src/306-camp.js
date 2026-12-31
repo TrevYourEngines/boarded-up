@@ -184,9 +184,9 @@ const stray=()=>S.pair&&S.pair.stray>0&&!S.pair.asked?S.pair.folk.find(q=>!q.dea
 function bringHome(){const C=S.camp,q=stray();if(!q)return;const i=S.pair.stray,f=C.folk[i];S.pair.asked=true;f.met=f.alive=true;f.hp=Math.round(clamp(100*q.hp/q.max,40,100));f.job='rest';C.came.push(i);C.sign=null;tell(q.n,'A stove? A door that shuts? I will find my way. See you at sunrise.',6);sfx('up');const E=DOORS.a.t[1];sendTo(q,E.x,E.y+1,80);q.leave=true}
 /* ----- the days ----- */
 function toDay(){
- const C=S.camp;C.step='day';C.trip=null;S.sayT=0;S.at='hide';S.round=1;S.sun=0;S.gren=2;S.points=0;S.amm=C.ammo;wear(C.me);settleFloor();S.phase='day';S.calm=0;S.p.x=6.5*TS;S.p.y=15.2*TS;
+ const C=S.camp;C.step='day';C.trip=null;S.sayT=0;S.at='hide';S.round=1;S.sun=0;S.gren=2;S.points=0;S.amm=C.ammo;const news=armUp();wear(C.me);settleFloor();S.phase='day';S.calm=0;S.p.x=6.5*TS;S.p.y=15.2*TS;
  if(C.day===1&&!C.told.boards){/* the first morning shows what boards are for */C.told.boards=1;let n=0;for(const w of WINS)if(S.rooms[w.room]&&n<3){w.boards=0;n++}C.boards=WINS.map(w=>w.boards)}
- S.pair={safe:true,home:true,ws:[],folk:homeFolk(false),hello:'',theirs:0,t:0};campSave();flow(true);camera();hud();
+ S.pair={safe:true,home:true,ws:[],folk:homeFolk(false),hello:'',theirs:0,t:0};if(C.report)for(const i in news)C.report.push(`${+i?FOLK[i].n:'Your friend'} took the ${news[i]} from the rack.`);campSave();flow(true);camera();hud();
 }
 const say=(i,t,s=7)=>{S.who=FOLK[i].n;S.said=S.line=t;S.sayT=s;S.pa=S.own=S.crackle=false;sfx('step')};
 const talker=(...l)=>l.find(i=>S.camp.folk[i].alive&&i!==S.camp.me);
@@ -242,7 +242,7 @@ function goOut(k,who,ammo){
 }
 function stayIn(){const C=S.camp;putAway();doJobs();if(!C.hungry)for(const q of aliveFolk())q.f.hp=Math.min(fullOf(q.f),q.f.hp+25);nightEnds('stay',0)}
 function toRaid(first){
- const C=S.camp;if(first&&C.trip){for(const k of GOODKEYS)C[k]+=C.trip.pack[k]||0;C.brought={...C.trip.pack};C.trip=null}if(!first&&C.step==='day'){putAway();doJobs();C.step='raid'}S.at='hide';S.round=raidHard()-1;S.sun=0;S.amm=C.step==='n1'||C.day<2?1e9:C.ammo;if(C.step!=='n1'){S.gren=2+C.fire;wear(C.me)}campSave();settleFloor();S.calm=C.step==='n1'?3.5:4.5;
+ const C=S.camp;if(first&&C.trip){for(const k of GOODKEYS)C[k]+=C.trip.pack[k]||0;C.brought={...C.trip.pack};C.trip=null}if(!first&&C.step==='day'){putAway();doJobs();C.step='raid'}if(C.step==='raid')armUp();S.at='hide';S.round=raidHard()-1;S.sun=0;S.amm=C.step==='n1'||C.day<2?1e9:C.ammo;if(C.step!=='n1'){S.gren=2+C.fire;wear(C.me)}campSave();settleFloor();S.calm=C.step==='n1'?3.5:4.5;
  const folk=homeFolk(true),w=(folk.find(q=>q.w)||{}).w||WINS[0];S.p.x=7.5*TS;S.p.y=14.6*TS;if(C.step==='n1'){w.boards=3;S.p.x=9.5*TS;S.p.y=3.6*TS}
  S.pair={home:true,safe:false,w,folk,hello:C.step==='n1'?'I have this window. You take the rest.':C.raids<2?'If somebody goes down, stand still beside them. You have 20 seconds.':'Here they come. Same windows as last time.',sent:0,came:0,theirs:0,t:0,over:false,gift:false};flow(true);camera();hud();if(first)playScene('arrive');
 }
@@ -317,8 +317,23 @@ function campDown(){
 function moveMods(from,to){to.m=to.m||{};for(const k of MODS)while(mod(from,k)&&takes(to,k)){to.m[k]=mod(to,k)+1;from.m[k]--;if(!from.m[k])delete from.m[k]}to.mag=maxMag(to);from.mag=Math.min(from.mag,maxMag(from))}
 /* a gun card. i 0 leaves your gun in your hands and carries the new one home */
 function campGun(id,i=1){const T=S.camp.trip,g=mkGun(id),old=S.guns[1];if(!old)return give(id);if(T&&i===0){g.m={};T.guns.push(g);return}moveMods(old,g);S.guns[1]=g;S.cur=1;S.reload=0;S.cd=.25;(T?T.guns:S.camp.rack).push(old)}
-/* the n-th gun on the rack for this person. Theirs takes its place */
-function takeRack(i,n){const C=S.camp,f=C.folk[i],[g]=C.rack.splice(n,1),old=f.guns[1];if(!g)return;if(old){moveMods(old,g);C.rack.splice(n,0,old)}else g.mag=maxMag(g);f.guns[1]=g;if(i===C.me){S.guns=f.guns;S.cur=1;S.reload=0}}
+/* how good a gun is in the hands of the others, who never run out of bullets */
+const gunWorth=w=>{const G=GUNS[w.id];return G.dmg*(G.pel||1)*G.rate*(w.up?1.4:1)};
+/* everybody but you takes the best gun on the rack if it beats their own, worst armed first. Attachments stay on the gun, because only you use them.
+   keep: somebody whose gun you picked just now. Gives back who took what */
+function armUp(keep=-1){
+ const C=S.camp,news={},worth=q=>q.f.guns[1]?gunWorth(q.f.guns[1]):0;
+ for(let n=0;n<40&&C.rack.length;n++){const b=C.rack.reduce((a,w,i)=>gunWorth(w)>gunWorth(C.rack[a])?i:a,0),q=aliveFolk().filter(q=>q.i!==keep&&(q.i!==C.me||!q.f.guns[1])).sort((a,b)=>worth(a)-worth(b))[0];if(!q||worth(q)>=gunWorth(C.rack[b]))break;
+  const[w]=C.rack.splice(b,1);w.mag=maxMag(w);if(q.f.guns[1])C.rack.push(q.f.guns[1]);q.f.guns[1]=w;news[q.i]=gname(w);if(q.i===C.me)S.cur=1}
+ return news;
+}
+/* every gun in the house this person could take, the best first: from the rack, or out of somebody's hands. who is -1 on the rack */
+const houseGuns=i=>[...S.camp.rack.map((w,n)=>({w,n,who:-1})),...aliveFolk().filter(q=>q.i!==i&&q.f.guns[1]).map(q=>({w:q.f.guns[1],n:1,who:q.i}))].sort((a,b)=>gunWorth(b.w)-gunWorth(a.w)||a.who-b.who);
+/* the n-th of them for this person. Attachments move over, their old gun goes on the rack, and whoever lost one takes the next best */
+function takeRack(i,n){
+ const C=S.camp,f=C.folk[i],o=houseGuns(i)[n];if(!o)return;const old=f.guns[1],g=o.w;(o.who<0?C.rack:C.folk[o.who].guns).splice(o.n,1);if(o.who===C.me)S.cur=0;
+ if(old){moveMods(old,g);C.rack.push(old)}else g.mag=maxMag(g);f.guns[1]=g;if(i===C.me){S.guns=f.guns;S.cur=1;S.reload=0}armUp(i);
+}
 /* ----- ammo. The pistol never needs any. A reload pays for the bullets it puts in ----- */
 const freeAmmo=w=>w.id==='pistol'||S.amm>1e6,ammoFor=w=>(1-w.mag/maxMag(w))/CAMP.per[w.id],magsLeft=()=>{const w=S.guns.find(q=>q.id!=='pistol');return w&&S.amm<1e6?Math.floor(S.amm*CAMP.per[w.id]+1e-6):-1};
 function canLoad(w){

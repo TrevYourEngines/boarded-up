@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.40.0 - 2026-12-31
+
+- Daybreak: the other survivors take the best gun you haven't picked, by themselves. The morning says who took what.
+- Daybreak: when you choose a gun for a trip, you see every gun in the house and who has it. Take one, and they switch to the next best.
+
 ## 1.39.0 - 2026-12-30
 
 - Daybreak: the sunrise is softer. Low sun puts small patches of window light on the floor, or thin slits when the window is boarded up, and it all comes from one side. Moonlight fades as the sun comes up.
