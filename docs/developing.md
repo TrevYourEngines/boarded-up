@@ -19,7 +19,7 @@ All the files in `src/` share one scope, so a `const` must come before the file 
 
 1. Edit `src/`.
 2. Run `python3 build.py`. For an error with real line numbers, run `python3 build.py --readable`, and build again without it before you release.
-3. Run `python3 check.py`. To repeat only some checks, name them: `python3 check.py uitest sizes`. After a new button or readout, `uitest` matters most.
+3. Run `python3 check.py`. To repeat only some checks, name them: `python3 check.py uitest sizes`. "Testing" below says which checks a change needs.
 
 ## The start screen
 
@@ -125,6 +125,37 @@ Refresh the design guide only from the newest `main`.
 Two changelog entries with the same number merge without a conflict, so read the headings after a merge.
 
 Keep test pictures out of the repository.
+
+## Testing
+
+`check.py` runs every check, four at a time, in about four minutes. All of them must be clean before a release. While you work, run only the ones your change touches.
+
+### What each kind of change needs
+
+- **A rule, a number or a new thing to play:** a check in `tests/` that fails if it breaks. Extend the one that covers that part of the game, or add a file and its name to `JOBS` in `check.py`.
+- **A bug:** first make it happen in a check, then fix it. The check stays.
+- **Art:** pictures from the game itself, before and after, in play at phone size with the survivor beside the new thing. Look at them yourself. Looks must not change play, so tiles, collisions and `Math.random` stay as they were.
+- **A screen, a button or a readout:** `uitest` and `sizes`. It has to fit from 320 pixels wide up to a computer, upright and sideways, for the left hand too. With a controller, `padtest`.
+- **Balance:** bots on the old build and the new one, with the same settings. See below.
+- **Saved data:** open a save from the released version in the new build. `saves` covers runs, `camp` covers Daybreak.
+- **Something drawn every frame:** measure the time a frame takes, before and after, with `gprof.js`. For what is painted once for each floor, `dprof.js`.
+
+### Writing a check
+
+- Use `tests/lib.js` for the browser and the page. Print `BAD` and what went wrong, because `check.py` looks for that word and for a failed exit.
+- Drive the game through `__game` step by step, not by waiting for real time.
+- Fix the random numbers, or run enough tries that luck can't decide it.
+- Never loosen or remove a check to get a release out. If a rule changed on purpose, change the check and `design.md` together.
+
+### What bots can and can't tell
+
+- `GAME=/path/to/old.html` runs most of them on another build. Give the number of runs and the error with a result, and treat a difference inside the error as none.
+- Test with a player who stands still too. Bots that move well can hide a mode that plays itself.
+- They never get bored, seldom shop, and keep their distance, so they can't judge fun, prices or shotguns.
+
+### What only a phone can tell
+
+Stutter, sound, touch and how it feels aren't proven by a check here. Say in the report what wasn't tried on a real phone. If the answer matters to the design, add the question to `to-try.md`.
 
 ### Checks that can fail by chance
 
