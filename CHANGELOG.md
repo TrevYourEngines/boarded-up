@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.42.0 - 2026-12-31
+
+- Daybreak: about half as much food to find. Five floors of the hotel now hold about 7 food, down from 16, and other places seldom have any.
+- Daybreak: when the house has plenty of something, trips turn up less of it on the side and more of what you are short of.
+
 ## 1.41.0 - 2026-12-31
 
 - The readouts over the game look the same in Night shift, Daybreak and Holdout, and no longer cover each other. Attachments are under your gun, and Holdout has the health bar at the top too.

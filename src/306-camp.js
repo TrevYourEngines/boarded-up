@@ -7,12 +7,12 @@ const LEGS=['d0','d2s','w1','w2'];
 /* what the first night's floors hold, in all. Together with the start stores it is a little more than a day needs */
 const FIRST=[{food:1},{food:2},{scrap:4},{ammo:2,fuel:1}];
 /* what each place mostly holds, its floors, and the Night shift floor its first one is as hard as on the second day. boss is the one that waits on the fifth floor. Every trip starts on the first floor */
-const PLACES={hotel:{n:'The hotel',pin:'Hotel',s:'the hotel',get:'food',say:'The easiest place.',floors:['d0','d1s','d2s','d3s','d9'],at:2,boss:0},cellars:{n:'The flooded under',pin:'Pipes',s:'the flooded under',get:'scrap',say:'Harder than the hotel.',floors:['d4s','d5s','d6s','d8','d7'],at:4,boss:3},
+const PLACES={hotel:{n:'The hotel',pin:'Hotel',s:'the hotel',get:'food',say:'The easiest place.',haul:[3,3,3,3,4],floors:['d0','d1s','d2s','d3s','d9'],at:2,boss:0},cellars:{n:'The flooded under',pin:'Pipes',s:'the flooded under',get:'scrap',say:'Harder than the hotel.',floors:['d4s','d5s','d6s','d8','d7'],at:4,boss:3},
  woods:{n:'The woods',pin:'Woods',s:'the woods',get:'fuel',say:'Dark and foggy.',floors:['w1','w2','w3','w4','w5'],at:3,boss:4},train:{n:'The stalled train',pin:'Train',s:'the train',get:'ammo',say:'The hardest place, with no way back.',floors:['t1','t2','t3','t4','t5'],at:4,boss:5}};
 const GOODS={food:['Food','#e0703a'],scrap:['Scrap','#a9b6c4'],ammo:['Ammo','#e0c04a'],fuel:['Fuel','#e0483a']},GOODKEYS=Object.keys(GOODS);
-/* haul: what a floor's search spots hold in all, first floor to fifth. main: how much of it is what the place is for. first: how much more its boss guards, once. back: days until a cleared floor holds 1 more again, up to what it held at first. harder: days until every place is one floor harder. scan: seconds beside one. quiet: after the last zombie, before more come.
+/* haul: what a floor's search spots hold in all, first floor to fifth, where a place has no haul of its own. main: how much of it is what the place is for. food: how often the hotel has a second container of food on a floor. rare: how often a side find that is food, or that the house has lots of, becomes something else. first: how much more its boss guards, once. back: days until a cleared floor holds 1 more again, up to what it held at first. harder: days until every place is one floor harder. scan: seconds beside one. quiet: after the last zombie, before more come.
    down: seconds to help somebody up. per: full magazines in one ammo, about the same damage from each gun. cap: what a pack holds */
-const CAMP={haul:[3,3,4,4,5],main:.6,first:3,back:4,harder:3,scan:2,quiet:20,down:20,help:2,cap:12,risk:3,night:2,near:18,fire:2,side:.65,crew:10,pace:2.4,sunup:7,loot:{ammo:2,scrap:2},jobs:3,house:6,sign:.6,signs:3,per:{pump:4,magnum:10,smg:7,nail:7,bolt:7,semi:10,auto:4,ar:6,arc:1,lmg:2}};
+const CAMP={haul:[3,3,4,4,5],main:.6,food:.45,rare:.75,lots:8,first:3,back:4,harder:3,scan:2,quiet:20,down:20,help:2,cap:12,risk:3,night:2,near:18,fire:2,side:.65,crew:10,pace:2.4,sunup:7,loot:{ammo:2,scrap:2},jobs:3,house:6,sign:.6,signs:3,per:{pump:4,magnum:10,smg:7,nail:7,bolt:7,semi:10,auto:4,ar:6,arc:1,lmg:2}};
 /* the attack risk. noise grows by night each night and by 1 for each floor of a trip, and each noise is risk percent. loot: what an attack leaves behind. side: how much of a wave comes through its two rooms. crew: zombies for each person in the house, and pace: they also come faster the more people there are. sunup: seconds a sunrise takes. near: a miss by less than this many percent is told the next morning */
 /* light: the rooms the generator can open, and what each step costs, once. Light stays on */
 const LIGHTSAT=[{fuel:0},{n:'One bulb',fuel:1,cost:4,d:'Two bright rooms, so everyone aims farther at home.'},
@@ -57,7 +57,7 @@ const packCap=()=>(S.camp.built.pack?16:CAMP.cap)+(S.camp.me===REED?4:0),packed=
 const nightNo=()=>S.camp.day+1;
 /* how many times each floor of each place was cleared lately. Each time leaves 1 less to find */
 const noTook=o=>Object.fromEntries(Object.keys(PLACES).map(k=>[k,[0,1,2,3,4].map(i=>o&&o[k]&&isNum(o[k][i])?Math.max(0,o[k][i]):0)]));
-const haulOf=(k,f)=>{const C=S.camp;return Math.max(1,CAMP.haul[f]-C.took[k][f])+(f===4&&C.places[k]<5?CAMP.first:0)},stock=k=>CAMP.haul.reduce((n,h,f)=>n+Math.max(1,h-S.camp.took[k][f]),0)/CAMP.haul.reduce((a,b)=>a+b,0);
+const haulAt=k=>PLACES[k].haul||CAMP.haul,haulOf=(k,f)=>{const C=S.camp;return Math.max(1,haulAt(k)[f]-C.took[k][f])+(f===4&&C.places[k]<5?CAMP.first:0)},stock=k=>haulAt(k).reduce((n,h,f)=>n+Math.max(1,h-S.camp.took[k][f]),0)/haulAt(k).reduce((a,b)=>a+b,0);
 function startCamp(){
  CFG.mode='night';newGame(MODES.dawn);
  S.camp={v:1,step:'n1',leg:0,day:0,me:0,points:0,food:1,scrap:4,ammo:3,fuel:1,noise:0,light:0,luck:1,fire:0,built:{},rack:[],boards:[],folk:FOLK.map((q,i)=>({alive:i<3,met:i<3,hp:100,c:{},guns:[mkGun('pistol'),...q.gun?[mkGun(q.gun)]:[]],armor:0,job:'rest'})),places:Object.fromEntries(Object.keys(PLACES).map(k=>[k,0])),took:noTook(),trip:firstPack(),lost:null,sign:null,came:[],gone:[],raids:0,kills:0,trips:0,told:{}};
@@ -263,11 +263,13 @@ function raidOver(){
 /* ----- searching. A few containers hold what the place is for, and each has a small light that blinks until it is empty ----- */
 function placeCans(){
  if(S.camp.step==='n1')return firstCans();const C=S.camp,T=C.trip,P=PLACES[T.k];/* the carriages of the train shut behind you, so what it holds is in the last one, once that is clear */if(MP.push&&S.phase!=='exit'){S.cans=[];return}
- const all=haulOf(T.k,T.f)+(C.me===TAMSIN?1:0),o=GOODKEYS.filter(k=>k!==P.get);let n=Math.min(all,3+ri(2)),at=[];while(n&&!(at=wallSpots(n)).length)n--;const m=n===2?1+ri(2):Math.ceil(n*CAMP.main),odd=ri(3);
- S.cans=at.map(([x,y],i)=>({x:x*TS+12,y:y*TS+12,k:i<m?P.get:o[(odd+i)%3],n:Math.floor(all/n)+(i<all%n?1:0),t:0,full:0,v:i}));
+ const all=haulOf(T.k,T.f)+(C.me===TAMSIN?1:0),o=GOODKEYS.filter(k=>k!==P.get);let n=Math.min(all,3+ri(2)),at=[];while(n&&!(at=wallSpots(n)).length)n--;const m=n===2?1+ri(2):P.get==='food'?1+(rnd()<CAMP.food):Math.ceil(n*CAMP.main),odd=ri(3),/* side finds are seldom food, or what the house already has plenty of */lots=k=>k==='food'||C[k]>=CAMP.lots,other=i=>{const k=o[(odd+i)%3],l=o.filter(q=>!lots(q));return lots(k)&&l.length&&rnd()<CAMP.rare?l[ri(l.length)]:k};
+ S.cans=at.map(([x,y],i)=>({x:x*TS+12,y:y*TS+12,k:i<m?P.get:other(i),n:Math.floor(all/n)+(i<all%n?1:0),t:0,full:0,v:i}));
+ /* one food in a container at most. The rest of what the floor holds is something else */
+ const rest=S.cans.filter(q=>q.k!=='food');if(rest.length)for(const q of S.cans)if(q.k==='food')while(q.n>1){q.n--;rest[ri(rest.length)].n++}
  /* sometimes one loose thing of another kind, to walk over */
  const free=[];for(let i=0;i<FLOW.length;i++)if(FLOW[i]>5&&at_(i)==='.'&&!WINS.some(w=>hyp(w.x-i%COLS,w.y-(i/COLS|0))<2.2))free.push(i);
- for(let i=ri(2);i--&&free.length;){const q=free[ri(free.length)],o=GOODKEYS.filter(k=>k!==P.get);S.loose.push({x:X_(q),y:Y_(q),k:C.fuel<3&&rnd()<.5?'fuel':o[ri(o.length)],n:1})}
+ for(let i=ri(2);i--&&free.length;){const q=free[ri(free.length)];S.loose.push({x:X_(q),y:Y_(q),k:C.fuel<3&&rnd()<.5?'fuel':other(ri(3)),n:1})}
  /* whoever died here still has their pack */
  if(C.lost&&C.lost.k===T.k&&(C.lost.f||0)===T.f&&free.length){const far=free.filter(i=>FLOW[i]>8),q=(far.length?far:free)[ri((far.length?far:free).length)];S.cans.push({x:X_(q),y:Y_(q),lost:C.lost,k:'food',n:1,t:0,full:0,v:9})}
 }
