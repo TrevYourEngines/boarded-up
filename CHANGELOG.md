@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.54.0 - 2026-12-31
+
+The tower stands in a city, and it gets smaller below you as you climb.
+
+- The front lobby is on a street corner, with parked cars, lamps, a police car and a road block.
+- From the floors above you look down on the same streets: houses, a church and a fire on the left, a park with a pond on the right, a parking lot behind. Each floor shows them smaller, and more of the city behind them.
+- Only the drawing changed.
+
 ## 1.53.0 - 2026-12-31
 
 There is a railway around the train station and the switchyard, not only gravel.
