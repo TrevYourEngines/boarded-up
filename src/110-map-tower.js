@@ -1,6 +1,4 @@
 /* ===== The tower, floors 21 to 25, going up. glass: panes you can see and shoot through until they break. lifts: elevator doors in the wall ===== */
-Object.assign(FURN,{
- mast({R},X,Y,w,h){R(X+2,Y+h-2,w,5,'#0006');R(X,Y+2,w,h-4,'#0d0b10');R(X+1,Y+3,w-2,h-6,'#4a5058');R(X+1,Y+3,w-2,2,'#6a7280');const a=X+w/2|0;for(let i=0;i<8;i++){R(a-8+i,Y-i*8-4,2,9,'#a83038');R(a+7-i,Y-i*8-4,2,9,'#a83038');R(a-7+i,Y-i*8-2,15-i*2,2,i&1?'#e8e4d4':'#a83038')}R(a-1,Y-72,3,12,'#c8ccd0');R(a-2,Y-75,5,4,'#ff4a3a');R(X+6,Y+6,20,11,'#1c2026');R(X+8,Y+8,9,5,'#ffb14a');R(X+20,Y+8,3,3,'#5dff8a');R(X+w-16,Y+4,3,9,'#c8ccd0');R(X+w-18,Y,7,6,'#0d0b10');R(X+w-17,Y+1,5,4,'#8a9298')}});
 const CITY=(K,X,Y,x,y)=>{const{R,r}=K;let near=false;for(const w of WINS)if(Math.abs(w.x-w.nx-x)+Math.abs(w.y-w.ny-y)<=1||(Math.abs(w.x-w.nx*2-x)<=1&&Math.abs(w.y-w.ny*2-y)<=1))near=true;
  if(near){R(X,Y,TS,TS,'#3a3f48');for(let i=0;i<4;i++)R(X,Y+i*6,TS,1,'#565d69');R(X,Y,2,TS,'#c8902c');return true}
  const f=MP.talls?MP.floors.findIndex(q=>y<q[1]):0,s=MP.talls?MP.talls[f]:MP.tall;if(s){K.g.drawImage(cityPic(...MP.floors[f],s),X,Y,TS,TS,X,Y,TS,TS);return true}

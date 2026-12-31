@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.59.0 - 2026-12-31
+
+The furniture on every level has depth, like the machines and doors.
+
+- Tables, counters, desks, benches, couches, bars, sinks, stoves, washing machines and vending machines show a top and a front, and what stands on them stands up.
+- The hospital's garage has a real wrecked car, and the weapon crates have lids. The hotel's piano stands on legs.
+- The ballroom's bar has its full row of bottles again, and the pumps in the labs are glass vats, as they were meant to be.
+- Only the drawing changed.
+
 ## 1.58.1 - 2026-12-31
 
 - Daybreak: the tower now holds mostly scrap instead of ammo. The train is the place for ammo.

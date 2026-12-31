@@ -3,14 +3,6 @@
    Each of the four has one hazard, and turning on the power tames it: rising water, fog, a loose wagon, elevators. What they do is in 305-play-holdout.js.
    sfx: the end of the name its best round is saved under. on: what floats up when the power comes on. hazard: its line in How to play. */
 const HELD=@@holdout.json@@;
-Object.assign(FURN,{
- pump({R},X,Y,w,h){R(X+3,Y+h-3,w-2,7,'#0006');R(X,Y-6,w,h+4,'#0d0b10');R(X+2,Y+h-14,w-4,10,'#4a4f55');R(X+2,Y+h-14,w-4,1,'#7a8088');R(X+4,Y-4,w-8,h-10,'#2f6a5c');R(X+4,Y-4,w-8,3,'#5a9a88');for(let i=0;i<5;i++)R(X+8,Y+3+i*5,15,2,'#1f4a40');
-  R(X+26,Y+1,17,17,'#0d0b10');R(X+27,Y+2,15,15,'#a83a34');R(X+31,Y+6,7,7,'#2f6a5c');R(X+34,Y+2,1,15,'#d86a5a');R(X+27,Y+9,15,1,'#d86a5a');R(X+28,Y+22,12,10,'#0d0b10');R(X+29,Y+23,10,8,'#e8e2cf');R(X+33,Y+24,1,5,'#c8302c');R(X+6,Y+h-11,w-12,3,'#c8902c')},
- pew({R},X,Y,w,h){R(X+2,Y+h-3,w-2,6,'#0006');R(X,Y-6,w,h+4,'#0d0b10');R(X+1,Y-5,w-2,11,'#7a4e30');for(let i=0;i<2;i++)R(X+1,Y-5+i*6,w-2,1,'#a87444');R(X+1,Y+7,w-2,8,'#93623e');R(X+1,Y+7,w-2,1,'#c08a58');R(X+1,Y+16,w-2,3,'#4a2f1e');for(let i=0;i<=w/48;i++)R(X+2+i*(w-8)/(w/48),Y-6,4,24,'#3a3a40')},
- pew2({R},X,Y,w,h){R(X+4,Y+h-3,w-4,6,'#0006');R(X+2,Y-4,20,h+3,'#0d0b10');R(X+3,Y-3,6,h+1,'#7a4e30');R(X+3,Y-3,1,h+1,'#a87444');R(X+10,Y-3,11,h+1,'#93623e');R(X+15,Y-3,1,h+1,'#4a2f1e');for(let i=0;i<=h/36;i++)R(X+2,Y-3+i*(h-6)/(h/36),20,3,'#3a3a40')},
- /* the ticket booth: a tiled roof seen from above, two lit windows on the near side */
- kiosk({R},X,Y,w,h){R(X+3,Y+h-2,w,6,'#0006');R(X,Y-10,w,h+9,'#0d0b10');R(X+1,Y-9,w-2,h-28,'#5a2f2a');for(let i=0;i<(h-28)/7;i++)R(X+1,Y-9+i*7,w-2,1,'#7f463c');R(X+1,Y+h-37,w-2,3,'#c9a04e');R(X+1,Y+h-34,w-2,32,'#8a6240');for(let i=0;i<w/12;i++)R(X+1+i*12,Y+h-14,1,12,'#6b4630');R(X+1,Y+h-15,w-2,2,'#c9a04e');
-  for(const a of[8,w/2+4]){R(X+a,Y+h-31,w/2-12,15,'#0d0b10');R(X+a+1,Y+h-30,w/2-14,13,'#ffd98a');for(let i=0;i<4;i++)R(X+a+6+i*8,Y+h-30,1,13,'#8a6a34')}R(X+w/2-3,Y+h-28,6,9,'#e8e2cf')}});
 /* a flight of three-wide stairs, up into the light or down into the dark */
 const flight=({R},x,y,up,q='#6a7078')=>{const X=x*TS,Y=y*TS;for(let i=0;i<8;i++){const l=up?1.3-i*.03:1.1-i*.13,k=up?7-i:i;R(X,Y+k*6,72,6,shade(q,l));R(X,Y+k*6,72,1,shade(q,l*1.4));R(X+4,Y+k*6+1,64,1,'#d8a82e55');R(X,Y+k*6+5,72,1,'#0006')}for(const a of[0,68]){R(X+a,Y,4,48,'#0d0b10');R(X+a+1,Y,2,48,'#a8b0b8')}};
 const gravel=({R,r},X,Y,a,b)=>{R(X,Y,TS,TS,a);for(let i=0;i<10;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,b[r()*3|0])};

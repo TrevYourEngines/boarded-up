@@ -2,11 +2,6 @@
    push: rooms are cleared one after another. moving: the ground outside rolls by (292-moving-train.js). depart: it stands at the platform first. brake: it stops once the floor is clear =====
    A door (tiles b, c, d) unlocks when a carriage is clear and you lock it behind you. Zombies break in through the windows from the trackside */
 Object.assign(FURN,{
- /* a counter along the carriage: polished top with a brass rail, glasses and bottles down its length, stools on the aisle side */
- bar({R},X,Y,w,h){R(X+2,Y+h-3,w,6,'#0006');R(X,Y-5,w,h+4,'#0d0b10');R(X+1,Y-4,w-2,h-6,'#7a4424');R(X+1,Y-4,w-2,2,'#a86a3c');R(X+4,Y-1,w-14,h-12,'#8f5430');for(let i=0;i<h/20-1;i++)R(X+8+i%2*9,Y+8+i*20,1,12,'#7f4829');R(X+w-8,Y-4,3,h-6,'#c9a04e');R(X+w-8,Y-4,1,h-6,'#f0cf84');
-  R(X+1,Y+h-10,w-2,8,'#4a2814');for(let i=0;i<2;i++){R(X+4+i*(w-6)/2,Y+h-8,(w-14)/2,5,'#5f3620');R(X+4+i*(w-6)/2,Y+h-8,(w-14)/2,1,'#8a5632')}
-  for(let i=0;i<h/24;i++){const y=Y+2+i*22,q=['#3f8a5a','#c8902c','#8a2f38','#5f98ac'][i%4];for(const a of[6,14]){R(X+a-1,y-1,7,13,'#0d0b10');R(X+a,y+2,5,9,a>6?shade(q,.8):q);R(X+a+1,y-1,3,4,shade(q,1.4));R(X+a,y+5,5,2,'#e8dcc0')}if(i%2){R(X+26,y+3,7,7,'#cfe0e8');R(X+27,y+5,5,4,'#c98a3a')}else{R(X+24,y+4,10,6,'#c9c4b4');R(X+25,y+5,8,1,'#8a8577')}}
-  for(let i=0;i<h/36-1;i++){const y=Y+12+i*36;R(X+w+3,y,13,13,'#0d0b10');R(X+w+4,y+1,11,10,'#8a2f33');R(X+w+5,y+2,7,2,'#b85a55')}},
  /* a single bed, its head against the side of the carriage, and a trunk at its foot. Some are left unmade */
  berth({R},X,Y,w,h){const s=X<8*TS,v=(X/TS+Y/TS*3|0)%4,M=(a,b,l,t,q)=>R(s?X+a:X+w-a-l,Y+b,l,t,q);M(2,22,49,5,'#0006');singleBed(M,v);standTrunk((a,b,l,t,q)=>M(51+a,b-5,l,t,q),['#7a5230','#3f5a4a','#6a3a34','#7a5230'][v])},
  loco({R},X,Y,w,h){R(X+4,Y+h-3,w,8,'#0007');R(X,Y-16,w,h+14,'#0d0b10');R(X+2,Y-14,w-4,h+4,'#1f3a34');R(X+2,Y-14,w-4,3,'#3f6a5e');R(X+w/2-9,Y-20,18,18,'#0d0b10');R(X+w/2-7,Y-18,14,14,'#2a2f36');R(X+w/2-4,Y-15,8,8,'#0a090d');for(let i=0;i<3;i++)R(X+3,Y+6+i*18,w-6,3,'#c8902c');R(X+4,Y+h-26,w-8,14,'#15202a');R(X+6,Y+h-24,9,5,'#5f7a86');R(X+2,Y+h-9,w-4,6,'#a83038');R(X+5,Y+h-8,6,4,'#ffe9a0');R(X+w-11,Y+h-8,6,4,'#ffe9a0')}});

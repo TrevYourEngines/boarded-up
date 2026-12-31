@@ -72,7 +72,7 @@ Floors 16 to 20 tell one story, so they always come in the same order, on later 
 
 ## Machines, wall decoration and doors
 
-`src/312-machines.js` draws the machines, benches and floor jobs. `standPic()` keeps one picture for each look, so give a new look its own key. What a map hangs in `hang` is drawn on a sheet of its own by `hung()` in `src/125-wall-art.js`, which adds the shadow, so a new piece doesn't draw one. Pictures use `framed()`. `drawDoors()` in `src/140-props-and-glows.js` draws every shut door and lets a door swing for a moment once it opens. That is only a drawing: you can walk through at once.
+`src/312-machines.js` draws the machines, benches and floor jobs. `standPic()` keeps one picture for each look, so give a new look its own key. What a map hangs in `hang` is drawn on a sheet of its own by `hung()` in `src/125-wall-art.js`, which adds the shadow, so a new piece doesn't draw one. Pictures use `framed()`. `src/124-solid-furniture.js` has the building blocks for furniture with a top and a front, `mass()`, `doors()`, `tube()` and `board()`, and most of the furniture itself. `drawDoors()` in `src/140-props-and-glows.js` draws every shut door and lets a door swing for a moment once it opens. That is only a drawing: you can walk through at once.
 
 ## Things that move by themselves
 

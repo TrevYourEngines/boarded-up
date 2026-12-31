@@ -71,11 +71,6 @@ Object.assign(FURN,{
   R(L-14,top-7,20,d+15,'#0d0b10');R(L-13,top-6,18,d+13,'#7c8084');R(L-13,top-6,18,3,'#a8acb0');R(L+2,top-6,3,d+13,'#565a5e');for(let i=0;i<5;i++)R(L-11+i*3,top+d+1-i%2*2,3,3,'#46603a');
   painted(K,L+l-12,top-2,26,d+6,({ball,dot,arc})=>{ball(11,22,9.4,21.4,'#a4a8ae');ball(12,22,6.6,17.4,'#0b0c10',{ink:0,flat:1});for(let i=0;i<5;i++)dot(9+i%2,9+i*4,1,3,'#22262c');dot(8,32,10,6,'#1f4450');dot(9,32,8,1,'#5f98a4');for(const[a,b]of[[4,10],[3,28],[5,35]])dot(a,b,3,2,'#5d8048')})},
  /* ----- the hotel ----- */
- /* top loaders with their backs to the wall behind them. One stands open */
- wash(K,X,Y,w,h){const{R}=K;R(X+2,Y+h-1,w-2,5,'#0005');for(let i=0;i<w/24;i++){const x=X+i*24,P=(a,b,l,t,q)=>R(x+a,Y+b,l,t,q),I='#0d0b10';P(0,1,24,h-1,I);P(1,2,22,h-4,'#d3dada');P(1,2,22,2,'#f2f6f4');P(1,2,1,h-4,'#eef2f0');P(22,2,1,h-4,'#98a4a6');
-   if(i===3){P(3,20,18,14,I);P(4,21,16,12,'#e6ecea');P(4,21,16,1,'#fff');P(3,5,18,15,I);P(4,6,16,13,'#8a989c');P(6,7,12,11,'#1c2a34');P(7,10,8,6,'#7a3a3e');P(11,9,5,5,'#5f7a9c');P(8,14,6,3,'#d8d2c0')}
-   else{P(3,6,18,27,'#aab6b8');P(4,7,16,25,'#e6ecea');P(4,7,16,1,'#fff');P(5,26,14,5,'#d0d8d8');P(8,8,8,2,'#7f8c90')}
-   P(1,h-12,22,1,'#8a989c');P(1,h-11,22,9,'#5a686e');P(1,h-11,22,1,'#8fa0a6');P(3,h-9,5,5,I);P(4,h-8,3,3,'#e6ecea');P(10,h-8,6,3,'#22343a');P(18,h-8,3,3,i&1?'#ff5a4a':'#5dff8a')}},
  /* barrels on their sides in a cradle. You see the staves, the hoops and a bit of the front with its tap */
  casks(K,X,Y,w,h){const{R}=K,n=w/24;R(X+2,Y+h-1,w-2,5,'#0006');R(X,Y+14,w,9,'#0d0b10');R(X+1,Y+15,w-2,7,'#4a2f1e');R(X+1,Y+15,w-2,1,'#7a5236');painted(K,X,Y-12,w,36,({poly,ball,line,dot})=>{for(let i=0;i<n;i++){const x=i*24+11.5;poly([[x-7,3],[x+7,3],[x+9.6,8],[x+10.8,15],[x+9.4,25],[x-9.4,25],[x-10.8,15],[x-9.6,8]],'#96653f',{n:.3});for(const a of[-6,-2,2,6])line(x+a*.85,4,x+a*1.1,24,'#6d452a');
    for(const[b,r]of[[6,8.4],[12,10],[19,10]]){dot(x-r,b,r*2+1,2,'#4a4a54');dot(x-r+2,b,5,1,'#8a8a94')}ball(x,26,9.4,6,'#4a4a54');ball(x,26,8,4.8,'#84573a',{ink:0});for(const a of[-4,0,4])line(x+a,22+Math.abs(a)*.3,x+a,30-Math.abs(a)*.3,'#5a3820');dot(x-1,26,3,3,'#e0b850');dot(x-.5,29,2,3,'#a8802f')}})},
