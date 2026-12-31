@@ -384,9 +384,27 @@ function drawSigns(ox,oy){
   R(0,0,20,20,'#0d0b10');R(1,1,18,18,on?'#7dde8a':can?'#ffc14a':'#6b7078');R(8,20,4,3,'#0d0b10');if(on){for(const[a,b]of[[4,9],[6,11],[8,13],[10,11],[12,9],[14,7]])R(a,b,3,3,'#0d0b10')}else for(let r=0;r<8;r++){const v=parseInt(JOBGLYPH[k].substr(r*2,2),16);for(let c=0;c<8;c++)if(v>>7-c&1)R(2+c*2,2+r*2,2,2,'#15110f')}}
  g.globalCompositeOperation='lighter';
 }
+/* ----- the pack: a button of its own at the top right on a trip. It opens once the floor is clear. The use key or button of a keyboard or controller opens it too, when there is nothing else to use ----- */
+const packQuiet=()=>onTrip()&&S.phase==='exit'&&!(S.deal>0);
+function openPack(){if(mode!=='play'||!onTrip())return;if(packQuiet())return openCamp('pack');sfx('no',150);if(!(S.shutT>S.t)){S.shutT=S.t+2;float(S.p.x,S.p.y-46,'CLEAR THE FLOOR FIRST','#ff8a5a',1)}}
+/* one dot is 2 screen pixels, as on the menu buttons */
+function packIcon(){
+ const c=mkc(34,34),K=c.getContext('2d'),R=(x,y,w,h,q)=>{K.fillStyle=q;K.fillRect(x*2,y*2,w*2,h*2)},O='#0d0b10',A='#6f7f42',L='#9dae62',D='#4d5a2c',B='#8a5a34',G='#ffd257';
+ R(6,0,5,1,O);R(5,1,2,2,O);R(10,1,2,2,O);R(7,1,3,1,B);/* the handle */
+ R(4,2,9,15,O);R(3,3,11,14,O);R(0,8,3,8,O);R(14,8,3,8,O);R(1,9,2,6,D);R(14,9,2,6,D);R(1,9,2,1,A);R(14,9,2,1,A);/* the body and its side pockets */
+ R(4,4,9,12,A);R(5,3,7,1,L);R(4,4,1,11,L);R(12,4,1,12,D);R(4,15,9,1,D);
+ R(4,8,9,1,D);R(5,9,7,6,O);R(6,10,5,4,A);R(6,10,5,1,L);R(6,13,5,1,D);/* the lid's edge, and the front pocket */
+ R(6,4,1,5,B);R(10,4,1,5,B);R(6,8,1,1,G);R(10,8,1,1,G);R(8,11,1,2,G);
+ return c.toDataURL();
+}
+function packHud(u){
+ const e=$('bpack'),on=!!S.camp&&onTrip();if(e.hidden===on)e.hidden=!on;if(!on)return;const n=packed(),m=packCap();
+ set('bpack',`<i></i>${n}/${m}`);e.classList.toggle('full',packRoom()<1);e.classList.toggle('idle',!packQuiet());e.classList.toggle('cap',!u&&packQuiet());
+ const l=`Pack, ${n} of ${m}`;if(e.ariaLabel!==l)e.setAttribute('aria-label',l);
+}
 /* ----- what you can use at home ----- */
 function campInfo(){
- if(onTrip()&&S.phase==='exit'&&!(S.deal>0)){const w=stray(),r=radioInfo();if(r)return r;if(w&&hyp(w.x-S.p.x,w.y-S.p.y)<46)return aliveFolk().length>=CAMP.house?{t:'The house is full',sub:`${CAMP.house} people is all it holds`,ok:false}:{t:'Bring '+w.n+' home',sub:FOLK[S.pair.stray].t,ok:true,go:bringHome};const o=GOODKEYS.filter(here);return{t:'Open pack',sub:packRoom()<1?o.length?'Full, more is here':'Full':'Room for '+packRoom(),ok:true,go(){openCamp('pack')}}}
+ if(onTrip()&&S.phase==='exit'&&!(S.deal>0)){const w=stray(),r=radioInfo();if(r)return r;if(w&&hyp(w.x-S.p.x,w.y-S.p.y)<46)return aliveFolk().length>=CAMP.house?{t:'The house is full',sub:`${CAMP.house} people is all it holds`,ok:false}:{t:'Bring '+w.n+' home',sub:FOLK[S.pair.stray].t,ok:true,go:bringHome};return null}
  if(!athome()||!S.pair)return null;const p=S.p,d=(x,y)=>hyp(x*TS-p.x,y*TS-p.y),C=S.camp,set=WINS.every(w=>!S.rooms[w.room]||w.boards>5);
  const q=S.pair.folk.map(q=>[hyp(q.x-p.x,q.y-p.y),q]).sort((a,b)=>a[0]-b[0])[0];
  if(C.day===1)return q&&q[0]<40||d(8,17)<62||d(9.5,3.4)<44?set?{t:'Wait for dark',sub:'Night 2 begins',ok:true,go(){toRaid()}}:{t:'Not yet',sub:'Board up the windows first',ok:false}:null;
@@ -436,7 +454,7 @@ const campNo=()=>{const C=S.camp;return C.step==='n1'?C.leg<4?C.leg+1:1:C.step==
 const plainN=n=>Math.floor(n+1e-6),campBar=()=>{const C=S.camp;return C.step==='day'&&C.day>1?lastNight()?leftText():`Risk ${riskAt()}%`:''};
 function campChips(){
  const C=S.camp,b=(t,c)=>`<b style="background:${c}">${t}</b>`;
- if(onTrip()){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+b(`PACK ${packed()}/${packCap()}`,packRoom()<1?'#6a2420':'#1c212c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')+(S.pair&&S.pair.stray&&!S.pair.asked?b(S.pair.folk[0].n.toUpperCase()+(stray()?' ALIVE':' IS DEAD'),stray()?'#24506a':'#6a2420'):'')}
+ if(onTrip()){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')+(S.pair&&S.pair.stray&&!S.pair.asked?b(S.pair.folk[0].n.toUpperCase()+(stray()?' ALIVE':' IS DEAD'),stray()?'#24506a':'#6a2420'):'')}
  if(raiding())return S.phase==='fight'&&S.total?b(`WAVE ${waveNo()} OF ${waves()}`,'#6a2420')+(S.pair&&S.pair.sides?b(S.pair.sides.map(r=>SIDES[r]).join(', '),'#6a4a20'):lastNight()?b('EVERY WINDOW','#6a4a20'):'')+(magsLeft()>=0?b(magsLeft()+' MAGS','#4a4a2a'):''):'';
  if(C.step==='day')return C.day===1?b(C.told.ready?'WAIT FOR DARK':`WINDOWS ${WINS.filter(w=>S.rooms[w.room]&&w.boards>5).length}/${WINS.filter(w=>S.rooms[w.room]).length}`,'#5a4a1c'):'<div class="stock">'+GOODKEYS.map(k=>b(GOODS[k][0].toUpperCase()+' '+plainN(k==='scrap'?spare():k==='fuel'?C[k]-fuelAside():C[k]),'#1c212c')).join('')+'</div>'+(nightsLeft()>1?b(leftText().toUpperCase(),'#6a4a20'):'');
  return'';

@@ -13,7 +13,7 @@ function takeGun(i){if(mode!=='play'||!S.guns[i])return;dropFuse();if(i!==S.cur)
 let wheelAt=0;
 addEventListener('wheel',e=>{if(mode!=='play'||e.ctrlKey||!e.deltaY||e.timeStamp-wheelAt<220)return;wheelAt=e.timeStamp;if(!holding())swap()},{passive:true});
 /* the small caps on the buttons in the corner */
-const capKeys=()=>{for(const[id,k]of[['use','use'],['bgren','nade'],['bswap','swap']])$(id).dataset.k=keyName(k)};
+const capKeys=()=>{for(const[id,k]of[['use','use'],['bpack','use'],['bgren','nade'],['bswap','swap']])$(id).dataset.k=keyName(k)};
 let waitKey='';
 const keysScreen=()=>`<h1>Mouse and keyboard</h1>`+['mouse','reload'].map(k=>toggle(HANDS.find(q=>q[0]===k))).join('')+
  `<p id="keysay" role="status">${waitKey?'Press a key for '+KEYS.find(q=>q[0]===waitKey)[1]+'. Esc leaves it as it was.':'Pick a key to change it.'}</p><div class="binds">${KEYS.map(([k,n])=>`<button data-key="${k}" aria-pressed="${k===waitKey}"><span>${n}</span><kbd>${k===waitKey?'...':keyName(k)}</kbd></button>`).join('')}`+

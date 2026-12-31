@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.48.1 - 2026-12-31
+
+- Daybreak: your pack is a backpack at the top right now, under the pause button, instead of a button at the bottom left. It shows how much you carry, turns red when it is full, and is dimmed until the floor is clear. With Left-handed on, it sits at the top left.
+- On a keyboard or controller, the use button still opens the pack when there is nothing else to use.
+
 ## 1.48.0 - 2026-12-31
 
 Auto aim is a little weaker, and each attachment now helps your aim in its own way.

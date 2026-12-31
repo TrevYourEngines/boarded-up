@@ -116,7 +116,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - There is no backup code. Scores live on the device they were made on.
 - Say what a thing does in plain words and give amounts as numbers: "50% more zombies", never "half again as many". Say what it costs you too. A hand of three cards should fit an upright phone without scrolling, so keep a card to about five lines.
 - Restart and Main menu on the pause screen need two taps. The death screen ignores taps at first.
-- Menus hide the play readouts. The readouts are the same in every mode: place, health and cash or points in the top bar, clear of the moving thumb. Below it, your gun, its ammo and then its attachments on the left, what is going on on the right, and the radio under both. They share one grid (`#hud`), so nothing can cover anything else. `tests/hud.js` checks the fullest case of each mode.
+- Menus hide the play readouts. The readouts are the same in every mode: place, health and cash or points in the top bar, clear of the moving thumb. Below it, your gun, its ammo and then its attachments on the left, what is going on on the right, and the radio under both. On a Daybreak trip the pack is a button at the top of the right side, in the style of the pause button above it, so the corner by the thumb is only for what stands next to you. They share one grid (`#hud`), so nothing can cover anything else. `tests/hud.js` checks the fullest case of each mode.
 - A price shows a line for each thing it takes, with what you have and what it needs, "3/11", red until there is enough.
 - Keep menus short: say what helps with the choice on that screen, and leave out what a number or picture beside it already says.
 - Buttons that would do nothing are dimmed.

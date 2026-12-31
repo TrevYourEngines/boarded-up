@@ -20,7 +20,7 @@ addEventListener('pointermove',e=>{if(tap&&e.pointerId===tap.id){if(hyp(e.client
 for(const n of['pointerup','pointercancel','lostpointercapture'])addEventListener(n,e=>{if(n!=='lostpointercapture')tapEnd(e);if(e.pointerId===joy.id)stickEnd(joy);if(e.pointerId===aim.id)stickEnd(aim)});
 function flipMute(){mute=!mute;$('bmute').textContent=mute?'OFF':'SND';try{localStorage.setItem('bu_mute',mute?1:0)}catch(e){}}
 const press=(id,fn)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();audio();fn()});b.addEventListener('click',e=>{if(e.detail===0)fn()})};
-press('bgren',throwNade);press('bswap',()=>mode==='play'&&swap());press('bpause',pause);press('bmute',flipMute);$('bmute').textContent=mute?'OFF':'SND';
+press('bgren',throwNade);press('bpack',openPack);$('bpack').style.setProperty('--i',`url(${packIcon()})`);press('bswap',()=>mode==='play'&&swap());press('bpause',pause);press('bmute',flipMute);$('bmute').textContent=mute?'OFF':'SND';
 for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!$('ov').contains(e.target))e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{

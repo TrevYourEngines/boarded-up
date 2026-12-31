@@ -74,7 +74,7 @@ function useInfo(){if(S.camp)return campInfo();if(S.M.deep)return giftInfo()||sm
  return{t:'Mystery box',cost:boxCost(),ok:can(boxCost()),go(){B.state='roll';B.t=3;B.uses++;B.gun=rollGun()}};
 }
 function endBox(){const B=S.box;B.state='idle';if(B.uses>=B.max){B.spot=1-B.spot;B.uses=0;B.max=4+ri(4);float(S.p.x,S.p.y-40,'THE BOX MOVED','#9fd0ff',1)}}
-function use(){if(mode!=='play')return;const u=useInfo();if(!u)return;if(!u.ok){sfx('no',150);return}if(u.cost){if(S.points<u.cost)return;S.points-=u.cost;float(S.p.x,S.p.y-(S.M.deep?44:26),(S.M.deep?'-$':'-')+u.cost,'#ff8a7a');sfx('buy')}u.go();openedAll();hud()}
+function use(){if(mode!=='play')return;const u=useInfo();if(!u){if(S.camp&&packQuiet())openPack();return}if(!u.ok){sfx('no',150);return}if(u.cost){if(S.points<u.cost)return;S.points-=u.cost;float(S.p.x,S.p.y-(S.M.deep?44:26),(S.M.deep?'-$':'-')+u.cost,'#ff8a7a');sfx('buy')}u.go();openedAll();hud()}
 function openRooms(){const r=MP.rooms.map(()=>false);r[START.room]=true;for(let n=0;n<r.length;n++)for(const[k,a,b]of JOIN)if((!k||S.open[k])&&(r[a]||r[b]))r[a]=r[b]=true;S.rooms=r}
 function takePU(k){
  const p=S.p;sfx('up');float(p.x,p.y-38,PUPS[k][0].toUpperCase(),PUPS[k][1],1);

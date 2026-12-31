@@ -22,7 +22,7 @@ for(const[w,h]of[[320,568],[375,553],[393,739],[430,840],[667,331],[844,390]])fo
    if($('#mods svg').length!==6)o.push('parts '+$('#mods svg').length);if(!/\\d+ \\/ \\d+/.test(document.querySelector('#pts .hp').textContent))o.push('health');
    if(document.getElementById('mods').getBoundingClientRect().top<document.getElementById('mag').getBoundingClientRect().bottom)o.push('parts not under the gun');
    const nm=document.querySelector('#pts span');if(nm.scrollWidth>nm.clientWidth+1&&innerWidth>350)o.push('name cut');
-   const R=[...['gun','mag'].map(q=>[q,box(document.getElementById(q))]),...$('#mods svg,#perks b,#fx b,#br button,#use,#say,#top>*').filter(e=>e.getClientRects().length).map(e=>[e.id||e.textContent||e.parentNode.id,e.getBoundingClientRect()])];
+   const R=[...['gun','mag'].map(q=>[q,box(document.getElementById(q))]),...$('#mods svg,#perks b,#fx b,#br button,#use,#bpack,#say,#top>*').filter(e=>e.getClientRects().length).map(e=>[e.id||e.textContent||e.parentNode.id,e.getBoundingClientRect()])];
    if(${boss}){const m=Math.min(150,innerWidth/2-20),t=document.getElementById('stage').getBoundingClientRect().top;R.push(['boss bar',{left:innerWidth/2-m,right:innerWidth/2+m,top:t+8,bottom:t+42}])}
    R.forEach(([a,r],i)=>{if(r.left<0||r.right>innerWidth||r.bottom>innerHeight)o.push('off '+a);for(let j=0;j<i;j++){const[z,q]=R[j],x=Math.min(r.right,q.right)-Math.max(r.left,q.left),y=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);if(x>1&&y>1)o.push(z+' / '+a+' '+(x|0)+'x'+(y|0))}});return o})()`).catch(e=>[e.message.slice(0,200)]);
   if(l.length)bad.push([`${w}x${h}${twin?' twin':''}${left?' left':''} ${k}${boss?' boss':''}`,l.join(', ')].join(': '));
