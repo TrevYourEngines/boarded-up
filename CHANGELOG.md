@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.44.2 - 2026-12-31
+
+- Start screens: your survivor now holds the gun in both hands instead of having it float beside them. It is an Assault Rifle with a holo sight, a laser and a grip.
+- Holdout: each map has a new line that tells a bit of its story.
+
 ## 1.44.1 - 2026-12-31
 
 - Daybreak: ammo you find on a trip can be used right away, and the magazine count includes it. Whatever you don't fire still goes home.
