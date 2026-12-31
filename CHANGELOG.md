@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.53.0 - 2026-12-31
+
+There is a railway around the train station and the switchyard, not only gravel.
+
+- The station has a siding with coal wagons, signals, a coal heap, a fence, and a street in front with a taxi nobody came back for.
+- A telegraph line starts at the station, runs along the train and ends at the switchyard, always on the right.
+- Weeds grow between the stones. Only the drawing changed.
+
 ## 1.52.0 - 2026-12-31
 
 The hotel's basements and the flooded floors lie in real ground, not in black.

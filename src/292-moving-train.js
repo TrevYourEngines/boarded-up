@@ -31,6 +31,8 @@ function roadArt(){
  for(const[x,y]of[[82,40],[82,200],[82,360],[378,120],[378,280],[378,440]]){R(x-3,y,8,16,'#0d0b10');R(x-2,y+1,6,14,'#d8d4c8');R(x-2,y+5,6,4,'#a33327')}
  for(const[x,y]of[[34,90],[18,250],[40,410],[392,60],[390,350]])bush(x,y);
  for(const[x,y]of[[36,320],[380,200]]){R(x-8,y-13,18,26,'#0d0b10');R(x-7,y-12,16,20,'#7d858e');R(x-7,y-12,16,3,'#a8b0b8');R(x-4,y-5,10,1,'#3a4048');R(x-4,y-1,10,1,'#3a4048')}
+ /* the telegraph line from the station */
+ for(const y of[110,350])pole(K,MW-20,y);for(const s of[-11,11])R(MW-20+s,0,1,n*TS,'#0a0c10');
  surface(c);return ROAD=c;
 }
 /* the platform you leave from: paving, the yellow line, a lamp and a bench now and then */

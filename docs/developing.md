@@ -42,6 +42,10 @@ The choices are the lists in `OPT`, `src/020-choices.js`. A save keeps the place
 
 Floors 16 to 20 tell one story, so they always come in the same order, on later nights too. `src/103-map-station.js` is the station. The train there is drawn over wall tiles, and `onTail` keeps stalls, keys and containers off it. On floors 17 to 19 (`moving` on the map) the map stands still and the ground rolls by behind it, so the ground tiles of these maps are left transparent. `src/292-moving-train.js` has all of it, with the numbers in `RIDE`: `depart` starts at the platform, and `brake` stops the train once the floor is clear. Zombies jump on at the windows (`hopOn`). A device set to reduce motion sees the ground barely move. `tests/ntest.js` checks the rules, and `tests/trshots.js` takes pictures.
 
+## Beside the railway
+
+`src/104-railside.js` draws what stands around the station (`stationSide`) and the switchyard (`yardSide`). The telegraph line is on the right all the way, also past the moving train, and the siding on the left. The switchyard's own tracks stay empty, because the boss sends wagons down them. `ballast()` is the ground beside a track.
+
 ## Outside the fences
 
 `src/094-woods-edge.js` draws what lies around the woods floors. A floor can have `creek:[[x,w,from row,to row]]`, `road` (the same four numbers), `lane:[row,height]` for a road across, `poles:[[x,row]]` for the power line, and `works:1` for the water works, which takes the place of the fence on the left. None of it changes where anyone can walk.

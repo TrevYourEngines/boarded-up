@@ -23,12 +23,13 @@ Object.assign(FURN,{
 TRAIN.unshift({...RAIL,key:'t1',name:'Train station',station:1,crowd:.85,way:'train',types:['office','bell','maid','office','punk'],walls:['#8f7a58','#7a4a3c'],mini:['#7a6a50','#5a5650'],brick:'#6a3f34',front:[12,28],
  f:[['tickets',4,19,6,2],['vending',18,19,3,1],['longbench',6,24,4,1],['longbench',15,24,4,1],['newsstand',11,13,3,2],['bags',5,14,2,2],['porter',18,14,2,1],['sidebench',4,8,1,2],['sidebench',20,8,1,2]],
  /* ballast beside the train, paving in front of the station */
- ground(K,X,Y,x,y){const{R,r}=K;if(y>28){for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade('#3b3c42',.86+r()*.24));return true}if(y>18)return false;R(X,Y,TS,TS,'#34312e');for(let i=0;i<11;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#45413c','#28262a','#524d46'][r()*3|0]);return true},
+ ground(K,X,Y,x,y){const{R,r}=K;if(y>29){R(X,Y,TS,TS,'#2c2d32');for(let i=0;i<7;i++)R(X+r()*21|0,Y+6+r()*16|0,3,1,r()<.5?'#26272b':'#393a40');R(X,Y,TS,5,'#0d0b10');R(X,Y,TS,4,'#77736a');R(X,Y,TS,1,'#a09c90');return true}
+  if(y>28){for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade('#3b3c42',.86+r()*.24));return true}if(y>18)return false;return ballast(K,X,Y)},
  floor(K,rm,X,Y){if(rm===0)return tiles(K,X,Y,12,'#b8a684','#7d5a48','#4a3a30');const{R,r}=K,q=shade('#6d6c70',.92+r()*.16);R(X,Y,TS,TS,'#3c3b40');R(X,Y,23,23,q);R(X,Y,23,1,shade(q,1.2));R(X,Y,1,23,shade(q,1.12))},
  /* the yellow line you wait behind, and the worn path from the front doors to the gate */
  flat({R}){for(const[x,y,w,h]of[[TAIL.x*TS-9,5*TS,4,6*TS+9],[(TAIL.x+TAIL.w)*TS+5,5*TS,4,6*TS+9],[TAIL.x*TS-9,11*TS+5,4*TS+9,4],[14*TS,11*TS+5,4*TS+9,4]])R(x,y,w,h,'#c8a030');
   R(11*TS+4,19*TS,64,9*TS,'#4a2024');R(11*TS+6,19*TS,60,9*TS,'#6f2f34');for(const a of[9,61])R(11*TS+a,19*TS,2,9*TS,'#b8924e');R(12*TS+3,16*TS+8,18,3,'#d8d0b8');R(12*TS+8,16*TS+3,8,3,'#d8d0b8');R(12*TS+10,16*TS+1,4,14,'#d8d0b8')},
- wall(K,rb,X,Y,W){rb?brick(K,X,Y,W):wood(K,X,Y,W)},outside(){},
+ wall(K,rb,X,Y,W){rb?brick(K,X,Y,W):wood(K,X,Y,W)},outside(K){stationSide(K)},
  hang(K){const{on,R}=K;for(const[m,x,y,n]of this.runs)if(n>1&&y!==TAIL.y)lamp(K,x+(n>>1),y,this.bulb);
   /* the departures board has one train left on it, and the clock has stopped */
   on(15,18,(X,Y)=>{R(X,Y-9,66,21,'#0d0b10');R(X+1,Y-8,64,19,'#1b1e24');R(X+1,Y-8,64,1,'#4a525c');for(let j=0;j<3;j++){R(X+4,Y-5+j*5,10,3,j?'#4a4430':'#ffc84a');R(X+18,Y-5+j*5,[30,22,26][j],3,j?'#4a4430':'#ffc84a');R(X+54,Y-5+j*5,7,3,j?'#5a2a26':'#7dffa0')}});

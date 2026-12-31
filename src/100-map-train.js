@@ -39,8 +39,8 @@ const TRAIN=[
   f:[['bar',5,33,2,5],['table',12,33,2,1],['table',12,37,2,1],['table',5,19,2,1],['table',12,19,2,1],['table',5,23,2,1],['table',12,23,2,1],['table',5,26,2,1],['galley',5,7,2,2],['galley',12,6,2,2],['galley',12,11,2,2]],more:1,flat({R}){R(12*TS+3,24*TS+8,13,4,'#c8302c');R(12*TS+3,24*TS+12,4,8,'#c8302c');R(12*TS+12,24*TS+11,3,5,'#e85a4c')}},
  {...RAIL,key:'t4',moving:1,brake:1,name:'Sleeper',crowd:.85,paint:'#26415f',walls:['#6a4a34','#6a4a34','#6a4a34','#6a4a34'],cars_:['berth','berth','berth','berth'],gang:[14,26,38],f:[40,28,16,5].flatMap(y=>[['berth',5,y+2,3,1],['berth',11,y+2,3,1],['berth',5,y+6,3,1],['berth',11,y+6,3,1]])},
  {...RAIL,key:'t5',name:'The switchyard',hull:1,way:'way out',push:0,yard:[7,12,17],roomy:1,crowd:.6,types:['mech','bell','office','punk'],walls:['#6a4438'],mini:['#5a5048'],cars_:['yard'],f:[['hut',9,13,2,2],['hut',14,8,2,2],['drums',9,7,1,1],['drums',15,16,1,1]],
-  ground({R,r},X,Y){R(X,Y,TS,TS,'#34312e');for(let i=0;i<11;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#45413c','#28262a','#524d46'][r()*3|0]);return true},
-  outside(K){for(const x of this.yard)trackUp(K,x*TS,0,ROWS,14,22)},flat(K){this.outside(K);puddle(K,10,17.6,16,'#2a2624');puddle(K,14.6,11.6,14,'#2a2624')},
+  ground(K,X,Y){return ballast(K,X,Y,.6)},
+  rails(K){for(const x of this.yard)trackUp(K,x*TS,0,ROWS,14,22)},outside(K){this.rails(K);yardSide(K)},flat(K){this.rails(K);puddle(K,10,17.6,16,'#2a2624');puddle(K,14.6,11.6,14,'#2a2624')},
   floor({R,r},rm,X,Y){R(X,Y,TS,TS,'#4a453e');for(let i=0;i<9;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#5c564c','#3a3631','#6a6358'][r()*3|0])},
   wall(K,rb,X,Y,W){brick(K,X,Y,W)},
   /* your train has stopped along the yard, in place of its left wall. You stepped down from its lit door, and the ones on its roof jump after you */
