@@ -78,7 +78,7 @@ function drawP(ox,oy){
 }
 const SORT=[],NOBOX={cx:-9e3,cy:-9e3,y:20};
 function render(){
- if(CW<2||CH_<2)return;camera();const ox=S.cam.x,oy=S.cam.y,sh=CFG.shake?S.shake:0,sx=Math.round((rnd()-.5)*sh),sy=Math.round((rnd()-.5)*sh),T=S.t;
+ if(CW<2||CH_<2)return;if(S.fly&&(mode==='scene'||mode==='dead')&&drawRescue())return;camera();const ox=S.cam.x,oy=S.cam.y,sh=CFG.shake?S.shake:0,sx=Math.round((rnd()-.5)*sh),sy=Math.round((rnd()-.5)*sh),T=S.t;
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#0b0d12';g.fillRect(0,0,VW,VH);g.translate(sx,sy);
  const pow=S.power&&!(S.powT>0&&(S.powT*14|0)&1);g.drawImage(bg(pow?1:0),-ox,-oy);if(MP.term){g.fillStyle='#7dffc0';const i=(T*3|0)%12;if((T*2|0)&1)g.fillRect(MP.term[0]*TS+17+i-ox,MP.term[1]*TS+10-oy,2,1)}
  if(S.flood)drawWater(ox,oy);

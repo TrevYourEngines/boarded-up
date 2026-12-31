@@ -1,7 +1,7 @@
 /* ===== 5r. Scenes: people walk through the room and talk. =====
    A scene is a list of steps in SCRIPT, played in the real room with the real people. Tap for the next line, Skip for the end.
    say who, words. walk who, to a tile, and wait for them. go who, to a tile, and don't wait. face who, a direction. eye who or a tile. wait seconds. run something.
-   who is a number from FOLK, 'me' for the one you play, or 'radio' for Marta on the first night. A line of somebody who isn't there is left out, so a scene never needs everybody.
+   who is a number from FOLK, 'me' for the one you play, 'radio' for Marta on the first night, or 'pilot'. sky 1 to 3 shows the street outside instead of the room, see 308-ending.js. A line of somebody who isn't there is left out, so a scene never needs everybody.
    Nothing in a scene may matter to the rules: a skipped one leaves the game as if it had been watched. */
 let SCENE=null,sceneOff=false;
 const actor=w=>w==='me'||w===S.camp.me?S.p:S.pair&&S.pair.folk.find(q=>q.id===w)||null;
@@ -25,7 +25,14 @@ const SCRIPT={
   :[['wait',.5],['say','me','Did you hear that?'],['wait',.4],['say',o,'It\'s the wind.'],['wait',.7],['say',o,'No. The wind doesn\'t knock.']],
   ...first?[['say',o,'Then we do what we did the first time. Everybody takes a window.']]:[],['walk','me',7,14],['say','me','Until it gets light. That\'s all we have to do.']]},
  passed:()=>{const o=others()[0];return rnd()<.5?[['wait',.4],['say',o,'They stood outside for an hour. I could hear them breathing.'],['say','me','And then?'],['say',o,'Then they walked on. Next time they might not.']]:[['wait',.4],['say','me','There are handprints on the outside of the door.'],['say',o,'I know. Nobody slept.']]},
- gone:l=>{const n=list(l.map(i=>i?FOLK[i].n:'your friend')),o=others();return[['wait',.5],['say','me',`${n[0].toUpperCase()+n.slice(1)} ${l.length>1?'are':'is'} gone.`],['wait',.6],...o.length?[['walk',o[0],5,15],['say',o[0],'I heard. I keep looking at the door anyway.'],['say','me','We go on. That\'s what is left to do.']]:[['say','me','There is only me now. Somebody should keep the stove going.']]]}};
+ gone:l=>{const n=list(l.map(i=>i?FOLK[i].n:'your friend')),o=others();return[['wait',.5],['say','me',`${n[0].toUpperCase()+n.slice(1)} ${l.length>1?'are':'is'} gone.`],['wait',.6],...o.length?[['walk',o[0],5,15],['say',o[0],'I heard. I keep looking at the door anyway.'],['say','me','We go on. That\'s what is left to do.']]:[['say','me','There is only me now. Somebody should keep the stove going.']]]},
+ mast:()=>{const o=others()[0];return[['wait',.4],['say','me','That light on the tower. It\'s still blinking.'],['say',o,'Since the first day. Something up there has power.'],['say','me','The street over there was full of them.'],['say',o,'Not since last night. They moved on.'],['say','me','If there is a radio, it\'s up there. It will want fuel.']]},
+ call:()=>{const n=aliveFolk().length;return[['walk','me',18,7],['face','me',0,-1],['say','me','It isn\'t broken. The generator is just dry.'],['wait',.6],['run',()=>sfx('hum')],['say','me','Hello? Is anybody there?'],['wait',1.2],['say','me','Please. Anybody.'],['say','pilot','Say again? Is somebody on the tower?'],['say','me',`Yes! ${n<2?'I\'m in the old hospital, past the woods. I\'m the only one left.':`There are ${n} of us. We\'re in the old hospital, past the woods.`} A helicopter was going to pick us up.`],['say','pilot','That was one of ours. It never came back.'],['say','pilot',`I can reach you in ${ENDING.wait===10?'ten':ENDING.wait} days. I need that long to find the fuel.`],['wait',.5],['say','pilot','And you should know what I\'m looking at. It\'s a lot of them, and they\'re walking your way.'],['say','me','Then we will have the boards up.'],['say','pilot','Keep a radio on. I\'ll call when I\'m close.']]},
+ half:()=>{const o=others()[0];return[['wait',.4],['say','pilot','Hospital, can you hear me?'],['say','me','We can hear you.'],['say','pilot','I have the fuel. Five nights, and then I\'m over your roof at sunrise.'],['say',o,'And the ones on the road?'],['say','pilot','They fill it from one side to the other. Every night there will be more at your windows.'],['say','me','We\'ll be here.']]},
+ lastday:()=>{const o=others()[0];return[['wait',.4],['say','pilot','Hospital. I fly tonight. Look for me when the sun comes up.'],['say','me','We\'ll be outside.'],['say','pilot','They will get there first. All of them. Nobody goes out tonight, do you hear me?'],['wait',.5],['say',o,'One more night, then.'],['say','me','Boards, ammo, grenades. Whatever we have left, we use it tonight.']]},
+ final:()=>{const o=others()[0];return[['walk','me',7,14],['wait',.6],['say',o,'I can\'t see the street any more. Only them.'],['say','me','How long until it gets light?'],['say',o,'Long enough.'],['say',others().includes(MARTA)?MARTA:o??'me','Every window. All of them. Go.']]},
+ rescue:()=>{const o=others()[0],dead=S.camp.folk.map((f,i)=>i).filter(i=>S.camp.folk[i].met&&!S.camp.folk[i].alive),n=list(dead.map(i=>i?FOLK[i].n:'my friend'));return[['wait',.7],['say',o,'They stopped.'],['wait',.6],['run',()=>sfx('rotor')],['wait',.5],['say','me','Listen. That isn\'t the wind.'],['walk','me',9,5],
+  ['sky',1],['wait',2.6],['say','pilot','I see smoke, and a red cross. Is that you down there?'],['say','me','That\'s us!'],['wait',1.6],['say','pilot','Then get in. Keep your heads down.'],['sky',2],['wait',4.4],...dead.length?[['say','me',`${n[0].toUpperCase()+n.slice(1)} should be here.`],['say','pilot','Tell me about them on the way.']]:[['say','pilot','Is that everybody?'],['say','me','That\'s everybody.']],['sky',3],['wait',3.5],['say','me','You can see the hotel from up here.'],['wait',1.5]]}};
 /* then runs when it is over, or at once when there are no scenes. Without it the game goes on where it was */
 function playScene(k,then,x){
  const end=then||(()=>{mode='play';screen();acc=0;hud()});if(sceneOff)return end();
@@ -40,7 +47,8 @@ function sceneNext(){
  const q=SCENE;q.line='';for(;;){const e=q.l[++q.n];if(!e)return sceneEnd();const[k,w,x,y]=e,a=k==='run'||k==='wait'?null:actor(w);
   if(k==='run'){w();continue}
   if(k==='wait'){q.left=w;break}
-  if(k==='say'){if(w!=='radio'&&!a)continue;q.who=w==='radio'?'Marta, on the radio':a===S.p?S.camp.me?FOLK[S.camp.me].n+' (you)':'You':a.n;q.line=x;if(a){q.on=a;const o=S.p;/* people look at whoever they talk to */if(a!==o){const u=o.x-a.x,v=o.y-a.y;if(!a.to){a.ang=Math.atan2(v,u);face(a,u,v)}if(!o.to){o.ang=Math.atan2(-v,-u);face(o,-u,-v)}}}q.t=0;sfx(w==='radio'?'radio':'step');break}
+  if(k==='say'){if(w!=='radio'&&w!=='pilot'&&!a)continue;q.who=w==='radio'?'Marta, on the radio':w==='pilot'?'Pilot, on the radio':a===S.p?S.camp.me?FOLK[S.camp.me].n+' (you)':'You':a.n;q.line=x;if(a){q.on=a;const o=S.p;/* people look at whoever they talk to */if(a!==o){const u=o.x-a.x,v=o.y-a.y;if(!a.to){a.ang=Math.atan2(v,u);face(a,u,v)}if(!o.to){o.ang=Math.atan2(-v,-u);face(o,-u,-v)}}}q.t=0;sfx(w==='radio'||w==='pilot'?'radio':'step');break}
+  if(k==='sky'){S.fly={n:w,t:0,t0:S.fly?S.fly.t0+S.fly.t:0};continue}
   if(!a)continue;if(k==='eye'){q.on=a;continue}if(k==='face'){a.ang=Math.atan2(y,x);face(a,x,y);continue}
   sendTo(a,x,y,a===S.p?74:64);if(k==='walk'){q.on=a;q.wait=a;break}}
  sceneSay();
@@ -48,7 +56,7 @@ function sceneNext(){
 function sceneEnd(){const q=SCENE;if(!q)return;/* everybody ends up where the scene would have taken them */for(const e of q.l.slice(Math.max(0,q.n)))if(e[0]==='run')e[1]();for(const e of q.l){const a=(e[0]==='walk'||e[0]==='go')&&actor(e[1]);if(a){a.x=X_(e[3]*COLS+e[2]);a.y=Y_(e[3]*COLS+e[2]);a.to=null}}S.p.moving=false;for(const a of S.pair?S.pair.folk:[])a.moving=false;SCENE=null;flow(true);q.end()}
 function sceneTap(k){const q=SCENE;if(!q)return;if(k==='skip'){sfx('step');return sceneEnd()}/* a tap meant for the line before must not eat this one */if(q.t<.25)return;if(q.line)return sceneNext();if(q.wait){const a=q.wait;a.x=a.to?a.to.x:a.x;a.y=a.to?a.to.y:a.y;a.to=null;a.moving=false;q.wait=null;sceneNext()}else if(q.left>0){q.left=0;sceneNext()}}
 function stepScene(d){
- const q=SCENE;S.t+=d;q.t+=d;S.warp=Math.max(0,S.warp-d);for(const a of[S.p,...S.pair?S.pair.folk:[]])if(a.to)stroll(a,d);
+ const q=SCENE;S.t+=d;q.t+=d;if(S.fly){S.fly.t+=d;sfx('rotor',210)}S.warp=Math.max(0,S.warp-d);for(const a of[S.p,...S.pair?S.pair.folk:[]])if(a.to)stroll(a,d);
  const k=1-Math.exp(-4*d);q.eye.x+=(q.on.x-q.eye.x)*k;q.eye.y+=(q.on.y+34-q.eye.y)*k;lookFrom(S.cam,VW,VH);lookFrom(S.eye,EW,EH);
  if(q.wait&&!q.wait.to){q.wait=null;return sceneNext()}if(q.left>0&&(q.left-=d)<=0)sceneNext();
 }

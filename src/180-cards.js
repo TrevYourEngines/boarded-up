@@ -70,7 +70,7 @@ function inDeck(k){
  if(k==='free')return!!S.roll.perk;if(k==='wind')return S.round>2&&!S.perks.R;if(k==='sharp')return S.round>4;if(k==='armor')return S.round>1&&S.armor<2;if(k==='deal')return S.round>1&&S.rolls<2;if(k==='pack')return true;if(k==='pad')return S.round>2;return!has('glass')}
 function dealCards(){
  const own=S.guns.map(q=>q.id),any=a=>a[ri(a.length)];
- S.roll={gun:any(GUNPOOL[S.round<3?0:S.round<7?1:2].filter(q=>!own.includes(q)&&q!==S.banGun)),perk:any(['H','Q','D','F'].filter(q=>!S.perks[q]&&!(q==='H'&&has('glass'))))};
+ S.roll={gun:any(GUNPOOL[S.round<3?0:S.round<7?1:2].filter(q=>!own.includes(q)&&q!==S.banGun&&!(S.camp&&q==='arc'))),perk:any(['H','Q','D','F'].filter(q=>!S.perks[q]&&!(q==='H'&&has('glass'))))};
  const strong=S.guns.some(q=>['ar','auto','lmg','arc'].includes(q.id)||q.up&&q.id!=='pistol');
  const draw=f=>{const a=Object.keys(CARDS).filter(k=>CARDS[k][0]===f&&!(strong&&k==='gun')&&inDeck(k)&&!S.ban.includes(k)),b=a.filter(k=>pairOf(k).some(q=>S.c[q[0]===k?q[1]:q[0]]));return b.length&&rnd()<.5?any(b):any(a)};
  /* a weapon, a perk, and half the time a health card. With no guns for sale, the weapon is a gun until you carry something better than the pistol */

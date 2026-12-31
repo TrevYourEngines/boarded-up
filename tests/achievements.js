@@ -42,7 +42,7 @@ await p.evaluate(()=>{const S=__game.S;S.perks={};S.p.inv=0;S.armor=0;__game.hur
 const f=(r,k,x='')=>[r,'d0',30,0,0,0,k,0,'','',x,'pistol'],old=[{id:'a',at:1,r:3,end:'died',key:[1,1,0],f:[f(1,50),f(3,60,'!full+20'),f(4,70,'!dogs+20'),f(5,70,'!fast+20')]},{id:'b',at:2,r:1,end:'died',f:[f(1,800)]}];
 p=await open({bu_deep:'16',bu_best_hotel:'12',bu_best_water:'21',bu_runs:old});v=await p.evaluate(()=>[got(),__game.ACH.kills,__game.NEWS.length,Object.values(__game.ACH.got).every(t=>t===0)]);
 ok('earned before',v[0]==='boss1,boss2,boss3,dares,door,hold10,hold20,k1000'&&v[1]===1050&&!v[2]&&v[3],v);
-await p.tap('[data-a=runs]');ok('runs first',/last 2 runs/.test(await p.textContent('#ov')));await p.tap('[data-tab=ach]');const t=await p.textContent('#ov');ok('list',/8 of 20 done/.test(t)&&/1,050 of 10,000/.test(t)&&/2 of 5/.test(t)&&await p.$$eval('.ach.on',l=>l.length)===8,t);await p.screenshot({path:'ach-list.png'});
+await p.tap('[data-a=runs]');ok('runs first',/last 2 runs/.test(await p.textContent('#ov')));await p.tap('[data-tab=ach]');const t=await p.textContent('#ov');ok('list',/8 of 21 done/.test(t)&&/1,050 of 10,000/.test(t)&&/2 of 5/.test(t)&&await p.$$eval('.ach.on',l=>l.length)===8,t);await p.screenshot({path:'ach-list.png'});
 await p.tap('[data-a=back]');ok('back',await p.evaluate(()=>__game.scr)==='title');
 /* what is stored may be broken, or come from a newer version */
 p=await open({bu_ach:'{"got":{"nade5":5,"later9":7,"bad key":1,"clean":"x"},"kills":"zz"}'});v=await p.evaluate(()=>{const G=__game;G.play();fight(3);heap(8,1);G.explode(G.S.p.x+60,G.S.p.y);return JSON.parse(localStorage.bu_ach)});ok('keeps what it does not know',v.got.nade5===5&&v.got.later9===7&&v.got.nade8>0&&Object.keys(v.got).length===3&&v.kills===8,v);

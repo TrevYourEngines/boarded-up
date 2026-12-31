@@ -2,6 +2,18 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.43.0 - 2026-12-31
+
+Daybreak has an ending:
+
+- The tower is a fifth place on the map. It opens on day 5 and holds mostly ammo. The radio on its third floor needs 2 fuel, which you take along if you have it.
+- A pilot answers and can reach you in 10 days. The house shows how many nights are left, and the pilot calls again. Every attack is bigger than the last one until then.
+- On the last night nobody goes out. Five waves come at every window until the sun is up.
+- The helicopter lands in front of the hospital, and the end screen names who made it and who didn't. There is an achievement for it.
+- Attacks get stronger a little slower from one to the next, so a run can last until the helicopter.
+- The Arc Blaster no longer turns up on Daybreak's cards.
+- Daybreak is no longer marked as beta.
+
 ## 1.42.1 - 2026-12-31
 
 - Start screen: the descriptions now say plainly what kind of game each mode is.

@@ -65,7 +65,12 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - At home nobody dies at once. Somebody who goes down can be helped up for 20 seconds, and if it is you, you carry on as somebody else.
 - The pistol never runs out, so being out of ammo is bad and never hopeless.
 - Zombie health stops growing at about Night shift floor 20, because no later gun comes along here.
-- `tests/daybreaksim.js` plays whole runs with bots. The median run is about 12 nights, with two people found and three lost. Bots seldom reach a fifth floor.
+- It can be won. The tower stands on the map from the first day with a light on its mast, so the goal is in sight long before it opens on day 5. The radio is on its third floor, so the way out never asks for a boss: the Watchman on floor 5 is there for whoever wants a card more. The 2 fuel come along by themselves when the house has them, because forgetting them would only be a wasted night.
+- The call starts a countdown of 10 days, so the length of a run is the player's to choose: earlier is shorter, later is stronger. A run ends near night 16 or 17. The countdown shows every morning, and the pilot calls halfway and on the last day. Each day adds a little to every attack.
+- The last night has no trip, so everything saved up has one use. Five waves instead of three, each at every window at once, with 15% more zombies in all than any other attack. The number follows the number of people, so somebody alone can still win it.
+- The helicopter takes everybody who is alive. The end screen names them, and names whoever was left behind. A choice of who gets a seat is for later, with a place that asks for it.
+- The Arc Blaster is not among the cards here.
+- `tests/daybreaksim.js` plays whole runs with bots. The median run ends after 14 nights, and 24 of 84 runs ended in the helicopter. Two of three bots that see the last night win it. If you stand in one spot that night, a house of three falls every time and a full one mostly does. Bots seldom reach a fifth floor.
 
 ## Night shift
 
@@ -93,7 +98,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 ## Screens
 
 - The start screen has five buttons: an equal sign for each of the three modes, then Records and Settings. A sign has the name, one line on what it is, and the saved run or the best so far. Nothing starts from here. Continue and New run are on the mode's own screen, which costs one more tap and makes every mode work the same way. Each mode's screen moves the picture to its own place: the hotel's doors open on red light for Night shift, the hospital at sunrise for Daybreak, the five maps for Holdout. All of them are drawn at the same scale. How to play takes the place of Records until there is a first run.
-- Daybreak is marked as beta until it has an ending. Take `beta` out of its row in `PLAYS` then.
+- A mode that has no ending yet is marked as beta, with `beta` in its row in `PLAYS`. Daybreak was until 1.43.0.
 - A new run leaves a saved one alone until it has something to save. Daybreak saves as its first floor begins, so there New run asks first.
 - The game had a daily run until 1.36.0. It was dropped when the third mode came.
 - The move through the door plays only from a mode's screen. A tap skips it, and it never stands between dying and playing again.

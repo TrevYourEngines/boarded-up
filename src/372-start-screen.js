@@ -13,7 +13,7 @@ const PLAYS={
  night:{n:'Night shift',d:'A roguelike journey through the city.',more:'A roguelike journey through the city. Clear a floor, pick a card that makes you stronger, and move on. Every fifth floor has a boss. Die and you start over.',
   saved:()=>SAVES.night&&saveName('night'),best:()=>{const b=bestOf(MODES.night);return b?'Best: floor '+b:''},
   fresh(){CFG.mode='night';dropSave();newGame()},resume:()=>loadRun('night')},
- dawn:{n:'Daybreak',beta:true,d:'A survival game with a home to defend.',more:'A survival game with a home to defend. By day, fix up the house and give people jobs. By night, go out for food, fuel and ammo. Some nights the zombies come to you.',
+ dawn:{n:'Daybreak',d:'A survival game with a home to defend.',more:'A survival game with a home to defend. By day, fix up the house and give people jobs. By night, go out for food, fuel and ammo. Some nights the zombies come to you.',
   saved:()=>CAMPHELD&&campSaid(CAMPHELD),best:()=>{const b=campBest();return b?'Best: '+b+(b===1?' night':' nights'):''},fresh:startCamp,resume:campLoad},
  holdout:{n:'Holdout',d:'A classic zombie defense mode.',more:'Board up the windows, earn points and buy guns. Every round is harder.',
   saved:()=>SAVES.classic&&'Round '+(SAVES.classic.s.round+1),best:()=>{const b=Math.max(...STOPS.slice(FIRSTMAP).map(q=>bestOf(MODES.classic,MAPS[q.k])));return b?'Best: round '+b:''},

@@ -193,9 +193,13 @@ function plankName(g,m,ty,wide,X_){
 function stoveSmoke(g,cx,gy,t){const y0=gy-(art.high?100:82);for(let i=0;i<7;i++){const q=(t*.12+i/7)%1,n=3+q*8|0;g.globalAlpha=.5*(1-q);g.fillStyle=i&1?'#e8d8d0':'#cfc0c4';g.fillRect(Math.round(cx+34+Math.sin(q*5+i)*3+q*16-n/2),Math.round(y0-q*44),n,n)}g.globalAlpha=1}
 const smooth=q=>q*q*(3-2*q);
 /* v: {at: which stop, and between two while it slides; dir: which way he walks, 0 when he stands; door: 0 to 1, how far through the door; name: how far down the game's name goes; near: 0 to 1, how far the hotel's doors stand open on Night shift's screen} */
+/* the still layers for this size, drawn when it changes */
+function streetArt(w,h,gy){
+ const X_=CFG.holiday,pitch=Math.max(150,w+24),high=gy-88>=(w>=172?36:62),key=[w,h,gy,X_].join();
+ if(!art||art.key!==key){art={key,pitch,high,sky:buildSky(w,h,gy),dawn:buildSky(w,h,gy,DAWNSKY),far:buildFar(w+Math.ceil(pitch*1.6),h,gy,X_),st:buildStreet(w,h,gy,pitch,X_,high)}}return art;
+}
 function paintScene(cv,w,h,gy,v,t){
- const X_=CFG.holiday,pitch=Math.max(150,w+24),wide=w>=172,high=gy-88>=(wide?36:62),key=[w,h,gy,X_].join();
- if(!art||art.key!==key){art={key,pitch,high,sky:buildSky(w,h,gy),dawn:buildSky(w,h,gy,DAWNSKY),far:buildFar(w+Math.ceil(pitch*1.6),h,gy,X_),st:buildStreet(w,h,gy,pitch,X_,high)}}
+ const X_=CFG.holiday,wide=w>=172,{pitch}=streetArt(w,h,gy);
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  const g=cv.getContext('2d'),m=w>>1,cam=Math.round(v.at*pitch+pitch/2-m),q=v.door||0,nr=v.near||0,sun=clamp(HOME-v.at,0,1),near=Math.round(v.at),D=art.st.at[near].door,walk=!!v.dir;
  g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;

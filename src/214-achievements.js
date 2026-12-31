@@ -24,6 +24,7 @@ const ACHIEVE={
  door:['night','Room service','Find a hidden key and take what is behind its door.',{has:()=>RUNS.some(l=>l.key&&l.key[1]+l.key[2]>0)}],
  dares:['night','The hard way','Clear 3 harder floors in one run.',{has:()=>RUNS.some(l=>goodRun(l)&&daresIn(l)>2)}],
  close:['night','Close call','Clear a floor with 10 health or less left.'],
+ rescue:['dawn','Daybreak','Hold the house until the helicopter lands.'],
  hold10:['classic','Holding on','Reach round 10 on any map.',{has:()=>HOLDMAPS.some(k=>holdBest(k)>9)}],
  hold20:['classic','Still standing','Reach round 20 on any map.',{has:()=>HOLDMAPS.some(k=>holdBest(k)>19)}],
  holdall:['classic','Grand tour','Reach round 10 on all five maps.',{has:()=>HOLDMAPS.every(k=>holdBest(k)>9),at:()=>[HOLDMAPS.filter(k=>holdBest(k)>9).length,HOLDMAPS.length]}],
@@ -72,5 +73,5 @@ function achRow(k){
  return`<div class="run ach${on?' on':''}">${glyph(STAR)}<span><b>${n}</b><small>${d}</small>${s&&`<em>${s}</em>`}</span></div>`}
 function achScreen(){
  const part=(g,t)=>`<h2>${t}</h2>${ACHKEYS.filter(k=>ACHIEVE[k][0]===g).map(achRow).join('')}`;
- return`<p>${earnedN()} of ${ACHKEYS.length} done, on this device.</p>${part('','Both modes')}${part('night','Night shift')}${part('classic','Holdout')}`}
+ return`<p>${earnedN()} of ${ACHKEYS.length} done, on this device.</p>${part('','Every mode')}${part('night','Night shift')}${part('dawn','Daybreak')}${part('classic','Holdout')}`}
 const gotNow=()=>{const l=S.got.filter(k=>ACHIEVE[k]);return l.length?`<p class="rec">New achievement${l.length>1?'s':''}: ${l.map(k=>ACHIEVE[k][1]).join(', ')}</p>`:''};

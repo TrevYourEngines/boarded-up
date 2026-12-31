@@ -38,7 +38,7 @@ function watchman(z,dt){
  return false;
 }
 /* ----- the end of the road. The roof has a tape with two sides, and under it all there is a microphone ----- */
-const theEnd=()=>!!MP.mic;
+const theEnd=()=>!!MP.mic&&!S.camp;
 const TAPE=[['Come up','There\'s nobody here. But the light\'s on, and I\'ll leave it on. Come up.'],['Stay away','Don\'t come to the tower. There\'s no one here. Stay where you are, and stay quiet.'],['It can be done','I walked it. Hotel, pipes, woods, train, stairs, and back down. If I can, you can.'],['The names','There were forty of them. I found the list. I\'ll read it every night, so someone does.']];
 let myTape=0;
 /* saved with its time in front, so the newest one wins when two devices meet */

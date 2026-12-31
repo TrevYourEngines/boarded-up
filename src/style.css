@@ -183,6 +183,8 @@ body:has(#ov.scene) #top{visibility:hidden}
 #ov .cmap{position:relative;width:min(100%,370px);border:3px solid #000;line-height:0}#ov .cmap canvas{width:100%;height:auto;image-rendering:pixelated}
 #ov .cmap button{position:absolute;width:30%;height:34%;background:none;border:3px solid transparent;color:#ece6d4;font-weight:700;font-size:14px;line-height:1;display:flex;align-items:flex-end;justify-content:center;padding:0 0 3px;box-shadow:none;text-shadow:0 0 3px #000,0 1px 3px #000,1px 0 3px #000,-1px 0 3px #000;touch-action:manipulation}
 #ov .cmap button[aria-pressed=true]{border-color:#ffd257;color:#ffd257;background:none;outline:none}#ov .cmap button:disabled{background:#0c100ecc;color:#8a8577}
+#ov .cmap .mast{position:absolute;left:49.2%;top:56%;width:2%;aspect-ratio:1;background:#ff4a3a;box-shadow:0 0 7px 3px #ff4a3a99;animation:mast 1.4s steps(1) infinite;pointer-events:none}@keyframes mast{55%{opacity:0}}
+.names{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.names span{padding:4px 9px;border:2px solid #0d0b10;font-weight:700}.names .on{background:#2f6a49;color:#eaffea}.names .off{background:#2b2a30;color:#a8a2a0}
 @media(max-height:460px) and (min-width:600px){#ov.camp>.cmap{margin:0 calc(50% - 185px)}}
 /* the plan of the house: the same frame, with a small sign on everything that can be done */
 #ov .cmap.plan canvas{image-rendering:auto}#ov .cmap.plan{container-type:inline-size}#ov .cmap.plan button{width:22%;height:auto;flex-direction:column;align-items:stretch;gap:2px;padding:3px 0 0;background:#ffc14a;border:3px solid #0d0b10;color:#15110f;text-shadow:none;font-size:clamp(10px,3.1cqw,12px);line-height:1.15;text-align:center;letter-spacing:-.2px}
