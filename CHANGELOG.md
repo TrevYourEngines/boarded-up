@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.45.0 - 2026-12-31
+
+The train is a real trip now, in Night shift and Daybreak:
+
+- It starts at a new floor, the train station. Fight through the ticket hall and the platform, then board the last train. It replaces the baggage car, which was too much like the coaches after it.
+- The train pulls out of the station and keeps moving. The ground rolls past, lamps sweep through the windows, and zombies jump on from beside the line.
+- The sleeper has single beds with a trunk at the foot. They are low enough to shoot over.
+- The train stops once the sleeper is clear. You step off into the switchyard, right beside it, to meet the Conductor.
+- On later nights the train's floors stay in this order.
+
 ## 1.44.2 - 2026-12-31
 
 - Start screens: your survivor now holds the gun in both hands instead of having it float beside them. It is an Assault Rifle with a holo sight, a laser and a grip.

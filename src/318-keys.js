@@ -24,7 +24,7 @@ function keySpots(){
  const E=DOORS.a.t[1],P=stepsFrom(START.x/TS|0,START.y/TS|0),Q=stepsFrom(E.x,E.y),busy=[...taken(),...S.smith?[S.smith]:[]],H=lampsOn(),SL=slants(),l=[];
  const solid=(x,y)=>!isFloor(at(x,y));
  /* a floor with few bare walls puts up with a closer window, lift or machine. The last try is only for a floor with no spot at all */
- for(const[from,win,gap]of[[5,2.5,2],[5,1.5,1.4],[3,1.5,1.1],[2,1,1]]){if(l.length>(from>2?3:0))break;l.length=0;for(let i=0;i<P.length;i++){const x=i%COLS,y=i/COLS|0,X=x*TS+12,Y=y*TS+12;if(at(x,y)!=='.'||at(x,y-1)!=='#'||H.has(i-COLS)||slanted(SL,x,y-1)||P[i]<from||Q[i]<4)continue;
+ for(const[from,win,gap]of[[5,2.5,2],[5,1.5,1.4],[3,1.5,1.1],[2,1,1]]){if(l.length>(from>2?3:0))break;l.length=0;for(let i=0;i<P.length;i++){const x=i%COLS,y=i/COLS|0,X=x*TS+12,Y=y*TS+12;if(at(x,y)!=='.'||at(x,y-1)!=='#'||onTail(x,y)||H.has(i-COLS)||slanted(SL,x,y-1)||P[i]<from||Q[i]<4)continue;
   const n=solid(x-1,y)+solid(x+1,y)+solid(x,y-1)+solid(x,y+1);if([1,-1,COLS,-COLS].some(d=>at((i+d)%COLS,(i+d)/COLS|0)===':'))continue;
   if(WINS.some(w=>hyp(w.x-x,w.y-y)<win)||busy.some(q=>hyp(q.x-X,q.y-Y)<gap*TS)||PINS.some(q=>hyp(q.x-X,q.y-Y)<1.5*TS)||(S.flood?S.flood.D:[]).some(q=>hyp(q.x-X,q.y-Y)<1.5*TS)||(MP.lifts||[]).some(q=>Math.abs(q[0]+.5-x)<(win>2?2.6:1.5)&&y>q[1]&&y<q[1]+3)||byTube(x,y)||covered(X,Y)||covered(X,Y-TS))continue;
   l.push({x:X,y:Y,far:P[i]+Q[i],nook:n>1})}}

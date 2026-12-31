@@ -1,15 +1,16 @@
 /* ===== 5m. Play on the train: one carriage at a time, and the conductor ===== */
 const GATES=['b','c','d'];
-function startPush(){S.zone=0;S.go=false;S.goT=0;S.late=0;S.quota=null;S.carts=[];if(MP.push)S.rooms=MP.rooms.map((_,i)=>i===0),grid(),flow(true)}
+function startPush(){S.zone=0;S.go=false;S.goT=0;S.late=0;S.quota=null;S.carts=[];startTrain();if(MP.push)S.rooms=MP.rooms.map((_,i)=>i===0),grid(),flow(true)}
 /* a floor's zombies are shared out over its carriages */
 function sharePush(){if(!MP.push)return;const n=MP.rooms.length,a=[];let l=S.left;for(let i=0;i<n;i++){const q=Math.round(l/(n-i));a.push(q);l-=q}S.quota=a;S.left=a[0]}
 /* called when nothing is left alive. True while there is still train ahead */
 function pushOn(){
  if(!MP.push||S.zone>=MP.rooms.length-1)return false;
- if(!S.go){S.go=true;S.goT=0;S.late=0;S.open[GATES[S.zone]]=true;grid();flow(true);S.shake=3;sfx('rip');float(S.p.x,S.p.y-34,'NEXT CARRIAGE','#7dffa0',1)}
+ if(!S.go){S.go=true;S.goT=0;S.late=0;S.open[GATES[S.zone]]=true;grid();flow(true);S.shake=3;sfx('rip');float(S.p.x,S.p.y-34,MP.station?'THE GATE IS OPEN':'NEXT CARRIAGE','#7dffa0',1)}
  return true;
 }
 function stepPush(dt){
+ stepTrain(dt);
  if(MP.yard)stepCarts(dt);
  if(!S.go||S.phase!=='fight')return;const p=S.p,k=GATES[S.zone],d=DOORS[k];S.goT+=dt;
  /* wait around and more break in. These pay nothing */
@@ -17,7 +18,7 @@ function stepPush(dt){
  if(roomOf(p.x/TS|0,p.y/TS|0)===S.zone+1&&p.y<(d.t[0].y-2)*TS-8){
   S.open[k]=false;S.go=false;S.zone++;S.rooms=MP.rooms.map((_,i)=>i===S.zone);S.left=S.quota[S.zone];S.spawnT=.8;for(const z of S.z)if(z.y>(d.t[0].y-1)*TS)z.dead=true;keep(S.z,living);keep(S.warn,q=>q.y<=(d.t[0].y-1)*TS);grid();flow(true);sfx('board');S.shake=3;float(p.x,p.y-34,'LOCKED BEHIND YOU','#ffd257',1)}
 }
-const pushText=()=>S.go?'GO TO NEXT CARRIAGE':'CARRIAGE '+(S.zone+1)+' OF '+MP.rooms.length;
+const pushText=()=>MP.station?(S.go?'GO TO THE PLATFORM':MP.rooms[S.zone][0].toUpperCase()):S.go?'GO TO NEXT CARRIAGE':'CARRIAGE '+(S.zone+1)+' OF '+MP.rooms.length;
 /* a sliding steel door with a lamp: red while it is locked, green when it lets you through */
 function trainDoor(X,Y,w,open){
  const R=(x,y,a,b,q)=>{g.fillStyle=q;g.fillRect(X+x|0,Y+y|0,a,b)},h=w/2;R(-3,-7,w+6,31,'#0d0b10');R(-2,-6,w+4,5,'#8a9298');R(-2,-6,w+4,1,'#c8d0d4');R(0,-1,w,24,open?'#4a4f57':'#0a090d');

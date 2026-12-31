@@ -11,7 +11,7 @@ function drawZ(z,ox,oy){
  if(z.k==='boss')return drawBoss(z,ox,oy);if(z.st==='tube')return;
  let x=Math.round(z.x-ox),y=Math.round(z.y-oy-(z.hop||0));if(x<-24||x>VW+24||y<-8||y>VH+44)return;
  const lunge=z.atk>0?Math.round(Math.sin(clamp(1-z.atk/.4,0,1)*PI)*4):0;
- if(z.st==='rise'){const q=1-z.t/.8,h=Math.max(1,Math.round(40*q)),c=grow(chr(z.k,z.v,z.w.nx?2:z.w.ny<0?1:0,0).c,buildOf(z));if(z.w.nx<0){g.save();g.translate(x,0);g.scale(-1,1);x=0}g.drawImage(c,0,0,30,h,x-15,y-h+2,30,h);if(z.w.nx<0){g.restore();x=Math.round(z.x-ox)}g.fillStyle='#3a3026';g.fillRect(x-10,y-1,20,4);g.fillStyle='#51432f';g.fillRect(x-7,y-2,5,2);g.fillRect(x+2,y-2,6,2);return}
+ if(z.st==='rise'&&!z.ride){const q=1-z.t/.8,h=Math.max(1,Math.round(40*q)),c=grow(chr(z.k,z.v,z.w.nx?2:z.w.ny<0?1:0,0).c,buildOf(z));if(z.w.nx<0){g.save();g.translate(x,0);g.scale(-1,1);x=0}g.drawImage(c,0,0,30,h,x-15,y-h+2,30,h);if(z.w.nx<0){g.restore();x=Math.round(z.x-ox)}g.fillStyle='#3a3026';g.fillRect(x-10,y-1,20,4);g.fillStyle='#51432f';g.fillRect(x-7,y-2,5,2);g.fillRect(x+2,y-2,6,2);return}
  if(lunge&&S){const a=Math.atan2(S.p.y-z.y,S.p.x-z.x);x+=Math.round(Math.cos(a)*lunge);y+=Math.round(Math.sin(a)*lunge)}
  const h=z.k==='hound',f=h?dog(CFG.holiday?1:0,(z.anim|0)&3):chr(z.k,z.v,z.face,(z.anim|0)&3),c=h?z.hit>0?f.w:f.c:grow(z.hit>0?f.w:f.c,buildOf(z)),W=c.width,H=c.height;
  if(z.st==='hunt'){g.fillStyle='#0006';g.fillRect(x-8,y-2,16,4);g.fillRect(x-6,y-3,12,6)}
@@ -80,7 +80,7 @@ const SORT=[],NOBOX={cx:-9e3,cy:-9e3,y:20};
 function render(){
  if(CW<2||CH_<2)return;if(S.fly&&(mode==='scene'||mode==='dead')&&drawRescue())return;camera();const ox=S.cam.x,oy=S.cam.y,sh=CFG.shake?S.shake:0,sx=Math.round((rnd()-.5)*sh),sy=Math.round((rnd()-.5)*sh),T=S.t;
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#0b0d12';g.fillRect(0,0,VW,VH);g.translate(sx,sy);
- const pow=S.power&&!(S.powT>0&&(S.powT*14|0)&1);g.drawImage(bg(pow?1:0),-ox,-oy);if(MP.term){g.fillStyle='#7dffc0';const i=(T*3|0)%12;if((T*2|0)&1)g.fillRect(MP.term[0]*TS+17+i-ox,MP.term[1]*TS+10-oy,2,1)}
+ const pow=S.power&&!(S.powT>0&&(S.powT*14|0)&1);if(S.train)drawRoad(ox,oy);g.drawImage(bg(pow?1:0),-ox,-oy);if(MP.term){g.fillStyle='#7dffc0';const i=(T*3|0)%12;if((T*2|0)&1)g.fillRect(MP.term[0]*TS+17+i-ox,MP.term[1]*TS+10-oy,2,1)}
  if(S.flood)drawWater(ox,oy);
  for(const o of FXP.st)if(o.on){g.globalAlpha=Math.min(.6,o.t/8);g.fillStyle=o.c;const x=o.x-ox,y=o.y-oy,s=o.s;const q=splat(o.c,s,(o.x*7+o.y)%4);g.drawImage(q,x-(q.width>>1),y-(q.height>>1))}g.globalAlpha=1;
  if(S.oil.length)drawOil(ox,oy);drawHazFloor(ox,oy);drawCreatureFloor(ox,oy);drawFire(ox,oy);
@@ -110,7 +110,7 @@ function render(){
  drawFog(ox,oy,T);stagLine(ox,oy);stagEyes(ox,oy);
  /* glowing things, drawn over the dark */
  g.globalCompositeOperation='lighter';
- ambience(ox,oy,T,pow);if(S.muz>0&&CFG.fx)spot('#ffa040',S.p.x+Math.cos(S.p.ang)*(REACHG[S.guns[S.cur].id]+2)-ox,S.p.y-10+Math.sin(S.p.ang)*(REACHG[S.guns[S.cur].id]+2)-oy,24,.26);if(S.smith&&!S.smith.used)spot('#8a5cff',S.smith.x-ox,S.smith.y-20-oy,40,.3+.07*Math.sin(T*2.4));if(S.mach)spot('#7dffc0',S.mach.x-ox,S.mach.y-26-oy,36,.22);if(S.job&&S.job.k==='fires')for(const q of S.job.spots)if(q.on)spot('#ff8a2a',q.x-ox,q.y-16-oy,66+3*Math.sin(T*11+q.x),.42);for(const q of S.fire)spot('#ff8a2a',q.x-ox,q.y-8-oy,70+4*Math.sin(T*13),Math.min(.4,q.t*.4));if(S.job&&!S.job.done&&!S.job.over)for(const q of S.job.spots)if(!q.on)spot(JOBS[S.job.k].c,q.x-ox,q.y-18-oy,30,.24);for(const q of S.pud)spot(PUD[q.k].c,q.x-ox,q.y-oy,34,.3);for(const z of S.z)if(z.spit)spot('#8aff4a',z.x-ox,z.y-14-oy,z.wind>0?24:13,z.wind>0?.35:.2);tubeGlow(ox,oy);if(S.boss&&S.boss.b===1)spot('#ff8a2a',S.boss.x-ox,S.boss.y-20-oy,46,.4);g.globalAlpha=1;if(MP.deep){const e=DOORS.a.t[1];spot(S.open.a?'#7dffa0':'#ff4a3a',e.cx-ox,e.cy-oy,S.open.a?38:22,S.open.a?.26+.08*Math.sin(T*5):.26)}
+ ambience(ox,oy,T,pow);if(S.train)passingLamps(ox,oy);if(S.muz>0&&CFG.fx)spot('#ffa040',S.p.x+Math.cos(S.p.ang)*(REACHG[S.guns[S.cur].id]+2)-ox,S.p.y-10+Math.sin(S.p.ang)*(REACHG[S.guns[S.cur].id]+2)-oy,24,.26);if(S.smith&&!S.smith.used)spot('#8a5cff',S.smith.x-ox,S.smith.y-20-oy,40,.3+.07*Math.sin(T*2.4));if(S.mach)spot('#7dffc0',S.mach.x-ox,S.mach.y-26-oy,36,.22);if(S.job&&S.job.k==='fires')for(const q of S.job.spots)if(q.on)spot('#ff8a2a',q.x-ox,q.y-16-oy,66+3*Math.sin(T*11+q.x),.42);for(const q of S.fire)spot('#ff8a2a',q.x-ox,q.y-8-oy,70+4*Math.sin(T*13),Math.min(.4,q.t*.4));if(S.job&&!S.job.done&&!S.job.over)for(const q of S.job.spots)if(!q.on)spot(JOBS[S.job.k].c,q.x-ox,q.y-18-oy,30,.24);for(const q of S.pud)spot(PUD[q.k].c,q.x-ox,q.y-oy,34,.3);for(const z of S.z)if(z.spit)spot('#8aff4a',z.x-ox,z.y-14-oy,z.wind>0?24:13,z.wind>0?.35:.2);tubeGlow(ox,oy);if(S.boss&&S.boss.b===1)spot('#ff8a2a',S.boss.x-ox,S.boss.y-20-oy,46,.4);g.globalAlpha=1;if(MP.deep){const e=DOORS.a.t[1];spot(S.open.a?'#7dffa0':'#ff4a3a',e.cx-ox,e.cy-oy,S.open.a?38:22,S.open.a?.26+.08*Math.sin(T*5):.26)}
  {const s=bs.y<12?1:-1;g.fillStyle='rgba(110,170,255,.13)';g.fillRect(bx-9,-60,18,by+54);g.fillRect(bx-5,-60,10,by+54)}
  for(const b of S.boom){const q=1-b.t/b.l;g.globalAlpha=(1-q)*.3;g.drawImage(glow,b.x-ox-b.r,b.y-oy-b.r,b.r*2,b.r*2);g.globalAlpha=1}
  g.globalCompositeOperation='source-over';

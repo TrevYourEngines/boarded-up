@@ -1,4 +1,4 @@
-// the woods: node wshots.js  -> w1..w5.png whole maps, wa..we play views
+// the train: node trshots.js  -> t1..t5.png whole maps, ta..te play views
 const {GAME,chromium}=require('./lib');
 (async()=>{const b=await chromium.launch(),er=[];const c=await b.newContext({viewport:{width:393,height:739},hasTouch:true});await c.addInitScript(()=>localStorage.setItem('bu_cfg',JSON.stringify({mode:'night'})));const p=await c.newPage();p.on('pageerror',e=>er.push(e.stack.slice(0,400)));await p.goto(GAME);await p.waitForTimeout(900);
 const fs=require('fs');for(let i=1;i<6;i++){const u=await p.evaluate(i=>{const G=__game;G.manual(true);G.play();G.S.round=14+i;G.S.at='x';G.descend();return G.bg(1).toDataURL()},i);fs.writeFileSync('t'+i+'.png',Buffer.from(u.split(',')[1],'base64'))}

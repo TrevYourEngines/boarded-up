@@ -9,7 +9,7 @@ function pickWindow(){
 function placeAt(z,w){
  let slot=0;while(S.z.some(o=>o!==z&&o.w===w&&o.st!=='hunt'&&o.slot===slot))slot++;
  z.w=w;z.slot=slot;z.st='rise';z.t=.8;const lat=(slot%2?7:-7)+(rnd()*4-2);
- z.x=w.cx-w.nx*40-w.ny*lat;z.y=w.cy-w.ny*40+(w.nx?lat:0)+(w.nx?8:0);if(w.ny>0)z.y=w.cy-24;if(w.ny<0)z.y=w.cy+44;z.stuck=0;z.unseen=0;z.kx=z.ky=0;burst(z.x,z.y,0,8,['#3a3026','#4a3d30'],35);
+ z.x=w.cx-w.nx*40-w.ny*lat;z.y=w.cy-w.ny*40+(w.nx?lat:0)+(w.nx?8:0);if(w.ny>0)z.y=w.cy-24;if(w.ny<0)z.y=w.cy+44;z.stuck=0;z.unseen=0;z.kx=z.ky=0;z.ride=hops(w);if(z.ride)return hopOn(z);burst(z.x,z.y,0,8,['#3a3026','#4a3d30'],35);
 }
 function spawnZ(){
  const own=pairTurn();if(!own&&S.M.deep&&S.flood&&rnd()<.45&&drainZ())return true;
@@ -56,11 +56,11 @@ function stepZ(z,dt){
  if(z.k==='boss'){z.unseen=z.stuck=0;z.daze=(z.daze||0)-dt;if(z.daze<=0&&z.stun>.4)z.stun=.4;z.kx*=.4;z.ky*=.4}
  if(z.loot)z.unseen=z.stuck=0;
  if(z.unseen>20||z.stuck>20){if(z.call)z.call=false;if(z.k==='hound'){z.dead=true;S.left++;return}z.w=null;const n=pickWindow();if(n)placeAt(z,n);else z.w=w,z.unseen=0,z.stuck=0;return}
- if(z.st==='rise'){z.t-=dt;if(z.t<=0)z.st=z.call?'hunt':'walk';return}
+ if(z.st==='rise'){z.t-=dt;if(z.ride)hopOn(z,dt);if(z.t<=0)z.st=z.call?'hunt':'walk';return}
  if(z.spit&&spitAct(z,dt,on))return;
  if(z.st==='walk'){ // outdoors, to a slot at the window
-  const back=z.slot>1?26:0,lat=z.slot%2?6:-6;
-  let tx=w.cx-w.nx*(13+back)+(w.nx?0:lat),ty=w.cy-w.ny*(6+back)+(w.nx?8+lat*.6:0);if(w.ny<0)ty=w.cy+22+back;if(w.ny>0)ty=w.cy-(back?14:-4);
+  const back=z.slot>1&&!z.ride?26:0,lat=z.slot%2?6:-6;
+  let tx=w.cx-w.nx*(13+back)+(w.nx?0:lat),ty=w.cy-w.ny*(6+back)+(w.nx?8+lat*.6:0);if(w.ny<0)ty=w.cy+22+back;if(w.ny>0)ty=w.cy-(back?14:-4);if(z.ride&&z.slot>1)ty-=22;
   const d=hyp(tx-z.x,ty-z.y);face(z,w.nx,w.ny);
   if(d<2){if(z.slot<2){z.st='tear';z.t=1}
    else for(let s=0;s<2;s++)if(!S.z.some(o=>o!==z&&o.w===w&&o.st!=='hunt'&&o.slot===s)){z.slot=s;break}
