@@ -2,14 +2,13 @@
    Night shift's hotel, where the start screen stands (HOME), and then Holdout's maps.
    It is drawn once, in still layers. The far hills move slower than the street, so a slide from stop to stop has depth.
    What moves is drawn over it in paintScene. ===== */
-/* d is a map's tagline: one short line of story that fits on one line of a small phone, not a list of what the map does */
 const STOPS=[{k:'dawn',n:'Daybreak',zs:[]},
  {k:'night',n:'Night shift',zs:['bell','maid','chef','office']},
- {k:'hotel',n:'Hotel',d:'The manager locked us all in.',zs:['maid','bell','chef','office']},
- {k:'water',n:'Waterworks',d:'Nine went down. Two came back.',zs:['drown','mech','drown','drown']},
- {k:'woods',n:'Woods',d:'The fog took the whole camp.',zs:['camper','ranger','camper','ranger']},
- {k:'yard',n:'Rail yard',d:'The last train out never left.',zs:['mech','office','punk','mech']},
- {k:'tower',n:'Tower',d:'The elevators are still running.',zs:['cop','office','soldier','cop']}];
+ {k:'hotel',n:'Hotel',zs:['maid','bell','chef','office']},
+ {k:'water',n:'Waterworks',zs:['drown','mech','drown','drown']},
+ {k:'woods',n:'Woods',zs:['camper','ranger','camper','ranger']},
+ {k:'yard',n:'Rail yard',zs:['mech','office','punk','mech']},
+ {k:'tower',n:'Tower',zs:['cop','office','soldier','cop']}];
 const HOME=1;
 const FONT={B:'11110100011000111110100011000111110',O:'01110100011000110001100011000101110',A:'01110100011000111111100011000110001',R:'11110100011000111110101001001010001',D:'11110100011000110001100011000111110',E:'11111100001000011110100001000011111',U:'10001100011000110001100011000101110',P:'11110100011000111110100001000010000'};
 const INK='#0d0b10',BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -199,14 +198,13 @@ function streetArt(w,h,gy){
  const X_=CFG.holiday,pitch=Math.max(150,w+24),high=gy-88>=(w>=172?36:62),key=[w,h,gy,X_].join();
  if(!art||art.key!==key){art={key,pitch,high,sky:buildSky(w,h,gy),dawn:buildSky(w,h,gy,DAWNSKY),far:buildFar(w+Math.ceil(pitch*1.6),h,gy,X_),st:buildStreet(w,h,gy,pitch,X_,high)}}return art;
 }
-/* the survivor with an Assault Rifle in both hands, feet at 0,0: f 1 from behind with the rifle under the right arm, 2 from the side.
-   The gun stays level, because a turned one loses its shape at this size */
+/* the survivor with an Assault Rifle upright in the right hand, feet at 0,0: f 1 from behind, 2 from the side.
+   The gun stands straight up, because one turned halfway loses its shape at this size. Mirrored, so the sight points away from the head */
 const CARRY={sight:1,crit:1,grip:1};
 function carry(g,f,fr){
- const L=lookOf(CFG.look),S=L.skin,A=sleeve(L),far=shade(A,.7),b=fr&1?0:1,c=chr('player',1,f,fr).c,G=gunAt('ar',0,CARRY),R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x-12,y-28,w,h)},gun=(x,y)=>g.drawImage(G,x-40,y-56);
- if(f===2){R(18,15+b,5,3,far);g.drawImage(c,-15,-37);gun(14,17+b);R(13,17+b,3,3,S);R(22,18+b,3,2,shade(S,.9));return}
- R(18,17+b,9,2,far);g.drawImage(c,-15,-37);gun(19,18+b);
- R(17,13+b,3,5,A);R(17,13+b,1,5,shade(A,1.22));R(19,13+b,1,4,shade(A,.7));R(18,18+b,3,3,S);R(18,18+b,3,1,shade(S,1.18));R(27,19+b,3,2,shade(S,.9))
+ const L=lookOf(CFG.look),S=L.skin,A=sleeve(L),b=fr&1?0:1,x=f===2?12:18,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x-12,y-28,w,h)};
+ g.drawImage(chr('player',1,f,fr).c,-15,-37);g.save();g.translate(12,b-9);g.scale(-1,1);g.drawImage(gunAt('ar',12,CARRY),-28,-28);g.restore();
+ R(x,16+b,22-x,3,A);R(x,18+b,22-x,1,shade(A,.7));R(22,16+b,3,3,S);R(22,16+b,3,1,shade(S,1.18))
 }
 function paintScene(cv,w,h,gy,v,t){
  const X_=CFG.holiday,wide=w>=172,{pitch}=streetArt(w,h,gy);

@@ -33,7 +33,7 @@ function pickScreen(){
 function pickInfo(){
  if(picked!=='holdout')return;
  const i=stopOf(CFG.map),q=STOPS[i],b=bestOf(MODES.classic,MAPS[q.k]),s=SAVES.classic,o=$('ov');
- $('stop').innerHTML=`<h2>${q.n}</h2><p>${q.d}</p><p class="best">${b?'Best round: '+b:'Not played yet'}</p>`;
+ $('stop').innerHTML=`<h2>${q.n}</h2><p class="best">${b?'Best round: '+b:'Not played yet'}</p>`;
  $('go').innerHTML=runButtons(s&&s.map===q.k&&'Round '+(s.s.round+1),'New run');
  for(const e of o.querySelectorAll('[data-m]'))e.setAttribute('aria-pressed',e.dataset.m===q.k);
  for(const[a,v]of[['prev',i<=FIRSTMAP],['next',i>=STOPS.length-1]]){const e=o.querySelector(`[data-a=${a}]`);e.disabled=v;e.setAttribute('aria-label',a==='prev'?'Previous map':'Next map')}

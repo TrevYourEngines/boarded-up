@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.45.1 - 2026-12-31
+
+- Start screens: your survivor carries the rifle upright in the right hand.
+- Holdout: a map's screen shows only its name and your best round.
+
 ## 1.45.0 - 2026-12-31
 
 The train is a real trip now, in Night shift and Daybreak:

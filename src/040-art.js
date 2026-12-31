@@ -48,7 +48,7 @@ function drawHat(R,x0,y0,f,hat,own,H){
  if(hat==='Cowboy'){R(x0+1,y0-5,10,5,'#8a5a34');R(x0+4,y0-5,4,1,'#5f3c22');R(x0+1,y0-1,10,1,'#3a2514');R(x0-3,y0,18,2,'#a06c42');R(x0-3,y0+1,18,1,'#5f3c22')}
  if(hat==='Santa'){R(x0,y0-3,12,4,'#c8302c');R(x0+2,y0-6,8,3,'#c8302c');R(x0+2,y0-6,5,1,'#ec6a5c');R(x0+9,y0-5,3,3,'#a02420');R(x0+11,y0-3,4,4,'#f6f4ee');R(x0-1,y0+1,14,3,'#f6f4ee');R(x0-1,y0+3,14,1,'#c9cfd8')}
 }
-/* one character frame: k 'player' or a LOOKS key; f 0 down, 1 up, 2 side; fr walk frame; L colors. hold leaves the hands off from behind, for carry to draw them on a rifle */
+/* one character frame: k 'player' or a LOOKS key; f 0 down, 1 up, 2 side; fr walk frame; L colors. hold leaves out the right hand from behind, for carry to draw it on a rifle */
 function drawChar(R,k,f,fr,L,hat,hold){
  const z=k!=='player'&&k!=='friend',b=z?[0,1,1,0][fr]:[0,-1,0,-1][fr]+1,st=[0,1,0,-1][fr];
  const T=(h,x,y,w,hh)=>{R(x,y,w,hh,h);R(x,y,1,hh,shade(h,1.22));R(x+w-1,y,1,hh,shade(h,.7));R(x,y+hh-1,w,1,shade(h,.75))};
@@ -67,7 +67,7 @@ function drawChar(R,k,f,fr,L,hat,hold){
  }
  /* far arm */
  if(z&&f===2){T(Sd,14,14+b,7,3);R(20,14+b,2,3,S)}
- if(!z&&f===1){if(hold){T(arm,4,13+b,3,5);T(arm,17,13+b,3,5)}else if(her){T(arm,4,13+b,3,6);T(arm,17,13+b,3,6);R(4,19+b,2,2,S);R(18,19+b,2,2,S)}else{T(arm,4,13+b,3,7);T(arm,17,13+b,3,7);R(4,19+b,3,2,S);R(17,19+b,3,2,S)}}
+ if(!z&&f===1){const n=her?6:7,m=her?2:3;T(arm,4,13+b,3,n);R(4,19+b,m,2,S);T(arm,17,13+b,3,hold?5:n);if(!hold)R(20-m,19+b,m,2,S)}
  /* torso */
  if(k==='player'){
   drawBehind(R,T,f,b,L);
