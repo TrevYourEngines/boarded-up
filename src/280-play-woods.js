@@ -6,8 +6,10 @@ function stepWoods(dt){if(!MP.woods)return;const J=S.job,lit=S.M.deep?J&&J.k==='
 let FOG=null;
 function drawFog(ox,oy,T){
  if(!MP.woods)return;if(!FOG){FOG=mkc(128,128);const q=FOG.getContext('2d'),d=q.createRadialGradient(64,64,26,64,64,64);d.addColorStop(0,'rgba(38,50,62,0)');d.addColorStop(.45,'rgba(38,50,62,.34)');d.addColorStop(1,'rgba(38,50,62,1)');q.fillStyle=d;q.fillRect(0,0,128,128)}
- const r=sight()*1.04,x=S.p.x-ox,y=S.p.y-10-oy,a=.93-.35*(S.clear||0);g.globalAlpha=a;g.imageSmoothingEnabled=true;g.drawImage(FOG,x-r,y-r,r*2,r*2);g.imageSmoothingEnabled=false;g.fillStyle='#26323e';
- const X0=x-r|0,Y0=y-r|0,X1=Math.ceil(x+r),Y1=Math.ceil(y+r);if(Y0>0)g.fillRect(0,0,VW,Y0);if(Y1<VH)g.fillRect(0,Y1,VW,VH-Y1);const t=Math.max(0,Y0),b=Math.min(VH,Y1);if(X0>0)g.fillRect(0,t,X0,b-t);if(X1<VW)g.fillRect(X1,t,VW-X1,b-t);
+ /* the round picture and the solid fog around it meet on whole pixels. Anything in between leaves a thin box around the player */
+ const r=sight()*1.04,n=Math.ceil(r*2),X0=Math.round(S.p.x-ox-r),Y0=Math.round(S.p.y-10-oy-r),X1=X0+n,Y1=Y0+n,a=.93-.35*(S.clear||0);
+ g.globalAlpha=a;g.imageSmoothingEnabled=true;g.drawImage(FOG,X0,Y0,n,n);g.imageSmoothingEnabled=false;g.fillStyle='#26323e';
+ if(Y0>0)g.fillRect(0,0,VW,Y0);if(Y1<VH)g.fillRect(0,Y1,VW,VH-Y1);const t=Math.max(0,Y0),b=Math.min(VH,Y1);if(X0>0)g.fillRect(0,t,X0,b-t);if(X1<VW)g.fillRect(X1,t,VW-X1,b-t);
  /* wisps that drift past */
  for(let i=0;i<9;i++){const w=90+i%3*40,u=wrap(i*83.7+T*(7+i%4*3)-ox,VW+w)-w/2,v=wrap(i*57.1+Math.sin(T*.2+i)*14-oy,VH);g.globalAlpha=.1*a;g.drawImage(tint('#a8bccb'),u-w/2,v-w/4,w,w/2)}
  g.globalAlpha=1;
