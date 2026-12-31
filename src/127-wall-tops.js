@@ -59,7 +59,7 @@ function frontDesk({R,B,gift,X_},X,Y,w,h,tree){
 function entrance(K,x,y,glass){
  const{R}=K,X=(x-1)*TS,Y=y*TS,f=glass?'#8a939c':'#7a4a2c',e=glass?'#cfd6dc':'#d0a857';
  /* path to the street */
- for(let j=0;j<8&&at(x,y+1+(2+j*12)/TS|0)===','&&floorAt(Y+26+j*12)===floorAt(Y);j++)for(let i=0;i<3;i++){const q=shade(glass?'#4a4e56':'#54504a',.85+((i*5+j*3)%4)*.07);R(X+i*24,Y+26+j*12,24,12,'#1d1c20');R(X+i*24,Y+26+j*12,23,11,q);R(X+i*24,Y+26+j*12,23,1,shade(q,1.25))}
+ for(let j=0;j<(MP.walk||8)&&at(x,y+1+(2+j*12)/TS|0)===','&&floorAt(Y+26+j*12)===floorAt(Y);j++)for(let i=0;i<3;i++){const q=shade(glass?'#4a4e56':'#54504a',.85+((i*5+j*3)%4)*.07);R(X+i*24,Y+26+j*12,24,12,'#1d1c20');R(X+i*24,Y+26+j*12,23,11,q);R(X+i*24,Y+26+j*12,23,1,shade(q,1.25))}
  R(X-4,Y+22,80,5,'#0d0b10');R(X-3,Y+22,78,3,'#8a857a');R(X-3,Y+22,78,1,'#b8b2a4');
  R(X-3,Y,78,24,'#0d0b10');R(X-2,Y,76,3,e);R(X-2,Y+3,76,2,shade(e,.55));R(X-2,Y,3,23,e);R(X+71,Y,3,23,e);
  /* the two leaves, still on their hinges */

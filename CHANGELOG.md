@@ -2,6 +2,13 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.51.0 - 2026-12-31
+
+Daybreak's house stands in a real yard, and the morning sun covers all of it.
+
+- Sunlight: the whole yard lights up at sunrise, not only the windows. The low sun throws long shadows from the house, the trees and the shed, with warm shafts of light between them.
+- The yard: trees, bushes, rocks, firewood, a shed with a rain barrel, a kitchen garden, a picket fence along the road, the drive from the garage and an ambulance nobody drove away. Every window still has a clear way for zombies to reach it.
+
 ## 1.50.1 - 2026-12-31
 
 - Holdout: zombies walk up and down the stairs in the hotel and the tower, instead of popping out past the end of them. Coming up, you see the head first. Coming down, you see the legs first.

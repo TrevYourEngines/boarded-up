@@ -110,7 +110,7 @@ function sunrise(){const k=clamp(1-S.sun/CAMP.sunup,0,1),a=S.camp.light?.2:.15,q
    Each of those puts the shape of its panes on the floor nearby, or thin slits when it is boarded up, with a faint shaft in the air between. The other windows only glow */
 const SUNWAY=[.74,-.67],PANE={from:24,to:66,soft:3};
 function drawBeams(ox,oy){
- if(!S.camp||!MP.hide)return;const k=S.sun>0?Math.min(1,(1-S.sun/CAMP.sunup)*1.4):athome()?goldDay()?.8:.4:0,[u,v]=SUNWAY;
+ if(!S.camp||!MP.hide)return;const k=S.sun>0?Math.min(1,(1-S.sun/CAMP.sunup)*1.4):athome()?goldDay()?.8:.4:0,[u,v]=SUNWAY;sunAir(ox,oy);
  for(const w of WINS){if(!S.rooms[w.room])continue;const X=w.cx+w.nx*13-ox,Y=w.cy+w.ny*13-oy;if(X<-110||X>VW+110||Y<-110||Y>VH+110)continue;
   if(k<1&&!athome()){/* the moon, until the sun is up */const G=g.createLinearGradient(X,Y,X+w.nx*46,Y+w.ny*46);G.addColorStop(0,'#28374a');G.addColorStop(1,'#000');g.globalAlpha=(1-k)*.6;g.fillStyle=G;const a=w.nx*46,b=w.ny*46,c=w.ny?1:0,d=w.nx?1:0;g.beginPath();g.moveTo(X-c*9,Y-d*9);g.lineTo(X+c*9,Y+d*9);g.lineTo(X+a+c*23,Y+b+d*23);g.lineTo(X+a-c*23,Y+b-d*23);g.fill()}
   if(k<=0)continue;spot('#ffc070',X,Y,26,.3*k);const face=u*w.nx+v*w.ny;if(face<.2)continue;
