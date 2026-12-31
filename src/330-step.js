@@ -38,5 +38,6 @@ function step(){
  const B=S.box;if(B.state!=='idle'){B.t-=dt;if(B.t<=0){if(B.state==='roll'){B.state='offer';B.t=8;sfx('up')}else endBox()}}
  stepNews(dt);for(const b of S.boom)b.t-=dt;keep(S.boom,running);
  for(const o of FXP.part)if(o.on){o.t-=dt;if(o.t<=0){o.on=false;continue}o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;o.vz-=260*dt;if(o.z<0){o.z=0;o.vz*=-.3;o.vx*=.5;o.vy*=.5}}
+ stepBlood(dt);
  for(const k of['tr','fl','st','co'])for(const o of FXP[k])if(o.on&&(o.t-=dt)<=0)o.on=false;
 }

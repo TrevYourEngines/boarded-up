@@ -15,7 +15,7 @@ function spawnZ(){
  const own=pairTurn();if(!own&&S.M.deep&&S.flood&&rnd()<.45&&drainZ())return true;
  const w=own||pickWindow();if(!w)return false;w.used=(w.used||0)+1;
  const sp=S.M.speed(S.round,rnd())*haste();
- const z={k:kindOf(),v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);plateUp(z);
+ const z={k:kindOf(),v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);plateUp(z);sprintUp(z);
  S.z.push(z);maybeSpit(z);placeAt(z,w);if(rnd()<.35)sfx('groan',700);return true;
 }
 function spawnHound(){
@@ -30,12 +30,12 @@ const targetable=z=>!z.under&&(z.st==='hunt'||z.st==='climb'||z.st==='tear'||z.s
 const BLOOD1=['#7a1f1c','#5a7a3a'],BLOOD2=['#7a1f1c','#5a7a3a','#8a2a24'],EMBER=['#ff8a2a','#ffd86b'];
 function hurtZ(z,d,o={}){
  if(z.dead||z.under)return;if(z.st==='tube')d*=2;d=throughPlate(z,d,o);z.hp-=S.insta>0?1e9:d;z.hit=.07;z.jerk=S.t+.14;if(o.kb&&z.st==='hunt'){z.kx+=Math.cos(o.a)*o.kb;z.ky+=Math.sin(o.a)*o.kb}
- if(d>0)burst(z.x,z.y,14,3,gore(BLOOD1),40);
+ if(d>0){burst(z.x,z.y,14,3,gore(BLOOD1),40);bleed(z,d,o)}
  if(z.hp<=0)killZ(z,o);else if(o.pay)pay(10,z.x,z.y);
 }
 function killZ(z,o={}){
- z.dead=true;S.kills++;countKill(o);if(S.log){const q=row();if(q){q[6]++;if(S.still>.6)q[5]++}}if(z.k==='boss')bossDown(z);if(has('drain')&&S.kills%10===0)heal(10);if(CFG.blood||z.k==='hound')stain(z.x,z.y,z.k==='hound'?5:6+ri(4),z.k==='hound'?'#2a1a12':'#3a1614');burst(z.x,z.y,12,8,z.k==='hound'?EMBER:gore(BLOOD2),60);
- const c=z.k==='boss'?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y-(z.dip?z.hop:0),dip:z.dip,k:z.k,v:z.v,n:numOf(z),pl:z.plate>0,f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
+ z.dead=true;S.kills++;countKill(o);if(S.log){const q=row();if(q){q[6]++;if(S.still>.6)q[5]++}}if(z.k==='boss')bossDown(z);if(has('drain')&&S.kills%10===0)heal(10);if(z.k==='hound')stain(z.x,z.y,5,'#2a1a12');else bleedOut(z,o);burst(z.x,z.y,12,8,z.k==='hound'?EMBER:gore(BLOOD2),60);
+ const c=z.k==='boss'?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y-(z.dip?z.hop:0),dip:z.dip,k:z.k,v:z.v,n:numOf(z),pl:z.plate>0,fast:z.fast,f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
  if(o.free)return;if(S.M.deep){const c=S.camp?0:z.k==='boss'?60:z.poor?0:CASH;if(c)S.points+=c;S.earned+=c;if(c)float(z.x,z.y-26,'+$'+c)}pay((o.pay?10:0)+60,z.x,z.y);if(has('arc')&&!(o.arc>3))spark(z,o);sfx('groan',250);
  const at0=tile(z.x,z.y),inside=!WALK[at0]&&FLOW[at0]>=0;if(LINK[at0]>=0)for(const l of LINKS)if(l.f===floorAt(z.y)&&Math.abs(l.x-z.x)<48)z.y+=l.d*TS; // never drop a prize on the stairs
  if(S.M.deep)return;
@@ -80,7 +80,7 @@ function stepZ(z,dt){
  if(z.k==='boss'&&z.b===4){stag(z,dt);if(stagBusy(z))return}
  if(z.stun>0){z.stun-=dt;z.atk=0;z.x+=z.kx*dt;z.y+=z.ky*dt;z.kx*=.86;z.ky*=.86;resolve(z);return}
  if(z.k==='boss'&&bossAct(z,dt))return;
- if(z.atk>0){z.atk-=dt;if(z.atk<=0){z.cd=1;if(d<TS*.95+4)hurtP(z.k==='hound'?25:40,Math.atan2(-dy,-dx),z.k==='boss'||z.k==='hound'?z.k:'claw');else if(has('miss'))z.stun=1.6}}
+ if(z.atk>0){z.atk-=dt;if(z.atk<=0){z.cd=1;if(d<TS*.95+4)hurtP(z.k==='hound'?25:z.fast?SPRINT.hit:40,Math.atan2(-dy,-dx),z.k==='boss'||z.k==='hound'?z.k:'claw');else if(has('miss'))z.stun=1.6}}
  else if(d<TS*.9&&z.cd<=0){z.atk=z.k==='hound'?.25:.4;face(z,dx,dy)}
  let vx=0,vy=0;
  if(z.atk<=0&&d>15){
@@ -93,7 +93,7 @@ function stepZ(z,dt){
    let n2=-1,bb=FLOW[by*COLS+bx];for(const q of[1,-1,COLS,-COLS]){const n=by*COLS+bx+q;if(FLOW[n]>=0&&FLOW[n]<bb){bb=FLOW[n];n2=n}}
    if(n2>=0){const ax=n2%COLS*TS+12,ay=(n2/COLS|0)*TS+12;if(clearWalk(z.x,z.y,ax,ay)){tx=ax;ty=ay}}
   }
-  const m=hyp(tx-z.x,ty-z.y)||1;vx=(tx-z.x)/m*sp;vy=(ty-z.y)/m*sp;face(z,vx,vy);z.anim+=dt*(4+z.sp/12);
+  const m=hyp(tx-z.x,ty-z.y)||1;vx=(tx-z.x)/m*sp;vy=(ty-z.y)/m*sp;face(z,vx,vy);z.anim+=dt*(z.fast?9:4+z.sp/12);
  }
  const ox=z.x,oy=z.y;
  for(const o of S.z){if(o===z||o.st!=='hunt')continue;const ax=z.x-o.x,ay=z.y-o.y,q=ax*ax+ay*ay;if(q<196){const m=Math.sqrt(q)||.1,f=(14-m)*5;vx+=(ax/m||rnd()-.5)*f;vy+=(ay/m||rnd()-.5)*f}}

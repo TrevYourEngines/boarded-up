@@ -14,7 +14,7 @@ function stepTrain(dt){
  const go=q.v*dt;q.d+=go;const m=go*(q.calm?.12:1);q.s+=m;
  if(CFG.air&&(q.d/RIDE.joint|0)!==(d0/RIDE.joint|0))sfx('rail',150);
  /* whatever fell off is left behind */
- if(m)for(const k of['co','st','part'])for(const o of FXP[k])if(o.on&&at(o.x/TS|0,o.y/TS|0)===',')o.y+=m;
+ if(m)for(const k of['co','st','part','bl','dr'])for(const o of FXP[k])if(o.on&&at(o.x/TS|0,o.y/TS|0)===',')o.y+=m;
 }
 /* the ones that come from beside you on the stopped train do the same: they drop off its roof */
 const hops=w=>MP.hull?w.nx>0:riding()&&w.nx!==0;

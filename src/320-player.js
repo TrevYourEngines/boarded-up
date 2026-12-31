@@ -3,7 +3,7 @@ function hurtP(n,a,why='claw'){
  const p=S.p;if(p.inv>0||mode!=='play')return;
  /* small ticks from puddles and steam go around the armor */
  if(S.armor>0&&n>=12){S.armor--;p.inv=.6;p.hurtA=a;S.shake=Math.max(S.shake,4);sfx('board');burst(p.x,p.y,14,9,['#9fc4e8','#5f7f9c'],70);float(p.x,p.y-34,S.armor?'ARMOR HELD':'ARMOR BROKE','#9fc4e8',!S.armor);return}
- if(S.M.hits)n*=S.M.hits;if(has('pad'))n*=Math.pow(.9,S.c.pad);p.hp-=n;if(S.log){S.why=why;S.log.hurt[why]=Math.round((S.log.hurt[why]||0)+n);const q=row();if(q)q[4]+=n}p.hurtT=0;p.hurtA=a;p.hurtShow=.9;S.shake=Math.max(S.shake,4);sfx('hurt',80);burst(p.x,p.y,14,5,CFG.blood?'#a32a22':'#e8e2cf',50);
+ if(S.M.hits)n*=S.M.hits;if(has('pad'))n*=Math.pow(.9,S.c.pad);p.hp-=n;if(S.log){S.why=why;S.log.hurt[why]=Math.round((S.log.hurt[why]||0)+n);const q=row();if(q)q[4]+=n}p.hurtT=0;p.hurtA=a;p.hurtShow=.9;S.shake=Math.max(S.shake,4);sfx('hurt',80);burst(p.x,p.y,14,5,CFG.blood?'#a32a22':'#e8e2cf',50);if(n>=8)spray(p.x,p.y,15,a,6,70);
  if(p.hp>0)return;
  if(S.perks.R){S.perks={};p.maxHp=full();p.hp=p.maxHp;p.inv=3;S.boom.push({x:p.x,y:p.y,t:.6,l:.6,r:84,c:'#7fc8ff'});S.shake=9;sfx('boom');
   for(const z of S.z)if(!z.dead&&hyp(z.x-p.x,z.y-p.y)<84&&targetable(z)){if(z.k==='boss'){push(z,p.x,p.y,330,1.5);z.daze=1.5}else killZ(z,{})}float(p.x,p.y-34,'SECOND WIND','#9fd0ff',1);hud();return}

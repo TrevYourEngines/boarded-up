@@ -38,6 +38,7 @@ A device set to reduce motion gets no slides and no door. `tests/lib.js` asks fo
 - `src/044-zombie-clothes.js` has an entry in `LOOKS` (colors) and `DRESS` (how to paint it) for each zombie outfit. A new one needs both, and a place in `types` on a map.
 - A zombie's hat number fixes its build, walk, hair and sex (`numOf`), so nothing about looks is saved or uses the game's dice.
 - `holdGun()` puts both hands on the gun. The arms of a zombie at a window are in `src/174-window-arms.js`.
+- `src/172-blood.js` has the drops, streaks, pools, runs on walls and boot prints. It uses dice of its own, so a run plays out the same with and without it. `tests/blood.js` checks that.
 - `tests/people.js` draws every outfit in every build and walk, and checks the armor rules.
 
 ## The character screen

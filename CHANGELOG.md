@@ -2,6 +2,18 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.61.0 - 2026-12-31
+
+Blood goes where the shot sends it, and a few zombies outrun you.
+
+- From round or floor 4 on, about one zombie in 17 is a sprinter, with two at once at most. It has red eyes, runs faster than you and screeches when it arrives. It has half the health of the others and hits less hard.
+- Shots throw drops that land on the floor behind the zombie. A hard hit leaves a streak, and a wall gets splashes that run down.
+- A pool spreads under a dead zombie and dries. Walk through a fresh one and your boots leave prints.
+- A badly hurt zombie leaves a trail, so you can see which one is close to falling.
+- You bleed when something hits you, and so do the survivors.
+- In water, blood spreads into a cloud and fades. Armor and fire draw no blood.
+- Turn off Blood in Settings and none of it is drawn.
+
 ## 1.60.1 - 2026-12-31
 
 - The station benches are smaller, so they fit the people beside them. They seat three and leave more room to walk.

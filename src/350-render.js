@@ -8,13 +8,13 @@ new ResizeObserver(resize).observe(stage);
 function lookFrom(c,w,h){const p=mode==='scene'?SCENE.eye:S.p,[a,b]=MP.floors[floorAt(p.y)],t=a*TS,H=(b-a)*TS;c.x=w>=MW?-(w-MW>>1):Math.round(clamp(p.x-w/2,0,MW-w));c.y=h>=H?t-(h-H>>1):Math.round(clamp(p.y-12-h/2,t,t+H-h))}
 function camera(){lookFrom(S.cam,VW,VH);lookFrom(S.eye,EW,EH)}
 /* the picture a zombie shows right now */
-const zPic=z=>chr(z.k,z.v,z.face,(z.anim*2|0)&7,{n:numOf(z),plate:z.plate>0,bare:swipeAt(z)>=0,pose:z.jerk>S.t&&z.jerk<S.t+.2&&z.st==='hunt'?'hit':''});
+const zPic=z=>chr(z.k,z.v,z.face,(z.anim*2|0)&7,{n:numOf(z),run:z.fast?2:z.loot?1:0,plate:z.plate>0,bare:swipeAt(z)>=0,pose:z.jerk>S.t&&z.jerk<S.t+.2&&z.st==='hunt'?'hit':''});
 function drawZ(z,ox,oy){
  if(stairClip(z.dip,oy)){const l=z.dip;z.dip=null;drawZ(z,ox,oy);z.dip=l;g.restore();return}
  if(z.k==='boss')return drawBoss(z,ox,oy);if(z.st==='tube')return;
  let x=Math.round(z.x-ox),y=Math.round(z.y-oy-(z.hop||0));if(x<-24||x>VW+24||y<-8||y>VH+50)return;
  const lunge=z.atk>0?Math.round(Math.sin(clamp(1-z.atk/.4,0,1)*PI)*4):0;
- if(z.st==='rise'&&!z.ride){const q=1-z.t/.8,h=Math.max(1,Math.round(50*q)),c=chr(z.k,z.v,z.w.nx?2:z.w.ny<0?1:0,0,{n:numOf(z),plate:z.plate>0}).c;g.save();g.beginPath();g.rect(x-PX,y-60,PW,62);g.clip();flipped(g,c,x,y+2-h,z.w.nx<0);g.restore();g.fillStyle='#3a3026';g.fillRect(x-10,y-1,20,4);g.fillStyle='#51432f';g.fillRect(x-7,y-2,5,2);g.fillRect(x+2,y-2,6,2);return}
+ if(z.st==='rise'&&!z.ride){const q=1-z.t/.8,h=Math.max(1,Math.round(50*q)),c=chr(z.k,z.v,z.w.nx?2:z.w.ny<0?1:0,0,{n:numOf(z),run:z.fast?2:0,plate:z.plate>0}).c;g.save();g.beginPath();g.rect(x-PX,y-60,PW,62);g.clip();flipped(g,c,x,y+2-h,z.w.nx<0);g.restore();g.fillStyle='#3a3026';g.fillRect(x-10,y-1,20,4);g.fillStyle='#51432f';g.fillRect(x-7,y-2,5,2);g.fillRect(x+2,y-2,6,2);return}
  if(lunge&&S){const a=Math.atan2(S.p.y-z.y,S.p.x-z.x);x+=Math.round(Math.cos(a)*lunge);y+=Math.round(Math.sin(a)*lunge)}
  if(z.st==='hunt'){g.fillStyle='#0006';g.fillRect(x-8,y-2,16,4);g.fillRect(x-6,y-3,12,6)}
  if(z.k==='hound'){const f=dog(CFG.holiday?1:0,(z.anim|0)&3),c=z.hit>0?f.w:f.c,W=c.width;if(z.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(c,-(W>>1),y-c.height+3);g.restore()}else g.drawImage(c,x-(W>>1),y-c.height+3)}
@@ -28,7 +28,7 @@ function drawFall(o,ox,oy){
  const q=clamp((o.l-o.t)/.28,0,1),e=q*q,x=Math.round(o.x-ox+Math.cos(o.a)*o.sl*q),y=Math.round(o.y-oy+Math.sin(o.a)*o.sl*q);if(x<-40||x>VW+40||y<-40||y>VH+40)return;
  g.globalAlpha=Math.min(1,o.t/.6);g.save();
  if(o.k==='hound'){g.translate(x,y);g.scale(o.fl?-1:1,1-e*.55);g.drawImage(dog(CFG.holiday?1:0,0).c,-15,-23)}
- else{const t=o.l-o.t,u=clamp((t-.16)/.34,0,1)**2;g.translate(x,y-1-u*2);g.rotate(o.dir*u*PI/2);if(o.fl&&o.f===2)g.scale(-1,1);g.drawImage(chr(o.k,o.v,o.f,2,{n:o.n,plate:o.pl,pose:t<.08?'hit':u<.5?'buckle':'lie'}).c,-PX,1-PY+u*8)}
+ else{const t=o.l-o.t,u=clamp((t-.16)/.34,0,1)**2;g.translate(x,y-1-u*2);g.rotate(o.dir*u*PI/2);if(o.fl&&o.f===2)g.scale(-1,1);g.drawImage(chr(o.k,o.v,o.f,2,{n:o.n,run:o.fast?2:0,plate:o.pl,pose:t<.08?'hit':u<.5?'buckle':'lie'}).c,-PX,1-PY+u*8)}
  g.restore();g.globalAlpha=1;
 }
 /* ---- light and air, all worked out from the clock, so none of it needs saving ---- */
@@ -40,7 +40,7 @@ function ambience(ox,oy,T,pow){
  {let i=0;for(const[q,x,y,r,a]of MP.glows)spot(q,x*TS-ox,y*TS-oy,r,FIRELIGHT[q]&&!REDUCE.matches?a*(.75+.5*flicker(T,++i)):a)}
  if(MP.f)for(const[k,x,y,w]of MP.f)if(k==='mast'&&!REDUCE.matches){const b=beacon(T);if(b)spot('#ff4a3a',(MP.flip?MW-(x+w/2)*TS:(x+w/2)*TS)-ox,y*TS-73-oy,30,.6*b)}
  /* eyes in the dark */
- if(S.camp)campGlow(ox,oy);g.globalAlpha=.85;g.fillStyle='#ffcf3d';for(const z of S.z){if(z.k==='hound'||z.k==='boss'||z.st==='rise'||z.st==='tube'||z.face===1||z.hit>0)continue;const e=zPic(z).eyes;if(!e||hiddenAt(z,z.y-(z.hop||0)+e[1]))continue;const x=Math.round(z.x-ox),y=Math.round(z.y-oy-(z.hop||0))+e[1];if(z.face===0){g.fillRect(x+e[0],y,2,1);g.fillRect(x+e[2],y,2,1)}else g.fillRect(z.flip?x-e[0]-2:x+e[0],y,2,1)}
+ if(S.camp)campGlow(ox,oy);g.globalAlpha=.85;g.fillStyle='#ffcf3d';for(const z of S.z){if(z.k==='hound'||z.k==='boss'||z.st==='rise'||z.st==='tube'||z.face===1||z.hit>0)continue;const e=zPic(z).eyes;if(!e||hiddenAt(z,z.y-(z.hop||0)+e[1]))continue;const x=Math.round(z.x-ox),y=Math.round(z.y-oy-(z.hop||0))+e[1];g.fillStyle=z.fast?'#ff4a34':'#ffcf3d';if(z.face===0){g.fillRect(x+e[0],y,2,1);g.fillRect(x+e[2],y,2,1)}else g.fillRect(z.flip?x-e[0]-2:x+e[0],y,2,1)}
  /* dust */
  g.fillStyle='#cfd8e8';for(let i=0;i<16;i++){const x=wrap(i*97.3+T*(3+i%4)+Math.sin(T*.5+i)*9-ox,VW),y=wrap(i*61.7+T*(1.5+i%3)+Math.cos(T*.4+i*2)*7-oy,VH);g.globalAlpha=.16+.12*Math.sin(T+i);g.fillRect(x|0,y|0,1,1)}
  if(CFG.holiday){
@@ -87,7 +87,7 @@ function render(){
  const pow=S.power&&!(S.powT>0&&(S.powT*14|0)&1);if(S.train)drawRoad(ox,oy);g.drawImage(bg(pow?1:0),-ox,-oy);if(MP.term){g.fillStyle='#7dffc0';const i=(T*3|0)%12;if((T*2|0)&1)g.fillRect(MP.term[0]*TS+17+i-ox,MP.term[1]*TS+10-oy,2,1)}
  if(S.flood)drawWater(ox,oy);drawMoving(ox,oy,pow);
  for(const o of FXP.st)if(o.on){g.globalAlpha=Math.min(.6,o.t/8);g.fillStyle=o.c;const x=o.x-ox,y=o.y-oy,s=o.s;const q=splat(o.c,s,(o.x*7+o.y)%4);g.drawImage(q,x-(q.width>>1),y-(q.height>>1))}g.globalAlpha=1;
- if(S.oil.length)drawOil(ox,oy);drawHazFloor(ox,oy);drawCreatureFloor(ox,oy);drawFire(ox,oy);
+ drawBlood(ox,oy);if(S.oil.length)drawOil(ox,oy);drawHazFloor(ox,oy);drawCreatureFloor(ox,oy);drawFire(ox,oy);
  for(const q of PINS)if(q.down)drawPin(q,ox,oy);
  for(const o of FXP.co)if(o.on)drawFall(o,ox,oy);
  if(MP.tower)drawTower(ox,oy);if(MP.tubes)drawTubesFloor(ox,oy);drawMic(ox,oy);if(MP.rail){drawGates(ox,oy);drawCarts(ox,oy)}if(MP.track)drawCarts(ox,oy);if(MP.deep)drawExit(DOORS.a,ox,oy);else drawDoors(Object.keys(DOORS),ox,oy);
@@ -104,7 +104,7 @@ function render(){
  for(const z of S.z)if(z.fire>0&&!z.dead){const x=z.x-ox|0,y=z.y-oy-(z.dip?z.hop:0)|0;if(hiddenAt(z,y+oy-9))continue;flame(x-5,y-4,11,1);flame(x+5,y-9,13,2);flame(x,y-19,9,3)}
  for(const n of S.nades){const x=n.x-ox|0,y=n.y-oy-(n.z||0)|0;if(n.m){const k=(S.t*16|0)&1;g.fillStyle='#0d0b10';g.fillRect(x-4,y-9,8,12);g.fillStyle='#3f7a4a';g.fillRect(x-3,y-5,6,7);g.fillRect(x-1,y-8,2,3);g.fillStyle='#ff8a2a';g.fillRect(x-2,y-13-k,4,5+k);g.fillStyle='#ffd86b';g.fillRect(x-1,y-11,2,3);continue}g.fillStyle='#0006';g.fillRect(x-3,(n.y-oy|0)-1,6,2);g.fillStyle='#0d0b10';g.fillRect(x-4,y-7,8,9);g.fillStyle=n.t>.6&&(n.t*20|0)&1?'#ff6b5e':'#6f8a45';g.fillRect(x-3,y-5,6,6);g.fillStyle='#c9cfd8';g.fillRect(x-1,y-7,3,2)}
  drawCrowns(ox,oy);if(MP.yard||MP.track)drawCartsAir(ox,oy);drawHazAir(ox,oy);
- for(const o of FXP.part)if(o.on){g.fillStyle=o.c;g.fillRect(o.x-ox|0,o.y-oy-o.z|0,o.s,o.s)}
+ drawDrops(ox,oy);for(const o of FXP.part)if(o.on){g.fillStyle=o.c;g.fillRect(o.x-ox|0,o.y-oy-o.z|0,o.s,o.s)}
  /* light: darkness with cached lamp mask and a player light cut out */
  lg.globalCompositeOperation='source-over';lg.globalAlpha=1;lg.clearRect(0,0,lc.width,lc.height);{const a=(MP.amb||(pow?1.08-(MP.dark||.5):MP.deep?.12:.28))*255,q=MP.tone||AMB();lg.fillStyle=`rgb(${q.map(v=>v*a|0).join()})`}lg.fillRect(0,0,lc.width,lc.height);
  lg.globalCompositeOperation='lighter';if(!dark()&&!lightsOut())lg.drawImage(light(pow?1:0),-ox/4,-oy/4);

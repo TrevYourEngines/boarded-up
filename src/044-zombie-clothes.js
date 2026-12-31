@@ -98,8 +98,8 @@ const DRESS={
   head(R,f,x0,y0,L,q){bareHead(R,f,x0,y0,L,q);if(q.n%3!==1&&f!==1){const c='#2a2c34';if(f===0){for(const x of[1,6]){R(x0+x,y0+3,5,1,c);R(x0+x,y0+4,1,3,c);R(x0+x+4,y0+4,1,3,c);R(x0+x+1,y0+7,3,1,c)}}else{R(x0+3,y0+4,4,1,c);R(x0+7,y0+3,4,1,c);R(x0+10,y0+4,1,3,c);R(x0+7,y0+7,3,1,c)}}}},
  hazmat:{own:1,long:1,whole:1,hood:1,glove:'#2f3a44',legs:'top',top(R,f,b,L,q){const d=shade(L.top,.7);if(f===0){R(12,12+b,1,9,d);R(14,15+b,3,3,'#2a2620');R(15,16+b,1,1,'#ffd23d')}R(6,20+b,12,1,d);if(f===1){q.BLK(8,12+b,8,8,'#4a525c');q.BLK(9,13+b,2,6,'#7a8694');q.BLK(13,13+b,2,6,'#7a8694')}if(f===2)q.BLK(4,12+b,4,8,'#4a525c');if(f!==1)R(8,17+b,3,3,q.blood)},
   head(R,f,x0,y0,L,q){const c=L.top,d=shade(c,.72),g='#1d2a2e';R(x0+1,y0-2,10,1,c);R(x0,y0-1,12,12,c);R(x0-1,y0+1,14,8,c);R(x0+2,y0-2,5,1,shade(c,1.25));R(x0+1,y0+11,10,1,d);
-   if(f===0){R(x0+1,y0+2,10,6,g);R(x0+2,y0+2,8,1,'#5f8088');R(x0+3,y0+5,2,1,'#ffd23d');R(x0+7,y0+5,2,1,'#ffd23d');R(x0+8,y0+3,2,1,'#a8c8cc');R(x0+4,y0+8,4,3,'#4a525c');R(x0+5,y0+9,2,1,'#8a96a2');if(q.n%2)R(x0+2,y0+6,2,2,q.blood)}
-   if(f===2){R(x0+6,y0+2,7,6,g);R(x0+6,y0+2,6,1,'#5f8088');R(x0+9,y0+5,2,1,'#ffd23d');R(x0+10,y0+8,3,3,'#4a525c')}if(f===1)R(x0+5,y0-1,2,11,d)}}
+   if(f===0){R(x0+1,y0+2,10,6,g);R(x0+2,y0+2,8,1,'#5f8088');R(x0+3,y0+5,2,1,q.eye);R(x0+7,y0+5,2,1,q.eye);R(x0+8,y0+3,2,1,'#a8c8cc');R(x0+4,y0+8,4,3,'#4a525c');R(x0+5,y0+9,2,1,'#8a96a2');if(q.n%2)R(x0+2,y0+6,2,2,q.blood)}
+   if(f===2){R(x0+6,y0+2,7,6,g);R(x0+6,y0+2,6,1,'#5f8088');R(x0+9,y0+5,2,1,q.eye);R(x0+10,y0+8,3,3,'#4a525c')}if(f===1)R(x0+5,y0-1,2,11,d)}}
 };
 /* armor (171): the same steel blue as the player's own, over whatever it wears. No outfit without armor has a helmet like this or this blue */
 function drawPlate(R,f,b){const c='#4a6078',l='#8fc4f0',d='#2f3f52';R(f===2?7:6,12+b,f===2?10:12,8,c);R(7,12+b,10,1,l);R(6,19+b,12,2,d);if(f<2){R(8,14+b,8,4,shade(c,1.3));R(8,14+b,8,1,l);R(6,12+b,1,8,d);R(17,12+b,1,8,d)}else{R(11,12+b,1,8,d);R(13,14+b,4,1,l)}}

@@ -6,7 +6,7 @@ const maxMag=w=>Math.round(GUNS[w.id].mag*(w.up?1.5:1)*(1+.5*mod(w,'ext')));
 const gname=w=>w.up?GUNS[w.id].up:GUNS[w.id].n;
 const pool=n=>Array.from({length:n},()=>({on:false}));
 const grab=(p)=>{for(const o of p)if(!o.on){o.on=true;return o}return null};
-const FXP={part:pool(260),tr:pool(90),fl:pool(50),st:pool(60),co:pool(44)};
+const FXP={part:pool(260),tr:pool(90),fl:pool(50),st:pool(60),co:pool(44),bl:pool(170),dr:pool(140)};
 let stI=0;
 /* drop finished items in place, so a busy fight makes no garbage */
 function keep(a,f){let n=0;for(let i=0;i<a.length;i++)if(f(a[i]))a[n++]=a[i];a.length=n}

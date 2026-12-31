@@ -41,7 +41,7 @@ function pairZ(z,dt){
  if(!z.prey)return false;
  const q=z.prey;z.unseen=z.stuck=0;z.atk=0;const m=hyp(q.x-z.x,q.y-z.y);if(m>19||z.stun>0){steer(z,q.F,q.x,q.y,dt);return true}
  face(z,q.x-z.x,q.y-z.y);steer(z,null,z.x,z.y,dt);z.bite=(z.bite===undefined?.5:z.bite)-dt;
- if(z.bite<=0){z.bite=PAIR.every;q.hp-=PAIR.bite;q.hurt=.25;sfx('hurt',90);burst(q.x,q.y,14,5,CFG.blood?'#a32a22':'#e8e2cf',50);if(q.hp<=0)fallen(q)}
+ if(z.bite<=0){z.bite=PAIR.every;q.hp-=PAIR.bite;q.hurt=.25;sfx('hurt',90);burst(q.x,q.y,14,5,CFG.blood?'#a32a22':'#e8e2cf',50);spray(q.x,q.y,14,undefined,4,60);if(q.hp<=0)fallen(q)}
  return true;
 }
 function steer(z,F,tx,ty,dt){
