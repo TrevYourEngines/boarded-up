@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.60.1 - 2026-12-31
+
+- The station benches are smaller, so they fit the people beside them. They seat three and leave more room to walk.
+- The washing machines and the station's vending machines are closer to a person's size too.
+
 ## 1.60.0 - 2026-12-31
 
 People look and move like people, and every place has zombies of its own.

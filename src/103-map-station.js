@@ -17,7 +17,7 @@ Object.assign(FURN,{
   for(const[a,b,l,t,q]of[[3,-4,22,15,'#7a4a2c'],[25,-1,17,12,'#3f5f4a'],[7,-14,17,11,'#5a3a5e']]){R(X+a,Y+b,l,t,'#0d0b10');R(X+a+1,Y+b+1,l-2,t-2,q);R(X+a+1,Y+b+1,l-2,1,shade(q,1.45));R(X+a+(l>>1)-2,Y+b+1,4,2,'#d8b04a')}},
 });
 TRAIN.unshift({...RAIL,key:'t1',name:'Train station',station:1,crowd:.85,way:'train',types:['porter','traveler','office','casual','hoodie','punk'],walls:['#8f7a58','#7a4a3c'],mini:['#7a6a50','#5a5650'],brick:'#6a3f34',front:[12,28],
- f:[['tickets',4,19,6,2],['vending',18,19,3,1],['longbench',6,24,4,1],['longbench',15,24,4,1],['newsstand',11,13,3,2],['bags',5,14,2,2],['porter',18,14,2,1],['sidebench',4,8,1,2],['sidebench',20,8,1,2]],
+ f:[['tickets',4,19,6,2],['vending',18,19,3,1],['longbench',7,24,3,1],['longbench',15,24,3,1],['newsstand',11,13,3,2],['bags',5,14,2,2],['porter',18,14,2,1],['sidebench',4,8,1,2],['sidebench',20,8,1,2]],
  /* ballast beside the train, paving in front of the station */
  ground(K,X,Y,x,y){const{R,r}=K;if(y>29){R(X,Y,TS,TS,'#2c2d32');for(let i=0;i<7;i++)R(X+r()*21|0,Y+6+r()*16|0,3,1,r()<.5?'#26272b':'#393a40');R(X,Y,TS,5,'#0d0b10');R(X,Y,TS,4,'#77736a');R(X,Y,TS,1,'#a09c90');return true}
   if(y>28){R(X,Y,TS,TS,'#26272c');for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade('#3b3c42',.86+r()*.24));return true}if(y>18)return false;return ballast(K,X,Y)},

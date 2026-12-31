@@ -45,7 +45,7 @@ const HOLD={
   wall(K,rb,X,Y,W){rb===4||rb===5||rb===7?wood(K,X,Y,W):rb<2?wallpaper(K,X,Y,W):brick(K,X,Y,W)},
   flat(K){const{R}=K;trackUp(K,this.track[0]*TS,this.track[1],this.track[2],16,24);/* the platform's edge */R(17.6*TS,3*TS,3,37*TS,'#d8b04a');
    for(const x of[19,25])for(let y=8;y<36;y++)if(at(x,y)==='.')R(x*TS,y*TS,3,TS,'#0003');
-   R(5*TS,29*TS,96,40,'#54202a');R(5*TS+4,29*TS+4,88,32,'#7a323a');for(let i=0;i<14;i++)R(27*TS+i*12,38*TS,6,8,i&1?'#26282e':'#c8902c');puddle(K,28,8,18,'#2a2624');puddle(K,32,17,14,'#2a2624')},
+   R(5*TS,29*TS,72,40,'#54202a');R(5*TS+4,29*TS+4,64,32,'#7a323a');for(let i=0;i<14;i++)R(27*TS+i*12,38*TS,6,8,i&1?'#26282e':'#c8902c');puddle(K,28,8,18,'#2a2624');puddle(K,32,17,14,'#2a2624')},
   /* nothing hangs where the shed doors are */
   hang(K){const[c]=this.track,l=this.runs.flatMap(([m,x,y,n])=>c>x-1&&c<=x+n+1?[[m,x,y,c-2-x],[m,c+2,y,x+n-c-2]].filter(q=>q[3]>0):[[m,x,y,n]]);BASE.hang.call({...this,runs:l,pins:this.pins},K)},
   furn(K){const{R}=K,[c,a,b]=this.track;BASE.furn.call(this,K);/* the shed doors the wagon comes and goes through */
