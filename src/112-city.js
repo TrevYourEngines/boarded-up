@@ -1,7 +1,7 @@
 /* ===== The city around the tower. On the ground floor you stand in it, and on the four floors above you look down on it.
    Every building keeps its side and its place on all of them and only gets smaller as you climb: brick houses with a church on the left, a park with a pond on the right,
    the front street at the bottom, a parking lot with a theater and a garage at the top. MP.tall: how big the city looks from up here, 1 would be the street ===== */
-let CITYPIC=null,CITYOF='';
+let CITYPICS={},CITYOF='';
 /* one building from above. Its lit wall faces the tower. side: where the tower lies (l, r, t, b), d: how much of that wall you see */
 function cityBlock(R,x,y,w,h,q,side,d,k,s){
  const v=side==='l'||side==='r';R(x-1,y-1,w+2,h+2,'#07080c');R(x,y,w,h,shade(q,.45));
@@ -10,17 +10,18 @@ function cityBlock(R,x,y,w,h,q,side,d,k,s){
  const a=side==='l'?x+d:x,b=side==='t'?y+d:y,W=v?w-d:w,H=v?h:h-d;if(W<3||H<3)return;R(a,b,W,H,shade(q,1.15));R(a+1,b+1,W-2,H-2,shade(q,.72));R(a+1,b+1,W-2,1,shade(q,.5));
  const z=Math.max(2,5*s)|0;if(W>z+6&&H>z+6)for(let i=0;i<3;i++){const m=a+3+odds(k,i)*(W-z-6),n=b+3+odds(i,k)*(H-z-6);R(m+1,n+1,z+1,z+1,'#0007');R(m,n,z+1,z,i?'#565e68':'#8a7a5a');R(m,n,z+1,1,'#8a949e')}
 }
-function cityPic(){
- const key=MP.key+CFG.holiday;if(CITYPIC&&CITYOF===key)return CITYPIC;CITYOF=key;
- const c=mkc(MW,MH),g=c.getContext('2d'),R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))},s=MP.tall,X_=CFG.holiday,road='#14181f',walk='#343a44';
- let L=COLS,Q=0,T=ROWS,B=0;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(at(x,y)!==','){L=Math.min(L,x);Q=Math.max(Q,x+1);T=Math.min(T,y);B=Math.max(B,y+1)}L*=TS;Q*=TS;T*=TS;B*=TS;
+/* y0, y1: the rows it is for, because Holdout's tower has several floors on one map. s: how big it looks */
+function cityPic(y0,y1,s){
+ const key=S.at+MP.name+CFG.holiday;if(CITYOF!==key){CITYOF=key;CITYPICS={}}if(CITYPICS[y0])return CITYPICS[y0];
+ const c=mkc(MW,MH),g=c.getContext('2d'),R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))},X_=CFG.holiday,road='#14181f',walk='#343a44';
+ let L=COLS,Q=0,T=ROWS,B=0;for(let y=y0;y<y1;y++)for(let x=0;x<COLS;x++)if(at(x,y)!==','){L=Math.min(L,x);Q=Math.max(Q,x+1);T=Math.min(T,y);B=Math.max(B,y+1)}L*=TS;Q*=TS;T*=TS;B*=TS;
  const mx=(L+Q)/2,my=(T+B)/2,A=26*s,P=5*s,cut=(x,y,w,h,f)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();f();g.restore()},glow=(x,y,z,q)=>{g.fillStyle=q;g.fillRect(x-z|0,y-z|0,z*2|0,z*2|0)};
  /* cars left where they stood, some with their lights still on. dir 1: across the map */
  const car=(x,y,dir,k)=>{const a=Math.max(2,7*s),b=Math.max(4,14*s),q=['#8a3a34','#3f5a78','#8f959c','#c8982c','#4a5a48'][k%5],w=dir?b:a,h=dir?a:b;R(x-1,y-1,w+2,h+2,'#07080c');R(x,y,w,h,q);dir?R(x+b*.3,y,b*.35,a,shade(q,.5)):R(x,y+b*.3,a,b*.35,shade(q,.5));if(k%3===0)for(const u of[0,a-1])dir?R(x+b,y+u,2,1,'#ffe9a0'):R(x+u,y+b,1,2,'#ffe9a0')};
  const tree=(x,y,w)=>{R(x-w/2+1,y-w/2+2,w,w,'#0008');R(x-w/2,y-w/2+1,w,w-2,'#1d3020');R(x-w/2+1,y-w/2,w-2,w,'#1d3020');R(x-w/2+1,y-w/2+1,w*.6,w*.5,X_?'#a8bccb':'#35523a')};
  const lamps=(x,y,dir)=>{for(let i=-9;i<=9;i++){const a=dir?mx+i*52*s:x,b=dir?y:my+i*52*s;glow(a+1,b+1,7*s,'#ffc86a1c');R(a,b,2,2,'#ffd98a')}};
  const BR=['#6a4438','#5a4a42','#74503c','#4a4e58','#6a5a4a'];let sum=0;const houses=[...Array(26)].map((_,i)=>{const w=34+odds(i,3)*30,u=sum;sum+=w+(i%3===2?14:3);return[u,w,60+odds(i,8)*40,BR[odds(i,5)*5|0]]});
- R(0,0,MW,MH,'#0b0e14');
+ g.beginPath();g.rect(0,y0*TS,MW,(y1-y0)*TS);g.clip();R(0,0,MW,MH,'#0b0e14');
  /* a second row behind the first, for the floors from which you see that far */
  const behind=(e,o)=>{for(const[i,[u,w,h,q]]of houses.entries()){const y=my+(u-590)*s,l=(h+20)*s;o<0?cityBlock(R,e-112*s-l,y,l,w*s,shade(q,.8),'r',8*s,i+90,s):cityBlock(R,e+116*s,y,l,w*s,shade(q,.8),'l',8*s,i+120,s)}};
  cut(L,0,Q-L,T,()=>{R(L,0,Q-L,T,'#10131a');for(const[i,[u,w,h,q]]of houses.entries())cityBlock(R,mx+(u-570)*s,T-104*s-h*s,w*s,h*s,shade(q,.8),'b',8*s,i+150,s);for(const[u,w,q,k]of[[-250,118,'#4a4e58',61],[-126,104,'#6a4a44',62],[112,96,'#5a4a42',64],[214,120,'#4a4e58',65]])cityBlock(R,mx+u*s,T-95*s,w*s,86*s,q,'b',12*s,k,s);
@@ -42,10 +43,10 @@ function cityPic(){
   for(const[i,[u,w,l,q]]of houses.entries())for(const b of[p+h+4*s+u*s,p-4*s-(u+w)*s])if(b<MH&&b+w*s>0)cityBlock(R,e,b,l*s,w*s,q,'l',11*s,i+60,s);
   lamps(Q+1,0,0);[-180,-96,-20,70,150,220].forEach((u,k)=>car(Q+P+(k%2?4:16)*s,my+u*s,0,k+3))});
  /* the higher, the more night lies between you and the street */
- g.fillStyle=`rgba(10,14,26,${(.32-s*.26).toFixed(2)})`;g.fillRect(0,0,MW,MH);return CITYPIC=c;
+ g.fillStyle=`rgba(10,14,26,${(.32-s*.26).toFixed(2)})`;g.fillRect(0,0,MW,MH);return CITYPICS[y0]=c;
 }
 /* the ground floor: pavement round the tower, a street on both sides and in front, the lot behind it */
-const townGround=(K,X,Y,x,y)=>{const{R,r,X_}=K,side=x<1||x>COLS-2,front=y>ROWS-2;
+const townGround=(K,X,Y,x,y)=>{const{R,r,X_}=K,side=x<1||x>COLS-2,E=MP.street||ROWS,front=y>E-2;
  if(side||front){R(X,Y,TS,TS,'#25262c');for(let i=0;i<8;i++)R(X+r()*21|0,Y+r()*22|0,2+r()*2|0,1,r()<.5?'#1d1e23':'#33353c');if(front&&!side){R(X,Y,TS,4,'#0d0b10');R(X,Y,TS,3,'#8a8a84')}else if(!front){R(x<1?X+20:X,Y,4,TS,'#0d0b10');R(x<1?X+21:X,Y,3,TS,'#8a8a84')}return true}
  R(X,Y,TS,TS,'#26272c');for(let j=0;j<2;j++)for(let i=0;i<2;i++)R(X+i*12,Y+j*12,11,11,shade(X_?'#8f9aa4':y<2?'#3e3f46':'#50535a',.84+r()*.2));if(r()<.2)R(X+r()*18|0,Y+r()*18|0,4,2,'#8a8468');return true};
 /* a car at the kerb, pointing up the map */

@@ -50,6 +50,10 @@ Floors 16 to 20 tell one story, so they always come in the same order, on later 
 
 `src/112-city.js` draws it. The ground floor has pavement, streets and parked cars (`townGround`, `towerFoot`). The floors above look down on one city, drawn by `cityPic()` as a picture that `CITY` copies tile by tile. `tall` on a map is the size of everything in it, 1 on the second floor and .46 on the roof, and distances are counted from the tower's own wall, so a street that lies along the wall stays there and the buildings behind it come into view. Each side has its own things: houses, a church and a fire on the left, a park on the right, the front street below, a parking lot above.
 
+## The grounds of the lobby and the Holdout maps
+
+`src/123-grounds.js` gives each of these maps its `outside`: hedges, benches, a fountain and parked cars around the hotel, a snowed-in or dry roof around its upper floor, a road with the ambulance at the hospital. The rail yard uses the pieces in `src/104-railside.js`, the waterworks is a basement seven floors deep (`sub:7`), and the tower uses the city: `talls` is the size of the city for each of its `floors`, and `street` the row where its front street begins. `outside` is cut off at the walls, so stand lamps beside the building and not in front of it, and keep the 40 pixels outside a window clear.
+
 ## Outside the fences
 
 `src/094-woods-edge.js` draws what lies around the woods floors. A floor can have `creek:[[x,w,from row,to row]]`, `road` (the same four numbers), `lane:[row,height]` for a road across, `poles:[[x,row]]` for the power line, and `works:1` for the water works, which takes the place of the fence on the left. None of it changes where anyone can walk.

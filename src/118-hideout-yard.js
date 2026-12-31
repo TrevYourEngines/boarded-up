@@ -14,6 +14,10 @@ const leafy=(K,x,y,w)=>{const{R,X_}=K,h=w*1.5|0,C=X_?['#6f8496','#93a7b8','#c4d3
   for(let i=0;i<w*2.4;i++){const u=i*2.4,d=Math.sqrt(i/(w*2.4))*.82*w,a=Math.cos(u)*d,b=Math.sin(u)*d*.84;dot(cx+a|0,cy+b|0,2+i%2,1,C[a-b*.8<-w*.1?3:a-b*.8<w*.35?2:0])}})};
 const shrub=(K,x,y,w,q='#35532f')=>{const{R,X_}=K;underneath(R,x,y,w*.55,4);painted(K,x-w/2-3|0,y-w*.62-2|0,w+6,w*.7+6|0,({ball,dot})=>{const c=X_?'#b4c5d4':q;for(const[a,s]of[[.28,.27],[.72,.27],[.5,.33]])ball(3+a*w,w*.4,s*w,s*w,c,{n:.7});for(let i=0;i<w*.9;i++){const u=odds(x+i,y)*w,v=odds(y+i,x)*w*.55;dot(4+u|0,4+v|0,2,1,shade(c,u-v<w*.3?1.45:.72))}})};
 const boulder=(K,x,y,w)=>{underneath(K.R,x,y,w*.6,3);painted(K,x-w/2-2|0,y-w*.7|0,w+4,w*.8+3|0,({ball,dot})=>{ball(w/2+2,w*.42,w/2,w*.36,'#6d6f6e',{n:.6});dot(w*.25|0,w*.22|0,w*.3|0,1,'#a4a6a2');dot(w*.6|0,w*.6|0,w*.25|0,2,'#4f6a3f')})};
+/* side on, one tire flat, its back doors open */
+function ambulance({R},x,y,w,h){const I='#0d0b10';R(x+3,y+h-1,w,5,'#0006');for(const a of[14,72]){R(x+a,y+h-12,17,13,I);R(x+a+2,y+h-10,13,9,'#24262b');R(x+a+5,y+h-8,7,5,'#8a9298')}R(x,y,w-22,h-7,I);R(x+1,y+1,w-24,14,'#dcdcd2');R(x+1,y+1,w-24,1,'#f8f6ec');R(x+1,y+15,w-24,h-23,'#b9b9ae');R(x+1,y+22,w-24,5,'#b03a2c');
+  R(x+w-23,y+11,23,h-18,I);R(x+w-22,y+12,21,h-20,'#b9b9ae');R(x+w-22,y+12,12,10,'#2a3a46');R(x+w-20,y+13,5,3,'#6f8a9a');R(x+w-22,y+24,21,4,'#b03a2c');R(x+w-3,y+25,3,5,'#ffe9a0');R(x+w-34,y-4,14,5,I);R(x+w-33,y-3,6,3,'#a83a3a');R(x+w-27,y-3,6,3,'#3a5aa8');
+  R(x+30,y+5,12,3,'#b03a2c');R(x+34,y+2,4,9,'#b03a2c');R(x+10,y+17,16,4,'#2a3a46');R(x+48,y+17,18,4,'#2a3a46');R(x-9,y+3,10,h-11,I);R(x-8,y+4,8,h-13,'#c8c8bc');R(x-6,y+8,4,8,'#2a3a46');for(let i=0;i<9;i++)R(x+4+i*9%70,y+29+i%4,4,2,'#8f8168')}
 function yard(K){
  const{R,X_}=K,I='#0d0b10',box=(x,y,w,h,c)=>{R(x,y,w,h,I);R(x+1,y+1,w-2,h-2,c);R(x+1,y+1,w-2,1,shade(c,1.35));R(x+1,y+h-2,w-2,1,shade(c,.6))};
  /* back to front, so a nearer thing stands before a farther one */
@@ -31,9 +35,7 @@ function yard(K){
  /* bushes under the living room's wall, and flowers beside the door */
  for(const[x,y,w]of[[112,552,30],[146,556,24],[300,552,28],[474,540,24],[606,552,32]])shrub(K,x,y,w);for(let i=0;i<14;i++){const x=(i<7?166:270)+i%7*4,y=556+i*5%7;R(x,y,1,5,'#3d5634');R(x-1,y-1,3,2,['#c9a04a','#c8604a','#b9a0c8'][i%3])}
  /* the ambulance nobody drove away: side on, one tire flat, its back doors open */
- {const[x,y,w,h]=VANAT;R(x+3,y+h-1,w,5,'#0006');for(const a of[14,72]){R(x+a,y+h-12,17,13,I);R(x+a+2,y+h-10,13,9,'#24262b');R(x+a+5,y+h-8,7,5,'#8a9298')}R(x,y,w-22,h-7,I);R(x+1,y+1,w-24,14,'#dcdcd2');R(x+1,y+1,w-24,1,'#f8f6ec');R(x+1,y+15,w-24,h-23,'#b9b9ae');R(x+1,y+22,w-24,5,'#b03a2c');
-  R(x+w-23,y+11,23,h-18,I);R(x+w-22,y+12,21,h-20,'#b9b9ae');R(x+w-22,y+12,12,10,'#2a3a46');R(x+w-20,y+13,5,3,'#6f8a9a');R(x+w-22,y+24,21,4,'#b03a2c');R(x+w-3,y+25,3,5,'#ffe9a0');R(x+w-34,y-4,14,5,I);R(x+w-33,y-3,6,3,'#a83a3a');R(x+w-27,y-3,6,3,'#3a5aa8');
-  R(x+30,y+5,12,3,'#b03a2c');R(x+34,y+2,4,9,'#b03a2c');R(x+10,y+17,16,4,'#2a3a46');R(x+48,y+17,18,4,'#2a3a46');R(x-9,y+3,10,h-11,I);R(x-8,y+4,8,h-13,'#c8c8bc');R(x-6,y+8,4,8,'#2a3a46');for(let i=0;i<9;i++)R(x+4+i*9%70,y+29+i%4,4,2,'#8f8168')}
+ ambulance(K,...VANAT);
  for(const[x,y,w]of YARDTREES.filter(t=>t[1]>=200))leafy(K,x,y,w);
  /* an old picket fence along the road, with a gap for the path and a mailbox beside it */
  for(let x=2,i=0;x<MW;x+=8,i++){if(x>184&&x<272||i%17===11)continue;R(x-1,582,9,3,I);R(x,583,8,1,'#b0a898');const h=14-(i*7%13===0?4:0);R(x,592-h,6,h,I);R(x+1,593-h,4,h-2,i%5?'#c4bcaa':'#a59d8c');R(x+1,593-h,1,h-2,'#e4dccb')}

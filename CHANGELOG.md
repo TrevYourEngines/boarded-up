@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.57.0 - 2026-12-31
+
+The hotel lobby and the Holdout maps have a world around them too.
+
+- The hotel stands in its own grounds, with hedges, benches, a fountain and cars left along the drive. Around the upper floor you see the flat roof, with its skylights, water tank and sign.
+- The hospital has lawns, lamps and an ambulance out front.
+- The rail yard has the coal siding, signals and telegraph line of the train levels. The waterworks lies deep in wet earth between the storm drain and the water mains.
+- The tower has its street at the bottom, and the same city around both floors above.
+- Only the drawing changed.
+
 ## 1.56.0 - 2026-12-31
 
 Machines, doors and everything on the walls look solid.

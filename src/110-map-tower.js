@@ -3,7 +3,7 @@ Object.assign(FURN,{
  mast({R},X,Y,w,h){R(X+2,Y+h-2,w,5,'#0006');R(X,Y+2,w,h-4,'#0d0b10');R(X+1,Y+3,w-2,h-6,'#4a5058');R(X+1,Y+3,w-2,2,'#6a7280');const a=X+w/2|0;for(let i=0;i<8;i++){R(a-8+i,Y-i*8-4,2,9,'#a83038');R(a+7-i,Y-i*8-4,2,9,'#a83038');R(a-7+i,Y-i*8-2,15-i*2,2,i&1?'#e8e4d4':'#a83038')}R(a-1,Y-72,3,12,'#c8ccd0');R(a-2,Y-75,5,4,'#ff4a3a');R(X+6,Y+6,20,11,'#1c2026');R(X+8,Y+8,9,5,'#ffb14a');R(X+20,Y+8,3,3,'#5dff8a');R(X+w-16,Y+4,3,9,'#c8ccd0');R(X+w-18,Y,7,6,'#0d0b10');R(X+w-17,Y+1,5,4,'#8a9298')}});
 const CITY=(K,X,Y,x,y)=>{const{R,r}=K;let near=false;for(const w of WINS)if(Math.abs(w.x-w.nx-x)+Math.abs(w.y-w.ny-y)<=1||(Math.abs(w.x-w.nx*2-x)<=1&&Math.abs(w.y-w.ny*2-y)<=1))near=true;
  if(near){R(X,Y,TS,TS,'#3a3f48');for(let i=0;i<4;i++)R(X,Y+i*6,TS,1,'#565d69');R(X,Y,2,TS,'#c8902c');return true}
- if(MP.tall){K.g.drawImage(cityPic(),X,Y,TS,TS,X,Y,TS,TS);return true}
+ const f=MP.talls?MP.floors.findIndex(q=>y<q[1]):0,s=MP.talls?MP.talls[f]:MP.tall;if(s){K.g.drawImage(cityPic(...MP.floors[f],s),X,Y,TS,TS,X,Y,TS,TS);return true}
  /* the streets, a long way down */
  const v=x%4===3,h=y%4===3;R(X,Y,TS,TS,v||h?'#10141d':'#0a0d14');if(!v&&!h){R(X+1,Y+1,22,22,'#0d111a');for(let i=0;i<5;i++)if(r()<.3)R(X+3+(r()*4|0)*5,Y+3+(r()*4|0)*5,2,2,r()<.7?'#6a5a30':'#4a5a6a')}else if(r()<.12)R(X+10,Y+10,3,2,'#a85a2a');return true};
 const HIGH={...BASE,tower:true,way:'stairs up',crowd:.8,dark:.5,bulb:'#dff0ff',types:['office','bell','cop','office'],pins:[['notice'],['photo','notice'],['notice','photo']],walls:['#8a94a0','#7a8a98','#8f8a84'],mini:['#5f6c7a','#54687a','#6a665f'],ground:CITY,
