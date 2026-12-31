@@ -10,12 +10,12 @@ const plate=(a,t,kind,cls='')=>`<button class="go f-${kind}${cls?' '+cls:''}" da
 /* one row for each mode. d is on its sign, more on its own screen. saved and best say how far you are, or nothing.
    fresh and resume start it, once you are through the door */
 const PLAYS={
- night:{n:'Night shift',d:'Fight down floor by floor. One life.',more:'You have the night shift at the old hotel, and something is wrong under it. Clear a floor, take a card, find the way down. It goes deeper than any hotel should.',
+ night:{n:'Night shift',d:'A roguelike journey through the city.',more:'A roguelike journey through the city. Clear a floor, pick a card that makes you stronger, and move on. Every fifth floor has a boss. Die and you start over.',
   saved:()=>SAVES.night&&saveName('night'),best:()=>{const b=bestOf(MODES.night);return b?'Best: floor '+b:''},
   fresh(){CFG.mode='night';dropSave();newGame()},resume:()=>loadRun('night')},
- dawn:{n:'Daybreak',beta:true,d:'Search by night. Keep a home alive.',more:'Marta has an old hospital with a stove, four windows and too little food. Get there alive. Then search the dark for supplies and hold the house.',
+ dawn:{n:'Daybreak',beta:true,d:'A survival game with a home to defend.',more:'A survival game with a home to defend. By day, fix up the house and give people jobs. By night, go out for food, fuel and ammo. Some nights the zombies come to you.',
   saved:()=>CAMPHELD&&campSaid(CAMPHELD),best:()=>{const b=campBest();return b?'Best: '+b+(b===1?' night':' nights'):''},fresh:startCamp,resume:campLoad},
- holdout:{n:'Holdout',d:'Pick a place. Last as long as you can.',
+ holdout:{n:'Holdout',d:'A classic zombie defense mode.',more:'Board up the windows, earn points and buy guns. Every round is harder.',
   saved:()=>SAVES.classic&&'Round '+(SAVES.classic.s.round+1),best:()=>{const b=Math.max(...STOPS.slice(FIRSTMAP).map(q=>bestOf(MODES.classic,MAPS[q.k])));return b?'Best: round '+b:''},
   fresh(){dropSave();newGame()},resume:()=>loadRun('classic')}};
 let picked='night';
@@ -33,7 +33,7 @@ function pickScreen(){
 function pickInfo(){
  if(picked!=='holdout')return;
  const i=stopOf(CFG.map),q=STOPS[i],b=bestOf(MODES.classic,MAPS[q.k]),s=SAVES.classic,o=$('ov');
- $('stop').innerHTML=`<h2>${q.n}</h2><p>${q.d}</p><p class="best">${b?'Best round: '+b:'Not played yet'}</p>`;
+ $('stop').innerHTML=`<h2>${q.n}</h2><p>${q.d}</p><p class="more">${PLAYS.holdout.more}</p><p class="best">${b?'Best round: '+b:'Not played yet'}</p>`;
  $('go').innerHTML=runButtons(s&&s.map===q.k&&'Round '+(s.s.round+1),'New run');
  for(const e of o.querySelectorAll('[data-m]'))e.setAttribute('aria-pressed',e.dataset.m===q.k);
  for(const[a,v]of[['prev',i<=FIRSTMAP],['next',i>=STOPS.length-1]]){const e=o.querySelector(`[data-a=${a}]`);e.disabled=v;e.setAttribute('aria-label',a==='prev'?'Previous map':'Next map')}

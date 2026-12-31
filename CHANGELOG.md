@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.42.1 - 2026-12-31
+
+- Start screen: the descriptions now say plainly what kind of game each mode is.
+
 ## 1.42.0 - 2026-12-31
 
 - Daybreak: about half as much food to find. Five floors of the hotel now hold about 7 food, down from 16, and other places seldom have any.
