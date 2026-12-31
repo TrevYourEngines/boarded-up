@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.46.1 - 2026-12-31
+
+Another fifteen pieces were redrawn to look real from above, in every mode. Nothing moved, so every place plays the same.
+
+- Daybreak: the ward beds, the beds in the bedroom, and the generator, with a pallet for the fuel cans.
+- Hotel and cellars: beds with headboards and pillows, nightstands, round boilers, wooden crates and the wine tasting table.
+- Train and Rail yard: seats that face each other, the dining car's kitchen, trackside huts, oil drums and the signal levers.
+- Tower: sofas, and cooling units with fans.
+
 ## 1.46.0 - 2026-12-31
 
 Daybreak has a new script.

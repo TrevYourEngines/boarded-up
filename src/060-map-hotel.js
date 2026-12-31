@@ -74,14 +74,10 @@ furn({g,R,B,gift,r,X_}){
   for(const a of[108,126]){R(X+a,Y+66,11,7,'#22252c');R(X+a+1,Y+65,9,6,'#e8e2cf');R(X+a+2,Y+67,7,1,'#8a8577');R(X+a+5,Y+73,1,12,'#6b7280');R(X+a+2,Y+84,7,2,'#6b7280')}
   if(X_){for(let i=0;i<18;i++){R(X+2+i*8,Y+(i&1)+100,7,4,i&1?'#2f7a48':'#256b3c');R(X+5+i*8,Y+104,2,2,XC[i%5])}gift(X+8,Y+78,18,15,'#c8302c','#f6f4ee');gift(X+116,Y+72,19,16,'#2f7a48','#ffd257');gift(X+100,Y+84,13,11,'#e8c04a','#c8302c')}}
  /* beds: about 1.4 people long. A single fills 1 by 2 tiles and a double 2 by 2, head to the north */
- const bed=(X,Y,w,q)=>{const h=41;R(X+2,Y+h-1,w-2,4,'#0005');B(X,Y,w,h,'#5f3c22');R(X+1,Y+1,w-2,6,'#8a5a34');R(X+1,Y+1,w-2,1,'#b07a48');R(X+3,Y+7,w-6,h-11,'#ece8dc');
-  const n=w>30?2:1,p=(w-8-(n-1)*2)/n|0;for(let i=0;i<n;i++)R(X+4+i*(p+2),Y+8,p,7,'#fbf8ee');R(X+3,Y+18,w-6,h-22,q);R(X+3,Y+18,w-6,2,'#f4f0e2');for(let i=0;i<3;i++)R(X+3,Y+24+i*5,w-6,1,shade(q,.82));
-  if(CFG.blood){g.fillStyle='#6a1a18bb';g.fillRect(X+w*.5|0,Y+25,7,4);g.fillRect((X+w*.5|0)+2,Y+23,4,7)}};
- const stand=(X,Y)=>{R(X+1,Y+19,18,3,'#0005');B(X,Y+4,18,16,'#7a4a2c');R(X+2,Y+13,14,1,'#c9a04e');R(X+8,Y+15,2,1,'#d0a857');B(X+4,Y-5,10,7,'#ffd98a');R(X+8,Y+2,2,5,'#8a6a34')};
- {const X=8*TS,Y=31*TS+3,q=X_?'#b8352f':'#6f8f5c';bed(X+1,Y,22,q);bed(X+49,Y,22,q);stand(X+27,Y);
-  R(X+27,Y+40,19,3,'#0005');B(X+27,Y+27,18,14,'#8a4a32');R(X+30,Y+28,2,11,'#c9a04e');R(X+40,Y+28,2,11,'#c9a04e');R(X+33,Y+25,6,2,'#33201a')}
+ const bed=(X,Y,w,q,o)=>{uprightBed(R,X,Y,w,43,q,{frame:'#8a5632',two:w>30,...o});if(CFG.blood){g.fillStyle='#6a1a18bb';g.fillRect(X+w*.5|0,Y+25,7,4);g.fillRect((X+w*.5|0)+2,Y+23,4,7)}},stand=(X,Y)=>nightstand(R,X,Y);
+ {const X=8*TS,Y=31*TS+3,q=X_?'#b8352f':'#6f8f5c';bed(X+1,Y,22,q);bed(X+49,Y,22,q,{v:X_?0:1});stand(X+27,Y);suitcase((a,b,l,t,c)=>R(X+26+a,Y+26+b,l,t,c),'#8a4a32',20,17)}
  bed(16*TS+5,31*TS+3,38,X_?'#2f7a48':'#5f7ab0');stand(18*TS+2,31*TS+1);
- {const X=26*TS,Y=32*TS+3;stand(X+4,Y-2);stand(X+74,Y-2);bed(X+27,Y,42,X_?'#b8352f':'#7a3f66');R(X+30,Y+34,36,3,'#c9a04e');if(X_)gift(X+42,Y+22,11,9,'#2f7a48','#ffd257')}},
+ {const X=26*TS,Y=32*TS+3;stand(X+4,Y-2);stand(X+74,Y-2);bed(X+27,Y,42,X_?'#b8352f':'#7a3f66',{fold:'#c9a04e'});if(X_)gift(X+42,Y+22,11,9,'#2f7a48','#ffd257')}},
 hang(K){const{R,B,on}=K;
  const pic=(x,y,w,a,b,dx=3)=>on(x,y,(X,Y)=>{B(X+dx,Y-3,w,16,'#c09a4a');scene(R,X+dx+3,Y,w-6,pickAt(x>>1,y,5))});
  const face=(x,y)=>on(x,y,(X,Y)=>{B(X+3,Y-4,17,19,'#c09a4a');portrait(R,X+6,Y-1,x+y)});

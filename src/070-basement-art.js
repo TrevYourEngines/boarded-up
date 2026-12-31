@@ -13,13 +13,8 @@ const brick=({R},X,Y,W)=>{for(let j=0;j<3;j++)for(let i=0;i<3;i++){const a=X+i*9
 /* each kind paints itself at pixel X,Y with size w,h */
 const FURN={
  desk(K,X,Y,w,h){frontDesk(K,X,Y,w,h)},
- sofa({R,B},X,Y,w,h){R(X+2,Y+h-1,w-2,4,'#0005');B(X+1,Y,w-2,h-1,'#7a262e');for(let i=0;i<2;i++){R(X+4,Y+4+i*21,w-8,18,'#96343a');R(X+4,Y+4+i*21,w-8,2,'#b85a55')}R(X+1,Y+h-6,w-2,4,'#5a1c22')},
  fold({R,B},X,Y,w,h){R(X+3,Y+h-1,w-4,5,'#0005');B(X,Y,w,h-2,'#b8b09a');R(X+3,Y+3,w-6,h-18,'#d8d2c0');R(X+1,Y+h-13,w-2,10,'#8a8470');[['#e8ecea',6],['#8fb0c4',26],['#c9a0a0',46]].forEach(([q,a],i)=>{for(let k=0;k<4-i%2;k++){R(X+a,Y+20-k*4,16,4,shade(q,k&1?.88:1));R(X+a,Y+20-k*4,16,1,shade(q,1.1))}})},
- boiler({R,B},X,Y,w,h){R(X+4,Y+h-1,w-4,7,'#0006');B(X,Y+4,w,h-6,'#5a4a44');R(X+3,Y+7,w-6,h-40,'#74605a');for(let i=0;i<3;i++){R(X+3,Y+18+i*15,w-6,3,'#3f332f');for(let k=0;k<w/12-1;k++)R(X+7+k*12,Y+19+i*15,2,1,'#a89084')}R(X+w/2-13,Y-6,26,14,'#0d0b10');R(X+w/2-12,Y-5,24,12,'#8a4a34');R(X+w/2-12,Y-5,24,2,'#b86a4a');
-  R(X+2,Y+h-32,w-4,27,'#463a36');R(X+w/2-19,Y+h-29,38,21,'#0d0b10');R(X+w/2-17,Y+h-27,34,17,'#7a2a14');for(let i=0;i<8;i++){R(X+w/2-16+i*4,Y+h-24+(i%3)*2,3,13-(i%3)*2,'#ff8a2a');if(i%2)R(X+w/2-15+i*4,Y+h-18,2,7,'#ffd86b')}for(let i=0;i<4;i++)R(X+w/2-13+i*8,Y+h-28,2,19,'#1a1416');
-  for(const a of[10,w-20]){R(X+a-1,Y+h-28,12,12,'#0d0b10');R(X+a,Y+h-27,10,10,'#e8e2cf');R(X+a+5,Y+h-25,1,5,'#c8302c')}},
  pipe({R,B},X,Y,w,h){R(X+2,Y+h-2,w-2,4,'#0005');for(const[a,q]of[[3,'#7a5a4a'],[12,'#5f7a80']]){R(X,Y+a-1,w,9,'#0d0b10');R(X,Y+a,w,7,q);R(X,Y+a+1,w,1,shade(q,1.5));for(const k of[4,w-9]){R(X+k,Y+a-2,5,11,'#0d0b10');R(X+k+1,Y+a-1,3,9,shade(q,.8))}}R(X+w/2-5,Y,11,11,'#0d0b10');R(X+w/2-4,Y+1,9,9,'#c8302c');R(X+w/2-1,Y+4,3,3,'#3a1412')},
- taste({R,B,gift,X_},X,Y,w,h){R(X+3,Y+h-1,w-4,5,'#0005');B(X,Y,w,h-1,'#6b4228');R(X+2,Y+2,w-4,h-10,'#8a5a38');for(const a of[8,30,54]){R(X+a,Y-4,5,13,'#0d0b10');R(X+a+1,Y-1,3,9,'#2f5a3c');R(X+a+1,Y-4,2,3,'#c9a04e');R(X+a+9,Y+5,4,5,'#cfe0e8');R(X+a+9,Y+7,4,3,'#8a2430')}},
  pool({R,B,r},X,Y,w,h){R(X,Y,w,h,'#0d0b10');R(X+2,Y+2,w-4,h-4,'#6a665e');R(X+2,Y+2,w-4,1,'#948f84');R(X+7,Y+7,w-14,h-14,'#0f2a30');R(X+7,Y+7,w-14,4,'#081a1e');for(let i=0;i<22;i++)R(X+10+(r()*(w-32)|0),Y+13+(r()*(h-24)|0),5+(r()*9|0),1,i%3?'#1f4a50':'#4a8a88')}};
 /* counters, tables and the rest of the new floors' furniture */
 Object.assign(FURN,{
@@ -27,7 +22,6 @@ Object.assign(FURN,{
  cart({R,B},X,Y,w,h){for(let i=0;i<h/24;i++){const y=Y+i*24;R(X+4,y+21,w-6,4,'#0005');B(X+2,y+1,w-4,20,'#8a9aa0');R(X+4,y+3,w-8,11,'#5f6f76');for(let k=0;k<4;k++)R(X+6+k*9,y+4+(k+i)%2*2,9,8,['#e8ecea','#8fb0c4','#c9a0a0','#d8d2c0'][(k+i)%4])}},
  range({R,B},X,Y,w,h){R(X+3,Y+h-1,w-4,5,'#0005');B(X,Y-3,w,h+1,'#9aa3a6');for(let i=0;i<w/24;i++){const x=X+i*24;if(i%3<2){R(x+4,Y,16,9,'#1c1c22');R(x+6,Y+2,12,5,i%2?'#ff8a2a':'#3a3a44');if(i%3===0){B(x+4,Y-6,15,10,'#5f656e');R(x+18,Y-3,6,2,'#3a3a40')}R(x+3,Y+13,18,7,'#4a5058');R(x+5,Y+15,14,1,'#c9cfd8')}else{R(x+3,Y,18,9,'#cfd6d6');R(x+6,Y+2,9,5,'#8a3a34');R(x+3,Y+13,18,7,'#7f888c')}}},
  prep({R,B},X,Y,w,h){R(X+3,Y+h-1,w-4,6,'#0005');B(X,Y,w,h-2,'#aab4b4');R(X+3,Y+3,w-6,h-18,'#cfd8d8');R(X+1,Y+h-13,w-2,10,'#6f7a7c');R(X+8,Y+8,24,14,'#0d0b10');R(X+9,Y+9,22,12,'#b98a52');R(X+13,Y+12,8,5,'#a83a34');R(X+22,Y+11,7,2,'#e8ecea');R(X+44,Y+7,17,17,'#0d0b10');R(X+45,Y+8,15,15,'#7f888c');R(X+47,Y+10,11,11,'#c87a3a')},
- crates({R,B},X,Y,w,h){R(X+3,Y+h-1,w-3,5,'#0006');for(let i=0;i<w/24;i++){const u=i===1?-13:-4;B(X+i*24,Y+u,24,h-u-1,'#8a6238');for(let k=0;k<(h-u)/9-1;k++)R(X+i*24+2,Y+u+7+k*9,20,1,'#4a3018');R(X+i*24+10,Y+u+2,3,h-u-5,'#a87a4a')}},
  stove({R,B},X,Y,w,h){R(X+3,Y+h-1,w-4,4,'#0006');B(X+2,Y-6,20,28,'#33343c');R(X+9,Y-22,6,17,'#0d0b10');R(X+10,Y-22,4,16,'#4a4c56');R(X+6,Y+5,12,9,'#c8501c');R(X+8,Y+7,3,6,'#ffd86b');R(X+13,Y+8,3,5,'#ffb03a')},
  mess({R,B},X,Y,w,h){R(X+3,Y+h,w-4,4,'#0005');R(X+4,Y-5,w-8,5,'#0d0b10');R(X+5,Y-4,w-10,3,'#6b4630');B(X,Y,w,h-5,'#9b754a');for(let i=0;i<w/24;i++){R(X+7+i*24,Y+4,10,8,'#e8e2cf');R(X+9+i*24,Y+6,6,4,i%2?'#8a5a34':'#6a7a3c')}R(X+4,Y+h-4,w-8,5,'#0d0b10');R(X+5,Y+h-3,w-10,3,'#6b4630')},
  basin({R,B},X,Y,w,h){R(X+3,Y+h-1,w-4,4,'#0005');B(X,Y-12,w,h+10,'#8fa3a2');for(let i=0;i<w/24;i++){R(X+4+i*24,Y-9,16,11,'#3f5a68');R(X+6+i*24,Y-8,4,8,'#7f9aa8');R(X+3+i*24,Y+7,18,11,'#e8ecea');R(X+5+i*24,Y+9,14,6,'#9ab0b4');R(X+11+i*24,Y+5,2,5,'#5f6a70')}},

@@ -19,6 +19,18 @@ const standTrunk=(M,c)=>{const I='#0d0b10';M(1,21,17,7,'#0006');M(0,0,17,26,I);M
 const lyingTrunk=(M,c)=>{const I='#0d0b10';M(1,17,22,6,'#0006');M(0,1,22,20,I);M(1,2,20,12,c);M(1,2,20,3,shade(c,.86));M(1,5,20,4,shade(c,1.22));M(1,12,20,2,shade(c,.75));M(1,14,20,1,I);M(1,15,20,5,shade(c,.6));for(const a of[4,15]){M(a,2,3,18,shade(c,.45));M(a,5,3,4,shade(c,.62))}for(const a of[1,19])for(const b of[2,12])M(a,b,2,2,'#c9a04e');M(9,0,4,3,I);M(10,1,2,2,'#e0b850')};
 /* a flat suitcase with its handle at the top */
 const suitcase=(M,c,w,h)=>{const I='#0d0b10';M(1,h-1,w,5,'#0006');M(w/2-5|0,-3,10,4,I);M((w/2-3)|0,-2,6,2,'#5a4a3c');M(0,0,w,h+1,I);M(1,1,w-2,h-5,c);M(1,1,w-2,1,shade(c,1.45));M(1,h-4,w-2,4,shade(c,.62));M(3,3,w-6,1,shade(c,.78));M(3,h-7,w-6,1,shade(c,.78));for(const a of[4,w-6])M(a,1,2,h-5,shade(c,.7));M(w-9,5,4,3,'#d8cfb8')};
+/* a bed standing north to south, its head at the north. o.frame is wood or metal, o.two a double, o.fold a second blanket over the foot, o.v 1 unmade */
+const uprightBed=(R,X,Y,w,h,q,o={})=>{const I='#0d0b10',f=o.frame||'#7a4a2c',P=(a,b,l,t,c)=>R(X+a,Y+b,l,t,c),hi=shade(q,1.35),lo=shade(q,.74),n=o.two?2:1,p=(w-6-(n-1)*2)/n|0;
+ P(2,h-1,w-1,5,'#0006');P(1,2,w-2,h-4,I);P(2,3,w-4,h-7,'#ece6d6');
+ P(0,-7,w,12,I);P(1,-6,w-2,4,shade(f,1.25));P(1,-6,w-2,1,shade(f,1.7));P(1,-2,w-2,6,shade(f,.8));if(o.metal)for(let i=0;i<(w-4)/5;i++)P(3+i*5,-2,2,6,I);else for(let i=1;i<=n;i++)P(i*w/(n+1)|0,-2,1,6,shade(f,.55));
+ for(let i=0;i<n;i++){const a=3+i*(p+2);P(a,4,p,10,'#a89f8c');P(a,4,p,9,'#fbf7ea');P(a+2,7,p-5,4,'#e6dfcc');P(a+3,8,p-8,1,'#cfc6b0')}
+ if(o.v===1){P(2,20,w-4,h-25,q);P(2,15,w/2|0,6,q);P(2,15,w/2|0,1,hi);P(w/2|0,17,(w/2|0)-2,4,'#cfc6b0');P(w/2|0,20,(w/2|0)-2,1,hi);P(5,22,1,h-30,lo);P(w-8,25,1,h-33,lo)}
+ else{P(2,15,w-4,5,'#f8f3e4');P(2,19,w-4,1,'#b8ad96');P(2,20,w-4,h-25,q);P(2,20,w-4,1,hi);P(6,24,1,h-33,lo);P(w-9,22,1,h-32,lo)}
+ P(2,21,1,h-26,hi);P(w-3,21,1,h-26,lo);if(o.fold){P(2,h-17,w-4,9,o.fold);P(2,h-17,w-4,1,shade(o.fold,1.4));P(2,h-9,w-4,1,shade(o.fold,.6))}
+ P(0,h-7,w,7,I);P(1,h-6,w-2,2,shade(f,1.35));P(1,h-4,w-2,3,shade(f,.75));if(o.metal)for(const a of[2,w-5]){P(a,h-1,3,3,I);P(a+1,h-1,1,2,'#8a9296')}};
+/* a nightstand from above: a round lamp on its top, and the drawer below */
+const nightstand=(R,X,Y)=>{const I='#0d0b10';R(X+1,Y+18,18,4,'#0006');R(X,Y-1,18,20,I);R(X+1,Y,16,12,'#8a5632');R(X+1,Y,16,1,'#b87c4c');R(X+1,Y+12,16,6,'#5f3820');R(X+2,Y+13,14,4,'#74462a');R(X+8,Y+14,3,2,'#e0b850');
+ R(X+3,Y-2,9,11,I);R(X+2,Y,11,7,I);R(X+4,Y-1,7,9,'#f0c878');R(X+3,Y,9,7,'#f0c878');R(X+4,Y,6,5,'#ffe6a8');R(X+6,Y+2,3,3,'#fffbe6');R(X+13,Y+6,3,4,'#e8e2cf')};
 /* a chair from above: seat, and a back on the side away from the table. d: n, s, e or w is where its back is */
 const chairAt=(R,x,y,d,c='#7a4a2c')=>{const I='#0d0b10',v=d==='n'||d==='s';R(x-1,y-1,v?12:11,v?11:12,I);R(x,y,v?10:9,v?9:10,shade(c,.85));R(x+2,y+2,v?6:5,v?5:6,shade(c,1.2));const b={n:[0,0,10,3],s:[0,6,10,3],w:[0,0,3,10],e:[6,0,3,10]}[d];R(x+b[0],y+b[1],b[2],b[3],shade(c,.6));R(x+b[0],y+b[1],b[2],1,shade(c,1.4))};
 Object.assign(FURN,{
@@ -85,7 +97,60 @@ Object.assign(FURN,{
   R(x+l/2-3,Y+1,6,7,'#0d0b10');R(x+l/2-2,Y+2,4,5,'#ffd98a');for(const a of[1,l-10]){R(x+a,Y+3,9,8,'#a8a08c');R(x+a+1,Y+3,7,7,'#fff');R(x+a+3,Y+5,3,3,a>1?'#a8402f':'#dcd6c6')}},
  /* the same on one tile, in the Rail yard's dining car */
  cafe({R},X,Y,w,h){R(X+2,Y+h-3,w-2,6,'#0006');chairAt(R,X+1,Y+5,'w','#8a3a40');chairAt(R,X+14,Y+5,'e','#8a3a40');R(X+5,Y-3,14,25,'#0d0b10');R(X+6,Y-2,12,16,'#ece6d6');R(X+6,Y-2,12,1,'#fff');R(X+6,Y+14,12,7,'#c4bba4');for(let i=0;i<3;i++)R(X+8+i*4,Y+14,1,7,'#a39a84');R(X+10,Y-1,4,5,'#0d0b10');R(X+11,Y,2,3,'#ffd98a');R(X+8,Y+6,8,7,'#a8a08c');R(X+9,Y+6,6,6,'#fff');R(X+11,Y+8,2,2,'#a8402f')},
+ /* ----- basements ----- */
+ /* a riveted drum on a brick bed, lying toward you: its round front has the fire door and two dials, the flue leaves at the back */
+ boiler(K,X,Y,w,h){const{R}=K,m=w/2,I='#0d0b10';R(X+4,Y+h-2,w-3,8,'#0006');R(X,Y+12,w,h-13,I);R(X+1,Y+13,w-2,h-15,'#5a3a30');for(let j=0;j<(h-16)/6;j++){R(X+1,Y+18+j*6,w-2,1,'#3a241e');for(const a of[3+j%2*3,w-8+j%2*3])R(X+a,Y+13+j*6,1,5,'#3a241e')}
+  const u=m-7,top=-6,end=h-24;for(let i=-u;i<=u;i++){const v=i/u,k=.4+.75*Math.sqrt(Math.max(0,1-(v+.28)*(v+.28)/1.64)),d=Math.round(5*(1-Math.sqrt(1-v*v*.98)));R(X+m+i,Y+top+d,1,end-top,shade('#7a625a',k));for(const b of[8,28,48]){const y=Y+top+b+7-d;R(X+m+i,y,1,4,shade('#4a3a36',k*1.05));if((i+u)%7===3)R(X+m+i,y+1,1,1,shade('#c0a498',k))}}
+  R(X+m-u-1,Y,1,h-22,I);R(X+m+u+1,Y,1,h-22,I);
+  painted(K,X,Y-14,w,h+14,({ball,limb,line,dot,arc})=>{ball(m,14,12,8,'#8a4a34');ball(m,12,9,5.6,'#a85c40',{ink:0});ball(m,12,6,3.6,'#120d10',{flat:1});
+   limb([[m+22,30,2.2],[m+22,40,2.2]],'#c09a4a');ball(m+22,27,4.6,3.2,'#b03028');dot(m+21,26,3,1,'#5a1814');
+   const c=h-8;ball(m,c,u+1,20,'#4e403c');ball(m,c+1,u-4,16,'#63524c',{ink:0});for(let i=0;i<18;i++){const t=i*TAU/18;dot(m+Math.cos(t)*(u-2),c+Math.sin(t)*17.6,2,1,'#a89084')}
+   dot(m-16,c-9,32,22,'#0d0b10');dot(m-15,c-8,30,20,'#352a28');dot(m-15,c-8,30,1,'#8a7a72');dot(m-12,c-5,24,14,'#1a0f0c');for(let i=0;i<8;i++){dot(m-11+i*3,c-1+i%3*2,2,9-i%3*2,'#e8642a');dot(m-11+i*3,c+4+i%2*2,2,4-i%2*2,'#ffc85a')}for(let i=0;i<4;i++)dot(m-10+i*6,c-5,2,14,'#241a18');dot(m+12,c,5,2,'#c9ccd2');
+   for(const x of[m-26,m+26]){ball(x,c-3,6.4,5.6,'#c09a4a');ball(x,c-3,4.6,4,'#f0ead8',{ink:0,flat:1});line(x,c-3,x+(x<m?2:-2),c-6,'#c8302c')}});},
+ /* boxes with their lids up: planks, a batten and nails on top, and a hand's width of the side below. The second one stands on another */
+ crates({R},X,Y,w,h){const I='#0d0b10';R(X+3,Y+h-1,w-2,6,'#0006');for(let j=0;j<h/24;j++)for(let i=0;i<w/24;i++){const k=(i*2+j*3+X/24)%5,u=i===1?12:3,x=X+i*24,y=Y+j*24-u,q=['#94683c','#a07244','#8a6036','#9a7040','#94683c'][k],P=(a,b,l,t,c)=>R(x+a,y+b,l,t,c),s=23+u;
+   P(0,-1,24,s+2,I);P(1,0,22,15,shade(q,1.1));for(let a=0;a<3;a++)P(1,4+a*4,22,1,shade(q,.7));P(1,0,3,15,shade(q,1.32));P(20,0,3,15,shade(q,1.2));P(1,0,22,1,shade(q,1.6));for(const a of[2,21])for(const b of[2,12])P(a,b,1,1,'#3a2614');
+   if(k===1){P(5,2,14,11,I);P(6,3,12,9,'#2a1c12');for(let a=0;a<6;a++)P(6+a*2,4+a*3%5,3,1,'#d8b868');P(8,5,4,5,'#3f6a4a');P(9,6,1,1,'#a8d0b0');P(13,6,4,5,'#3f6a4a');P(14,7,1,1,'#a8d0b0')}else for(let a=0;a<9;a++)P(6+a*1.4|0,2+a*1.3|0,3,2,shade(q,1.32));
+   for(let b=15;b<s;b+=12){const t=Math.min(12,s-b);P(1,b,22,t,shade(q,.62));P(1,b,22,1,I);P(1,b+(t>>1),22,1,shade(q,.4));for(const a of[2,21])P(a,b+2,1,1,'#1c120a');P(1,b+1,3,t-1,shade(q,.8));P(20,b+1,3,t-1,shade(q,.72));if(k===2)P(13,b+2,5,3,'#c8b890')}}},
+ /* a tasting for four: glasses, a board of cheese, a candle, and bottles you look down on */
+ taste(K,X,Y,w,h){const{R}=K,I='#0d0b10';R(X+4,Y+h-3,w-6,6,'#0006');for(const a of[13,w-23]){chairAt(R,X+a,Y-5,'n');chairAt(R,X+a,Y+h-12,'s')}
+  painted(K,X,Y-4,w,h+2,({poly,ball,dot,line,limb})=>{const m=w/2;poly([[6,14],[12,9],[w-12,9],[w-6,14],[w-4,26],[w-6,36],[w-12,42],[12,42],[6,36],[4,26]],'#5a3420',{n:.2});poly([[6,11],[12,6],[w-12,6],[w-6,11],[w-4,21],[w-6,30],[w-12,36],[12,36],[6,30],[4,21]],'#94603a',{n:.35,ink:0});
+   for(const b of[12,18,24,30])line(7,b,w-8,b,'#744628');line(12,7,w-13,7,'#c08a58');
+   for(const[a,b,q]of[[18,13,'#2f5a3c'],[50,12,'#2f5a3c'],[45,24,'#5a2430']]){limb([[a,b+7,3.2],[a,b+1,3],[a,b-3,1.3]],q);dot(a-1,b-5,3,3,'#c9a04e');dot(a-2,b+3,5,4,'#e8dcc0')}
+   for(const[a,b]of[[12,24],[27,12],[58,17],[56,30]]){ball(a,b,2.8,2.6,'#cfe0e8');ball(a,b,1.6,1.5,'#8a2430',{flat:1,ink:0})}ball(28,26,8,5,'#6b4226');poly([[24,23],[33,25],[25,29]],'#e8c04a');dot(28,25,1,1,'#a8802c');ball(m+2,11,2.4,2.2,'#e8e2cf');dot(m+1,6,2,4,'#ffc85a');dot(m+1,7,1,2,'#fff2c0')})},
+ /* ----- the train ----- */
+ /* two benches that face each other, with room for your knees. You see the near bench from behind */
+ seats({R},X,Y,w,h,k){const c=k||['#8a2f38','#2f5f7a'][Y/TS/13&1],I='#0d0b10';R(X+1,Y+h-3,w-1,6,'#0006');R(X+1,Y+15,w-2,10,'#0005');
+  for(let i=0;i<w/TS;i++){const x=X+i*TS,P=(a,b,l,t,q)=>R(x+a,Y+b,l,t,q);
+   P(0,-7,24,24,I);P(1,-6,22,4,shade(c,1.25));P(1,-6,22,1,shade(c,1.7));P(1,-2,22,5,shade(c,.75));P(6,-5,12,7,'#e4dcc8');P(6,1,12,1,'#a89f8c');P(2,4,20,10,c);P(2,4,20,2,shade(c,1.3));P(11,6,2,7,shade(c,.8));P(1,14,22,2,shade(c,.5));
+   P(0,23,24,24,I);P(2,24,20,9,c);P(2,24,20,1,shade(c,1.2));P(11,25,2,7,shade(c,.8));P(1,32,22,1,shade(c,.45));P(1,33,22,4,shade(c,1.25));P(1,33,22,1,shade(c,1.7));P(6,32,12,4,'#e4dcc8');P(1,37,22,9,shade(c,.62));P(3,39,18,5,shade(c,.52));P(1,45,22,1,'#3a2a20')}
+  for(let i=0;i<=w/TS;i++){const a=X+Math.min(w-3,i*TS-(i?1:0));for(const b of[2,24]){R(a-(i?1:0),Y+b,4,11,I);R(a+(i?0:1),Y+b+1,2,9,'#a8744a')}}if((X+Y)/TS%3===0){R(X+5,Y+18,9,5,I);R(X+6,Y+19,7,3,'#d8d0b8')}},
+ /* the dining car's kitchen: a range with pots on it, or a sink and a chopping board. Doors and handles on the near side */
+ galley(K,X,Y,w,h){const{R}=K,I='#0d0b10',v=(Y/TS)%3===0?1:0,P=(a,b,l,t,q)=>R(X+a,Y+b,l,t,q);P(3,h-2,w-1,6,'#0006');P(0,-6,w,h+5,I);P(1,-5,w-2,h-11,'#a8b2b6');P(1,-5,w-2,2,'#e4eaec');P(1,-3,1,h-13,'#dfe6ea');P(1,h-16,w-2,14,'#6a757a');P(1,h-16,w-2,1,'#cfd6da');
+  if(v){P(w/2,h-15,1,13,I);for(const a of[4,w/2+3])P(a,h-13,w/2-8,2,'#cfd6da')}else{P(4,h-12,w-8,9,I);P(5,h-11,w-10,7,'#2a2f36');P(9,h-9,w-18,3,'#7a3a1c');P(6,h-13,w-12,1,'#dfe6ea');for(let i=0;i<4;i++)P(7+i*10,h-16,3,2,I)}
+  painted(K,X,Y-10,w,h,({ball,limb,dot,line,poly})=>{if(v){dot(4,9,20,18,'#0d0b10');dot(5,10,18,16,'#6a757a');dot(7,12,14,13,'#8a979c');ball(14,19,2,1.6,'#2a2f36',{flat:1});limb([[14,8,1.6],[14,14,1.4]],'#d8e0e4');dot(27,9,18,22,'#0d0b10');dot(28,10,16,20,'#a87444');dot(28,10,16,1,'#d09a64');ball(33,16,3,2.6,'#c8402c');ball(39,18,2.6,2.2,'#c8402c');line(31,25,38,25,'#dfe6ea',2);line(39,25,42,25,'#33261c',2)}
+   else{dot(3,8,w-6,24,'#1c2026');for(const[a,b]of[[13,14],[34,14],[13,26],[34,26]]){ball(a,b,6,4.6,'#3a3f48');ball(a,b,3.6,2.6,'#ff7a2a',{flat:1,ink:0});ball(a,b,1.6,1.2,'#1c2026',{flat:1,ink:0})}
+    ball(13,13,8,6.4,'#8a949c');ball(13,12,6.4,4.8,'#8a3a24',{ink:0});dot(10,11,2,1,'#d88a4a');dot(15,13,2,1,'#d88a4a');dot(3,12,3,3,'#3a3f48');limb([[37,26,1.4],[45,30,1.4]],'#33261c');ball(32,24,7,5.2,'#3a3f48');ball(32,24,5,3.4,'#22262c',{ink:0});ball(32,24,3,2,'#f4f0e2');dot(31,23,2,1,'#f0b83a')}})},
+ /* a trackside hut: a tarred roof with a stovepipe, a hand's width of plank wall under the eave, a door and a lit window */
+ hut(K,X,Y,w,h){const{R}=K,I='#0d0b10',P=(a,b,l,t,q)=>R(X+a,Y+b,l,t,q);P(3,h-2,w,7,'#0006');P(2,20,w-4,h-21,I);P(3,20,w-6,h-23,'#7a6446');for(let i=0;i<7;i++)P(5+i*6,20,1,h-23,'#54432e');P(6,24,12,h-26,I);P(7,25,10,h-28,'#4a3422');P(7,25,1,h-28,'#6b4a30');P(15,35,1,2,'#e0b850');P(23,27,18,12,I);P(24,28,16,10,'#ffdc94');P(31,28,2,10,'#5a4a34');P(24,33,16,1,'#5a4a34');P(22,39,20,2,'#a08a64');
+  P(-1,-20,w+2,44,I);for(let j=0;j<21;j++)P(0,-19+j,w,1,shade('#6a3a30',1.02+(j%5===4?-.4:0)+j*.008));for(let j=0;j<20;j++)P(0,2+j,w,1,shade('#6a3a30',.8-(j%5===4?.3:0)-j*.006));for(let j=0;j<8;j++)for(let i=0;i<6;i++)P(3+i*9+(j%2)*4,-19+j*5,1,4,'#4a2620');P(0,0,w,3,'#94584a');P(0,2,w,1,'#3f201a');P(0,21,w,2,'#3f201a');P(0,-19,1,41,'#94584a');
+  P(8,-15,13,9,'#7f4a3e');P(9,-14,9,3,'#8a5648');painted(K,X,Y-26,w,40,({ball})=>{ball(37,17,5,4,'#5a636c');ball(37,14,5,4,'#7a848e');ball(37,14,3,2.2,'#0f0d12',{flat:1,ink:0})})},
+ /* two steel drums on end, one of them open */
+ drums(K,X,Y){const{R}=K;underneath(R,X+13,Y+20,13,5);painted(K,X-2,Y-8,28,34,({poly,ball,dot,line})=>{for(const[x,y,q,o]of[[8,7,'#3f6a8a',0],[19,13,'#a8602c',1]]){poly([[x-6,y-1],[x+7,y-1],[x+7,y+13],[x+4,y+16],[x-3,y+16],[x-6,y+13]],q,{n:.4});for(const b of[4,9]){line(x-5,y+b,x-3,y+b+1,shade(q,.5));line(x-3,y+b+1,x+3,y+b+1,shade(q,.5));line(x+3,y+b+1,x+6,y+b,shade(q,.5));line(x-4,y+b+2,x+3,y+b+2,shade(q,1.3))}
+   ball(x,y-1,6,4.2,shade(q,1.25));ball(x,y-1,4.6,3,o?'#15110f':shade(q,.95),{ink:0,flat:o});if(o)dot(x-2,y,4,1,'#4a5a6a');else{dot(x+1,y-3,2,2,'#1a1a20');dot(x-3,y,1,1,'#1a1a20')}dot(x-4,y+13,2,2,'#7a4428')}})},
+ /* a signal box's levers in their iron frame. Most stand away from you, the pulled ones lean toward you */
+ levers(K,X,Y,w,h){const{R}=K,I='#0d0b10';R(X+3,Y+h-2,w-2,6,'#0006');R(X,Y+4,w,h-5,I);R(X+1,Y+5,w-2,h-17,'#4a5058');R(X+1,Y+5,w-2,1,'#8a929a');R(X+1,Y+h-12,w-2,10,'#30353c');R(X+1,Y+h-12,w-2,1,'#6a727a');for(let i=0;i<8;i++){const a=X+3+i*8.6|0;R(a,Y+8,5,25,I);R(a+1,Y+9,1,23,'#6a727a');R(a,Y+h-10,6,6,'#c09a4a');R(a+1,Y+h-9,4,4,'#f0e2b0');R(a+2,Y+h-8,1,2,'#4a3a1c')}
+  painted(K,X,Y-14,w,h+14,({limb,ball,dot})=>{for(let i=0;i<8;i++){const x=5+(i*8.6|0),q=['#c8302c','#2f5f9c','#d8a82e','#c8302c'][i%4],p=i===2||i===5,a=p?34:22,b=p?45:4,t=(b-a)/Math.abs(b-a);limb([[x,a,2.2],[x,b,1.6]],'#b4bcc4');limb([[x,b-t*12,2],[x,b-t*5,2]],q);ball(x,b,2.2,2.6,'#dfe4e8');dot(x-1,a-1,3,3,'#22262c')}})},
  /* ----- the tower ----- */
+ /* a sofa: the top of its back, rounded arms, soft seats and a cushion somebody left askew */
+ sofa(K,X,Y,w,h){const{R}=K,n=Math.round(w/24),q='#4a6f8c';R(X+2,Y+h-3,w-2,6,'#0006');painted(K,X,Y-8,w,h+8,({limb,poly,dot,line})=>{dot(2,14,w-4,15,'#22303e');dot(3,29,4,2,'#3a2a1e');dot(w-7,29,4,2,'#3a2a1e');limb([[4.5,5.5,4],[w-5.5,5.5,4]],'#46688a',{n:.2});dot(5,9,w-10,5,'#2f4a62');
+   for(let i=0;i<n;i++){const l=(w-14)/n,a=7+i*l;poly([[a+1,12],[a+l-1,12],[a+l,14],[a+l,23],[a+l-1,25],[a+1,25],[a,23],[a,14]],q,{n:.2});line(a+3,13,a+l-4,13,'#7fa2bc');dot(a+l/2,17,2,1,'#35536c')}
+   dot(7,25,w-14,4,'#34506a');for(const a of[4,w-5])limb([[a,9,3.6],[a,25,3.6]],'#46688a',{n:.2});poly([[w-21,9],[w-12,12],[w-14,21],[w-23,18]],'#c8963c',{n:.2})})},
+ /* a cooling unit from above: two fans under their guards, and the fins along the near side */
+ cooler(K,X,Y,w,h){const{R}=K,I='#0d0b10';R(X+3,Y+h-2,w,7,'#0007');R(X,Y-10,w,h+10,I);R(X+1,Y-9,w-2,h-5,'#8a9298');R(X+1,Y-9,w-2,1,'#d0d6da');R(X+1,Y-9,1,h-5,'#b4bcc2');R(X+w-2,Y-9,1,h-5,'#666e76');R(X+w/2,Y-9,1,h-5,'#666e76');
+  for(const a of[3,w/2-4,w/2+3,w-5])for(const b of[-7,h-18])R(X+a,Y+b,2,2,'#5a626a');
+  painted(K,X,Y-12,w,h,({ball,limb,arc,line})=>{for(const c of[w/4+.5,w*3/4]){const m=20;ball(c,m,15,14,'#6a727a');ball(c,m,13,12,'#14171c',{ink:0,flat:1});for(let i=0;i<5;i++){const u=i*TAU/5+c;limb([[c+Math.cos(u)*3,m+Math.sin(u)*3,1.6],[c+Math.cos(u+.35)*10,m+Math.sin(u+.35)*9,2.8]],'#4a525c')}for(const r of[5,9])arc(c,m,r,r*.92,0,TAU,'#8a949c');for(let i=0;i<4;i++){const u=i*PI/4;line(c-Math.cos(u)*12,m-Math.sin(u)*11,c+Math.cos(u)*12,m+Math.sin(u)*11,'#7a848c')}ball(c,m,3,2.8,'#a8b0b8')}});
+  R(X+1,Y+h-14,w-2,13,'#5a626a');R(X+1,Y+h-14,w-2,1,'#aab2b8');for(let i=0;i<w/4-6;i++)R(X+4+i*4,Y+h-11,2,8,'#30363e');R(X+w-19,Y+h-12,15,10,I);R(X+w-18,Y+h-11,13,8,'#7a828a');R(X+w-16,Y+h-9,4,4,'#e0b83a');R(X+w-8,Y+h-9,1,4,'#22262c')},
  /* a row of desks. In one row the staff sit with their backs to you, in the next they face you, and you see the backs of their screens */
  cube({R},X,Y,w,h){const I='#0d0b10',turned=!(((X/TS>>2)+(Y/TS>>2))%2);R(X+2,Y+h-3,w,6,'#0006');if(turned)for(let i=0;i<w/24;i++)chairAt(R,X+i*24+7,Y-10,'n','#3f4856');
   R(X,Y-3,w,h+2,I);R(X+1,Y-2,w-2,turned?17:14,'#9aa0a7');R(X+1,Y-2,w-2,1,'#c4cad0');R(X+1,Y+(turned?15:12),w-2,turned?7:10,'#565c66');if(turned)R(X+1,Y+15,w-2,1,'#747b86');

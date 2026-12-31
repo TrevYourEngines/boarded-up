@@ -415,7 +415,7 @@ function campGlow(ox,oy){radioGlow(ox,oy);drawBeams(ox,oy);drawSigns(ox,oy);for(
 function drawStores(ox,oy){
  const C=S.camp,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x-ox|0,y-oy|0,w,h)},X=3*TS+2,Y=13*TS-6,n=Math.min(18,plainN(C.food));
  for(let i=0;i<n;i++){const s=i<6?1:i<12?0:-1,x=X+3+i%6*6.6|0,y=Y+3+s*12;R(x,y,6,9,'#0d0b10');R(x,y+1,5,7,['#c8402c','#d8a83a','#5f8a4a','#8fa0b0'][(i*3+(i/6|0))%4]);R(x,y+3,5,2,'#f0ead8')}
- for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=4*TS+66+i%3*15,y=5*TS+20+(i/3|0)*17,c=i&1?'#a8402c':'#c23b2c';R(x+1,y+17,13,3,'#0006');R(x,y,13,18,'#0d0b10');R(x+1,y+1,11,16,c);R(x+1,y+1,2,16,shade(c,1.3));R(x+3,y-3,6,4,'#0d0b10');R(x+4,y-2,4,3,shade(c,.7));R(x+3,y+6,7,4,'#f0dc9a')}
+ for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=4*TS+61+i%3*11,y=5*TS+10+(i/3|0)*17,c=i&1?'#a8402c':'#c23b2c';R(x+1,y+17,13,3,'#0006');R(x,y,13,18,'#0d0b10');R(x+1,y+1,11,16,c);R(x+1,y+1,2,16,shade(c,1.3));R(x+3,y-3,6,4,'#0d0b10');R(x+4,y-2,4,3,shade(c,.7));R(x+3,y+6,7,4,'#f0dc9a')}
 }
 function drawFridge(R,o){R(-1,33,27,5,'#0006');R(0,0,24,36,'#0d0b10');R(1,1,22,34,'#c3ccca');R(1,1,22,2,'#eef4f2');R(21,2,2,33,'#8f9b9a');if(o){R(3,5,17,28,'#171a1e');for(const y of[12,20,28])R(3,y,17,1,'#5f6a6c');R(-6,3,7,32,'#0d0b10');R(-5,4,5,30,'#aab4b4')}else{R(1,13,22,1,'#6b7675');R(4,6,2,5,'#5f6a6c');R(4,17,2,8,'#5f6a6c');R(12,18,6,5,'#e0b83a')}}
 function drawCupboard(R,o){R(-1,33,27,5,'#0006');R(0,6,24,30,'#0d0b10');R(1,7,22,28,'#8a5a34');R(1,7,22,2,'#b98050');if(o){R(4,11,16,21,'#1c120a');R(4,21,16,1,'#5a3c22');R(-5,10,6,24,'#0d0b10');R(-4,11,4,22,'#6f482a')}else{R(3,11,8,21,'#6f482a');R(13,11,8,21,'#6f482a');R(9,20,2,3,'#ffd257');R(13,20,2,3,'#ffd257')}}
