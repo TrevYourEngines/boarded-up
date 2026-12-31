@@ -10,12 +10,16 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 .sq{width:44px;height:44px;background:#252b38;border:2px solid #000;box-shadow:inset 0 -4px #1a1f29;font-weight:700;font-size:15px}
 #stage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:#0b0d12}
 #cv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated}
-#bl{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;pointer-events:none;text-shadow:0 2px 0 #000,0 0 4px #000}
-#gun{font-weight:700;font-size:15px}#mag{font-size:26px;font-weight:700;line-height:1.1}
-#perks{order:1;margin-top:4px}#perks,#fx{display:flex;gap:4px;min-height:26px}
+/* the readouts over the game, the same in every mode: your gun on the left, what is going on on the right, the radio below both.
+   They share one grid, so a longer name or one more line pushes the others along and never covers them */
+#hud{position:absolute;inset:0;padding:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-content:start;align-items:start;pointer-events:none}
+#bl{display:flex;flex-direction:column;text-shadow:0 2px 0 #000,0 0 4px #000}
+#gun{font-weight:700;font-size:15px}#mag{font-size:26px;font-weight:700;line-height:1.1}#mag small{font-size:14px;color:#a9a694}
+#mods{display:flex;gap:7px;margin-top:4px}#perks{display:flex;gap:4px;margin-top:5px}#mods:empty,#perks:empty{display:none}
 #perks b,#fx b{display:grid;place-items:center;height:26px;min-width:26px;padding:0 5px;border:2px solid #000;font-size:13px;color:#fff;text-shadow:none}
 #perks .key{background:#4a3a18}#perks .key svg{width:18px;height:18px;fill:#ffd257;display:block}
-#fx{position:absolute;top:8px;left:0;right:0;justify-content:center;pointer-events:none}
+#fx{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}#fx b{height:auto;min-height:26px}
+#fx .stock{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 #br{position:absolute;right:10px;bottom:12px;display:grid;grid-template-columns:repeat(2,64px);gap:8px;justify-content:end}
 #br button,#use{background:#2b3344e6;border:3px solid #000;box-shadow:inset 0 -5px #1b2130;font-size:13px;font-weight:700;line-height:1.15}
 #br button{height:64px}#br button:active,#use:active{transform:translateY(2px)}
@@ -26,8 +30,8 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #use *{pointer-events:none}
 #use small{display:block;font-weight:400;font-size:12px}
 .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.menu #top,.menu #bl,.menu #br,.menu #use,.menu #fx{display:none}
-.left #br{right:auto;left:10px;justify-content:start}.left #use{left:auto;right:10px}.left #bl{left:auto;right:10px;text-align:right;align-items:flex-end}.left #perks{justify-content:end}
+.menu #top,.menu #hud,.menu #br,.menu #use{display:none}
+.left #br{right:auto;left:10px;justify-content:start}.left #use{left:auto;right:10px}.left #hud{grid-template-columns:minmax(0,1fr) auto}.left #bl{order:1;text-align:right;align-items:flex-end}.left #say{order:2}.left #fx{align-items:flex-start;text-align:left}
 #ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:12px;padding:20px 16px;overflow:auto;background:#0a0c11d9;text-align:center;touch-action:pan-y}
 #ov.on{display:flex}#ov>*{flex:none}#ov>:first-child{margin-top:auto}#ov>:last-child{margin-bottom:auto}
 .menu #ov{background:#12151d}
@@ -60,7 +64,7 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #ov.cards{padding-bottom:0}#ov [data-c][aria-pressed=true]{outline:3px solid #ffd257;outline-offset:0;background:#2b3344}
 #ov .take{position:sticky;bottom:0;width:calc(100% + 32px);margin:0 -16px auto;padding:10px 16px 14px;background:linear-gradient(#0a0c1100,#0a0c11 14px);display:flex;flex-direction:column;align-items:center;gap:8px}#ov .take .go{width:min(100%,370px)}#ov .go:disabled{filter:grayscale(1) brightness(.62);color:#d8d3c2}
 #ov .take p{font-size:15px}#ov .guns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,370px)}#ov .guns button{min-height:58px;padding:6px 8px 9px;background:#1c212c;border:3px solid #000;box-shadow:inset 0 -4px #0005;font-size:15px;line-height:1.25;touch-action:manipulation}#ov .guns b,#ov .guns small{display:block}#ov .guns small{font-size:13px;color:#c9c4b4}#ov .guns [aria-pressed=true]{outline:3px solid #ffd257;background:#2b3344}#ov .guns :disabled{opacity:.5}
-#gun svg{width:14px;height:14px;fill:#ffb14a;margin-left:6px;vertical-align:-2px}#br #bgren.hot{background:#6a3418e6;box-shadow:inset 0 -5px #3a1a0c}
+#mods svg{width:16px;height:16px;fill:#ffb14a;filter:drop-shadow(0 1px 0 #000)}#br #bgren.hot{background:#6a3418e6;box-shadow:inset 0 -5px #3a1a0c}
 @media (max-width:350px){#ov .take .go{font-size:15px;min-height:52px}}
 #padmsg{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:7px 14px;background:#11141b;border:3px solid #000;outline:2px solid #ffd257;font-weight:700;text-align:center;pointer-events:none}#padmsg[hidden]{display:none}
 .pad #ov :focus{outline:4px solid #fff!important;outline-offset:2px}
@@ -80,8 +84,9 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 .twin #br{bottom:min(200px,34%)}.twin #use{left:auto;right:10px;bottom:calc(min(200px,34%) + 72px);width:136px}.twin.left #use{right:auto;left:10px}.pad.twin #use{bottom:calc(min(200px,34%) + 78px)}
 @media(max-height:460px) and (min-width:600px){.twin #br{bottom:auto;top:16px;grid-template-columns:repeat(2,64px)}.twin #use,.pad.twin #use{bottom:auto;top:94px;width:170px}#ov.cards>.duo{width:100%;justify-content:center}#ov.cards>.duo .go{flex:none;min-width:200px}}
 #vit{font-size:20px;font-weight:700;color:#7dffa0}#vit small{font-size:13px;font-weight:400;color:#c9c5b4}#vit .low{color:#ff6a5a}#vit i{font-style:normal;color:#ffd257;margin-left:6px}#ov .have{font-weight:700;color:#ffd257}
-#say{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(350px,calc(100% - 24px));padding:8px 12px;background:#0b0f14d9;border-left:4px solid #8fd0d8;color:#e8f0ee;font-size:15px;line-height:1.35;pointer-events:none}#say[hidden]{display:none}#ov .tale{max-width:350px;text-align:left;line-height:1.45;margin:0}#ov .card.say{display:block;--c:#8fd0d8}#ov.end{justify-content:safe center;gap:9px}#say b{color:#8fd0d8;font-size:12px;letter-spacing:.08em}.menu #say{display:none}
-@media(max-height:460px) and (min-width:600px){#say{top:auto;bottom:10px;width:min(360px,calc(100% - 420px))}.twin #say{bottom:auto;top:44px}}
+#say{grid-column:1/-1;justify-self:center;width:min(350px,100%);padding:8px 12px;background:#0b0f14d9;border-left:4px solid #8fd0d8;color:#e8f0ee;font-size:15px;line-height:1.35}#say[hidden]{display:none}#ov .tale{max-width:350px;text-align:left;line-height:1.45;margin:0}#ov .card.say{display:block;--c:#8fd0d8}#ov.end{justify-content:safe center;gap:9px}#say b{color:#8fd0d8;font-size:12px;letter-spacing:.08em}
+/* sideways: the middle of the screen is free, so what is going on sits there and the radio goes to the bottom */
+@media(max-height:460px) and (min-width:600px){#fx,.left #fx{position:absolute;top:8px;left:180px;right:180px;flex-flow:row wrap;justify-content:center;align-items:flex-start}#say{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:min(360px,calc(100% - 420px))}.twin #say{bottom:auto;top:70px}}
 .heard{color:#8fd0d8!important;font-size:15px}
 
 /* opened from an iPhone's Home Screen: iOS blurs the first 33px or so of the page under its status bar, and a page can't turn that off, so the readouts start below it.
@@ -90,13 +95,11 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 
 /* ---- buttons and screens ---- */
 /* a menu hides the play buttons and readouts, so they don't show through it */
-.over #bl,.over #br,.over #use,.over #say,.over #fx{visibility:hidden}
+.over #hud,.over #br,.over #use{visibility:hidden}
 /* a near miss between two buttons still counts, and the empty space around them moves you */
 #br{pointer-events:none}#br button{pointer-events:auto;position:relative}#br button::after,#use::after{content:"";position:absolute;inset:-7px}
 #br .idle{opacity:.45}
 #bpause{width:60px}
-/* upright: what you have is top left, so the activity goes top right and the radio under both */
-@media not all and (max-height:460px) and (min-width:600px){#fx{left:auto;right:10px;justify-content:end}.left #fx{right:auto;left:10px}#say{top:100px}}
 #ov.cards>h1{font-size:24px}
 #ov.settings>.go[data-a=back],#ov.help>.go[data-a=back],#ov.runs>.go[data-a=back]{position:sticky;bottom:0;z-index:1;width:min(100%,360px);box-shadow:0 0 0 8px #0a0c11}
 #ov.dead>.go{width:min(100%,280px)}
@@ -105,14 +108,13 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 /* the floor's name stays on one line, so the play area never changes size in the middle of a run */
 #pts{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:400px){#pts{font-size:19px}}
 /* the boss's name and health sit at the top middle, so everything else up there moves below them */
-.boss #fx,.boss #bl{top:44px}
-@media not all and (max-height:460px) and (min-width:600px){.boss #say{top:134px}}
-@media(max-height:460px) and (min-width:600px){.boss #say{top:auto}.boss #bl{top:10px}.twin.boss #say{top:78px}#ov.cards>p{flex:1 1 40%;width:auto;text-align:right}#ov.cards>p.have{text-align:left}}
+.boss #hud{padding-top:46px}
+@media(max-height:460px) and (min-width:600px){.boss #hud{padding-top:10px}.boss #fx{top:46px}.twin.boss #say{top:106px}#ov.cards>p{flex:1 1 40%;width:auto;text-align:right}#ov.cards>p.have{text-align:left}}
 /* health and cash in the top bar */
 #pts .ln{display:flex;gap:8px;justify-content:space-between;max-width:420px;font-size:14px;line-height:18px}#pts span{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#ece6d4}
 #pts .hp{position:relative;height:22px;max-width:420px;margin-top:3px;background:#1c2620;border:2px solid #000;font-size:14px;line-height:18px}#pts .hp i{position:absolute;left:0;top:0;bottom:0;background:#2f8a48}#pts .hp b{position:absolute;inset:0;text-align:center;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000}#pts .low{background:#3a1418}#pts .low i{background:#c8402f}
 /* short screens with twin sticks: the radio stays beside the buttons instead of behind them */
-@media(max-height:620px) and (max-width:599px){.twin #say{left:12px;transform:none;width:calc(100% - 170px);font-size:13px}.twin.left #say{left:auto;right:12px}}
+@media(max-height:620px) and (max-width:599px){.twin #say{justify-self:start;width:calc(100% - 150px);font-size:13px}.twin.left #say{justify-self:end}}
 /* version and the report link in Settings */
 .ver{font-size:14px;color:#c9c5b4}.ver a{display:inline-block;padding:12px 8px;color:#ffd257;touch-action:manipulation}
 /* the help pages */
@@ -162,7 +164,7 @@ button:focus-visible{outline:2px solid #ffd257;outline-offset:2px}
 #ov .three.two{grid-template-columns:repeat(3,1fr);gap:7px}#ov .three.two .go{font-size:15px;padding:0 2px}#ov .three.two .go small{font-size:12px}
 #ov [data-k][aria-pressed=true]{outline:3px solid #ffd257;outline-offset:0;background-color:#2b3344}#ov .card:disabled{opacity:.5}
 #ov .goods{gap:7px}#ov .goods span{font-size:15px;padding:3px 9px}#ov .lab{font-size:14px;margin-top:2px}#ov .guns.trio{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}#ov .guns.trio button{min-height:50px;padding:4px 4px 7px}#ov .guns.trio small{font-size:12px}
-.camp #fx{flex-wrap:wrap;max-width:calc(100% - 172px)}
+@media(max-width:350px){#fx .stock{grid-template-columns:1fr}}
 @media(max-height:460px) and (min-width:600px){#ov.camp>p,#ov.camp>p.have{flex:0 0 100%;max-width:none;text-align:center}#ov.camp>.guns{flex:none;width:min(100%,560px);margin:0 calc(50% - 280px)}#ov.camp>.card{min-width:240px}}
 #ov .packs{display:grid;gap:7px;width:min(100%,370px)}#ov .pk{display:grid;grid-template-columns:34px 1fr auto auto;gap:7px;align-items:center;background:#1c212c;border:3px solid #000;border-left:6px solid var(--c);padding:5px 6px 5px 4px;text-align:left}#ov .pk>b{font-size:22px;color:var(--c);text-align:center}#ov .pk strong{display:block;font-size:16px;color:#f4ead2}#ov .pk small{display:block;font-size:13px;line-height:1.25;color:#c9c4b4}#ov .pk em{display:block;font-style:normal;color:#ffd257}#ov .pk button{min-width:56px;min-height:46px;background:#33405c;border:3px solid #000;box-shadow:inset 0 -4px #0005;font-size:14px;font-weight:700;padding:0 6px 3px;touch-action:manipulation}#ov .pk button:disabled{opacity:.35}
 #ov .facts{display:flex;gap:8px;justify-content:center;width:min(100%,370px)}#ov .facts span{flex:1;background:#1c212c;border:3px solid #000;padding:4px 6px 6px;font-size:13px;color:#c9c4b4;text-align:center}#ov .facts b{display:block;font-size:20px;color:#f4ead2}#ov .facts .bad b{color:#ff8a5a}
@@ -183,7 +185,16 @@ body:has(#ov.scene) #top{visibility:hidden}
 #ov .cmap button[aria-pressed=true]{border-color:#ffd257;color:#ffd257;background:none;outline:none}#ov .cmap button:disabled{background:#0c100ecc;color:#8a8577}
 @media(max-height:460px) and (min-width:600px){#ov.camp>.cmap{margin:0 calc(50% - 185px)}}
 /* the plan of the house: the same frame, with a small sign on everything that can be done */
-#ov .cmap.plan canvas{image-rendering:auto}#ov .cmap.plan button{width:14.5%;height:19%;flex-direction:column;align-items:center;gap:2px;padding:3px 0;background:#ffc14a;border:3px solid #0d0b10;color:#15110f;text-shadow:none;font-size:13px}
-#ov .cmap.plan button svg{width:22px;height:22px;fill:#15110f;flex:none}#ov .cmap.plan button.on{background:#7dde8a}#ov .cmap.plan button.cant{background:#6b7078}#ov .cmap.plan button.done{background:#2b3344;color:#9fb0c4;border-color:#0d0b10}#ov .cmap.plan button.done svg{fill:#9fb0c4}
-#ov .cmap.plan button[aria-pressed=true]{border-color:#0d0b10;color:#15110f}#ov .cmap.plan button.room{width:28%;height:16%;background:none;border-color:transparent;color:#ece6d4;font-size:16px;text-shadow:0 0 3px #000,0 1px 3px #000}#ov .cmap.plan button.room.shut{color:#8a8577}#ov .plan .room small{font-size:12px}
-#ov .what{min-height:66px;text-align:left;width:min(100%,370px)}#ov .what em{display:block;font-style:normal;color:#ffd257}
+#ov .cmap.plan canvas{image-rendering:auto}#ov .cmap.plan{container-type:inline-size}#ov .cmap.plan button{width:22%;height:auto;flex-direction:column;align-items:stretch;gap:2px;padding:3px 0 0;background:#ffc14a;border:3px solid #0d0b10;color:#15110f;text-shadow:none;font-size:clamp(10px,3.1cqw,12px);line-height:1.15;text-align:center;letter-spacing:-.2px}
+#ov .cmap.plan button svg{width:5.4cqw;height:5.4cqw;margin:0 auto;fill:#15110f;flex:none}#ov .cmap.plan button>span{display:grid;margin-top:1px;padding:1px 0 2px;background:#0d1016;color:#ece6d4}#ov .cmap.plan i{font-style:normal}.plan .enough{color:#7dde8a}.plan .short{color:#ff7a68}
+#ov .cmap.plan button.on{background:#7dde8a}#ov .cmap.plan button.on i{color:#7dde8a}#ov .cmap.plan button.cant{background:#7b828a}#ov .cmap.plan button.done{background:#2b3344;color:#9fb0c4;border-color:#0d0b10;opacity:.85}#ov .cmap.plan button.done>span{color:#9fb0c4}#ov .cmap.plan button.done svg{fill:#9fb0c4}
+#ov .cmap.plan button[aria-pressed=true]{border-color:#0d0b10;color:#15110f}#ov .cmap.plan button.room{width:28%;height:16%;align-items:center;justify-content:flex-end;letter-spacing:0;background:none;border-color:transparent;color:#ece6d4;font-size:16px;text-shadow:0 0 3px #000,0 1px 3px #000}#ov .cmap.plan button.room.shut{color:#8a8577}#ov .plan .room small{font-size:12px}
+#ov .what{min-height:48px;text-align:left;width:min(100%,370px)}#ov .what em{display:block;font-style:normal;color:#ffd257}
+/* what a job in the house takes, a line each, dark behind so red and green read on any button */
+.bill{display:grid;gap:3px;width:fit-content;min-width:104px;margin:5px auto;padding:3px 8px;background:#0d1016e0;color:#ece6d4;font-size:14px;font-weight:700;line-height:1.3}.bill>span{display:flex;justify-content:space-between;gap:14px}.bill .enough{color:#7dde8a}.bill .short{color:#ff7a68}
+#ov .what .bill{display:inline-flex;gap:14px;min-width:0;margin:0 0 2px 10px;padding:1px 8px;vertical-align:middle}#ov .what .bill>span{gap:6px}#ov .what .bill+*{display:block}
+/* today's jobs: a place for each one you can pick, and who does it */
+#ov .slots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;width:min(100%,370px)}.slots span{min-height:52px;padding:4px 3px;display:grid;align-content:center;border:3px dashed #4a5268;color:#b9b5a4;font-size:12px;line-height:1.2}.slots b{font-size:13px;color:#ece6d4}.slots .on{background:#1c3324;border:3px solid #7dde8a;color:#c4eccb}
+@media(max-height:460px) and (min-width:600px){#ov.camp>.slots{margin:0 calc(50% - 185px)}}
+@media(max-width:400px){#top{gap:10px}}
+@media(max-width:350px){#ov .plan [data-k=jobpack]{left:46%!important;top:40%!important}#ov .plan [data-k=jobpress]{left:23%!important;top:62%!important}}

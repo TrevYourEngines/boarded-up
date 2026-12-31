@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.41.0 - 2026-12-31
+
+- The readouts over the game look the same in Night shift, Daybreak and Holdout, and no longer cover each other. Attachments are under your gun, and Holdout has the health bar at the top too.
+- Daybreak: what a job takes is a short list, with what you have in green, or in red when it isn't enough. Scrap and fuel show what is left after the jobs you picked.
+- Daybreak: the plan of the day has a name and a price on every sign, and shows today's jobs and who does them.
+- Daybreak: a sign over the desk where you plan the day. It turns green once every job is picked.
+- Daybreak: how full your pack is shows beside the places you searched.
+- Daybreak: much less to read on the map, the plan, the stairs and the other screens.
+
 ## 1.40.1 - 2026-12-31
 
 - Start screen: Night shift's picture is now the same size as Daybreak's and Holdout's. The hotel's doors open instead of the camera moving closer.

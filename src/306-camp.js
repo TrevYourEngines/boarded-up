@@ -8,7 +8,7 @@ const LEGS=['d0','d2s','w1','w2'];
 const FIRST=[{food:1},{food:2},{scrap:4},{ammo:2,fuel:1}];
 /* what each place mostly holds, its floors, and the Night shift floor its first one is as hard as on the second day. boss is the one that waits on the fifth floor. Every trip starts on the first floor */
 const PLACES={hotel:{n:'The hotel',pin:'Hotel',s:'the hotel',get:'food',say:'The easiest place.',floors:['d0','d1s','d2s','d3s','d9'],at:2,boss:0},cellars:{n:'The flooded under',pin:'Pipes',s:'the flooded under',get:'scrap',say:'Harder than the hotel.',floors:['d4s','d5s','d6s','d8','d7'],at:4,boss:3},
- woods:{n:'The woods',pin:'Woods',s:'the woods',get:'fuel',say:'Dark, and the fog hides them.',floors:['w1','w2','w3','w4','w5'],at:3,boss:4},train:{n:'The stalled train',pin:'Train',s:'the train',get:'ammo',say:'The hardest place. One carriage at a time, and no way back.',floors:['t1','t2','t3','t4','t5'],at:4,boss:5}};
+ woods:{n:'The woods',pin:'Woods',s:'the woods',get:'fuel',say:'Dark and foggy.',floors:['w1','w2','w3','w4','w5'],at:3,boss:4},train:{n:'The stalled train',pin:'Train',s:'the train',get:'ammo',say:'The hardest place, with no way back.',floors:['t1','t2','t3','t4','t5'],at:4,boss:5}};
 const GOODS={food:['Food','#e0703a'],scrap:['Scrap','#a9b6c4'],ammo:['Ammo','#e0c04a'],fuel:['Fuel','#e0483a']},GOODKEYS=Object.keys(GOODS);
 /* haul: what a floor's search spots hold in all, first floor to fifth. main: how much of it is what the place is for. first: how much more its boss guards, once. back: days until a cleared floor holds 1 more again, up to what it held at first. harder: days until every place is one floor harder. scan: seconds beside one. quiet: after the last zombie, before more come.
    down: seconds to help somebody up. per: full magazines in one ammo, about the same damage from each gun. cap: what a pack holds */
@@ -193,9 +193,9 @@ const talker=(...l)=>l.find(i=>S.camp.folk[i].alive&&i!==S.camp.me);
 /* sunrise: eat, sleep. slept says whether everybody was at home */
 function toMorning(){
  const C=S.camp,l=()=>aliveFolk(),came=C.came.filter(i=>i!==C.me),gone=C.gone;C.report=[];
- if(C.raided){C.noise=0;C.raided=false;C.near='';if(C.day>1){for(const k in CAMP.loot)C[k]+=CAMP.loot[k];C.report.push(`The house held. You found ${CAMP.loot.ammo} ammo and ${CAMP.loot.scrap} scrap outside.`)}}C.luck=rnd();
+ if(C.raided){C.noise=0;C.raided=false;C.near='';if(C.day>1){for(const k in CAMP.loot)C[k]+=CAMP.loot[k];C.report.push(`The house held. You found ${CAMP.loot.ammo} ammo and ${CAMP.loot.scrap} scrap.`)}}C.luck=rnd();
  C.day++;if(C.day%CAMP.back===0)for(const k in C.took)C.took[k]=C.took[k].map(n=>Math.max(0,n-1));
- if(C.day>2){const need=foodNeed();if(C.food>=need){C.food-=need;C.hungry=false;C.report.push(`Everyone ate, for ${need} food, and slept off 15 damage.`)}else{C.food=0;C.hungry=true;C.report.push('There was not enough to eat, so nobody healed.')}}
+ if(C.day>2){const need=foodNeed();if(C.food>=need){C.food-=need;C.hungry=false;C.report.push(`Everyone ate ${need} food and healed 15.`)}else{C.food=0;C.hungry=true;C.report.push('Not enough to eat, so nobody healed.')}}
  for(const q of l())if(!C.hungry)q.f.hp=Math.min(fullOf(q.f),q.f.hp+15);else q.f.hp=Math.max(1,q.f.hp);
  for(const q of l())q.f.job='rest';if(C.day>campBest()){C.record=true;try{localStorage.setItem('bu_dawn_best',C.day)}catch(e){}}
  lookOut();C.came=[];C.gone=[];toDay();if(C.day<3)return playScene(C.day<2?'sunrise':'day2',C.day<2?null:()=>openCamp('dawn'));
@@ -207,6 +207,8 @@ const setAside=(but=-1)=>aliveFolk().reduce((n,q)=>n+(q.i===but?0:jobCost(q.f.jo
 /* fuel is spent like scrap: set aside at once, gone by dark */
 const jobFuel=k=>k==='light'?LIGHTSAT[S.camp.light+1].fuel:k==='fire'?1:0,fuelAside=()=>aliveFolk().reduce((n,q)=>n+jobFuel(q.f.job),0),paid=()=>spare()>=0&&S.camp.fuel>=fuelAside();
 const jobPrice=k=>{const a=jobCost(k),b=jobFuel(k);return[a&&a+' scrap',b&&b+' fuel'].filter(Boolean).join(', ')||'free'};
+/* the same price as a list: what it takes, how much, and what is left to spend */
+const jobBill=k=>[['Scrap',jobCost(k),spare()],['Fuel',jobFuel(k),S.camp.fuel-fuelAside()]].filter(q=>q[1]).map(([n,need,have])=>[n,need,Math.max(0,plainN(have))]);
 const pressed=()=>(S.camp.light>2?2:1)+(inHouse(WES)?1:0),rested=()=>(S.camp.light>1?50:25)+(inHouse(PRIYA)?15:0),handsUp=()=>Math.min(CAMP.jobs,aliveFolk().length);
 const jobSay=(i,k)=>k==='rest'?['Rest',`Heals ${rested()}.`]:k==='board'?['Board up','Every window gets all its boards back.']:k==='press'?['Press ammo',`Makes ${pressed()} ammo.`]:k==='light'?[['Fix the generator','Light the ward','Light the workshop'][S.camp.light],LIGHTSAT[S.camp.light+1].d]:k==='fire'?['Make grenades',`${CAMP.fire} more for the next trip or attack. What you don't throw, you keep.`]:[FIXUPS[k].n,FIXUPS[k].d];
 /* what this person could do today. One is enough for a job that is done once */
@@ -345,6 +347,7 @@ function loaded(w){if(freeAmmo(w))return maxMag(w);const need=ammoFor(w);if(S.am
 /* ----- the things in the house that jobs are done at. at: the middle of the thing in tiles and how near you stand to use it. top: where its sign floats. stand: the tile somebody works from.
    A job on a sign can be picked there and then, and the plan of the house shows the same ones ----- */
 const SITES={fire:{at:[7.9,7,36],top:[7.9,3.9],stand:[8,7]},light:{at:[5.6,6.4,60],top:[5.6,4.1],stand:[5,7]},muffler:{at:[5,3.6,34],top:[5,2.2],stand:[5,3]},pack:{at:[10.7,10.6,34],top:[10.7,9.2],stand:[10,10]},stove:{at:[16.6,5.4,40],top:[16.7,2.6],stand:[15,5]},press:{at:[6.4,13.6,32],top:[6.4,12],stand:[6,14]},board:{at:null,top:null,stand:[3,16]}};
+const DESK=[8,15.3];
 const brokenWin=near=>{let b=null,bd=near||1e9;WINS.forEach((w,i)=>{if(!S.rooms[w.room]||(S.camp.boards[i]??6)>5)return;const d=near?hyp(w.cx-S.p.x,w.cy-S.p.y):i;if(d<bd){bd=d;b=w}});return b};
 const siteTop=k=>{if(k!=='board')return SITES[k].top.map(v=>v*TS);const w=brokenWin();return w&&[w.cx,w.cy-22]};
 /* pick a job or take it back. Whoever got it walks over there. False when nobody is free or the scrap is short */
@@ -355,7 +358,7 @@ const noHands=k=>jobList().length>=handsUp()?'Everybody has a job already':jobCo
 function siteInfo(){
  const p=S.p,C=S.camp,l=jobsToday();let b='',bd=1e9;for(const k of l){const q=SITES[k].at,d=q?hyp(q[0]*TS-p.x,q[1]*TS-p.y):brokenWin(36)?0:1e9;if(d<(q?q[2]:1)&&d<bd){bd=d;b=k}}
  if(b){const w=doing(b),[t]=jobSay(0,b),more=b==='press'&&w.length&&jobList().length<handsUp()&&spare()>=jobCost(b);if(w.length&&!more)return{t:t+': picked',sub:'Tap to take it back',ok:true,go(){pickJob(b)}};
-  const can=toggleJob(b,true);return{t:t+(more?' x'+(w.length+1):'')+', '+jobPrice(b),sub:can?SITESAY[b]():noHands(b),ok:can,go(){pickJob(b);const n=doing(b).at(-1);if(n)float(p.x,p.y-34,(n.i===C.me?'YOU DO':n.i?n.n.toUpperCase()+' DOES':'YOUR FRIEND DOES')+' IT BY DARK','#7dffa0',1)}}}
+  const can=toggleJob(b,true);const bill=jobBill(b);return{t:t+(more?' x'+(w.length+1):'')+(bill.length?'':', free'),bill,sub:can||jobList().length<handsUp()?SITESAY[b]():noHands(b),ok:can,go(){pickJob(b);const n=doing(b).at(-1);if(n)float(p.x,p.y-34,(n.i===C.me?'YOU DO':n.i?n.n.toUpperCase()+' DOES':'YOUR FRIEND DOES')+' IT BY DARK','#7dffa0',1)}}}
  for(const[x,y,n,o]of[[18.5,11,'The ward',2],[19.5,16,'The workshop',3]])if(C.light<o&&hyp(x*TS-p.x,y*TS-p.y)<42)return{t:n+' is dark',sub:'The generator opens it',ok:false};
  return null;
 }
@@ -368,9 +371,9 @@ function drawSites(ox,oy){
  {const X=6.4*TS-13,Y=13*TS-8;R(X,Y+20,27,4,'#0006');R(X,Y+4,26,18,'#0d0b10');R(X+1,Y+5,24,5,'#9c6a40');R(X+1,Y+10,24,11,'#6b4a2c');R(X+10,Y-6,8,12,'#0d0b10');R(X+11,Y-5,6,10,'#a33327');R(X+17,Y-8,9,3,'#0d0b10');R(X+18,Y-7,8,1,'#c9cfd8');for(let i=0;i<2;i++)R(X+3+i*3,Y+3,2,4,'#e0c04a')}
  if(C.built.stove){const X=16*TS-2,Y=4*TS-6;R(X,Y,20,24,'#0d0b10');R(X+1,Y+1,18,22,'#4a4d55');R(X+4,Y+9,12,8,'#ff8a2a');R(X+4,Y-5,12,7,'#0d0b10');R(X+5,Y-4,10,5,'#8a939c')}
 }
-/* a sign over everything that can be done today: gold when there is enough scrap for it, green with a tick once it is picked, grey otherwise. Drawn over the dark */
+/* a sign over the desk, where the day is planned (green once every job is picked), and over everything that can be done today: gold when there is enough scrap for it, green with a tick once it is picked, grey otherwise. Drawn over the dark */
 function drawSigns(ox,oy){
- if(!athome()||S.camp.day<2||mode==='scene')return;g.globalCompositeOperation='source-over';g.globalAlpha=1;for(const k of jobsToday()){const q=siteTop(k);if(!q)continue;const on=doing(k).length>0,can=on||toggleJob(k,true),x=Math.round(q[0]-ox)-10,y=Math.round(q[1]-oy-8+Math.sin(S.t*2.4+q[0])*1.5),R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};
+ if(!athome()||S.camp.day<2||mode==='scene')return;g.globalCompositeOperation='source-over';g.globalAlpha=1;for(const k of['desk',...jobsToday()]){const desk=k==='desk',q=desk?DESK.map(v=>v*TS):siteTop(k);if(!q)continue;const on=desk?jobList().length>=handsUp():doing(k).length>0,can=desk||on||toggleJob(k,true),x=Math.round(q[0]-ox)-10,y=Math.round(q[1]-oy-8+Math.sin(S.t*2.4+q[0])*1.5),R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};
   R(0,0,20,20,'#0d0b10');R(1,1,18,18,on?'#7dde8a':can?'#ffc14a':'#6b7078');R(8,20,4,3,'#0d0b10');if(on){for(const[a,b]of[[4,9],[6,11],[8,13],[10,11],[12,9],[14,7]])R(a,b,3,3,'#0d0b10')}else for(let r=0;r<8;r++){const v=parseInt(JOBGLYPH[k].substr(r*2,2),16);for(let c=0;c<8;c++)if(v>>7-c&1)R(2+c*2,2+r*2,2,2,'#15110f')}}
  g.globalCompositeOperation='lighter';
 }
@@ -423,11 +426,11 @@ function drawGood(k,x,y,K=g){
 }
 /* ----- the readouts ----- */
 const campNo=()=>{const C=S.camp;return C.step==='n1'?C.leg<4?C.leg+1:1:C.step==='trip'?C.trip.f+1:C.step==='day'?C.day:nightNo()};
-const plainN=n=>Math.floor(n+1e-6),campBar=()=>{const C=S.camp;return onTrip()?`Pack ${packed()}/${packCap()}`:C.step==='day'&&C.day>1?`Risk ${riskAt()}%`:''};
+const plainN=n=>Math.floor(n+1e-6),campBar=()=>{const C=S.camp;return C.step==='day'&&C.day>1?`Risk ${riskAt()}%`:''};
 function campChips(){
  const C=S.camp,b=(t,c)=>`<b style="background:${c}">${t}</b>`;
- if(onTrip()){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')+(S.pair&&S.pair.stray&&!S.pair.asked?b(S.pair.folk[0].n.toUpperCase()+(stray()?' ALIVE':' IS DEAD'),stray()?'#24506a':'#6a2420'):'')}
+ if(onTrip()){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+b(`PACK ${packed()}/${packCap()}`,packRoom()<1?'#6a2420':'#1c212c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')+(S.pair&&S.pair.stray&&!S.pair.asked?b(S.pair.folk[0].n.toUpperCase()+(stray()?' ALIVE':' IS DEAD'),stray()?'#24506a':'#6a2420'):'')}
  if(raiding())return S.phase==='fight'&&S.total?b(`WAVE ${waveNo()} OF 3`,'#6a2420')+(S.pair&&S.pair.sides?b(S.pair.sides.map(r=>SIDES[r]).join(', '),'#6a4a20'):'')+(magsLeft()>=0?b(magsLeft()+' MAGS','#4a4a2a'):''):'';
- if(C.step==='day')return C.day===1?b(C.told.ready?'WAIT FOR DARK':`WINDOWS ${WINS.filter(w=>S.rooms[w.room]&&w.boards>5).length}/${WINS.filter(w=>S.rooms[w.room]).length}`,'#5a4a1c'):GOODKEYS.map(k=>b(GOODS[k][0].toUpperCase()+' '+plainN(C[k]),'#1c212c')).join('');
+ if(C.step==='day')return C.day===1?b(C.told.ready?'WAIT FOR DARK':`WINDOWS ${WINS.filter(w=>S.rooms[w.room]&&w.boards>5).length}/${WINS.filter(w=>S.rooms[w.room]).length}`,'#5a4a1c'):'<div class="stock">'+GOODKEYS.map(k=>b(GOODS[k][0].toUpperCase()+' '+plainN(k==='scrap'?spare():k==='fuel'?C[k]-fuelAside():C[k]),'#1c212c')).join('')+'</div>';
  return'';
 }
