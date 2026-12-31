@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.46.3 - 2026-12-31
+
+- Daybreak: walking over a medkit with nothing to heal now says "YOUR HEALTH IS FULL". It stays on the floor until you leave, so you can come back for it when you're hurt.
+
 ## 1.46.2 - 2026-12-31
 
 - Start screens: your survivor's hand wraps around the pistol's grip, with a finger on the trigger.

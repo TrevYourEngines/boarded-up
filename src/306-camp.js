@@ -281,7 +281,8 @@ function firstCans(){
 }
 const at_=i=>at(i%COLS,i/COLS|0);
 /* puts things in the pack and gives back what doesn't fit */
-function stow(k,n,x,y){if(k==='aid')return heal(35)?(sfx('up'),0):n;const T=S.camp.trip,a=Math.min(n,Math.floor(packRoom()+1e-6));if(a>0){T.pack[k]=(T.pack[k]||0)+a;sfx('buy');float(x,y-30,'+'+a+' '+GOODS[k][0].toUpperCase(),GOODS[k][1],1)}if(a<n&&!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR PACK IS FULL','#ff8a5a',1)}return n-Math.max(0,a)}
+function stow(k,n,x,y){if(k==='aid'){if(heal(35)){sfx('up');return 0}if(!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR HEALTH IS FULL','#ff8a5a',1)}return n}
+ const T=S.camp.trip,a=Math.min(n,Math.floor(packRoom()+1e-6));if(a>0){T.pack[k]=(T.pack[k]||0)+a;sfx('buy');float(x,y-30,'+'+a+' '+GOODS[k][0].toUpperCase(),GOODS[k][1],1)}if(a<n&&!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR PACK IS FULL','#ff8a5a',1)}return n-Math.max(0,a)}
 /* one thing out of the pack or back in. What you drop lies on this floor until you leave it */
 const nearCan=k=>(S.cans||[]).find(q=>q.seen&&q.n>0&&!q.lost&&q.k===k&&hyp(q.x-S.p.x,q.y-S.p.y)<44),here=k=>(S.heap[k]||0)+((nearCan(k)||{n:0}).n);
 function dropOne(k){const T=S.camp.trip;if(!(T.pack[k]>0))return;T.pack[k]--;S.heap[k]=(S.heap[k]||0)+1;S.heapAt=S.heapAt||{x:S.p.x,y:S.p.y+4}}
