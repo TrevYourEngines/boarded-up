@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.58.1 - 2026-12-31
+
+- Daybreak: the tower now holds mostly scrap instead of ammo. The train is the place for ammo.
+
 ## 1.58.0 - 2026-12-31
 
 The canoe in the woods and the fuel cans in Daybreak's garage look solid.
