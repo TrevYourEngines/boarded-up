@@ -198,13 +198,12 @@ function streetArt(w,h,gy){
  const X_=CFG.holiday,pitch=Math.max(150,w+24),high=gy-88>=(w>=172?36:62),key=[w,h,gy,X_].join();
  if(!art||art.key!==key){art={key,pitch,high,sky:buildSky(w,h,gy),dawn:buildSky(w,h,gy,DAWNSKY),far:buildFar(w+Math.ceil(pitch*1.6),h,gy,X_),st:buildStreet(w,h,gy,pitch,X_,high)}}return art;
 }
-/* the survivor with an Assault Rifle in the right hand, feet at 0,0: f 1 from behind, 2 from the side. The gun is the picture play uses, turned to
-   point up to the right (14 of 16), with the hand on its grip and the arm behind its stock */
-const CARRY={sight:1,crit:1,grip:1};
+/* the survivor with the pistol every mode starts with, in the right hand, feet at 0,0: f 1 from behind, 2 from the side. The gun is the picture play uses,
+   turned to point up to the right (14 of 16), with the hand on its grip */
 function carry(g,f,fr){
- const L=lookOf(CFG.look),S=L.skin,A=sleeve(L),b=fr&1?0:1,x=f===2?12:18,h=22,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x-12,y-28,w,h)};
- g.drawImage(chr('player',1,f,fr).c,-15,-37);R(x,16+b,h-x,3,A);R(x,18+b,h-x,1,shade(A,.7));
- g.drawImage(gunAt('ar',14,CARRY),h-39,b-38);R(h,17+b,2,3,S);R(h,17+b,3,1,shade(S,1.18))
+ const L=lookOf(CFG.look),S=L.skin,A=sleeve(L),b=fr&1?0:1,x=f===2?12:18,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x-12,y-28,w,h)};
+ g.drawImage(chr('player',1,f,fr).c,-15,-37);R(x,16+b,22-x,3,A);R(x,18+b,22-x,1,shade(A,.7));
+ g.drawImage(gunAt('pistol',14),-17,b-40);R(22,17+b,2,3,S);R(22,17+b,3,1,shade(S,1.18))
 }
 function paintScene(cv,w,h,gy,v,t){
  const X_=CFG.holiday,wide=w>=172,{pitch}=streetArt(w,h,gy);

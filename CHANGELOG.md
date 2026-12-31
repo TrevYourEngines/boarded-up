@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.45.6 - 2026-12-31
+
+- Start screens: your survivor now holds the pistol that every run starts with.
+
 ## 1.45.5 - 2026-12-31
 
 Eighteen pieces of furniture and scenery were redrawn to look real from above, in every mode. Nothing moved, so every place plays the same.
