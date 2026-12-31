@@ -18,4 +18,5 @@ function miniMap(){const k=7,c=mkc(COLS*k,ROWS*k),m=c.getContext('2d');for(let y
  if(S.smith){m.fillStyle='#000';m.fillRect(S.smith.x/TS*k-6,S.smith.y/TS*k-10,12,12);m.fillStyle='#c8a8ff';m.fillText('U',S.smith.x/TS*k,S.smith.y/TS*k-1)}
  if(S.vault){m.fillStyle='#000';m.fillRect(S.vault.x/TS*k-6,S.vault.y/TS*k-10,12,12);m.fillStyle='#c9a04e';m.fillRect(S.vault.x/TS*k-4,S.vault.y/TS*k-9,8,11);m.fillStyle='#000';m.fillRect(S.vault.x/TS*k+1,S.vault.y/TS*k-4,2,2)}
  if(MP.floors.length>1){m.fillStyle='#e8dcc0';MP.floors.forEach((f,i)=>m.fillText((MP.storeys||['DOWNSTAIRS','UPSTAIRS'])[i],COLS*k/2,f[0]*k+9))}
+ {const q=S.camp&&(stray()||S.relic);if(q){const x=q.x/TS*k,y=q.y/TS*k;m.fillStyle='#000';m.fillRect(x-5,y-7,10,13);m.fillStyle='#8fd0ff';m.fillRect(x-2,y-6,4,4);m.fillRect(x-4,y-1,8,6)}}
  m.fillStyle='#fff';m.fillRect(S.p.x/TS*k-2,S.p.y/TS*k-2,5,5);return c}

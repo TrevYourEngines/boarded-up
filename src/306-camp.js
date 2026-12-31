@@ -95,7 +95,7 @@ function toFloor(){
 }
 /* the last thing settleFloor does */
 function campLaid(){
- const C=S.camp;S.cans=null;S.loose=[];S.heap={};S.heapAt=null;S.scan=null;S.lag=0;S.quiet=CAMP.quiet;if(MP.hide)return homeLaid();
+ const C=S.camp;S.cans=null;S.loose=[];S.relic=null;S.heap={};S.heapAt=null;S.scan=null;S.lag=0;S.quiet=CAMP.quiet;if(MP.hide)return homeLaid();
  if(onTrip())placeCans();placeStray();
 }
 /* a room that was opened stays open and lit, and its windows need holding in an attack */
@@ -172,15 +172,28 @@ function wander(dt){
 /* ----- somebody else alive. A light on one floor of a place tells you by day. They hold a window there and come home if you ask them to ----- */
 function lookOut(){
  const C=S.camp;if(C.sign&&(C.day>C.sign.until||C.folk[C.sign.i].met)){if(!C.folk[C.sign.i].met&&C.day>C.sign.until)C.report.push(`The light at ${PLACES[C.sign.k].s} has gone out.`);C.sign=null}
- const l=C.folk.map((f,i)=>i).filter(i=>i>2&&!C.folk[i].met);if(C.sign||C.day<2||!l.length||aliveFolk().length>=CAMP.house||C.day>2&&rnd()>CAMP.sign)return;
+ const l=C.folk.map((f,i)=>i).filter(i=>i>2&&!C.folk[i].met&&!C.folk[i].lost);if(C.sign||C.day<2||!l.length||aliveFolk().length>=CAMP.house||C.day>2&&rnd()>CAMP.sign)return;
  /* nobody holds out on the train: its carriages shut behind you */const k=C.day===2?'hotel':['hotel','cellars','woods'][ri(3)];C.sign={k,i:l[ri(l.length)],f:C.day===2?1:1+ri(3),until:C.day+CAMP.signs};
 }
-const signHere=()=>{const C=S.camp,T=C.trip,s=C.sign;return C.step==='trip'&&!!s&&s.k===T.k&&s.f===T.f&&!C.folk[s.i].met};
+const signHere=()=>{const C=S.camp,T=C.trip,s=C.sign;return C.step==='trip'&&!!s&&s.k===T.k&&s.f===T.f&&!C.folk[s.i].met&&!C.folk[s.i].lost};
 function placeStray(){
  if(!signHere())return;const i=S.camp.sign.i,l=pairSpots(),w=l.length?WINS[l[0].w]:WINS[0],t=l.length?l[0].g:tile(w.cx+w.nx*TS,w.cy+w.ny*TS);if(!l.length&&WALK[t])return;
  const q=person(0,FOLK[i].n,FOLK[i].v,t,w,0);q.hp=q.max=120+14*S.round;w.boards=3;S.pair={w,stray:i,hello:FOLK[i].hi,sent:0,came:0,theirs:0,t:0,over:false,gift:false,folk:[q]};
 }
 const stray=()=>S.pair&&S.pair.stray>0&&!S.pair.asked?S.pair.folk.find(q=>!q.dead):null;
+/* where they are, from the first second until they leave or die: a sign with their name over them, or at the edge of the screen on the way to them, clear of the readouts.
+   It flashes red while they are being hurt */
+/* they leave the gun they would have brought home, for whoever walks over it. Nobody finds them alive a second time */
+function strayDied(q){const C=S.camp,i=S.pair.stray;C.folk[i].lost=true;C.sign=null;S.relic={x:q.x,y:q.y,id:FOLK[i].gun,n:q.n}}
+function takeLeft(){const q=S.relic;S.relic=null;S.camp.trip.guns.push(mkGun(q.id));sfx('buy');float(S.p.x,S.p.y-46,GUNS[q.id].n.toUpperCase()+' FOR THE RACK','#8fd0ff',1)}
+let MARK=null;
+function strayMark(ox,oy){
+ const q=stray()||S.relic;MARK=null;if(!q)return;const c=!q.who?'#c9cfd8':q.hurt>0?'#ff5a4a':'#8fd0ff',X=(q.x-ox)*Z,Y=(q.y-oy-(q.who?44:16))*Z,L=26,T=CH_<460?64:Math.min(190,CH_*.36),B=CH_-104,on=X>L&&X<CW-L&&Y>18&&(q.y-oy)*Z<CH_-6;let x=X,y=Y+Math.sin(S.t*4)*2,a=PI/2;
+ if(!on){const[vx,vy]=via(q.x,q.y),mx=CW/2,my=(T+B)/2,dx=(vx-ox)*Z-mx,dy=(vy-oy)*Z-my,m=Math.min((mx-L)/Math.abs(dx||1e-6),(B-T)/2/Math.abs(dy||1e-6));a=Math.atan2(dy,dx);x=mx+dx*m;y=my+dy*m}
+ MARK={x,y,on};ctx.save();ctx.lineJoin='round';ctx.translate(x,y);ctx.save();ctx.rotate(a);for(const[k,o]of[['#000',3],[c,0]]){ctx.fillStyle=k;ctx.beginPath();ctx.arc(0,0,13+o,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(21+o*1.4,0);ctx.lineTo(9,-9-o);ctx.lineTo(9,9+o);ctx.fill()}ctx.restore();
+ if(q.who){ctx.fillStyle='#0d1a26';ctx.beginPath();ctx.arc(0,-4,3.6,0,TAU);ctx.fill();ctx.beginPath();ctx.arc(0,7,6.5,PI,TAU);ctx.fill();}else ctx.drawImage(gunS[q.id],-14,-8,28,16);
+ ctx.font='700 13px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle=c;const n=q.n.toUpperCase()+(q.who?'':'\'S GUN'),w=ctx.measureText(n).width/2+4,tx=clamp(x,w,CW-w)-x,ty=on||y>CH_/2?-20:32;ctx.strokeText(n,tx,ty);ctx.fillText(n,tx,ty);ctx.restore();
+}
 /* they go ahead, and stand in the door the next morning. From now on they count as one of the house, also if you don't make it back */
 function bringHome(){const C=S.camp,q=stray();if(!q)return;const i=S.pair.stray,f=C.folk[i];S.pair.asked=true;f.met=f.alive=true;f.hp=Math.round(clamp(100*q.hp/q.max,40,100));f.job='rest';C.came.push(i);C.sign=null;tell(q.n,'I know the place. I\'ll be there by sunrise.',6);sfx('up');const E=DOORS.a.t[1];sendTo(q,E.x,E.y+1,80);q.leave=true}
 /* ----- the days ----- */
@@ -298,7 +311,7 @@ function stepCamp(dt){
  if(S.pair&&S.pair.stray)for(const q of S.pair.folk)if(q.leave&&!q.gone&&stroll(q,dt))q.gone=true;
  if(onTrip()){
   if(!p.moving&&S.phase!=='calm')for(const q of S.cans)if(q.n>0&&by(q)<30&&(packRoom()>=1||!q.seen)){S.scan=q;q.t+=dt;sfx('tick',200);if(q.t>=CAMP.scan){searched(q);/* no room for all of it: the pack opens, once it is quiet */if(packRoom()<1&&(q.n>0||q.lost)&&S.phase==='exit'&&!(S.deal>0)&&GOODKEYS.some(here)){openCamp('pack');return true}}break}
-  for(const q of S.loose)if(q.n&&by(q)<18)q.n=stow(q.k,q.n,q.x,q.y);keep(S.loose,q=>q.n>0);
+  for(const q of S.loose)if(q.n&&by(q)<18)q.n=stow(q.k,q.n,q.x,q.y);keep(S.loose,q=>q.n>0);if(S.relic&&by(S.relic)<20)takeLeft();
   /* a cleared floor stays quiet for a while. Then they climb back in, two at a time */
   if(C.step==='trip'&&S.phase==='exit'&&!(S.deal>0)&&(S.quiet-=dt)<=0&&alive()<2&&(S.lag-=dt)<=0){if(!S.told){S.told=true;float(p.x,p.y-34,'MORE ARE COMING IN','#ff8a5a',1)}S.lag=3;spawnZ()}
  }
@@ -425,6 +438,7 @@ function drawCamp(ox,oy){
   if(q.lost||q.v===9)drawBody(q,X,Y,q.n<=0);else drawCan(q,ox,oy);
   if(S.scan===q)ring(q.x-ox,q.y-oy,q.t/CAMP.scan,GOODS[q.k][1])}
  if(S.heapAt){let i=0;for(const k of GOODKEYS)if(S.heap[k]>0){const x=S.heapAt.x-ox+(i++*15)-12|0,y=S.heapAt.y-oy|0;g.fillStyle='#0006';g.fillRect(x-7,y+2,14,3);drawGood(k,x,y)}}
+ if(S.relic){const x=S.relic.x-ox|0,y=S.relic.y-oy|0;g.fillStyle='#0006';g.fillRect(x-12,y+3,24,3);g.drawImage(gunS[S.relic.id],x-14,y-8)}
  for(const q of S.loose||[]){const x=q.x-ox|0,y=q.y-oy-4+Math.sin(S.t*4+q.x)*2|0;g.fillStyle='#0006';g.fillRect(x-6,(q.y-oy|0)+3,12,3);drawGood(q.k,x,y)}
  if(raiding()&&S.pair)for(const q of S.pair.folk)if(q.dead&&!q.gone){const x=q.x-ox,y=q.y-oy;ring(x,y,q.up>0?q.up/CAMP.help:q.down/CAMP.down,q.up>0?'#7dffa0':(S.t*4|0)&1?'#ff5a4a':'#ff9a8a')}
 }
@@ -450,7 +464,7 @@ const campNo=()=>{const C=S.camp;return C.step==='n1'?C.leg<4?C.leg+1:1:C.step==
 const plainN=n=>Math.floor(n+1e-6),campBar=()=>{const C=S.camp;return C.step==='day'&&C.day>1?lastNight()?leftText():`Risk ${riskAt()}%`:''};
 function campChips(){
  const C=S.camp,b=(t,c)=>`<b style="background:${c}">${t}</b>`;
- if(onTrip()){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')+(S.pair&&S.pair.stray&&!S.pair.asked?b(S.pair.folk[0].n.toUpperCase()+(stray()?' ALIVE':' IS DEAD'),stray()?'#24506a':'#6a2420'):'')}
+ if(onTrip()){const n=S.cans?S.cans.length:0,e=S.cans?S.cans.filter(q=>q.n<=0).length:0,m=magsLeft();return b(`SEARCHED ${e}/${n}`,'#5a4a1c')+(m>=0?b(m+(m===1?' MAG':' MAGS'),'#4a4a2a'):'')+(S.pair&&S.pair.stray&&!S.pair.asked?b(S.pair.folk[0].n.toUpperCase()+(stray()?S.phase==='exit'?' IS WAITING':' ALIVE':' IS DEAD'),stray()?'#24506a':'#6a2420'):'')}
  if(raiding())return S.phase==='fight'&&S.total?b(`WAVE ${waveNo()} OF ${waves()}`,'#6a2420')+(S.pair&&S.pair.sides?b(S.pair.sides.map(r=>SIDES[r]).join(', '),'#6a4a20'):lastNight()?b('EVERY WINDOW','#6a4a20'):'')+(magsLeft()>=0?b(magsLeft()+' MAGS','#4a4a2a'):''):'';
  if(C.step==='day')return C.day===1?b(C.told.ready?'WAIT FOR DARK':`WINDOWS ${WINS.filter(w=>S.rooms[w.room]&&w.boards>5).length}/${WINS.filter(w=>S.rooms[w.room]).length}`,'#5a4a1c'):'<div class="stock">'+GOODKEYS.map(k=>b(GOODS[k][0].toUpperCase()+' '+plainN(k==='scrap'?spare():k==='fuel'?C[k]-fuelAside():C[k]),'#1c212c')).join('')+'</div>'+(nightsLeft()>1?b(leftText().toUpperCase(),'#6a4a20'):'');
  return'';

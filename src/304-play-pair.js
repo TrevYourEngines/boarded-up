@@ -52,7 +52,7 @@ function steer(z,F,tx,ty,dt){
  z.x+=(vx+z.kx)*dt;z.y+=(vy+z.ky)*dt;z.kx*=.86;z.ky*=.86;resolve(z);
 }
 function fallen(q){
- const P=S.pair;if(P.home)return campFallen(q);q.dead=true;q.hp=0;stain(q.x,q.y,10);sfx('no');S.shake=Math.max(S.shake,4);float(q.x,q.y-34,q.n.toUpperCase()+' IS DEAD','#ff5a4a',1);
+ const P=S.pair;if(P.home)return campFallen(q);q.dead=true;q.hp=0;stain(q.x,q.y,10);sfx('no');S.shake=Math.max(S.shake,4);float(q.x,q.y-34,q.n.toUpperCase()+' IS DEAD','#ff5a4a',1);if(P.stray)strayDied(q);
  const o=livePair()[0];if(o)tell(o.n,o.i?q.n+'! No! Get them off me!':q.n+' is gone. I should have stood closer.',5);
 }
 /* the floor is clear. Both alive: an attachment, handed over in person. One: cash. S.met keeps who lived, for the floors at the end of the night */
@@ -98,7 +98,7 @@ function stepPair(dt){
 }
 const pairText=()=>{if(S.pair.home||S.pair.stray)return'';const P=S.pair,l=livePair();return P.over?P.gift?'THEY HAVE A GIFT':'':l.length>1?P.folk.map(q=>q.n.toUpperCase()).join(' AND ')+' ALIVE':l.length?'ONLY '+l[0].n.toUpperCase()+' IS LEFT':'THEY ARE GONE'};
 /* the edge arrow: as you arrive, while one of them is being hurt, and when they have something for you */
-const pairArrows=()=>S.pair.home?S.pair.safe?[]:S.pair.folk.filter(q=>!q.gone&&(q.dead||q.hurt>-1.5&&q.hp<q.max)).map(q=>[q.x,q.y,q.dead?'#ff5a4a':'#8fd0ff']):livePair().filter(q=>S.pair.over?S.pair.gift&&!q.i:q.hurt>-1.5&&q.hp<q.max||!q.i&&S.pair.t<8).map(q=>[...via(q.x,q.y),'#8fd0ff']);
+const pairArrows=()=>S.pair.stray?[]:S.pair.home?S.pair.safe?[]:S.pair.folk.filter(q=>!q.gone&&(q.dead||q.hurt>-1.5&&q.hp<q.max)).map(q=>[q.x,q.y,q.dead?'#ff5a4a':'#8fd0ff']):livePair().filter(q=>S.pair.over?S.pair.gift&&!q.i:q.hurt>-1.5&&q.hp<q.max||!q.i&&S.pair.t<8).map(q=>[...via(q.x,q.y),'#8fd0ff']);
 function drawPerson(q,ox,oy){
  if(q.gone)return;const x=Math.round(q.x-ox),y=Math.round(q.y-oy);if(x<-40||x>VW+40||y<-20||y>VH+50)return;const a=((Math.round(q.ang/(TAU/16))%16)+16)%16,up=a>8,c=chr(q.v<0?'player':'friend',Math.max(0,q.v),q.i?q.face===1?2:q.face:q.face,q.moving?(q.anim|0)&3:0).c,R=(u,v,w,h,k)=>{g.fillStyle=k;g.fillRect(x+u,y+v,w,h)};
  if(q.dead){R(-13,-6,26,9,'#0007');g.save();g.translate(x,y);g.rotate(q.flip?PI/2:-PI/2);g.drawImage(c,-15,-22);g.restore();return}

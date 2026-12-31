@@ -2,6 +2,12 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.50.0 - 2026-12-31
+
+- Daybreak: a survivor on a trip is hard to miss now. The floor's title says that somebody is alive there, and a blue mark with their name shows where they are the whole time, at the edge of the screen or over their head. It turns red while they are being hurt.
+- Once the floor is clear, the readout says they are waiting for you. The map on the pause screen shows them too.
+- A survivor who dies on a trip drops their gun, and the mark stays on it. Walk over it to take it home for the rack. Whoever dies out there is dead for good: until now they could be alive again on your next trip.
+
 ## 1.49.0 - 2026-12-31
 
 The woods have a world around them, with better water and grass.
