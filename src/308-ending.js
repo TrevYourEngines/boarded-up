@@ -32,7 +32,7 @@ function startLast(){mode='play';screen();acc=0;S.camp.step='day';toRaid();playS
 /* ----- the sun is up on the last morning ----- */
 function rescued(){
  const C=S.camp,n=C.day+1;C.won=true;C.kills=S.kills;C.day=n;S.camp.trip=null;S.pair.folk=S.pair.folk.filter(q=>!q.gone);for(const q of S.pair.folk){q.dead=false;q.to=null;q.hp=Math.max(q.hp,1)}
- S.sun=0;S.phase='day';campLight();MP.amb=.62;if(n>campBest()){S.record=true;try{localStorage.setItem('bu_dawn_best',n)}catch(e){}}
+ S.sun=0;S.phase='day';campLight();if(n>campBest()){S.record=true;try{localStorage.setItem('bu_dawn_best',n)}catch(e){}}
  const out=aliveFolk().length;if(out>campOut())try{localStorage.setItem('bu_dawn_out',out)}catch(e){}award('rescue');playScene('rescue',flownOut);
 }
 const campOut=()=>{try{return+localStorage.getItem('bu_dawn_out')||0}catch(e){return 0}};

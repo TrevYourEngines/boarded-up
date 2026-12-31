@@ -70,11 +70,21 @@ S.pudT-=dt;S.bossN=Math.max(0,S.bossN-dt);
  if(S.bossIn>0&&(S.bossIn-=dt)<=0)enterBoss();
  for(const h of S.haz){h.t+=dt;if(h.t<h.T)continue;const P=PUD[h.k];S.pud.push({k:h.k,x:h.x,y:h.y,t:P.life});burst(h.x,h.y,4,9,[P.c,P.d],70);sfx(h.k==='coal'?'s3':'spit',90);if(P.land)P.land(h);if(hyp(p.x-h.x,(p.y-h.y)*1.3)<(P.r||24))hurtP(P.hit,Math.atan2(h.y-p.y,h.x-p.x)+PI,h.k)}
  keep(S.haz,h=>h.t<h.T);
- for(const q of S.pud){q.t-=dt;if(S.pudT<=0&&mode==='play'&&hyp((p.x-q.x),(p.y-q.y)*1.3)<21){S.pudT=.42;hurtP(PUD[q.k].tick,0,q.k)}}keep(S.pud,running);
+ for(const q of S.pud){q.t-=dt;if(S.pudT<=0&&mode==='play'&&hyp((p.x-q.x),(p.y-q.y)*1.3)<21){S.pudT=.42;hurtP(PUD[q.k].tick,0,q.k)}if(q.t<=0)etch(q)}keep(S.pud,running);
 }
 function bossDown(z){
- if(z.b===7)speaker('Trials complete. Thank you, Forty.');beatBoss(); S.boss=null;S.haz.length=S.pud.length=0;if(S.carts)S.carts.length=0;S.won=true;S.p.hp=S.p.maxHp;S.shake=12;sfx('boom');sfx('up');for(let i=0;i<4;i++)S.boom.push({x:z.x+ri(50)-25,y:z.y-ri(40),t:.4+i*.12,l:.4+i*.12,r:60,c:'#ffb14a'});burst(z.x,z.y,20,40,['#ffd86b','#7a1f1c','#5a7a3a'],150,3);float(S.p.x,S.p.y-36,BOSS[z.b].n.toUpperCase()+' IS DOWN','#ffd257',1)}
+ if(z.b===7)speaker('Trials complete. Thank you, Forty.');beatBoss(); S.boss=null;S.pud.forEach(etch);S.haz.length=S.pud.length=0;if(S.carts)S.carts.length=0;S.won=true;S.p.hp=S.p.maxHp;S.shake=12;sfx('boom');sfx('up');for(let i=0;i<4;i++)S.boom.push({x:z.x+ri(50)-25,y:z.y-ri(40),t:.4+i*.12,l:.4+i*.12,r:60,c:'#ffb14a'});burst(z.x,z.y,20,40,['#ffd86b','#7a1f1c','#5a7a3a'],150,3);float(S.p.x,S.p.y-36,BOSS[z.b].n.toUpperCase()+' IS DOWN','#ffd257',1)}
+/* what acid, brine and hot coal leave behind once they are gone: a small flat spot that stays for the rest of the floor. The oldest goes first. It hurts nobody, so it is dull, has no edge and never glows */
+const ETCH={acid:['#241f1a','#4a4636','#6b6a4e'],brine:['#1d2422','#3c4a44','#5c6a60'],coal:['#0f0c0b','#1d1815','#352a24'],most:40};
+function etch(q){const C=ETCH[q.k],L=S.etch||(S.etch=[]);const X=q.x/TS|0,Y=q.y/TS|0,free=(x,y)=>!WALK[y*COLS+x];if(!C||isWet(q)||!free(X,Y))return;
+ /* on open floor only: it keeps off walls and furniture */
+ const x=clamp(q.x-X*TS,free(X-1,Y)?0:11,free(X+1,Y)?TS:13)+X*TS|0,y=clamp(q.y-Y*TS,free(X,Y-1)?0:8,free(X,Y+1)?TS:16)+Y*TS|0;
+ for(const m of L)if(Math.abs(m.x-x)<9&&Math.abs(m.y-y)<6)return;L.push({x,y,k:q.k});if(L.length>ETCH.most)L.shift()}
+function etchPic(k,v){const n='e'+k+v;if(BLP[n])return BLP[n];const o=mkc(30,20),q=o.getContext('2d'),r=seeded(v*41+k.length*7+3),w=[r()*6,r()*6],C=ETCH[k],put=(R,c)=>{q.fillStyle=c;for(let y=0;y<20;y++)for(let x=0;x<30;x++){const u=(x-15)/R,t=(y-10)/(R*.6),a=Math.atan2(t,u);if(Math.sqrt(u*u+t*t)<1+.2*Math.sin(a*3+w[0])+.14*Math.sin(a*5+w[1]))q.fillRect(x,y,1,1)}};
+ q.globalAlpha=.4;put(10.5,C[1]);q.globalAlpha=.75;put(7,C[0]);/* eaten through in places, with a pale crust */
+ for(let i=0;i<9;i++){const a=r()*TAU,d=6+r()*5;q.globalAlpha=.6;q.fillStyle=C[i%3?2:1];q.fillRect(15+Math.cos(a)*d|0,10+Math.sin(a)*d*.6|0,1+(i&1),1)}q.globalAlpha=.9;q.fillStyle='#0d0b0a';for(let i=0;i<5;i++)q.fillRect(11+r()*8|0,7+r()*6|0,2,1);return BLP[n]=o}
 function drawHazFloor(ox,oy){
+ if(S.etch)for(const m of S.etch)g.drawImage(etchPic(m.k,(m.x*7+m.y*3)%4),m.x-15-ox|0,m.y-10-oy|0);
  for(const q of S.pud){const x=q.x-ox|0,y=q.y-oy|0,P=PUD[q.k],f=Math.min(1,q.t*1.5);g.globalAlpha=.85*f;g.fillStyle=P.d;g.fillRect(x-18,y-8,36,16);g.fillRect(x-12,y-12,24,24);g.fillStyle=P.c;g.globalAlpha=.8*f;g.fillRect(x-13,y-5,26,10);g.fillRect(x-8,y-8,16,16);
   if(q.k==='coal')for(let i=0;i<4;i++){const k=(S.t*12+i*3|0)&3;g.fillStyle=i&1?'#ffd86b':'#ff6a1a';g.fillRect(x-12+i*7,y-10-k*2,4,9+k*2)}else{g.fillStyle='#e0ffb0';const k=(S.t*5+q.x|0)%4;g.fillRect(x-6+k*3,y-3,2,2);g.fillRect(x+5-k*2,y+3,2,2)}}
  g.globalAlpha=1;

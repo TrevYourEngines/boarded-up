@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.62.0 - 2026-12-31
+
+- Elbows bend the right way: back when an arm hangs, and out to the side when you see somebody from the front or the back.
+- The ambulance at the hospital and in Daybreak's yard is redrawn, with a roof, a real cab, round wheels and an open back door. The parked cars have the same look.
+- In Daybreak the sun comes through the open front door as one beam as wide as the doorway. When the door is boarded up, only bands of it get through.
+- The sunrise in Daybreak runs smoothly into the day. The lamps and your torch fade out slowly, and the light no longer drops when the day begins.
+- Acid, brine and hot coal leave a small dark spot on the floor once they are gone. It is only for looks and doesn't hurt.
+
 ## 1.61.2 - 2026-12-31
 
 - The rustling and snapping twigs in the woods no longer start with a small click.

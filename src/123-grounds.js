@@ -2,9 +2,13 @@
    This file comes after the maps, and hands each of them its ground and its outside ===== */
 const asphalt=({R,r,X_},X,Y,kerb)=>{R(X,Y,TS,TS,X_?'#5a6068':'#2c2d32');for(let i=0;i<8;i++)R(X+r()*21|0,Y+r()*22|0,3,1,r()<.5?'#26272b':'#393a40');if(kerb){R(X,Y,TS,5,'#0d0b10');R(X,Y,TS,4,'#77736a');R(X,Y,TS,1,'#a09c90')}return true};
 const hedge=({R,X_},x,y,w,h=16)=>{R(x+2,y,w,4,'#0006');R(x,y-h,w,h+1,'#0b120c');R(x+1,y-h+1,w-2,h-1,'#22391f');R(x+1,y-h+1,w-2,h*.45|0,X_?'#c4d3e0':'#3a5a32');for(let i=0;i<w*h/16;i++){const a=x+1+odds(i,x)*(w-4)|0,b=y-h+1+odds(x+i,y)*(h-3)|0;R(a,b,2,1,b<y-h*.55?(X_?'#e4eef5':'#55783f'):'#315029')}};
-/* a car at the side of the road, side on */
-const sedan=({R,X_},x,y,c)=>{const w=88,I='#0d0b10';R(x+3,y+31,w,6,'#0006');for(const a of[12,60]){R(x+a,y+20,17,15,I);R(x+a+2,y+22,13,11,'#24262b');R(x+a+5,y+25,7,5,'#8a9298')}
- R(x+20,y,46,15,I);R(x+21,y+1,44,13,X_?'#e4eef5':c);R(x+21,y+1,44,1,shade(c,1.5));R(x+24,y+5,17,8,'#22303a');R(x+44,y+5,18,8,'#22303a');R(x+26,y+6,5,3,'#6f8a9a');R(x,y+12,w,14,I);R(x+1,y+13,w-2,11,c);R(x+1,y+13,w-2,1,shade(c,1.5));R(x+1,y+21,w-2,2,shade(c,.65));R(x+42,y+13,1,10,shade(c,.6));R(x+45,y+16,5,1,'#c8ccd0');R(x+1,y+15,3,4,'#ff6a4a');R(x+w-4,y+15,3,4,'#ffe9a0')};
+/* a car at the side of the road, side on and seen from above like the ambulance: roof, windows and hood have a top, 7 deep, over the side that faces you */
+const sedan=({R,X_},x,y,c)=>{const w=88,q=7,I='#0d0b10',y0=y+2,B=y+30,hi=shade(c,1.35),lo=shade(c,.62),glass='#2a3a46',top=i=>i<2?16:i<13?13:i<23?13-(i-12)*1.2|0:i<56?1:i<69?1+(i-55)*.95|0:i<86?14:18,cab=i=>i>=13&&i<23||i>=56&&i<69;
+ underneath(R,x+45,y+34,50,5,'#0005');for(let i=-1;i<=w;i++){const t=y0+top(clamp(i,0,w-1));R(x+i,t-q-1,1,B-t+q+2,I)}
+ for(let i=0;i<w;i++){const t=y0+top(i),a=x+i;R(a,t-q,1,q,cab(i)?glass:X_?'#e4eef5':hi);if(cab(i)&&(i%46<18&&i%46>14))R(a,t-q+1,1,3,'#7f9aac');R(a,t,1,B-t,c);R(a,t,1,1,shade(c,1.6));if(i>16&&i<66&&i!==41&&i!==42&&t<y+11)R(a,t+2,1,y+13-t,i%25<4?'#5f7d90':glass)}
+ R(x,B-8,w,1,shade(c,1.2));R(x,B-4,w,4,lo);for(const a of[24,42,64])R(x+a,y+15,1,10,lo);for(const a of[36,56])R(x+a,y+17,5,1,'#d4d9dc');
+ R(x-1,y+18,4,5,I);R(x,y+19,3,3,'#e0503c');R(x+w-4,y+19,5,5,I);R(x+w-3,y+20,3,3,'#ffe9a0');for(const a of[-2,w-5]){R(x+a,B-4,7,4,I);R(x+a+1,B-3,5,2,'#8a9298')}
+ carWheel(R,x+18,y+35,7);carWheel(R,x+70,y+35,7)};
 const parkBench=({R},x,y)=>{R(x+2,y,34,4,'#0006');for(const a of[2,29]){R(x+a,y-12,4,13,'#0d0b10')}R(x,y-18,35,14,'#0d0b10');for(let i=0;i<3;i++)R(x+1,y-17+i*4,33,3,i<2?'#7a5638':'#93683f')};
 const flowers=({R,X_},x,y,w)=>{R(x,y-7,w,8,'#0d0b10');R(x+1,y-6,w-2,6,'#33261a');for(let i=2;i<w-3;i+=4){R(x+i,y-9,1,6,'#3d5634');R(x+i-1,y-10+i%3,3,2,X_?'#e4eef5':['#c9a04a','#b8504a','#b9a0c8','#d8d0b8'][(i>>2)%4])}};
 /* a round stone fountain, still full of rain */
@@ -31,7 +35,7 @@ const hotelYard={outside(K){
 /* the old hospital: a drive for ambulances, benches for whoever waited */
 const wardYard={ground(K,X,Y,x,y){return y===23&&asphalt(K,X,Y,1)},outside(K){
  leafy(K,24,96,20);leafy(K,648,98,20);hedge(K,72,24,40,14);hedge(K,160,24,190,14);hedge(K,440,24,40,14);hedge(K,552,24,50,14);parkBench(K,6,176);shrub(K,24,288,28);shrub(K,20,332,24);leafy(K,22,508,18);shrub(K,650,226,26);leafy(K,650,318,18);parkBench(K,630,372);shrub(K,650,500,26);
- helpSign(K,56,556);ambulance(K,262,530,98,44);sedan(K,474,534,'#5a4a42');streetLamp(K,16,566);streetLamp(K,640,560);hedge(K,582,558,44,14)}};
+ helpSign(K,56,556);ambulance(K,262,574,8);sedan(K,474,534,'#5a4a42');streetLamp(K,16,566);streetLamp(K,640,560);hedge(K,582,558,44,14)}};
 /* the rail yard: a siding on the left, the telegraph line on the right, and a street before the waiting room */
 const railYard={ground(K,X,Y,x,y){if(x<13&&y>38){if(y>40)return asphalt(K,X,Y,y===41);K.R(X,Y,TS,TS,'#26272c');for(let j=0;j<2;j++)for(let i=0;i<2;i++)K.R(X+i*12,Y+j*12,11,11,shade(K.X_?'#8f9aa4':'#3b3c42',.86+K.r()*.24));return true}return ballast(K,X,Y,.6)},outside(K){trackUp(K,30*TS,0,3,16,24);
  trackUp(K,23,0,37.4,14,20);coalWagon(K,3,-30,40,92,'#4a5a62');coalWagon(K,3,336,40,96);coalWagon(K,3,560,40,96,'#4a5a62');bufferStop(K,23,898);trackUp(K,116,0,3.6,14,20);coalWagon(K,96,-40,40,100);bufferStop(K,116,90);semaphore(K,282,124,1);coalHeap(K,270,40,44);relay(K,60,160);sleepers(K,150,60,44);

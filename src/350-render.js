@@ -37,7 +37,7 @@ const spot=(q,x,y,r,a)=>{if(x<-r||x>VW+r||y<-r||y>VH+r)return;g.globalAlpha=a;g.
 function ambience(ox,oy,T,pow){
  if(pow)for(const L of LAMPS)if(L[2])spot('#ffb45a',L[0]*TS-ox,L[1]*TS-oy,88,.1*faulty(L));
  for(const i of ITEMS){const c=PERK[i.c]?PERK[i.c].c:i.c==='U'?'#8a5cff':i.c==='A'?'#ffb14a':i.c==='G'?(pow?'#5dff8a':'#ff4a3a'):0;if(c&&(pow||i.c==='R'||i.c==='G'||i.c==='A'))spot(c,i.cx-ox,i.cy+8-oy,i.c==='G'?22:38,.34+.07*Math.sin(T*2.4+i.x))}
- {let i=0;for(const[q,x,y,r,a]of MP.glows)spot(q,x*TS-ox,y*TS-oy,r,FIRELIGHT[q]&&!REDUCE.matches?a*(.75+.5*flicker(T,++i)):a)}
+ {let i=0;const f=MP.hide?1-(MP.mix||0):1;for(const[q,x,y,r,a]of MP.glows)spot(q,x*TS-ox,y*TS-oy,r,f*(FIRELIGHT[q]&&!REDUCE.matches?a*(.75+.5*flicker(T,++i)):a))}
  if(MP.f)for(const[k,x,y,w]of MP.f)if(k==='mast'&&!REDUCE.matches){const b=beacon(T);if(b)spot('#ff4a3a',(MP.flip?MW-(x+w/2)*TS:(x+w/2)*TS)-ox,y*TS-73-oy,30,.6*b)}
  /* eyes in the dark */
  if(S.camp)campGlow(ox,oy);g.globalAlpha=.85;g.fillStyle='#ffcf3d';for(const z of S.z){if(z.k==='hound'||z.k==='boss'||z.st==='rise'||z.st==='tube'||z.face===1||z.hit>0)continue;const e=zPic(z).eyes;if(!e||hiddenAt(z,z.y-(z.hop||0)+e[1]))continue;const x=Math.round(z.x-ox),y=Math.round(z.y-oy-(z.hop||0))+e[1];g.fillStyle=z.fast?'#ff4a34':'#ffcf3d';if(z.face===0){g.fillRect(x+e[0],y,2,1);g.fillRect(x+e[2],y,2,1)}else g.fillRect(z.flip?x-e[0]-2:x+e[0],y,2,1)}
@@ -107,7 +107,7 @@ function render(){
  drawDrops(ox,oy);for(const o of FXP.part)if(o.on){g.fillStyle=o.c;g.fillRect(o.x-ox|0,o.y-oy-o.z|0,o.s,o.s)}
  /* light: darkness with cached lamp mask and a player light cut out */
  lg.globalCompositeOperation='source-over';lg.globalAlpha=1;lg.clearRect(0,0,lc.width,lc.height);{const a=(MP.amb||(pow?1.08-(MP.dark||.5):MP.deep?.12:.28))*255,q=MP.tone||AMB();lg.fillStyle=`rgb(${q.map(v=>v*a|0).join()})`}lg.fillRect(0,0,lc.width,lc.height);
- lg.globalCompositeOperation='lighter';if(!dark()&&!lightsOut())lg.drawImage(light(pow?1:0),-ox/4,-oy/4);
+ lg.globalCompositeOperation='lighter';if(!dark()&&!lightsOut())lampLight(pow?1:0,ox,oy);
  const cut=(x,y,r,a,q='#ffeed2')=>{lg.globalAlpha=a;lg.drawImage(tint(q),(x-ox-r)/4,(y-oy-r)/4,r/2,r/2)};
  if(!MP.notorch)torch(ox,oy);fireLight(cut);sunYard(ox,oy);for(const z of S.z)if(z.st!=='hunt')cut(z.x,z.y-14,34,.42,'#a9bce6');for(const b of S.boom)cut(b.x,b.y,b.r*2.4,b.t/b.l,pale(b.c));for(const q of S.pu)cut(q.x,q.y,34,.8);for(const z of S.z)if(z.k==='hound')cut(z.x,z.y-8,38,.8,'#ffa860');else if(z.k==='boss')cut(z.x,z.y-20,70,z.under?.35:.8);for(const q of S.pud)cut(q.x,q.y,40,.6,pale(PUD[q.k].c));for(const q of S.fire)cut(q.x,q.y,104,Math.min(.9,q.t),'#ffb068');if(S.mach)cut(S.mach.x,S.mach.y-26,58,.85,'#a8ffdc');if(S.bench)cut(S.bench.x,S.bench.y-24,50,.8,'#ffdca8');if(S.vault)cut(S.vault.x,S.vault.y-26,48,.55,'#ffdca8');if(S.smith)cut(S.smith.x,S.smith.y-24,56,.85,'#cdb8ff');if(S.job&&S.job.k==='fires')for(const q of S.job.spots)if(q.on)cut(q.x,q.y-14,118,.85,'#ffb878');if(S.job&&!S.job.done&&!S.job.over)for(const q of S.job.spots)if(!q.on)cut(q.x,q.y-14,44,.85);
  {const q=stray()||S.camp&&S.relic;if(q)cut(q.x,q.y-16,60,.8)}

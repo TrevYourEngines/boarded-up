@@ -19,4 +19,8 @@ const a=await p.evaluate(()=>{const G=__game,{plateUp,PLATE}=G,o={};G.manual(tru
 ok('no armor on the first floors',a.early===0,a);ok('a quarter of soldiers and guards wear it',Math.abs(a.soldier-.25)<.04&&Math.abs(a.cop-.25)<.04,a);ok('nobody else does',a.others===0,a.others);ok('8% at most in any place',a.most<=.08,a.most);
 ok('armor takes the damage first',a.held.join()==='100,10',a.held);ok('then breaks, and the rest goes through',a.broke.join()==='60,0',a.broke);ok('fire goes through it',a.fire.join()==='70,60',a.fire);ok('no headshots until it breaks',a.head.join()==='1,2',a.head);ok('Insta-Kill kills through it',a.insta);
 ok('about 6% sprint',Math.abs(a.fast-.06)<.015,a.fast);ok('none on the first floors',!a.soon,a.soon);ok('two at once at most',a.pack===2,a.pack);ok('half the health, faster than you',a.q[0]===50&&a.q[1],a.q);
+/* the arm is what a picture without a gun has and one with a gun hasn't. Its middle has to lie behind the line from shoulder to hand from the side, and outside of it from the back */
+const l=await p.evaluate(()=>{const G=__game,px=c=>c.getContext('2d').getImageData(0,0,c.width,c.height),bow=(k,f,left)=>{const o={still:true,n:7},a=px(G.chr(k,0,f,0,o).c),b=px(G.chr(k,0,f,0,{...o,gun:true}).c),rows=[];for(let y=22;y<44;y++){let s=0,n=0;for(let x=left?0:f===1?24:0;x<(left?24:48);x++){const i=(y*48+x)*4;if(a.data[i]!==b.data[i]||a.data[i+1]!==b.data[i+1]||a.data[i+3]!==b.data[i+3]){s+=x;n++}}if(n)rows.push(s/n)}
+ const n=rows.length;return n<6?99:+(rows[n>>1]-(rows[0]+rows[n-1])/2).toFixed(2)};return[bow('player',2),bow('player',1,true),-bow('player',1)]});
+ok('elbows bend back, and out',l.every(v=>v<0),l);
 console.log('errors',er);await b.close()})().catch(e=>{console.error(e);process.exit(1)})

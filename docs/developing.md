@@ -33,7 +33,7 @@ A device set to reduce motion gets no slides and no door. `tests/lib.js` asks fo
 
 ## People
 
-`src/043-people.js` draws everybody who walks: the player, the survivors and the zombies. `chr(kind, variant, side, step, options)` gives a picture of 48 by 52, to be drawn at x-24, y-47 (`PX`, `PY`), with 8 steps in a walk. Each picture is drawn once, when it is first needed, and kept. A body is made of round limbs with knees and elbows. Clothes are painted onto it afterwards, on a 24 by 29 grid, and take its light and shape.
+`src/043-people.js` draws everybody who walks: the player, the survivors and the zombies. `chr(kind, variant, side, step, options)` gives a picture of 48 by 52, to be drawn at x-24, y-47 (`PX`, `PY`), with 8 steps in a walk. Each picture is drawn once, when it is first needed, and kept. A body is made of round limbs with knees and elbows. An elbow points back when an arm hangs, down when it reaches forward, and out when you see somebody from the front or the back. Clothes are painted onto it afterwards, on a 24 by 29 grid, and take its light and shape.
 
 - `src/044-zombie-clothes.js` has an entry in `LOOKS` (colors) and `DRESS` (how to paint it) for each zombie outfit. A new one needs both, and a place in `types` on a map.
 - A zombie's hat number fixes its build, walk, hair and sex (`numOf`), so nothing about looks is saved or uses the game's dice.

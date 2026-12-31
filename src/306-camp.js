@@ -103,30 +103,38 @@ function homeLaid(){
  const n=S.camp.light,C=S.camp;S.open={c:n>1,b:n>2,d:n>2};S.rooms=MP.rooms.map((_,i)=>i===2?n>1:i===3?n>2:true);S.power=true;WINS.forEach((w,i)=>{w.boards=clamp(isNum(C.boards[i])?C.boards[i]:6,0,6)});campLight();grid();flow(true);
 }
 /* the morning after an attack is golden */
-const DUSK=[.86,.92,1.2],DAWN=[1.38,1.02,.78],goldDay=()=>S.camp.day<2||!S.camp.noise;
-/* the room goes from night to gold while S.sun runs down. The lamps give way halfway */
-function sunrise(){const k=clamp(1-S.sun/CAMP.sunup,0,1),a=S.camp.light?.2:.15,q=Math.min(1,k*1.5);MP.amb=a+(.62-a)*k;MP.tone=DUSK.map((v,i)=>v+(DAWN[i]*1.05-v)*q);if(!MP.notorch&&k>.5)campLight()}
+const DUSK=[.86,.92,1.2],DAWN=[1.45,1.07,.82],morning=()=>athome()||!!S.camp.won,goldDay=()=>S.camp.day<2||!S.camp.noise||!!S.camp.won;
+/* the room goes from night to gold while S.sun runs down. The lamps and your torch fade as the daylight comes in.
+   Everything here ends at exactly what campLight, sunUp and drawBeams use on a golden day, so nothing jumps when the day begins */
+function sunrise(){const k=clamp(1-S.sun/CAMP.sunup,0,1),a=S.camp.light?.2:.15,q=Math.min(1,k*1.5);MP.amb=a+(.62-a)*k;MP.tone=DUSK.map((v,i)=>v+(DAWN[i]-v)*q);MP.mix=clamp((k-.2)/.6,0,1);MP.notorch=MP.mix>=1}
 /* the low sun. It stands in one place, so its light only comes straight in through the windows that face it, and always the same way.
    Each of those puts the shape of its panes on the floor nearby, or thin slits when it is boarded up, with a faint shaft in the air between. The other windows only glow */
 const SUNWAY=[.74,-.67],PANE={from:24,to:66,soft:3};
 function drawBeams(ox,oy){
- if(!S.camp||!MP.hide)return;const k=S.sun>0?Math.min(1,(1-S.sun/CAMP.sunup)*1.4):athome()?goldDay()?.8:.4:0,[u,v]=SUNWAY;sunAir(ox,oy);
+ if(!S.camp||!MP.hide)return;const k=S.sun>0?Math.min(1,(1-S.sun/CAMP.sunup)*1.4):morning()?goldDay()?1:.4:0,[u,v]=SUNWAY;sunAir(ox,oy);
  for(const w of WINS){if(!S.rooms[w.room])continue;const X=w.cx+w.nx*13-ox,Y=w.cy+w.ny*13-oy;if(X<-110||X>VW+110||Y<-110||Y>VH+110)continue;
-  if(k<1&&!athome()){/* the moon, until the sun is up */const G=g.createLinearGradient(X,Y,X+w.nx*46,Y+w.ny*46);G.addColorStop(0,'#28374a');G.addColorStop(1,'#000');g.globalAlpha=(1-k)*.6;g.fillStyle=G;const a=w.nx*46,b=w.ny*46,c=w.ny?1:0,d=w.nx?1:0;g.beginPath();g.moveTo(X-c*9,Y-d*9);g.lineTo(X+c*9,Y+d*9);g.lineTo(X+a+c*23,Y+b+d*23);g.lineTo(X+a-c*23,Y+b-d*23);g.fill()}
+  if(k<1&&!morning()){/* the moon, until the sun is up */const G=g.createLinearGradient(X,Y,X+w.nx*46,Y+w.ny*46);G.addColorStop(0,'#28374a');G.addColorStop(1,'#000');g.globalAlpha=(1-k)*.6;g.fillStyle=G;const a=w.nx*46,b=w.ny*46,c=w.ny?1:0,d=w.nx?1:0;g.beginPath();g.moveTo(X-c*9,Y-d*9);g.lineTo(X+c*9,Y+d*9);g.lineTo(X+a+c*23,Y+b+d*23);g.lineTo(X+a-c*23,Y+b-d*23);g.fill()}
   if(k<=0)continue;spot('#ffc070',X,Y,26,.3*k);const face=u*w.nx+v*w.ny;if(face<.2)continue;
   const far=Math.min(PANE.to,ray(X+ox,Y+oy,Math.atan2(v,u),PANE.to)-4),near=PANE.from;if(far<near+10)continue;
   /* a point on the floor: a along the light, c across the window */
   const lx=w.ny?1:0,ly=w.nx?1:0,to=(a,c)=>g.lineTo(X+u*a+lx*c,Y+v*a+ly*c),quad=(a,b,c,d)=>{g.beginPath();to(a,c);to(b,c);to(b,d);to(a,d);g.closePath();g.fill()};
   g.fillStyle='#ffb868';g.globalAlpha=.05*k;quad(0,far,-8,8);quad(0,near+8,-7,7);
+  /* an open front door is one plain opening down to the floor, so its light starts at the step and is as wide as the gap between the two doors. Boards across it leave bands of light */
+  if(MP.front&&w.x===MP.front[0]&&w.y===MP.front[1]){const bands=w.boards>0?[[0,far*.16],[far*.34,far*.48],[far*.66,far*.8]]:[[0,far]];
+   g.fillStyle='#ffc983';for(let i=0;i<PANE.soft;i++){g.globalAlpha=.1*k;const e=i*1.4;for(const[a,b]of bands){if(w.boards>0)quad(a-13*(a>0),b-13,-11-e*.6,11+e*.6);else quad(-13,b-13-9*i,-11-e*.6,11+e*.6)}}continue}
   const mid=(near+far)/2,panes=w.boards>0?[[near,far,-8,-6],[near,far,-1,1.5],[near,far,6,7.5]]:[[near,mid-2.5,-9.5,-1.8],[near,mid-2.5,1.8,9.5],[mid+2.5,far,-9.5,-1.8],[mid+2.5,far,1.8,9.5]];
   g.fillStyle='#ffc983';for(let i=0;i<PANE.soft;i++){g.globalAlpha=(w.boards>0?.13:.14)*k;const e=i*1.1-.6;for(const[a,b,c,d]of panes)quad(a-e*1.6,b+e*1.6,c-e,d+e)}
   if(CFG.fx)for(let i=0;i<4;i++){const q=(i*.27+w.x*.13+S.t*(.01+i*.003))%1;g.globalAlpha=k*.45*Math.sin(q*PI);g.fillStyle='#ffe6b0';g.fillRect(X+u*far*q+lx*Math.sin(S.t*.6+i*2.1)*7|0,Y+v*far*q+ly*Math.sin(S.t*.6+i*2.1)*7|0,1,1)}}
- g.globalAlpha=1;if(S.sun>0){g.globalAlpha=.07*k;g.fillStyle='#ff9440';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
+ g.globalAlpha=1;if(S.sun>0||morning()&&goldDay()){g.globalAlpha=.07*k;g.fillStyle='#ff9440';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
 }
 function campLight(){
- const C=S.camp,L=HIDELIGHT,n=C.light,up=S.sun>0,day=athome()||up&&S.sun<CAMP.sunup/2;MP.notorch=day;MP.amb=day?.62:n?.2:.15;MP.tone=day&&goldDay()?DAWN:day?[1.12,1.04,.94]:DUSK;if(up)sunrise();
- MP.fires=day?L.day:[...n?L.bulb:L.candle,...n>1?L.ward:[],...n>2?L.shop:[]];MP.glows=day?[]:[['#ff8a2a',17.5,4.9,34,.3],...n?[]:[['#ffa84a',7.9,16.6,28,.3]]];LIGHTS=[];
+ const C=S.camp,L=HIDELIGHT,n=C.light,day=morning(),lamps=d=>{MP.fires=d?L.day:[...n?L.bulb:L.candle,...n>1?L.ward:[],...n>2?L.shop:[]];MP.glows=d?[]:[['#ff8a2a',17.5,4.9,34,.3],...n?[]:[['#ffa84a',7.9,16.6,28,.3]]];LIGHTS=[]};
+ MP.notorch=day;MP.mix=day?1:0;MP.amb=day?.62:n?.2:.15;MP.tone=day&&goldDay()?DAWN:day?[1.12,1.04,.94]:DUSK;DAYMAP=null;
+ if(S.sun>0){lamps(true);DAYMAP=light(1)}lamps(day);if(S.sun>0)sunrise();
 }
+/* the lamps on the light map. While the sun comes up, those of the night fade into the daylight */
+let DAYMAP=null;
+function lampLight(p,ox,oy){const m=S.camp&&MP.hide&&DAYMAP&&S.sun>0?MP.mix:0;lg.globalAlpha=1-m;lg.drawImage(light(p),-ox/4,-oy/4);if(m>0){lg.globalAlpha=m;lg.drawImage(DAYMAP,-ox/4,-oy/4)}lg.globalAlpha=1}
 const homePerson=(i,x,y,w,sit)=>{const f=S.camp.folk[i],W=w||{nx:0,ny:-1},q=person(sit?1:0,FOLK[i].n,FOLK[i].v,y*COLS+x,W,0);q.id=i;q.max=fullOf(f);q.hp=clamp(f.hp,1,q.max);q.w=w;q.down=0;q.up=0;return q};
 const fullOf=f=>f.c.glass?60:100+25*(f.c.hearty||0)+(f===S.camp.folk[SOL]?25:0);
 /* the others, at their places. In an attack everybody who can stand holds a window: the two by the lobby first, then one each in the rooms with light */

@@ -21,7 +21,10 @@ function people(k,f,fr,L,hat,o){
   for(let y=Math.max(0,Math.ceil(b));y<=Math.min(H-1,d);y++)for(let x=Math.max(0,Math.ceil(a));x<=Math.min(W-1,c);x++){let B=-1,l=0;
    for(let i=0;i<p.length-1;i++){const s=p[i],e=p[i+1],u=e[0]-s[0],v=e[1]-s[1],t=clamp(((x-s[0])*u+(y-s[1])*v)/(u*u+v*v||1),0,1),X=x-s[0]-u*t,Y=y-s[1]-v*t,r=s[2]+(e[2]-s[2])*t,g=r-Math.sqrt(X*X+Y*Y);if(g>B){B=g;l=-(X*.75+Y*.55)/r}}
    if(B>=0)m.push(y*W+x,l*.55)}put(m,q,id,sep)};
+ /* the elbow or knee between two points. bend 1: an elbow of somebody who faces right goes back when the arm hangs and down when it reaches out, never the other way */
  const joint=(a,b,len,bend)=>{const x=b[0]-a[0],y=b[1]-a[1],d=hyp(x,y)||1,h=Math.sqrt(Math.max(0,len*len/4-d*d/4))*bend;return[(a[0]+b[0])/2-y/d*h,(a[1]+b[1])/2+x/d*h]};
+ /* a runner's hands: up in front of the chest, then back beside the hip */
+ const swing=(x,y,q)=>q>0?[x+q*7,y+4-q*3]:[x+q*4,y+6];
  const glove=D.glove||L.glove||S,arm=(s,h,bend,q,id,len=11)=>{const e=joint(s,h,len,bend),r=her?-.2:0;limb([[...s,2+r],[...e,1.7+r]],q,id);limb([[...e,1.5+r],[...h,1.2]],D.long?q:S,id+1,0);limb([[...h,1.6],[h[0],h[1]+.01,1.6]],glove,id+1,0)};
  const dot=(x,y,q,id=21)=>{const i=Math.round(y)*W+Math.round(x);C[i]=rgbOf(q);T[i]=0;P[i]=id};
  /* how the weight moves */
@@ -37,8 +40,8 @@ function people(k,f,fr,L,hat,o){
  /* arms that pass behind the body */
  const slv=sleeveOf(k,L),sh=oy+14+b+G.hunch*.4,u=still?0:si;
  if(!o.bare){
-  if(f===2){const sx=mid+lean*.7+.5;if(sprint)arm([sx,sh],[sx-co*8,sh+4-Math.abs(co)*2],co>0?-1:1,shade(slv,.7),30);else if(z)arm([sx+1,sh],pose==='hit'?[sx-3,sh-5]:[sx+4+6*G.reach[1],sh+(1-G.reach[1])*8-u],1,shade(slv,.7),30);else if(!pose&&!o.gun)arm([sx,sh],[sx+1-(still?0:co*3.5),sh+7.5-(still?0:Math.abs(co))],-1,shade(slv,.7),30)}
-  if(f===1&&!o.gun)for(const s of[-1,1]){if(o.point&&s>0)continue;const r=G.reach[s<0?0:1];if(z)arm([mid+s*5,sh],[mid+s*(6.5+(1-r)*1.4),sh+(r>.7?-3:7)+s*u],s,slv,30+(s+1)*2,r>.7?10:9);else arm([mid+s*5,sh],[mid+s*6.6,sh+7+s*u*1.4],s,slv,30+(s+1)*2,9)}}
+  if(f===2){const sx=mid+lean*.7+.5;if(sprint)arm([sx,sh],swing(sx,sh,-co),1,shade(slv,.7),30);else if(z)arm([sx+1,sh],pose==='hit'?[sx-3,sh-5]:[sx+4+6*G.reach[1],sh+(1-G.reach[1])*8-u],1,shade(slv,.7),30);else if(!pose&&!o.gun)arm([sx,sh],[sx+1-(still?0:co*3.5),sh+7.5-(still?0:Math.abs(co))],1,shade(slv,.7),30,9.2)}
+  if(f===1&&!o.gun)for(const s of[-1,1]){if(o.point&&s>0)continue;const r=G.reach[s<0?0:1];if(z)arm([mid+s*5,sh],[mid+s*(6.5+(1-r)*1.4),sh+(r>.7?-3:7)+s*u],r>.7?s:-s,slv,30+(s+1)*2,r>.7?10:8);else arm([mid+s*5,sh],[mid+s*6.6,sh+7+s*u*1.4],-s,slv,30+(s+1)*2,7.9)}}
  /* the body: shoulders, ribs, waist, hips. It turns a little with each step */
  const long=D.hem||(L.cut==='Raincoat'?12.6:9.6),m=[],cx=y=>mid+(f===2?lean*(1-y/9)*.9:0),tw=still||f===2?0:u*.5;
  for(let y=0;y<long;y++){const i=Math.min(9,y),hw=(f===2?[3,4.2,4.7,4.8,4.7,4.5,4.3,4.2,4.4,4.6]:[4.2,5.6,6,5.9,5.7,5.4,5.1,4.9,5,5.2])[i]*(her?y>3&&y<8?.84:.92:1)+dw*.6+(y>9?(y-9)*(D.flare||.35):0),c=cx(y)+(y<4?tw:0);
@@ -69,9 +72,9 @@ function people(k,f,fr,L,hat,o){
   if(f===0&&!o.gun)for(const s of[-1,1]){const r=G.reach[s<0?0:1],X=mid+s*(5.2+dw*.4),id=20+(s+1)*2;
    if(pose==='lie')arm([X,sh],[X+s*6,sh+(s<0?-4:4)],s,slv,id,9);else if(pose==='hit')arm([X,sh],[X+s*4.5,sh-(s<0?4:-2)],s,slv,id,10);
    else if(z){const h=[mid+s*(r>.7?7.6:7.2),sh+(r>.7?6:sprint?5:9)+s*u*(sprint?4:1)];arm([X+s*.4,sh],h,-s,slv,id,r>.7?7:9);if(r>.7){/* a hand held out toward you */limb([[h[0],h[1],2.3],[h[0]+.1,h[1]+1,2.1]],D.glove||Sl,id+1);for(let i=-1;i<2;i++)dot(h[0]+i*2-.5,h[1]+3,D.glove||S)}}
-   else arm([X,sh],[mid+s*6.6,sh+7.5+s*u*1.3],-s,slv,id,8.5)}
-  if(f===2){const sx=mid+lean*.7-1;if(pose==='hit')arm([sx,sh],[sx+3,sh-7],1,slv,20);else if(sprint)arm([sx,sh],[sx+co*8+1,sh+4-Math.abs(co)*2],co<0?-1:1,slv,20);else if(z){const r=G.reach[0],h=[sx+4+7*r,sh+(1-r)*8+u];arm([sx,sh],h,1,slv,20,12);if(r>.6)for(let i=0;i<3;i++)dot(h[0]+2,h[1]-1.5+i*1.5,D.glove||Sl);if(!D.long)dot(h[0]-3,h[1],blood)}
-   else if(!o.gun&&!o.point)arm([sx,sh],[sx+(still?0:co*3.5)+1,sh+7.5-(still?0:Math.abs(co))],-1,slv,20)}}
+   else arm([X,sh],[mid+s*6.6,sh+7.5+s*u*1.3],-s,slv,id,8)}
+  if(f===2){const sx=mid+lean*.7-1;if(pose==='hit')arm([sx,sh],[sx+3,sh-7],1,slv,20);else if(sprint)arm([sx,sh],swing(sx,sh,co),1,slv,20);else if(z){const r=G.reach[0],h=[sx+4+7*r,sh+(1-r)*8+u];arm([sx,sh],h,1,slv,20,12);if(r>.6)for(let i=0;i<3;i++)dot(h[0]+2,h[1]-1.5+i*1.5,D.glove||Sl);if(!D.long)dot(h[0]-3,h[1],blood)}
+   else if(!o.gun&&!o.point)arm([sx,sh],[sx+(still?0:co*3.5)+1,sh+7.5-(still?0:Math.abs(co))],1,slv,20,9.2)}}
  /* to a picture: five tones, a dark outline, light from above and shade toward the feet */
  const c=mkc(W,H),q=c.getContext('2d'),I=q.createImageData(W,H),d=I.data;
  for(let y=0,i=0;y<H;y++){const t=y/H,up=t<.1?.2:t<.42?.2*(.42-t)/.32:0,dn=t>.55?.44*(t-.55)/.45:0;for(let x=0;x<W;x++,i++){let v=C[i];
@@ -111,7 +114,7 @@ const flipped=(g,c,x,y,on)=>{if(on){g.save();g.translate(x,0);g.scale(-1,1);g.dr
 function holdGun(g,x,y,a,f,flip,L,id,mods,by=0,kick=0){
  const A=a*TAU/16,C=Math.cos(A),D=Math.sin(A),k=kick?-2:0,X=x+(f===2?flip?-2:2:0)+Math.round(C*k),Y=y-12+by+Math.round(D*k)-(kick?1:0),t=c=>[shade(c,.62),c,shade(c,1.25)],s=sleeve(L),top=t(s),skin=t(L.skin),far=['pistol','magnum','nail'].includes(id)?2:9,
   sy=y-17+by,sh=f===2?[[x+(flip?1:-1),sy],[x+(flip?-2:2),sy]]:[[x-5,sy],[x+5,sy]],own=f===2?0:C>=0?0:1;
- const one=(s0,h)=>{const u=h[0]-s0[0],v=h[1]-s0[1],d=hyp(u,v)||1,q=Math.sqrt(Math.max(0,30-d*d/4))*(f<2?s0[0]<=x?1:-1:flip?-1:1),e=[s0[0]+u*.5-v/d*q,s0[1]+v*.5+u/d*q],p=[[s0[0],s0[1],4],[e[0],e[1],3,top],[h[0],h[1],3,L.cut==='Tank top'?skin:top]];
+ const one=(s0,h)=>{const u=h[0]-s0[0],v=h[1]-s0[1],d=hyp(u,v)||1,q=Math.sqrt(Math.max(0,30-d*d/4))*(f<2?(s0[0]<=x?1:-1)*(v<-Math.abs(u)?-1:1):flip?-1:1),e=[s0[0]+u*.5-v/d*q,s0[1]+v*.5+u/d*q],p=[[s0[0],s0[1],4],[e[0],e[1],3,top],[h[0],h[1],3,L.cut==='Tank top'?skin:top]];
   armBits(g,p,true);armBits(g,p,false);const i=Math.round(h[0]),j=Math.round(h[1]);g.fillStyle=CLAWINK;g.fillRect(i-2,j-2,5,5);g.fillStyle=skin[1];g.fillRect(i-1,j-1,3,3);g.fillStyle=skin[2];g.fillRect(i-1,j-1,2,1)};
  one(sh[1-own],[X+C*far,Y+D*far+1]);g.drawImage(gunAt(id,a,mods),X-28,Y-28);one(sh[own],[X+C*1.5,Y+D*1.5+1]);
 }

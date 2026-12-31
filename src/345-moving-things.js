@@ -66,4 +66,4 @@ function drawMoving(ox,oy,on){
  g.restore();g.globalAlpha=1}
 /* fire throws a light that comes and goes. L adds to the light map */
 const FIRELIGHT={'#ff9a3a':1,'#ff7a2a':1,'#ff8a2a':1,'#ffa84a':1};
-function fireLight(cut){if(REDUCE.matches)return;let i=0;for(const[q,x,y,r,a]of MP.glows)if(FIRELIGHT[q]){i++;cut(x*TS,y*TS,r*1.4,Math.min(.4,a*.9)*flicker(S.t,i),q)}}
+function fireLight(cut){if(REDUCE.matches)return;let i=0;const f=MP.hide?1-(MP.mix||0):1;for(const[q,x,y,r,a]of MP.glows)if(FIRELIGHT[q]){i++;cut(x*TS,y*TS,r*1.4,Math.min(.4,a*.9)*flicker(S.t,i)*f,q)}}

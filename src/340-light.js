@@ -11,13 +11,13 @@ function lampArt(x,y,r,col){const n=Math.ceil(r/2)+2,c=mkc(n,n),q=c.getContext('
 const BEAM=(()=>{const c=mkc(96,96),q=c.getContext('2d');q.translate(48,48);for(let i=0;i<9;i++){const w=.16+i*.055;q.save();q.beginPath();q.moveTo(-3,0);q.lineTo(60*Math.cos(w),-60*Math.sin(w));q.lineTo(60,0);q.lineTo(60*Math.cos(w),60*Math.sin(w));q.closePath();q.clip();q.globalAlpha=.14;q.drawImage(tint('#fff0cf'),-48,-48,96,96);q.restore()}return c})();
 let beamA=0;
 function torch(ox,oy){
- const p=S.p,x=p.x,y=p.y-6,m=S.muz>0,a=p.ang,lit=(q,X,Y,r,al)=>{lg.globalAlpha=al;lg.drawImage(tint(q),(X-ox-r)/4,(Y-oy-r)/4,r/2,r/2)};
+ const p=S.p,x=p.x,y=p.y-6,m=S.muz>0,a=p.ang,f=MP.hide?1-(MP.mix||0):1/* it fades at sunrise */,lit=(q,X,Y,r,al)=>{lg.globalAlpha=al*f;lg.drawImage(tint(q),(X-ox-r)/4,(Y-oy-r)/4,r/2,r/2)};
  if(!CFG.fx){lit('#ffeed2',x,y,m?128:110,.9);return}
  beamA+=Math.atan2(Math.sin(a-beamA),Math.cos(a-beamA))*.22;
  lit('#ffe6c4',x,y,58,.3);
  lg.save();reach(lg,x,y,196,ox/4,oy/4);lg.clip();lit('#ffe9cc',x,y,118,.42);
  if(m)lit('#ffc27a',x+Math.cos(a)*22,y+Math.sin(a)*22,110,.34);
- lg.globalAlpha=.62;lg.translate((x-ox)/4,(y-oy)/4);lg.rotate(beamA);lg.drawImage(BEAM,-48,-48);lg.restore();
+ lg.globalAlpha=.62*f;lg.translate((x-ox)/4,(y-oy)/4);lg.rotate(beamA);lg.drawImage(BEAM,-48,-48);lg.restore();
 }
 /* long shadows that point away from your torch, laid down before anyone is drawn */
 const CAST=(()=>{const c=mkc(20,44),q=c.getContext('2d'),d=q.createLinearGradient(0,0,0,44);d.addColorStop(0,'rgba(4,4,12,.62)');d.addColorStop(1,'rgba(4,4,12,0)');q.fillStyle=d;q.beginPath();q.moveTo(5,0);q.lineTo(15,0);q.lineTo(20,44);q.lineTo(0,44);q.fill();return c})();
