@@ -1,3 +1,5 @@
 out/
 node_modules/
 __pycache__/
+# pictures from a test that was run by hand. The icons and the preview are already tracked
+/*.png
