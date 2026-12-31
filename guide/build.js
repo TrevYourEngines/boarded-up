@@ -13,9 +13,11 @@ const jobs=[measure(b,URL),shots.maps(b,URL,save),shots.dawn(b,URL,save),shots.h
 const J=(n,v)=>`const ${n}=${JSON.stringify(v)};\n`;
 fs.writeFileSync(path.join(OUT,'data.js'),'// made by guide/build.js. Do not edit\n'+J('GAME',data)+J('DPS',dps)+J('PLANS',plans)+J('RULES',sections(read('docs/design.md')))+['floors','guns','daybreak','art'].map(f=>read(`guide/texts/${f}.js`)).join('')+read('src/042-gun-parts.js'));
 fs.copyFileSync(path.join(ROOT,'guide','page.html'),path.join(OUT,'index.html'));made.add('index.html').add('data.js');
+/* the files are compared by what was made, not by the kept copies, because some places add a note inside a picture */
+const sums=Object.fromEntries([...made].sort().map(f=>[f,require('crypto').createHash('sha256').update(fs.readFileSync(path.join(OUT,f))).digest('hex')]));fs.writeFileSync(path.join(OUT,'made.json'),JSON.stringify(sums));
 /* pictures the page asks for: made now, or kept from the last time */
 const src=read('guide/page.html')+read('guide/texts/art.js'),want=new Set([...src.matchAll(/img\/([\w-]+\.\w+)/g)].map(m=>'img/'+m[1]).concat([...read('guide/texts/art.js').matchAll(/(?:now|old):'([\w-]+)'/g)].map(m=>`img/${m[1]}.jpg`)));
 if(LAST){for(const f of fs.readdirSync(path.join(LAST,'img')))if(!made.has('img/'+f))fs.copyFileSync(path.join(LAST,'img',f),path.join(OUT,'img',f));
- const same=f=>{const o=path.join(LAST,f);return fs.existsSync(o)&&fs.readFileSync(o).equals(fs.readFileSync(path.join(OUT,f)))};console.log('changed since the last time:\n'+[...made].filter(f=>!same(f)).join('\n'))}
+ const was=fs.existsSync(path.join(LAST,'made.json'))?JSON.parse(fs.readFileSync(path.join(LAST,'made.json'),'utf8')):{},same=f=>was[f]===sums[f];console.log('changed since the last time:\n'+[...made].filter(f=>!same(f)).join('\n'))}
 const gone=[...want].filter(f=>!fs.existsSync(path.join(OUT,f)));if(gone.length)console.log((LAST?'missing':'not made here, kept with the published guide')+': '+gone.length+' pictures'+(LAST?'\n'+gone.join('\n'):''));
 console.log('guide for '+VERSION+' in out/guide/')})().catch(e=>{console.error(e);process.exit(1)});

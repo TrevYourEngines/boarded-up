@@ -166,7 +166,7 @@ Run it alone with the same `SEED`. If it fails again, find out why: either the g
 A private page with pictures, numbers and rules, for looking at while the game is designed. It is built from the game, so nothing in it is kept up by hand that the game or `docs/` already says.
 
 - `node guide/build.js` makes it in `out/guide/` in about half a minute. Floor names, radio lines, prices, health, cards, damage by distance, blueprints, maps, gun pictures and Daybreak's pictures come from the game, and the rules from `design.md`. `--play` also retakes the play views of the 30 floors, which come out different every time.
-- `node guide/build.js --last <folder>` compares it with the guide as last published, copies over the older pictures that aren't made here, and lists the files to publish. Those pictures (before and after, the art sheet) are kept with the published guide, not in the repository.
+- `node guide/build.js --last <folder>` compares it with the guide as last published, copies over the older pictures that aren't made here, and lists the files to publish. It knows them by `made.json`, so keep that with the copy, but don't publish it. Those pictures (before and after, the art sheet) are kept with the published guide, not in the repository.
 - `node guide/check.js` opens every view at four sizes after a build. Run it before publishing.
 - Refresh the guide after a release that changes how something looks, a number or a rule. Skip it for fixes.
 - What the game can't say about itself is in `guide/texts/`: a line on each floor, a line on each gun, and the art sheet. When art is approved, add the piece to `guide/texts/art.js` with the version it replaced. When an idea is turned down, put it under "Tried and turned down" in `design.md`.
