@@ -48,6 +48,10 @@ Floors 16 to 20 tell one story, so they always come in the same order, on later 
 
 `water()` in `src/090-map-woods.js` paints a creek in the layers of `RIVERBED`, and `spring()` the place where one begins. `findCreeks()` in `src/345-moving-things.js` finds open water by its color, bluer than red by more than 15, so keep any new water color that way. `turf()` is the grass, for the woods and every lawn.
 
+## In the earth around the basements
+
+`src/096-underground.js` draws what lies outside the walls of the hotel's floors below the lobby. `MP.sub` is how deep a floor is, 1 to 9, and picks the soil, the finds in `LOSTIN` and how wet it all is. The storm drain is on the left and the water mains are on the right on every floor, also on the mirrored ones, so `underground()` draws in real map coordinates and never turns with `flip`. `buriedAt()` says whether a thing fits in the ground without touching a wall or a hole the dead come out of.
+
 ## The yard around Daybreak's house
 
 `src/118-hideout-yard.js` draws the yard. `yard()` paints it once with the room, and keeps the ground 40 pixels out from every window clear, because zombies stand there. `sunMap()` works out once where the low sun reaches, from the house's tiles, `YARDTREES`, `SHEDAT` and `VANAT`, so a new tall thing needs an entry there to throw a shadow. `sunYard()` adds the sun to the light map and `sunAir()` shows its shafts. The map's margin on the right and at the bottom is wider than the others: add columns and rows only there, because everything else in the house is counted from the top left.

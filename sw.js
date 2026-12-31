@@ -1,6 +1,6 @@
 /* Keeps a copy of the game in the browser, so the website opens with no signal. build.py fills in the hash of index.html, so each
    build is a new worker. A visit plays the saved copy at once and fetches a newer one behind it, for the next visit. */
-const HASH='4ef802c8d8fe253f0c44bc95457c72dcb06d85ae2e206ce3e47bba141131b56c',PRE='boarded-up-',CACHE=PRE+HASH,ROOT=new URL('./',self.location).href;
+const HASH='8075335a390e16955d234de78b1144eb0e6a21399d505ccc219c07ea3f9c64d1',PRE='boarded-up-',CACHE=PRE+HASH,ROOT=new URL('./',self.location).href;
 const hex=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const r=await fetch(ROOT,{cache:'reload'}),body=await r.arrayBuffer();

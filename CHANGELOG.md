@@ -2,6 +2,14 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.52.0 - 2026-12-31
+
+The hotel's basements and the flooded floors lie in real ground, not in black.
+
+- The walls stand on rough stone, with earth around them. Roots reach down to the first two floors, bricks, pots and bones lie in the clay below, and from floor 6 the ground is wet.
+- An old brick storm drain runs along the left side of every floor, and two iron water mains along the right. The deeper you go, the more of the drain has fallen in.
+- Only the drawing changed. Rooms, windows and zombies are the same.
+
 ## 1.51.1 - 2026-12-31
 
 A full pack in Daybreak shows what you found, and you can change your mind.

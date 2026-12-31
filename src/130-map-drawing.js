@@ -34,7 +34,7 @@ function buildMap(power){
  const turned=fn=>{if(!MP.flip)return fn();g.save();g.translate(MW,0);g.scale(-1,1);fn();g.restore()};
  slantBase(K,SL,ground);
  /* what runs on outside the walls: a railway, or a zombie's tunnel */
- if(MP.outside||MP.under){g.save();g.beginPath();for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(at(x,y)===',')g.rect(x*TS,y*TS,TS,TS);g.clip();if(MP.under)for(const w of WINS)if(!isPit(w))burrow(K,w);if(MP.outside)turned(()=>MP.outside(K));g.restore()}
+ if(MP.outside||MP.under){g.save();g.beginPath();for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(at(x,y)===',')g.rect(x*TS,y*TS,TS,TS);g.clip();if(MP.sub)underground(K);if(MP.under)for(const w of WINS)if(!isPit(w))burrow(K,w);if(MP.outside)turned(()=>MP.outside(K));g.restore()}
  const inside=(fn)=>{g.save();g.beginPath();for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const q=at(x,y);if(isFloor(q)||q==='o'||q==='O')g.rect(x*TS,y*TS,TS,TS)}for(const q of SL)for(const f of slantFloor(q))g.rect(...f);g.clip();fn();g.restore()};
  /* floor markings, all flat, so nobody walks through anything solid */
  inside(()=>{
