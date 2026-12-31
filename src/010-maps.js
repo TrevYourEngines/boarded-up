@@ -69,7 +69,7 @@ function loadMap(k,wide){
  BOXES=ITEMS.filter(i=>i.c==='X').sort((a,b)=>MP.box?b.y-a.y:a.y-b.y);
  /* which rooms each door and each staircase joins */
  JOIN=Object.values(DOORS).map(d=>{const s=new Set();for(const t of d.t)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const c=at(t.x+a,t.y+b);if(isFloor(c)&&!isDoor(c))s.add(roomOf(t.x+a,t.y+b))}return[d.k,...s]});
- LINKS=MP.links.map(([x,y,w,X,Y,d])=>{for(let i=0;i<w;i++){const a=y*COLS+x+i,b=Y*COLS+X+i;LINK[a]=b;(BACK[b]=BACK[b]||[]).push(a)}JOIN.push(['',roomOf(x,y),roomOf(X,Y)]);return{x:(x+w/2)*TS,y:y*TS+12,X:(X+w/2)*TS,Y:Y*TS+12,d,f:floorAt(y*TS)}});
+ LINKS=MP.links.map(([x,y,w,X,Y,d])=>{for(let i=0;i<w;i++){const a=y*COLS+x+i,b=Y*COLS+X+i;LINK[a]=b;(BACK[b]=BACK[b]||[]).push(a)}JOIN.push(['',roomOf(x,y),roomOf(X,Y)]);return{x:(x+w/2)*TS,y:y*TS+12,X:(X+w/2)*TS,Y:Y*TS+12,d,top:(d>0?y:y-1)*TS,f:floorAt(y*TS)}});
  TREEAT={x:MP.tree[0]*TS,y:MP.tree[1]*TS,tree:1};rackPins();
 }
 /* where to look for something: the thing itself, or the best stairs when it is on another floor */

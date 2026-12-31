@@ -35,7 +35,7 @@ function hurtZ(z,d,o={}){
 }
 function killZ(z,o={}){
  z.dead=true;S.kills++;countKill(o);if(S.log){const q=row();if(q){q[6]++;if(S.still>.6)q[5]++}}if(z.k==='boss')bossDown(z);if(has('drain')&&S.kills%10===0)heal(10);if(CFG.blood||z.k==='hound')stain(z.x,z.y,z.k==='hound'?5:6+ri(4),z.k==='hound'?'#2a1a12':'#3a1614');burst(z.x,z.y,12,8,z.k==='hound'?EMBER:gore(BLOOD2),60);
- const c=z.k==='boss'?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y,k:z.k,v:z.v,b:buildOf(z),f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
+ const c=z.k==='boss'?null:grab(FXP.co);if(c)Object.assign(c,{x:z.x,y:z.y-(z.dip?z.hop:0),dip:z.dip,k:z.k,v:z.v,b:buildOf(z),f:z.face,fl:z.flip,dir:o.a===undefined?(rnd()<.5?1:-1):Math.cos(o.a)<0?-1:1,sl:o.a===undefined?0:Math.min(26,(o.kb||20)*.16),a:o.a||0,t:2.4,l:2.4});
  if(o.free)return;if(S.M.deep){const c=S.camp?0:z.k==='boss'?60:z.poor?0:CASH;if(c)S.points+=c;S.earned+=c;if(c)float(z.x,z.y-26,'+$'+c)}pay((o.pay?10:0)+60,z.x,z.y);if(has('arc')&&!(o.arc>3))spark(z,o);sfx('groan',250);
  const at0=tile(z.x,z.y),inside=!WALK[at0]&&FLOW[at0]>=0;if(LINK[at0]>=0)for(const l of LINKS)if(l.f===floorAt(z.y)&&Math.abs(l.x-z.x)<48)z.y+=l.d*TS; // never drop a prize on the stairs
  if(S.M.deep)return;
@@ -72,7 +72,7 @@ function stepZ(z,dt){
   z.t-=dt;if(z.t<=0){z.t=1;if(w.boards===6&&has('wire')){burst(z.x,z.y,14,8,['#9fe8ff','#ffffff'],70);hurtZ(z,z.max/2,{arc:9,pay:true})}w.boards--;w.fix=0;sfx('rip',90);if(w.boards===0&&has('nail'))windowBlast(w);burst(w.cx,w.cy,8,5,['#8f6a42','#5a4632'],50)}return}
  if(z.st==='climb'){z.t-=dt;const q=1-Math.max(0,z.t)/.8;z.anim+=dt*6;z.x=z.ox+(w.cx+w.nx*TS-z.ox)*q;z.y=z.oy+(w.cy+w.ny*TS-z.oy)*q;if(z.t<=0){z.st='hunt';z.hop=0;if(S.job&&S.job.live){burst(z.x,z.y,14,8,['#9fe8ff','#ffffff'],70);z.stun=.8;hurtZ(z,z.max/2,{arc:9,pay:true})}if(has('cut'))z.limp=6}else z.hop=Math.sin(q*PI)*7;return}
  /* hunting. Take the stairs when that is the shorter way */
- {const i=tile(z.x,z.y),j=LINK[i];if(j>=0&&FLOW[j]>=0&&FLOW[j]<FLOW[i]){travel(z,i);z.stuck=0;z.kx=z.ky=0;resolve(z);return}}
+ if(useStairs(z,dt))return;
  if(z.loot)return runAway(z,dt);
  const dx=p.x-z.x,dy=p.y-z.y,d=hyp(dx,dy)||1,sp=S.M.cards?z.sp*pace(z,dt):isWet(z)?z.sp*.8:z.sp;if(z.dead)return;
  if(z.k==='boss'&&z.b===3)return creature(z,dt);

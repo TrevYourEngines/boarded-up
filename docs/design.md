@@ -33,6 +33,7 @@ These are the choices behind the game. Change them on purpose, not by accident.
 - It has one map for each place Night shift goes through. All five work the same way: loops, doors you buy as you go, and no dead ends. A map gets more than one floor only where the place calls for it, so the hotel has two and the tower three.
 - Each map after the hotel has one mild hazard, and the power tames it. The hazard must not make a map harder than the hotel: check with `tests/holdsim.js`.
 - Leave out what only makes it harder: no spitters, no bosses, and boards go up even while you shoot.
+- Zombies are seen on the stairs for the whole flight, and can be shot there. Nothing may appear next to you out of nowhere. With bots it changed nothing: the hotel and the tower end at the same round as before.
 
 ## Attachments
 

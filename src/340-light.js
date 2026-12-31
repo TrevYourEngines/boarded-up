@@ -23,7 +23,7 @@ function torch(ox,oy){
 const CAST=(()=>{const c=mkc(20,44),q=c.getContext('2d'),d=q.createLinearGradient(0,0,0,44);d.addColorStop(0,'rgba(4,4,12,.62)');d.addColorStop(1,'rgba(4,4,12,0)');q.fillStyle=d;q.beginPath();q.moveTo(5,0);q.lineTo(15,0);q.lineTo(20,44);q.lineTo(0,44);q.fill();return c})();
 function castShadows(ox,oy){
  if(!CFG.fx)return;const p=S.p;
- for(const z of S.z){if(z.st!=='hunt'||z.under||z.dead)continue;const dx=z.x-p.x,dy=z.y-p.y,d=hyp(dx,dy);if(d<14||d>165)continue;
+ for(const z of S.z){if(z.st!=='hunt'||z.under||z.dead||z.dip)continue;const dx=z.x-p.x,dy=z.y-p.y,d=hyp(dx,dy);if(d<14||d>165)continue;
   const b=z.k==='boss'?1.8:1,X=z.x-ox,Y=z.y-oy;if(X<-40||X>VW+40||Y<-40||Y>VH+40)continue;
   g.save();g.globalAlpha=Math.min(1,(165-d)/70);g.translate(X,Y-1);g.rotate(Math.atan2(dy,dx)-PI/2);g.drawImage(CAST,-9*b,0,18*b,(20+d*.16)*b);g.restore()}
  g.globalAlpha=1;

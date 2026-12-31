@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.50.1 - 2026-12-31
+
+- Holdout: zombies walk up and down the stairs in the hotel and the tower, instead of popping out past the end of them. Coming up, you see the head first. Coming down, you see the legs first.
+- You can shoot them on the stairs, and they need a moment longer to reach you.
+
 ## 1.50.0 - 2026-12-31
 
 - Daybreak: a survivor on a trip is hard to miss now. The floor's title says that somebody is alive there, and a blue mark with their name shows where they are the whole time, at the edge of the screen or over their head. It turns red while they are being hurt.
