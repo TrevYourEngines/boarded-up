@@ -58,7 +58,8 @@ function card(k){const c=CARDS[k];if(k==='gun')return[c[0],GUNS[S.roll.gun].n,GU
  if(k==='up')return[c[0],c[1],'One gun does 2.2 times the damage and gets a bigger magazine.',c[3]];
  if(k==='free'){const p=PERK[S.roll.perk];return[c[0],p.n,p.d+', for the rest of the run.',c[3]]}
  if(has('molo')&&k==='bang')return[c[0],'Bigger fires','The fire from a Molotov reaches 50% farther.',c[3]];if(has('molo')&&k==='pack')return[c[0],'Bottle belt',c[2].replace('grenade','Molotov'),c[3]]; if(k==='sight'){const l=sightNames(),n=l.length===1?l[0]:c[1],q=GUNS[(S.guns.find(w=>takes(w,k))||S.guns[0]).id].sights||[];
-  return[c[0],n,(n===q[1]?`Replaces the ${q[0].toLowerCase()} on one gun. It shoots another 30% farther and gets 5% more headshots.`:c[2]+(n===q[0]?` ${q[1]==='ACOG'?'An':'A'} ${q[1]==='ACOG'?q[1]:q[1].toLowerCase()} can replace it later.`:''))+aimNote(k),n===q[1]?ACOGLYPH:c[3]]}
+  return[c[0],n,(n===q[1]?`Replaces the ${q[0].toLowerCase()} on one gun. It shoots another 30% farther and gets 5% more headshots.`:c[2]+(n===q[0]?` ${q[1]==='ACOG'?'An':'A'} ${q[1]==='ACOG'?q[1]:q[1].toLowerCase()} can replace it later.`:''))+(n===q[1]&&aimNote(k)?' Auto aim never misses.':aimNote(k)),n===q[1]?ACOGLYPH:c[3]]}
+ if(k==='grip'&&byHand())return[c[0],c[1],'One gun\'s shots spread half as wide and it fires 10% faster. If it\'s already accurate, it fires 25% faster instead.',c[3]];
  return aimNote(k)?[c[0],c[1],c[2]+aimNote(k),c[3]]:c}
 const GUNPOOL=[['bolt','semi','pump','magnum'],['pump','smg','ar','nail'],['ar','auto','lmg','arc']];
 /* a new gun takes the pistol's place first, then the gun in your hands */

@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.48.0 - 2026-12-31
+
+Auto aim is a little weaker, and each attachment now helps your aim in its own way.
+
+- Auto aim has to turn the gun to a new zombie, at one and a half turns a second. One right behind you costs a third of a second, where it used to cost nothing. The wait to lock on starts once the zombie is in your torch beam.
+- Steady grip: auto aim turns 50% faster. With twin sticks or a mouse, the gun fires 10% faster instead. It still halves the spread, or makes an accurate gun fire 15% faster.
+- Sights: the first still halves auto aim's wait and misses. The second one on a long gun now ends both.
+- Steady grip and Headhunter no longer shorten the wait or prevent misses. Headhunter is all about headshots.
+- Twin sticks and the mouse still aim right away and never miss by themselves.
+
 ## 1.47.1 - 2026-12-31
 
 - The pistol's ejection port is bigger again, square, and sits near the middle of the slide.

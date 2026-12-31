@@ -21,7 +21,7 @@ function buyMod(k,i){
 }
 const PITCH={ext:'Holds 50% more bullets',dmag:'Each 2nd reload 3x as fast',grip:'Spread -50%',sight:'Range +30%, headshots +5%',crit:'Headshots +10%'};
 /* one line for the shop: what this attachment does for this gun */
-const pitch=(w,k)=>(k==='grip'&&GUNS[w.id].steady?'Fires 15% faster':k==='sight'&&mod(w,k)>0&&GUNS[w.id].sights?'Another 30% range, headshots +5%':PITCH[k])+aimShort(k)+'.';
+const pitch=(w,k)=>(k==='grip'&&GUNS[w.id].steady?`Fires ${byHand()?25:15}% faster`:k==='grip'&&byHand()?'Spread -50%, fires 10% faster':k==='sight'&&mod(w,k)>0&&GUNS[w.id].sights?'Another 30% range, headshots +5%':PITCH[k])+aimShort(k,mod(w,k)>0)+'.';
 const nextIcon=(w,k)=>k==='sight'&&mod(w,k)>0&&GUNS[w.id].sights?glyph(ACOGLYPH):icon(k);
 /* you choose the gun first, so an attachment that doesn't suit it can't push you into paying for the other one.
    The price is beside the name, and a line under it says why you can't have one */

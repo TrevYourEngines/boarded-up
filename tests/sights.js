@@ -17,7 +17,7 @@ v=await p.evaluate(()=>{const G=__game,w=(id,n)=>({id,mag:5,m:n?{sight:n}:{}}),t
  floor([w('smg',2)]);o.dice=[+(G.rangeOf(G.GUNS.smg)/24).toFixed(2),G.takes(G.S.guns[0],'sight')];
  G.CFG.mode='classic';G.play();o.hold=[0,1].map(n=>G.modCost('sight',w('ar',n)));G.CFG.mode='night';return o});
 ok('card names',/^Holo sight\|/.test(v.cards[0])&&/^ACOG\|Replaces/.test(v.cards[1])&&/^Sight\|/.test(v.cards[2])&&!/ACOG/.test(v.cards[2])&&/^Sight\|/.test(v.cards[3]),v.cards);ok('the Bolt Rifle gets bigger scopes',/^Scope\|.*A long scope can/.test(v.bolt[0])&&/^Long scope\|Replaces the scope/.test(v.bolt[1]),v.bolt);
-ok('an ACOG costs half as much again',Math.abs(v.price[1]/v.price[0]-1.5)<.03&&v.hold.join()==='1500,2250',v);ok('auto aim',Math.abs(v.miss[1]/v.miss[0]-.5)<.01&&Math.abs(v.miss[2]/v.miss[0]-.25)<.01,v.miss);ok('Loaded dice puts no ACOG on a short gun',v.dice.join()==='7.8,false',v.dice);
+ok('an ACOG costs half as much again',Math.abs(v.price[1]/v.price[0]-1.5)<.03&&v.hold.join()==='1500,2250',v);ok('auto aim',Math.abs(v.miss[1]/v.miss[0]-.5)<.01&&v.miss[2]===0,v.miss);ok('Loaded dice puts no ACOG on a short gun',v.dice.join()==='7.8,false',v.dice);
 /* an old saved run with a sight on a rifle goes on with a holo sight */
 v=await p.evaluate(()=>{const G=__game,S=floor([{id:'semi',mag:5,m:{sight:1}}]);S.points=9999;G.openShop();const t=document.querySelector('[data-c=sight]').textContent;G.buyMod('sight',0);const u=S.guns[0].m.sight;G.openShop();const d=document.querySelector('[data-c=sight]');const r=[t,u,d.disabled,d.textContent];G.closeShop();return r});
 ok('the shop',/^ACOG/.test(v[0])&&v[1]===2&&v[2]&&/ACOG.*Already fitted/.test(v[3]),v);await p.context().close();
