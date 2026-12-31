@@ -53,7 +53,7 @@ const spring=(K,x,y,[cx,cw,a])=>{const{R,X_}=K,X0=cx*TS|0,W=cw*TS|0,Y0=a*TS|0,mi
  for(let n=0;n<RIVERBED.length;n++){for(let i=n<2?0:-2;i<14;i+=2){const s=Math.sqrt(Math.max(.02,1-((14-i)/16)**2)),h=W/2*s|0;slice(P,n,Y0-14+i,mid-h,mid+h,3,X_)}
   if(n<4)for(let i=x|0;i<mid-W/2+(n<2?3:n*6-4);i+=2)slice(V,n,i,wave(i)-half(i),wave(i)+half(i),5,X_)}
  for(let i=x+10;i<mid-W/2-4;i+=9){const k=odds(i,4);pebble(R,i|0,wave(i)+(k<.5?-half(i)-5:half(i)+2),k<.3?6:3,k<.3?4:2,k<.6?'#6a6c6a':'#575a5a')}};
-const WILD={...BASE,woods:true,way:'trail',dark:.62,pins:[],crowd:1,types:['camper','ranger','camper','ranger','punk'],bulb:'#ffd98a',path:[],hut:[],
+const WILD={...BASE,woods:true,way:'trail',dark:.62,pins:[],crowd:1,types:['camper','ranger','hunter','logger','casual'],bulb:'#ffd98a',path:[],hut:[],
  ground(K,X,Y){onRoad(X,Y)?dirtway(K,X,Y):turf(K,X,Y,.72);verge(K,X,Y);water(K,X,Y);return true},
  floor(K,rm,X,Y){this.hut.includes(rm)?plank(K,X,Y,['#6a4a32','#65462e','#714f36'],'#3a281a'):this.path.includes(rm)?dirtway(K,X,Y):turf(K,X,Y);if(!this.hut.includes(rm))water(K,X,Y)},
  wall({R},rb,X,Y,W){for(let i=0;i<3;i++){R(X,Y+9+i*4,TS,4,shade('#7a5636',1.1-i*.12));R(X,Y+12+i*4,TS,1,'#3a2618')}},
@@ -68,7 +68,7 @@ const WILD={...BASE,woods:true,way:'trail',dark:.62,pins:[],crowd:1,types:['camp
   if(P.length)wires(K,P)
   for(const[k,x,y,w,h]of this.f)FURN[k](K,x*TS,y*TS,w*TS,h*TS)}};
 const WOODS=[
- {...WILD,key:'w1',name:'Storm pipe',crowd:.9,walls:['#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#3a5648'],f:[['rock',10,13,2,2],['pipe2',14,6,1,2],['culvert',4,15,1,2]],works:1,
+ {...WILD,key:'w1',types:['worker','drown','hunter','camper'],name:'Storm pipe',crowd:.9,walls:['#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#3a5648'],f:[['rock',10,13,2,2],['pipe2',14,6,1,2],['culvert',4,15,1,2]],works:1,
   creek:[[7.2,1.6,15.5,99],[20.7,3,0,99]],flat(K){mouth(K);spring(K,5*TS+6,15*TS+27,this.creek[0])}},
  {...WILD,key:'w2',name:'Campsite',creek:[[24.7,3,0,99]],road:[[18,4,0,99]],poles:[[1.9,17],[1.5,7]],path:[2],walls:['#4a4a3c','#4a4a3c','#4a4a3c'],mini:['#3f5a3a','#4a5a34','#5a4a34'],f:[['tent',6,7,3,2],['tent',12,7,3,2],['hearth',11,16,2,2],['log',8,19,3,1],['log',19,12,2,1]],glows:[['#ff9a3a',12,16.8,96,.4]],
   flat(K){mouth(K);const{R,r}=K;for(let i=0;i<50;i++){const u=r()*TAU,d=30+r()*26;R(12*TS+Math.cos(u)*d|0,17*TS+Math.sin(u)*d|0,4,2,'#4a3b2a')}}},

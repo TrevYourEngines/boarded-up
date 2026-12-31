@@ -40,8 +40,8 @@ const tubeSize=q=>q.h>1?[42,66]:[34,46];
 function drawTube(q,ox,oy){
  const on=q.st===1,x=(q.x-ox+(on&&q.t<.7?((S.t*30|0)&1?1:-1):0))|0,y=q.y-oy|0,[w,h]=tubeSize(q);if(x<-60||x>VW+60||y<-20||y>VH+90)return;
  const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0)},a=on?1:0;R(x-w/2-4,y-2,w+10,6,'#0006');
- if(q.st!==3){const c=chr(q.k,q.v,0,on?(S.t*9|0)&3:0),b=Math.sin(S.t*(on?9:1.1)+q.n)*(on?1:2);
-  g.globalAlpha=on?1:.82;g.drawImage(on&&q.z&&q.z.hit>0?c.w:c.c,x-15,y-h/2-23+b|0);g.globalAlpha=1}
+ if(q.st!==3){const c=chr(q.k,q.v,0,on?(S.t*18|0)&7:0,{still:!on,n:q.n*7%30}),b=Math.sin(S.t*(on?9:1.1)+q.n)*(on?1:2);
+  g.globalAlpha=on?1:.82;g.drawImage(on&&q.z&&q.z.hit>0?c.w:c.c,x-PX,y-h/2-32+b|0);g.globalAlpha=1}
  glassTube(R,x,y,w,h,a,q.st!==3,on?1+(1-q.t/q.T)*4|0:0);
  R(x-6,y-h-6,12,7,'#0d0b10');digits(R,q.n,x-3,y-h-5,on?'#ffd257':'#8fe8b0');
  for(let i=0;i<(on?9:q.st?0:2);i++){const u=(S.t*(on?1.3:.25)+i*.37+q.n*.21)%1;R(x-w/2+5+(i*13+q.n*7)%(w-10),y-12-u*(h-20),2,2,'#dfffe8')}

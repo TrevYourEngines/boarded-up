@@ -1,5 +1,6 @@
 /* ===== 8b. How to play, one short page for each mode and one for the controls ===== */
 let helpOn='';
+const HELPARMOR=['Armor','is a blue vest and helmet that a few soldiers and guards wear. It stops headshots and takes the first hits, then breaks. Fire, steam and electricity go through it.'];
 const HELP={classic:()=>['Holdout',[
   ['Move','by dragging anywhere. Your gun aims, fires and reloads by itself. It is slower to aim at a zombie far away, and some long shots miss. A Sight, a Steady grip or a Headhunter on the gun helps with both.'],
   ['Windows','are the only way in. Stand right beside one with boards missing to put them back and earn points. If a board is missing, a zombie outside can claw you.'],
@@ -7,6 +8,7 @@ const HELP={classic:()=>['Holdout',[
   ['The power switch',`is ${MAPS[CFG.map].power}. Until you turn it on, the upgrade bench and most perks don't work.`],
   ...MAPS[CFG.map].hazard?[MAPS[CFG.map].hazard]:[],
   ['Attachments','for your guns are on the workbench, marked A on the pause map.'],
+  ...MAPS[CFG.map].types.some(k=>PLATE.odds[k])?[HELPARMOR]:[],
   ['Keep moving.',MAPS[CFG.map].loop+' In every fifth round only hounds come.']]],
  night:()=>['Night shift',[
   ['Go down.','Clear a floor, take one card, then find the way out. Cards make you stronger, one floor at a time.'],
@@ -15,6 +17,7 @@ const HELP={classic:()=>['Holdout',[
   ['Harder floors','are offered at some stairs. Each one says what makes it harder and what you win for clearing it. You can always pick a normal floor instead.'],
   ['Rings:','stand in one beside a valve, a safe or a radio until it fills up. If one appears under you, something is about to land there, so move.'],
   ['Test tubes','in the labs block your way and your shots. One that lights up bursts two seconds later. Shoot what is inside before that, and each hit counts double.'],
+  HELPARMOR,
   ['Boards','go back up while you stand right beside a window and your gun has nothing to shoot at. If a board is missing, a zombie outside can claw you.'],
   ['Leaving?','Tap Night shift on the start screen, then Continue. It takes you back to the start of the floor you were on.']]],
  dawn:()=>['Daybreak',[

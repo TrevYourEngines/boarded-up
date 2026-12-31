@@ -1,7 +1,7 @@
 /* ===== 9b. Menus ===== */
 /* the character preview walks and turns by itself; tapping it turns it now */
 let turn=0;
-function drawPrev(now){const c=$('prev');if(!c)return;const g=c.getContext('2d'),t=now/1000,q=((t/1.8|0)+turn)%4,f=[0,2,1,2][q];g.setTransform(1,0,0,1,0,0);g.fillStyle='#3b2a1c';g.fillRect(0,0,44,46);for(let i=0;i<8;i++){g.fillStyle=i&1?'#6b4a30':'#64452c';g.fillRect(0,i*6,44,5)}g.drawImage(glow,-6,-6,56,56);g.fillStyle='#6b4a30cc';g.fillRect(0,0,44,46);g.fillStyle='#0006';g.fillRect(14,39,16,4);if(q===3){g.translate(44,0);g.scale(-1,1)}g.drawImage(chr('player',0,f,(t*7|0)&3).c,7,4)}
+function drawPrev(now){const c=$('prev');if(!c)return;const g=c.getContext('2d'),t=now/1000,q=((t/1.8|0)+turn)%4,f=[0,2,1,2][q];g.setTransform(1,0,0,1,0,0);g.fillStyle='#3b2a1c';g.fillRect(0,0,44,46);for(let i=0;i<8;i++){g.fillStyle=i&1?'#6b4a30':'#64452c';g.fillRect(0,i*6,44,5)}g.drawImage(glow,-6,-6,56,56);g.fillStyle='#6b4a30cc';g.fillRect(0,0,44,46);g.fillStyle='#0006';g.fillRect(14,39,16,4);if(q===3){g.translate(44,0);g.scale(-1,1)}g.drawImage(chr('player',0,f,(t*13|0)&7).c,22-PX,41-PY)}
 let sel=null,selGun=-1,scr=null,dirty=true,dealtAt=0,deadAt=0;
 const refreshLook=()=>{delete CH.player;artT=0};
 function apply(kind){

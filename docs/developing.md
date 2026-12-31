@@ -30,6 +30,15 @@ Button faces are drawn in `src/369-buttons.js`. Give a button the class `f-wood`
 
 A device set to reduce motion gets no slides and no door. `tests/lib.js` asks for that in every test, so a tap on Play starts at once. Only `tests/start.js` tests the moves.
 
+## People
+
+`src/043-people.js` draws everybody who walks: the player, the survivors and the zombies. `chr(kind, variant, side, step, options)` gives a picture of 48 by 52, to be drawn at x-24, y-47 (`PX`, `PY`), with 8 steps in a walk. Each picture is drawn once, when it is first needed, and kept. A body is made of round limbs with knees and elbows. Clothes are painted onto it afterwards, on a 24 by 29 grid, and take its light and shape.
+
+- `src/044-zombie-clothes.js` has an entry in `LOOKS` (colors) and `DRESS` (how to paint it) for each zombie outfit. A new one needs both, and a place in `types` on a map.
+- A zombie's hat number fixes its build, walk, hair and sex (`numOf`), so nothing about looks is saved or uses the game's dice.
+- `holdGun()` puts both hands on the gun. The arms of a zombie at a window are in `src/174-window-arms.js`.
+- `tests/people.js` draws every outfit in every build and walk, and checks the armor rules.
+
 ## The character screen
 
 The choices are the lists in `OPT`, `src/020-choices.js`. A save keeps the place of each choice in its list, so add new ones at the end and never move one. `LOOKTABS` says which tab a list is on. `src/041-wear.js` draws tops, beards, glasses, the newer hair and hats, each from the front, the back and the side. A new hat that takes a color needs a row in `HATCOL`. The female body is the same drawing through `slim`, which narrows it, so a new top fits both. The screen is `src/373-look-screen.js`. `tests/look.js` checks that every choice looks different and stays inside its frame.

@@ -33,7 +33,7 @@ const MAPS={
   cost:{a:750,b:750,c:1000,d:1000},box:'garage',floors:[[0,24]],links:[],
   lamps:[[7.5,15],[7.5,18.5],[7.5,4.5],[7.5,10.5,1],[19.5,4.5],[19.5,10.5],[19.5,14.5,1],[19.5,19]],
   tree:[9.45,17.35],term:[6,16],glows:[['#57d8a8',7,16.33,26,.2]],mini:['#5a4434','#5f7270','#50545a','#4a4644'],
-  types:['office','nurse','mech','soldier','patient','punk']},
+  types:['office','nurse','mech','soldier','patient','punk','doc']},
  hotel:{name:'Hotel',sfx:'_hotel',power:'upstairs, in the Suite',loop:'The big loop goes up one staircase and down the other. Zombies follow you on the stairs.',
   rows:`@@hotel.txt@@`.split('\n'),
   rooms:[['Lobby',3,12,14,11],['Bar',3,3,9,8],['Kitchen',13,3,7,8],['Ballroom',21,3,14,15],['Service hall',18,19,17,4],
@@ -43,7 +43,7 @@ const MAPS={
   lamps:[[8.5,6.5],[16.5,8.8],[24,5.6],[32,5.6],[24,14.6],[32,14.6],[6,14.5],[13,19],[22,21,1],[30.5,21],[7.5,33.5],[17.5,35.6],[24.5,31],[31.5,36],[7.5,41.5],[17,42],[24,42,1],[31,41.6]],
   tree:[11.4,17.3],glows:[['#ffd98a',8.6,16.1,30,.3],['#ffd98a',26.5,32.2,34,.3],['#ffd98a',29.5,32.2,34,.3],['#ffd98a',9.5,31.2,26,.25],['#ffd98a',18.5,31.2,26,.25]],
   mini:['#7a5a4a','#4a3226','#7f8a88','#8a6238','#5b5f5c','#4a6a56','#46587a','#6a4a6c','#7a3a3e','#8a4a2c'],
-  types:['office','bell','maid','chef','punk']}};
+  types:['office','bell','maid','chef','punk','guest','waiter','casual']}};
 const $=id=>document.getElementById(id);
 const TS=24,PI=Math.PI,TAU=PI*2;
 /* everything below belongs to the map in play and is filled in by loadMap */

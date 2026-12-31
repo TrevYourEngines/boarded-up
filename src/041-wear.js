@@ -103,5 +103,3 @@ function drawHat2(R,x0,y0,f,hat,c){
 }
 /* the colors and names of a look, ready for drawChar */
 const lookOf=o=>{const v=k=>OPT[k][o[k]];return{...Object.fromEntries(Object.keys(OPT).map(k=>[k,v(k)])),boot:'#2e2119'}};
-/* one still picture of a look, for the character screen */
-const lookPic=(o,f=0)=>{const L=lookOf(o);return form(sprite(30,40,R=>drawChar((x,y,w,h,q)=>R(x+3,y+9,w,h,q),'player',f,0,L,L.hat)))};

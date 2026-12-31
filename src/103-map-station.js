@@ -16,7 +16,7 @@ Object.assign(FURN,{
  porter({R},X,Y,w,h){R(X+2,Y+h-1,w,5,'#0006');for(const a of[4,w-12]){R(X+a,Y+h-6,9,9,'#0d0b10');R(X+a+2,Y+h-4,5,5,'#7a848f')}R(X,Y+8,w,12,'#0d0b10');R(X+1,Y+9,w-2,8,'#a8842c');R(X+1,Y+9,w-2,1,'#e0b850');R(X+w-3,Y-10,3,26,'#0d0b10');R(X+w-2,Y-9,1,24,'#a3abb0');
   for(const[a,b,l,t,q]of[[3,-4,22,15,'#7a4a2c'],[25,-1,17,12,'#3f5f4a'],[7,-14,17,11,'#5a3a5e']]){R(X+a,Y+b,l,t,'#0d0b10');R(X+a+1,Y+b+1,l-2,t-2,q);R(X+a+1,Y+b+1,l-2,1,shade(q,1.45));R(X+a+(l>>1)-2,Y+b+1,4,2,'#d8b04a')}},
 });
-TRAIN.unshift({...RAIL,key:'t1',name:'Train station',station:1,crowd:.85,way:'train',types:['office','bell','maid','office','punk'],walls:['#8f7a58','#7a4a3c'],mini:['#7a6a50','#5a5650'],brick:'#6a3f34',front:[12,28],
+TRAIN.unshift({...RAIL,key:'t1',name:'Train station',station:1,crowd:.85,way:'train',types:['porter','traveler','office','casual','hoodie','punk'],walls:['#8f7a58','#7a4a3c'],mini:['#7a6a50','#5a5650'],brick:'#6a3f34',front:[12,28],
  f:[['tickets',4,19,6,2],['vending',18,19,3,1],['longbench',6,24,4,1],['longbench',15,24,4,1],['newsstand',11,13,3,2],['bags',5,14,2,2],['porter',18,14,2,1],['sidebench',4,8,1,2],['sidebench',20,8,1,2]],
  /* ballast beside the train, paving in front of the station */
  ground(K,X,Y,x,y){const{R,r}=K;if(y>29){R(X,Y,TS,TS,'#2c2d32');for(let i=0;i<7;i++)R(X+r()*21|0,Y+6+r()*16|0,3,1,r()<.5?'#26272b':'#393a40');R(X,Y,TS,5,'#0d0b10');R(X,Y,TS,4,'#77736a');R(X,Y,TS,1,'#a09c90');return true}

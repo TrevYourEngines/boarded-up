@@ -67,7 +67,7 @@ function paintRescue(cv,w,h){
  if(low>0)for(let i=0;i<46;i++){const k=(F.t0+t)*1.5+i*.37,a=k%1,d=(i&1?1:-1)*(14+a*(70+i%5*9));G.globalAlpha=(1-a)*.5*low;R(lx+d,ly+2-a*(i%7)*3+i%4*3,2+a*4,2+a*3,i%3?'#cbb596':'#a8927a')}G.globalAlpha=1;
  G.globalAlpha=.4*(low*.7+.3);R(x-40,ly+1,92,5,'#000');G.globalAlpha=1;
  /* everybody who lived, walking over one after the other. Whoever is in is gone from the street */
- const l=aliveFolk(),man=(p,i)=>{const wait=[m-34-(i>>1)*21+(i&1?10:0),gy+16+(i%3)*7],door=[x+3,ly-3],k=n===1?0:clamp((t-.3-i*.42)/1.7,0,1);if(n===3||k>=1)return;const X=wait[0]+(door[0]-wait[0])*k,Y=wait[1]+(door[1]-wait[1])*k;G.globalAlpha=.4;R(X-8,Y-2,16,4,'#000');G.globalAlpha=1;G.drawImage(chr(p.v<0?'player':'friend',Math.max(0,p.v),k>0?2:0,k>0?(t*8|0)&3:(t*1.3+i|0)&1?0:2).c,Math.round(X-15),Math.round(Y-37))};
+ const l=aliveFolk(),man=(p,i)=>{const wait=[m-34-(i>>1)*21+(i&1?10:0),gy+16+(i%3)*7],door=[x+3,ly-3],k=n===1?0:clamp((t-.3-i*.42)/1.7,0,1);if(n===3||k>=1)return;const X=wait[0]+(door[0]-wait[0])*k,Y=wait[1]+(door[1]-wait[1])*k;G.globalAlpha=.4;R(X-8,Y-2,16,4,'#000');G.globalAlpha=1;G.drawImage(chr(p.v<0?'player':'friend',Math.max(0,p.v),k>0?2:0,k>0?(t*16|0)&7:0,{still:k<=0,breath:(t*1.3+i|0)&1}).c,Math.round(X-PX),Math.round(Y-PY))};
  /* whoever gets in passes in front of it */if(n<2)l.forEach(man);drawHeli(G,x,y,F.t0+t);if(n===2)l.forEach(man);
 }
 /* in the middle of a scene, or behind the end screen */

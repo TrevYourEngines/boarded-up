@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.60.0 - 2026-12-31
+
+People look and move like people, and every place has zombies of its own.
+
+- You, the survivors and all zombies have rounded bodies with knees and elbows. You hold your gun with both hands, it kicks when you fire, and you breathe and blink while you stand still. Your character keeps the look you chose.
+- Zombies drag a leg, reach out or hunch over as they walk. A shot makes them jerk, and their knees give way before they fall.
+- There are 17 new zombies, and each place has its own mix. Look for guests in bathrobes, waiters, bowlers, divers, workers, hunters, loggers, porters, travelers, firefighters, scientists and people in hazmat suits.
+- From round or floor 5 on, a few soldiers and guards wear a blue vest and helmet. The armor stops headshots and takes the first hits, then breaks. Fire, steam and electricity go through it. You meet it in the hospital, the hotel's tunnels, the tower and the labs.
+
 ## 1.59.0 - 2026-12-31
 
 The furniture on every level has depth, like the machines and doors.

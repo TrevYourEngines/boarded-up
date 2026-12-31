@@ -52,10 +52,10 @@ function bossAct(z,dt){
 const kindOf=()=>S.M.deep&&nightOf(S.round)>0&&rnd()<.3?'patient':MP.types[ri(MP.types.length)];
 const mkZ=()=>{const sp=S.M.speed(S.round,rnd())*haste(),z={k:kindOf(),v:ri(3),hat:rnd(),hp:S.M.hp(S.round),r:8,sp:sp*TS*(.93+rnd()*.1),run:sp,face:0,anim:rnd()*4,hit:0,atk:0,cd:0};z.max=z.hp;dress(z);return z};
 /* a zombie the bellhop calls comes up through the floor */
-function callZ(x,y){const z=mkZ();Object.assign(z,{x,y,w:{nx:0,ny:1},slot:9,st:'rise',t:.8,call:true,stuck:0,unseen:0,kx:0,ky:0});S.z.push(z);burst(x,y,0,8,['#3a3026','#4a3d30'],35)}
+function callZ(x,y){const z=mkZ();plateUp(z);Object.assign(z,{x,y,w:{nx:0,ny:1},slot:9,st:'rise',t:.8,call:true,stuck:0,unseen:0,kx:0,ky:0});S.z.push(z);burst(x,y,0,8,['#3a3026','#4a3d30'],35)}
 /* from the third floor, some zombies spit at where you stand. Standing still makes them spit sooner */
 const spitters=()=>{let n=0;for(const z of S.z)if(z.spit)n++;return n};
-function maybeSpit(z){if(S.M.deep&&S.round>2&&rnd()<Math.min(.32,.1+.025*(S.round-3))&&spitters()<Math.min(5,1+(S.round/4|0))){z.spit=true;z.sc=.8+rnd()}}
+function maybeSpit(z){if(!(z.plate>0)&&S.M.deep&&S.round>2&&rnd()<Math.min(.32,.1+.025*(S.round-3))&&spitters()<Math.min(5,1+(S.round/4|0))){z.spit=true;z.sc=.8+rnd()}}
 function spitAct(z,dt,on){
  const p=S.p;if(z.wind>0){z.wind-=dt;face(z,p.x-z.x,p.y-z.y);if(z.wind<=0){lob('acid',z.x,z.y-18,p.x,p.y);sfx('spit')}return true}
  z.sc-=dt*(S.still>1?2:1);if(z.sc>0||!on||z.stun>0||(z.st!=='hunt'&&z.st!=='tear'))return false;

@@ -474,7 +474,7 @@ function drawStores(ox,oy){
  for(let i=n-1;i>=0;i--){const x=X+3+i%6*6.6|0,y=Y+3-(i/6|0)*6;R(x,y,6,9,'#0d0b10');R(x,y+1,5,7,['#c8402c','#d8a83a','#5f8a4a','#8fa0b0'][(i*3+(i/6|0))%4]);R(x,y+3,5,2,'#f0ead8')}
  for(let i=0,m=Math.min(5,plainN(C.fuel));i<m;i++){const x=4*TS+61+i%3*11,y=5*TS+7+(i/3|0)*17;jerrycan(R,x,y,i&1?'#a8402c':'#c23b2c')}
 }
-function drawBody(q,x,y,open){g.fillStyle='#0007';g.fillRect(x-14,y-3,28,8);g.save();g.translate(x,y);g.rotate(PI/2);g.drawImage(chr('lost',4,0,0).c,-15,-22);g.restore();g.fillStyle='#0d0b10';g.fillRect(x-6,y-9,13,12);g.fillStyle=open?'#2a2016':'#6b7a3c';g.fillRect(x-5,y-8,11,10)}
+function drawBody(q,x,y,open){g.fillStyle='#0007';g.fillRect(x-14,y-3,28,8);g.save();g.translate(x,y);g.rotate(PI/2);g.drawImage(chr('lost',4,0,0,{pose:'lie'}).c,-PX,-PY+15);g.restore();g.fillStyle='#0d0b10';g.fillRect(x-6,y-9,13,12);g.fillStyle=open?'#2a2016':'#6b7a3c';g.fillRect(x-5,y-8,11,10)}
 function drawGood(k,x,y,K=g){
  const R=(a,b,w,h,c)=>{K.fillStyle=c;K.fillRect(x+a,y+b,w,h)};
  if(k==='aid'){R(-8,-10,16,13,'#0d0b10');R(-7,-9,14,11,'#e8e2cf');R(-2,-8,4,9,'#c23b2c');R(-5,-5,10,3,'#c23b2c')}

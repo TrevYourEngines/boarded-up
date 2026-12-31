@@ -17,7 +17,7 @@ function stepExtra(J,dt){
  if(J.k==='fuse'){const b=J.spots[1];J.wait2=(J.wait2||0)-dt;if(!J.hold){if(near(s)&&J.wait2<=0){J.hold=true;s.on=true;sfx('hum');float(p.x,p.y-34,'HANDS FULL: NO SHOOTING','#ffd257',1)}}else{s.x=p.x;s.y=p.y;if(near(b)){b.t+=dt;if(b.t>=K.need){b.on=true;J.hold=false;J.live=true;jobDone();S.shake=8;sfx('boom');for(const z of S.z)if(!z.dead&&z.k!=='boss'){burst(z.x,z.y,14,6,['#9fe8ff','#fff'],70);z.stun=1.5;hurtZ(z,z.max*.5,{arc:9})}}}}return true}
  /* the runner turns up a few seconds into the fight */
  if(S.phase!=='fight')return true;J.t=(J.t||0)+dt;
- if(!J.z){if(J.t>5&&S.left>0){const c=[];for(let i=0;i<FLOW.length;i++)if(FLOW[i]>=7)c.push(i);if(!c.length)for(let i=0;i<FLOW.length;i++)if(FLOW[i]>=4)c.push(i);const i=c[ri(c.length)];callZ(i%COLS*TS+12,(i/COLS|0)*TS+12);const z=J.z=S.z[S.z.length-1];z.loot=true;z.spit=false;z.hp=z.max=z.max*2.5;S.total++;J.left=22;sfx('bell');float(p.x,p.y-34,'KILL THE RUNNER FOR CASH','#ffd257',1)}return true}
+ if(!J.z){if(J.t>5&&S.left>0){const c=[];for(let i=0;i<FLOW.length;i++)if(FLOW[i]>=7)c.push(i);if(!c.length)for(let i=0;i<FLOW.length;i++)if(FLOW[i]>=4)c.push(i);const i=c[ri(c.length)];callZ(i%COLS*TS+12,(i/COLS|0)*TS+12);const z=J.z=S.z[S.z.length-1];z.loot=true;z.spit=false;z.plate=0;z.hp=z.max=z.max*2.5;S.total++;J.left=22;sfx('bell');float(p.x,p.y-34,'KILL THE RUNNER FOR CASH','#ffd257',1)}return true}
  if(J.z.dead){if(!J.gone){S.points+=prize();S.earned+=prize();float(J.z.x,J.z.y-40,'+$'+prize(),'#ffd257',1);jobDone()}else J.over=true;return true}
  if((J.left-=dt)<=0){J.gone=true;J.z.dead=true;J.over=true;S.total--;burst(J.z.x,J.z.y,6,14,['#8a8577','#5a5048'],70);float(J.z.x,J.z.y-34,'GOT AWAY','#ff8a7a',1)}
  return true;

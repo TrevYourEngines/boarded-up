@@ -1,8 +1,8 @@
 /* ===== 9e. The character screen. The character stays in view, and one tab of choices shows at a time (LOOKTABS).
    A choice of shape shows as a picture of your own character with it on. ===== */
 let lookTab='Body';
-/* which part of the 30x40 figure a picture shows: x, y, width, height and how many times larger. Everything else shows the head */
-const CROP={body:[0,8,30,32,2],cut:[2,18,26,19,2],beard:[5,8,20,15,3],worn:[5,8,20,15,3]},HEAD=[1,2,28,20,2];
+/* which part of the PW by PH figure a picture shows: x, y, width, height and how many times larger. Everything else shows the head */
+const CROP={body:[8,14,32,36,2],cut:[11,24,26,19,2],beard:[14,15,20,15,3],worn:[14,15,20,15,3]},HEAD=[10,8,28,20,2];
 const lookOpt=q=>{const pic=PICS.includes(q),[,,w,h,z]=CROP[q]||HEAD;
  return`<div class="opt" id="o-${q}"><b id="l-${q}">${LABEL[q]}</b><div role="group" aria-labelledby="l-${q}"${pic?' class="pics"':' class="sws"'}>`+OPT[q].map((v,i)=>`<button data-o="${q}" data-i="${i}" aria-pressed="false"`+(pic?`><canvas width="${w}" height="${h}" style="width:${w*z}px"></canvas><span>${v}</span>`:v?` class="sw" style="background:${v}" aria-label="${NAMES[q][i]}">`:`>${NAMES[q][i]}`)+'</button>').join('')+'</div></div>'};
 const lookScreen=()=>`<div class="me"><button class="pv" data-a="turn" aria-label="Turn around"><canvas id="prev" width="44" height="46"></canvas></button><div><h1>Character</h1>${btn('random','Randomize',1)}${btn('back','Done')}</div></div>`+

@@ -6,7 +6,7 @@ Object.assign(FURN,{
  berth({R},X,Y,w,h){const s=X<8*TS,v=(X/TS+Y/TS*3|0)%4,M=(a,b,l,t,q)=>R(s?X+a:X+w-a-l,Y+b,l,t,q);M(2,22,49,5,'#0006');singleBed(M,v);standTrunk((a,b,l,t,q)=>M(51+a,b-5,l,t,q),['#7a5230','#3f5a4a','#6a3a34','#7a5230'][v])},
  loco({R},X,Y,w,h){R(X+4,Y+h-3,w,8,'#0007');R(X,Y-16,w,h+14,'#0d0b10');R(X+2,Y-14,w-4,h+4,'#1f3a34');R(X+2,Y-14,w-4,3,'#3f6a5e');R(X+w/2-9,Y-20,18,18,'#0d0b10');R(X+w/2-7,Y-18,14,14,'#2a2f36');R(X+w/2-4,Y-15,8,8,'#0a090d');for(let i=0;i<3;i++)R(X+3,Y+6+i*18,w-6,3,'#c8902c');R(X+4,Y+h-26,w-8,14,'#15202a');R(X+6,Y+h-24,9,5,'#5f7a86');R(X+2,Y+h-9,w-4,6,'#a83038');R(X+5,Y+h-8,6,4,'#ffe9a0');R(X+w-11,Y+h-8,6,4,'#ffe9a0')}});
 const hold=y=>[['seats',5,y+1,2,2],['seats',12,y+1,2,2],['seats',5,y+6,2,2],['seats',12,y+6,2,2]];
-const RAIL={...BASE,rail:true,way:'front door',push:1,crowd:.9,dark:.5,pins:[],types:['office','bell','maid','office','punk'],bulb:'#ffe0a0',mini:['#7a5a3c','#6a4a34','#7a5a3c','#6a4a34'],
+const RAIL={...BASE,rail:true,way:'front door',push:1,crowd:.9,dark:.5,pins:[],types:['traveler','porter','office','casual','punk'],bulb:'#ffe0a0',mini:['#7a5a3c','#6a4a34','#7a5a3c','#6a4a34'],
  ground({R,r},X,Y,x,y){
   const d=Math.abs(x-9);if(d<8){R(X,Y,TS,TS,'#34312e');for(let i=0;i<11;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#45413c','#28262a','#524d46'][r()*3|0]);return true}return false},
  floor(K,rm,X,Y,x,y){if(this.gang&&this.gang.some(g=>y===g||y===g+1)){const{R}=K;R(X,Y,TS,TS,'#4a4f57');for(let i=0;i<4;i++)R(X,Y+i*6,TS,1,'#6a717c');R(X,Y,1,TS,'#33373e');return}
@@ -30,10 +30,10 @@ function carRoof({R},x,y,w,h,c){
 }
 const TRAIN=[
  {...RAIL,key:'t2',moving:1,depart:1,name:'Coach class',paint:'#2f5a48',walls:['#8a5e3c','#8a5e3c','#8a5e3c'],cars_:['seats','seats','seats'],gang:[15,28],f:[...hold(31),...hold(18),...hold(5)]},
- {...RAIL,key:'t3',moving:1,name:'Dining car',types:['chef','maid','bell','office'],paint:'#6a2430',walls:['#7a4a34','#7a4a34','#8f988e'],cars_:['bar','table','galley'],gang:[15,28],
+ {...RAIL,key:'t3',moving:1,name:'Dining car',types:['waiter','chef','traveler','porter'],paint:'#6a2430',walls:['#7a4a34','#7a4a34','#8f988e'],cars_:['bar','table','galley'],gang:[15,28],
   f:[['bar',5,33,2,5],['table',12,33,2,1],['table',12,37,2,1],['table',5,19,2,1],['table',12,19,2,1],['table',5,23,2,1],['table',12,23,2,1],['table',5,26,2,1],['galley',5,7,2,2],['galley',12,6,2,2],['galley',12,11,2,2]],more:1,flat({R}){R(12*TS+3,24*TS+8,13,4,'#c8302c');R(12*TS+3,24*TS+12,4,8,'#c8302c');R(12*TS+12,24*TS+11,3,5,'#e85a4c')}},
- {...RAIL,key:'t4',moving:1,brake:1,name:'Sleeper',crowd:.85,paint:'#26415f',walls:['#6a4a34','#6a4a34','#6a4a34','#6a4a34'],cars_:['berth','berth','berth','berth'],gang:[14,26,38],f:[40,28,16,5].flatMap(y=>[['berth',5,y+2,3,1],['berth',11,y+2,3,1],['berth',5,y+6,3,1],['berth',11,y+6,3,1]])},
- {...RAIL,key:'t5',name:'The switchyard',hull:1,way:'way out',push:0,yard:[7,12,17],roomy:1,crowd:.6,types:['mech','bell','office','punk'],walls:['#6a4438'],mini:['#5a5048'],cars_:['yard'],f:[['hut',9,13,2,2],['hut',14,8,2,2],['drums',9,7,1,1],['drums',15,16,1,1]],
+ {...RAIL,key:'t4',types:['guest','traveler','porter','maid'],moving:1,brake:1,name:'Sleeper',crowd:.85,paint:'#26415f',walls:['#6a4a34','#6a4a34','#6a4a34','#6a4a34'],cars_:['berth','berth','berth','berth'],gang:[14,26,38],f:[40,28,16,5].flatMap(y=>[['berth',5,y+2,3,1],['berth',11,y+2,3,1],['berth',5,y+6,3,1],['berth',11,y+6,3,1]])},
+ {...RAIL,key:'t5',name:'The switchyard',hull:1,way:'way out',push:0,yard:[7,12,17],roomy:1,crowd:.6,types:['mech','worker','porter','punk'],walls:['#6a4438'],mini:['#5a5048'],cars_:['yard'],f:[['hut',9,13,2,2],['hut',14,8,2,2],['drums',9,7,1,1],['drums',15,16,1,1]],
   ground(K,X,Y){return ballast(K,X,Y,.6)},
   rails(K){for(const x of this.yard)trackUp(K,x*TS,0,ROWS,14,22)},outside(K){this.rails(K);yardSide(K)},flat(K){this.rails(K);puddle(K,10,17.6,16,'#2a2624');puddle(K,14.6,11.6,14,'#2a2624')},
   floor({R,r},rm,X,Y){R(X,Y,TS,TS,'#4a453e');for(let i=0;i<9;i++)R(X+(r()*21|0),Y+(r()*21|0),2+(r()*2|0),2,['#5c564c','#3a3631','#6a6358'][r()*3|0])},

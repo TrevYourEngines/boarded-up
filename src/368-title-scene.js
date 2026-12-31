@@ -3,12 +3,12 @@
    It is drawn once, in still layers. The far hills move slower than the street, so a slide from stop to stop has depth.
    What moves is drawn over it in paintScene. ===== */
 const STOPS=[{k:'dawn',n:'Daybreak',zs:[]},
- {k:'night',n:'Night shift',zs:['bell','maid','chef','office']},
- {k:'hotel',n:'Hotel',zs:['maid','bell','chef','office']},
- {k:'water',n:'Waterworks',zs:['drown','mech','drown','drown']},
- {k:'woods',n:'Woods',zs:['camper','ranger','camper','ranger']},
- {k:'yard',n:'Rail yard',zs:['mech','office','punk','mech']},
- {k:'tower',n:'Tower',zs:['cop','office','soldier','cop']}];
+ {k:'night',n:'Night shift',zs:['bell','guest','hunter','porter']},
+ {k:'hotel',n:'Hotel',zs:['maid','bell','waiter','guest']},
+ {k:'water',n:'Waterworks',zs:['drown','worker','diver','drown']},
+ {k:'woods',n:'Woods',zs:['camper','ranger','hunter','logger']},
+ {k:'yard',n:'Rail yard',zs:['mech','worker','punk','porter']},
+ {k:'tower',n:'Tower',zs:['cop','exec','fire','cop']}];
 const HOME=1;
 const FONT={B:'11110100011000111110100011000111110',O:'01110100011000110001100011000101110',A:'01110100011000111111100011000110001',R:'11110100011000111110101001001010001',D:'11110100011000110001100011000111110',E:'11111100001000011110100001000011111',U:'10001100011000110001100011000101110',P:'11110100011000111110100001000010000'};
 const INK='#0d0b10',BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -199,11 +199,11 @@ function streetArt(w,h,gy){
  if(!art||art.key!==key){art={key,pitch,high,sky:buildSky(w,h,gy),dawn:buildSky(w,h,gy,DAWNSKY),far:buildFar(w+Math.ceil(pitch*1.6),h,gy,X_),st:buildStreet(w,h,gy,pitch,X_,high)}}return art;
 }
 /* the survivor with the pistol every mode starts with, in the right hand, feet at 0,0: f 1 from behind, 2 from the side. The gun is the picture play uses,
-   turned to point up to the right (14 of 16), with the hand around its grip and a finger, the fourth pixel of the top row, in the trigger guard */
-function carry(g,f,fr){
- const L=lookOf(CFG.look),S=L.skin,A=sleeve(L),b=fr&1?0:1,x=f===2?12:18,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x-12,y-28,w,h)};
- g.drawImage(chr('player',1,f,fr).c,-15,-37);R(x,16+b,22-x,3,A);R(x,18+b,22-x,1,shade(A,.7));
- g.drawImage(gunAt('pistol',14),-17,b-38);R(22,16+b,3,3,S);R(22,16+b,4,1,shade(S,1.18));R(22,18+b,3,1,shade(S,.82))
+   turned to point up to the right (14 of 16). go: walking, with fr the step. Standing, fr is the breath */
+function carry(g,f,fr,go){
+ const L=lookOf(CFG.look),t=c=>[shade(c,.62),c,shade(c,1.25)],s=t(sleeve(L)),q=t(L.skin),b=go?Math.round(Math.abs(Math.cos(fr/8*TAU))*.9):fr,y=b-17,x=f===2?0:5,h=[f===2?9:12,b-12],p=[[x,y,4],[x+4,y+5,3,s],[...h,3,L.cut==='Tank top'?q:s]];
+ g.drawImage(chr('player',0,f,go?fr:0,{point:1,still:!go,breath:go?0:fr}).c,-PX,-PY);armBits(g,p,true);armBits(g,p,false);
+ g.drawImage(gunAt('pistol',14),h[0]-28,h[1]-29);g.fillStyle=CLAWINK;g.fillRect(h[0]-2,h[1]-2,5,5);g.fillStyle=q[1];g.fillRect(h[0]-1,h[1]-1,3,3);g.fillStyle=q[2];g.fillRect(h[0]-1,h[1]-1,2,1)
 }
 function paintScene(cv,w,h,gy,v,t){
  const X_=CFG.holiday,wide=w>=172,{pitch}=streetArt(w,h,gy);
@@ -233,15 +233,15 @@ function paintScene(cv,w,h,gy,v,t){
  /* zombies stand on the street, so they slide past with it, and back off to let him by */
  if(X_&&z<3)festive(g,cam,near,gy,t,w);
  if(z<3)STOPS.forEach((st,i)=>{const ox=i*art.pitch+art.pitch/2-cam;if(ox<-pitch||ox>w+pitch)return;
-  st.zs.forEach((k,j)=>{const x=ox+[-53,54,-88,90][j],y0=[24,19,38,40][j],y=y0-(y0-6)*(walk?Math.max(0,1-Math.abs(x-m)/52):0),s=[2.6,2.1,2.9,2.3][j];if(x<-16||x>w+16)return;const V=(i+j)%3,c=chr(k,X_&&V?V+3:V,2,(t*s|0)&3).c,Y=gy+y+4,X=Math.round(x),sw=Math.round(Math.sin(t*s*.8)*2);g.fillStyle='#0006';g.fillRect(X-8,Y-2,16,4);
-   if(j&1){g.save();g.translate(X+sw,0);g.scale(-1,1);g.drawImage(c,-15,Y-37);g.restore()}else g.drawImage(c,X-15+sw,Y-37)});
+  st.zs.forEach((k,j)=>{const x=ox+[-53,54,-88,90][j],y0=[24,19,38,40][j],y=y0-(y0-6)*(walk?Math.max(0,1-Math.abs(x-m)/52):0),s=[2.6,2.1,2.9,2.3][j];if(x<-16||x>w+16)return;const V=(i+j)%3,c=chr(k,X_&&V?V+3:V,2,(t*s*2|0)&7,{n:(i*7+j*4)%30}).c,Y=gy+y+4,X=Math.round(x),sw=Math.round(Math.sin(t*s*.8)*2);g.fillStyle='#0006';g.fillRect(X-8,Y-2,16,4);
+   if(j&1){g.save();g.translate(X+sw,0);g.scale(-1,1);g.drawImage(c,-PX,Y-PY);g.restore()}else g.drawImage(c,X-PX+sw,Y-PY)});
   /* Marta and Owen wait at home */
-  if(st.k==='dawn')[[1,-34,17],[2,33,20]].forEach(([k,x,y])=>{const X=Math.round(ox+x),Y=gy+y+4;if(X<-16||X>w+16)return;g.fillStyle='#0006';g.fillRect(X-8,Y-2,16,4);g.drawImage(chr('friend',k,0,(t*1.3+k|0)&1?0:2).c,X-15,Y-37)})});
+  if(st.k==='dawn')[[1,-34,17],[2,33,20]].forEach(([k,x,y])=>{const X=Math.round(ox+x),Y=gy+y+4;if(X<-16||X>w+16)return;g.fillStyle='#0006';g.fillRect(X-8,Y-2,16,4);g.drawImage(chr('friend',k,0,0,{still:1,breath:(t*1.3+k|0)&1}).c,X-PX,Y-PY)})});
  g.setTransform(1,0,0,1,0,0);
  /* the survivor, seen from behind. He walks along with the street, and the camera passes over his shoulder on the way in */
- {const f=walk?2:1,fr=walk||q&&q<.8?(t*8|0)&3:(t*1.6|0)&1?0:2,p=1+smooth(Math.min(1,q*1.35))*5.5,ex=Math.max(0,q-.45)/.55,X=m-smooth(Math.min(1,q*1.6))*w*.3-ex*w*.9,Y=gy+34+smooth(Math.min(1,q*1.4))*h*.46+ex*h*.35;
+ {const f=walk?2:1,go=walk||q&&q<.8,fr=go?(t*16|0)&7:(t*1.6|0)&1,p=1+smooth(Math.min(1,q*1.35))*5.5,ex=Math.max(0,q-.45)/.55,X=m-smooth(Math.min(1,q*1.6))*w*.3-ex*w*.9,Y=gy+34+smooth(Math.min(1,q*1.4))*h*.46+ex*h*.35;
   g.save();g.translate(X,Y);if(walk&&v.dir<0)g.scale(-1,1);g.scale(p,p);g.fillStyle='#0007';g.fillRect(-9,-2,18,4);
-  carry(g,f,fr);g.restore()}
+  carry(g,f,fr,go);g.restore()}
  if(X_){g.fillStyle='#fff';for(let i=0;i<70;i++){const s=8+i%5*4,x=(i*47.7+Math.sin(t*.7+i)*6+w)%w,y=(i*31.3+t*s)%h;g.fillRect(x|0,y|0,i%9?1:2,i%9?1:2)}}
  if(v.name)plankName(g,m,v.name,wide,X_);
  if(q>.72){g.fillStyle=`rgba(8,6,10,${Math.min(1,(q-.72)/.26)})`;g.fillRect(0,0,w,h)}

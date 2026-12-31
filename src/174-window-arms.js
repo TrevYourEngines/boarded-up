@@ -9,7 +9,7 @@ const swipePath=t=>{const e=q=>q*q*(3-2*q);if(t<.5){const q=e(t/.5);return[.35+.
 /* its two shoulders on the screen, in the order left, right */
 function shouldersOf(z,ox,oy){
  let x=Math.round(z.x-ox),y=Math.round(z.y-oy);if(z.atk>0){const l=Math.round(Math.sin(clamp(1-z.atk/.4,0,1)*PI)*4),a=Math.atan2(S.p.y-z.y,S.p.x-z.x);x+=Math.round(Math.cos(a)*l);y+=Math.round(Math.sin(a)*l)}
- y-=15+BUILDS[buildOf(z)][0];return z.w.nx?[[x+z.w.nx*2,y-1],[x-z.w.nx,y+2]]:[[x-7,y],[x+7,y]];
+ y-=18+BUILDS[buildOf(z)][0];return z.w.nx?[[x+z.w.nx*2,y-1],[x-z.w.nx,y+2]]:[[x-7,y],[x+7,y]];
 }
 function handSpot(z,ox,oy,t){
  const w=z.w,X=w.cx-ox,Y=w.cy-oy-(w.nx?7:0),dx=S.p.x-ox-X,dy=S.p.y-oy-(w.ny>0?16:12)-Y,n=w.nx||w.ny,
@@ -24,13 +24,13 @@ function armBits(g,p,line){
 }
 const CLAWINK='#14100e';
 function skinOf(z){
- const L=LOOKS[z.k]||LOOKS.cop,v=z.v%3,w=z.hit>0,t=c=>w?['#fff','#fff','#fff']:[shade(c,.66),c,shade(c,1.28)],s=shade(L.skin,ZSKIN[v]);
- return{skin:t(s),top:t(z.k==='mech'?'#c9823a':z.k==='punk'?s:L.alt[v]),nail:w?'#fff':'#e6e0bc',blood:w?'#fff':CFG.blood?'#7a1f1c':'#4a4c3c'};
+ const L=wears(z.k,z.v,numOf(z)),D=DRESS[z.k]||{},w=z.hit>0,t=c=>w?['#fff','#fff','#fff']:[shade(c,.66),c,shade(c,1.28)],s=D.glove||L.skin,a=sleeveOf(z.k,L);
+ return{skin:t(s),arm:D.long?t(a):0,top:t(a),nail:w?'#fff':'#e6e0bc',blood:w?'#fff':CFG.blood?'#7a1f1c':'#4a4c3c'};
 }
 /* one arm: sleeve to the elbow, torn, then bare to the wrist. bend: which way the elbow goes */
 function oneArm(g,s,h,bend,q){
  const dx=h[0]-s[0],dy=h[1]-s[1],d=hyp(dx,dy)||1,L=Math.max(10,d*.51),k=Math.sqrt(Math.max(0,L*L-d*d/4))*bend,e=[s[0]+dx*.48-dy/d*k,s[1]+dy*.48+dx/d*k],m=[s[0]+(e[0]-s[0])*.8,s[1]+(e[1]-s[1])*.8];
- const p=[[s[0],s[1],4],[m[0],m[1],4,q.top],[e[0],e[1],3,q.skin],[h[0],h[1],3,q.skin]];armBits(g,p,true);armBits(g,p,false);
+ const p=[[s[0],s[1],4],[m[0],m[1],4,q.top],[e[0],e[1],3,q.arm||q.skin],[h[0],h[1],3,q.arm||q.skin]];armBits(g,p,true);armBits(g,p,false);
  g.fillStyle=q.blood;g.fillRect(Math.round(e[0]+(h[0]-e[0])*.35),Math.round(e[1]+(h[1]-e[1])*.35),2,1);g.fillRect(Math.round(e[0]+(h[0]-e[0])*.6)-1,Math.round(e[1]+(h[1]-e[1])*.6),2,2);
 }
 /* a palm, three spread fingers with nails, and a thumb. a: where they point, open: how far they spread */

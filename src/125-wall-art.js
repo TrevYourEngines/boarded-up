@@ -55,20 +55,6 @@ function windowArt({R,r,X_},w){
   :(R(X+1,Y+2,22,20,'#0e1622'),R(X+1,Y+7,22,9,sky[1]),R(X+1,Y+11,22,2,'#6b5439'),R(X+11,Y+2,2,20,'#6b5439'),R(X,Y+(w.ny<0?1:21),TS,2,X_?'#e8f0f6':'#a5845e'));
  for(const[a,b]of[[4,5],[15,16],[17,4]])R(X+a,Y+b,3,1,'#8fb4cc88');
 }
-/* zombies come in five builds, from a head shorter to a little taller and broader. Looks only: every one is as easy to hit */
-const BUILDS=[[-3,-1],[-2,1],[0,0],[1,2],[2,-1]],GROWN=new Map();
-const buildOf=z=>z.hat===undefined?2:(z.hat*997|0)%5;
-/* rows are taken out or doubled at the shins and the belly, a column beside the spine, so the pixels stay whole */
-function grow(c,b){
- if(b===2)return c;let a=GROWN.get(c);if(!a)GROWN.set(c,a=[]);if(a[b])return a[b];
- const[dh,dw]=BUILDS[b],o=mkc(c.width,c.height),q=o.getContext('2d'),t=mkc(c.width,c.height),u=t.getContext('2d');q.imageSmoothingEnabled=u.imageSmoothingEnabled=false;
- const leg=33,belly=24,n=Math.abs(dh),k=n>>1,m=n-k; // k rows at the belly, m at the shins; the feet stay put
- const W=c.width,H=c.height,put=(sy,h,dy,dh_=h)=>u.drawImage(c,0,sy,W,h,0,dy,W,dh_);
- if(dh<0){put(leg,H-leg,leg);put(belly,leg-m-belly,belly+m);put(0,belly-k,n)}
- else{put(leg,H-leg,leg);put(leg-m,m,leg-m);put(belly,leg-belly,belly-m);put(belly-k,k,belly-m-k);put(0,belly,-n)}
- if(!dw)q.drawImage(t,0,0);else if(dw<0){q.drawImage(t,0,0,14,H,1,0,14,H);q.drawImage(t,15,0,W-15,H,15,0,W-15,H)}
- else{const e=dw>1?1:0;q.drawImage(t,1,0,13,H,0,0,13,H);q.drawImage(t,13,0,2,H,12,0,3,H);q.drawImage(t,15,0,W-15-e,H,15+e,0,W-15-e,H);if(e)q.drawImage(t,15,0,1,H,15,0,1,H)}
- return a[b]=o}
 /* the crown of an oak hangs over whoever walks under it, and thins out so they stay in view */
 let CROWNS=null,CROWNX;
 function crowns(){if(CROWNS&&CROWNX===CFG.holiday)return CROWNS;CROWNX=CFG.holiday;const r=seeded(31);

@@ -45,7 +45,7 @@ When two rules pull apart, this order decides: the player can read the fight, th
 - A person or a full pack is never something to miss. A hidden key may be.
 - No gun or attachment is lost without warning.
 - A new gun, card or zombie does something no other does.
-- Harder means new situations, not zombies that soak up bullets.
+- Harder means new situations, not zombies that soak up bullets. Armor on a few soldiers and guards is the one exception, and it breaks.
 
 ### Before release
 
@@ -60,6 +60,7 @@ When two rules pull apart, this order decides: the player can read the fight, th
 - Keys follow what other shooters use, and every one can be changed (`src/375-keys.js`). Whatever only matters with a mouse or keyboard goes on that screen, not in the main list of settings. The arrows and Escape always work, so nobody can lock themselves out.
 - Auto aim is the easy way to play, so it pays for it (`src/325-lock-on.js`). The gun turns at one and a half turns a second until the zombie is in the torch beam, 35 degrees to each side, so one behind you costs about a third of a second. Then comes a moment to lock on, and a few shots go wide, both only from a distance. Each attachment has one job: a grip speeds up the turn by half, a sight takes away half of the wait and the misses, and a long gun's second sight takes the rest. Headhunter is only for headshots. By hand there is no turn to speed up, so a grip fires 10% faster there. Twin sticks have neither, because a thumb misses by itself. How often a gun misses is its character: a Magnum or a rifle that fires slowly almost never does, and the guns that spray do it most (`wild` in `src/010-maps.js`). So a small gun always keeps some of its misses. Compare the two with `tests/aimsim.js`.
 - Apart from that, character looks and settings never change the rules, so scores stay comparable. There are no difficulty levels.
+- Armor is the only thing a zombie wears that changes a rule, and it always looks the same: a steel blue vest and helmet, the blue of the player's own. A quarter of the soldiers and guards wear it from round or floor 5 on, never more than 8% of a place's zombies, and places without soldiers or guards have none (`src/171-zombie-armor.js`). It follows the player's rule: it takes the hits first, then breaks, and fire, steam and electricity go through. While it holds there are no headshots. Someone in armor never spits.
 - A reload that has started is never cancelled.
 - An unfinished run is kept from the start of its floor or round, never from the middle of a fight. Death ends it for good.
 - When a new gun replaces one, the player chooses which.
@@ -72,6 +73,7 @@ When two rules pull apart, this order decides: the player can read the fight, th
 
 ## Art
 
+- Every place has zombies of its own, dressed for it, next to a few ordinary ones (`types` on each map). An outfit is looks only: it never makes a zombie faster, tougher or harder to hit, and a short one is as easy to hit as a tall one. So no outfit may look like protection.
 - You look down on every room from the south, at a slant. Furniture shows its top and a little of its south side, at the size a person would need, and its doors and locks face whoever uses it, not the camera (`src/116-furniture.js`). What looks solid stays on the tiles that block you, so a chair is tucked in, not standing loose.
 - A container is what people in that place would keep things in, and it stays recognizable from shut to searched. It shows its top and its front, which faces you because you open it from there (`src/309-containers.js`). Machines, benches and floor jobs follow the same rule (`src/312-machines.js`).
 - What hangs on a wall has depth: a lit edge at the top, a dark one at the bottom, and a shadow on the wall.

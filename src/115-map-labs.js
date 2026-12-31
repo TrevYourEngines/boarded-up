@@ -17,7 +17,7 @@ Object.assign(PIN,{
  screen({R,tx},X,Y){R(X+1,Y-4,22,16,'#0d0b10');R(X+2,Y-3,20,14,'#10302a');for(let i=0;i<9;i++)R(X+4+i*2,Y+5-[0,0,5,-3,1,0,0,4,0][(i+tx)%9],2,1,'#5dffb0')},
  warn({R},X,Y){R(X+4,Y-4,16,16,'#0d0b10');R(X+5,Y-3,14,14,'#d8b02e');R(X+10,Y-1,4,6,'#1a181e');R(X+10,Y+7,4,2,'#1a181e')},
  mask({R},X,Y){R(X+3,Y-3,18,2,'#8a9298');R(X+5,Y-1,6,14,'#0d0b10');R(X+6,Y-1,4,13,'#d8b83a');R(X+13,Y,8,9,'#0d0b10');R(X+14,Y+1,6,7,'#3a4648');R(X+14,Y+2,2,3,'#a8d8d0');R(X+18,Y+2,2,3,'#a8d8d0');R(X+16,Y+6,2,3,'#7a8688')}});
-const LAB={...BASE,lab:true,under:1,way:'stairs down',dark:.52,bulb:'#d8fff0',trim:'#8a9a9a',types:['patient','patient','soldier','nurse'],pins:[['warn','xray'],['screen','notice'],['xray','warn'],['notice']],walls:['#8fa29a','#7f9692','#8a9c9c','#94a298'],mini:['#7a948c','#6a8a86','#7a8e94','#8a9a8e'],pipe:'#6a8a80',
+const LAB={...BASE,lab:true,under:1,way:'stairs down',dark:.52,bulb:'#d8fff0',trim:'#8a9a9a',types:['doc','patient','hazmat','soldier','nurse'],pins:[['warn','xray'],['screen','notice'],['xray','warn'],['notice']],walls:['#8fa29a','#7f9692','#8a9c9c','#94a298'],mini:['#7a948c','#6a8a86','#7a8e94','#8a9a8e'],pipe:'#6a8a80',
  wall({R},rb,X,Y,W){wtile({R},X,Y,W);R(X,Y+15,TS,2,rb&1?'#c87a3a':'#3f8a6a')},
  floor(K,rm,X,Y){rm%2?slab(K,X,Y,['#5c6a6a','#586666','#606e6e'],'#3a4646'):tiles(K,X,Y,12,'#a8b6b0','#98a8a2','#72827e')}};
 /* yellow and black stripes along a line of floor, in tiles */
@@ -28,10 +28,10 @@ const LABS=[
   flat(K){const{R}=K;stripes(K,3.3,7.7,3.4);for(const[x,y]of[[7,10],[7.6,14]]){R(x*TS,y*TS,20,20,'#4a5e5c');for(let i=0;i<6;i++)R(x*TS+3,y*TS+3+i*3,14,1,'#1e2c2c')}puddle({R},4.4,15.9,14,'#7a9a98')}},
  {...LAB,key:'l2',name:'Tube hall',crowd:.52,f:[['socket',5,5,2,1],['socket',10,6,2,1],['socket',15,5,2,1],['socket',5,10,2,1],['socket',10,10,2,1],['socket',15,10,2,1],['console2',5,18,3,1],['pump',15,18,2,2]],tubes:[[5,5,2,1],[10,6,2,1],[15,5,2,1],[5,10,2,1],[10,10,2,1],[15,10,2,1]],pins:[['screen','warn'],['xray','notice'],['~','gauge']],
   flat(K){for(const x of[4,14.6])stripes(K,x,8,4.4);puddle(K,12.6,12.4,22,'#4f8a70')}},
- {...LAB,key:'l3',name:'Cold storage',crowd:.4,types:['patient','patient','nurse','office'],dark:.5,f:[['drawers',5,6,5,1],['drawers',5,10,5,1],['optable',6,18,3,1],['beds',16,13,2,3],['files',16,5,3,1]],pins:[['notice','warn'],['notice','photo'],['xray','towel'],['xray','screen']],walls:['#8a9ca4','#94907f','#8fa29a','#7f9692'],
+ {...LAB,key:'l3',name:'Cold storage',crowd:.4,types:['patient','doc','nurse'],dark:.5,f:[['drawers',5,6,5,1],['drawers',5,10,5,1],['optable',6,18,3,1],['beds',16,13,2,3],['files',16,5,3,1]],pins:[['notice','warn'],['notice','photo'],['xray','towel'],['xray','screen']],walls:['#8a9ca4','#94907f','#8fa29a','#7f9692'],
   floor(K,rm,X,Y){rm===1?plank(K,X,Y,['#6f6656','#6a6152','#746b5b'],'#453d32'):rm===0?slab(K,X,Y,['#74868c','#6e8086','#7a8c92'],'#4c5c62'):LAB.floor(K,0,X,Y)},
   flat(K){const{R}=K;R(7*TS+4,20.4*TS,18,18,'#4a5e5c');for(let i=0;i<5;i++)R(7*TS+7,20.4*TS+3+i*3,12,1,'#1e2c2c');puddle(K,10.2,8.6,16,'#a8c4cc')}},
- {...LAB,key:'l4',name:'Containment',first:7,crowd:.5,types:['patient','soldier','patient','cop'],f:[['socket',9,9,2,1],['socket',16,9,2,1],['socket',9,15,2,1],['socket',16,15,2,1],['console2',12,16,3,1]],tubes:[[9,9,2,1],[16,9,2,1],[9,15,2,1],[16,15,2,1]],pins:[['warn','notice'],['screen','grate'],['grate','xray']],
+ {...LAB,key:'l4',name:'Containment',first:7,crowd:.5,types:['hazmat','soldier','patient','doc'],f:[['socket',9,9,2,1],['socket',16,9,2,1],['socket',9,15,2,1],['socket',16,15,2,1],['console2',12,16,3,1]],tubes:[[9,9,2,1],[16,9,2,1],[9,15,2,1],[16,15,2,1]],pins:[['warn','notice'],['screen','grate'],['grate','xray']],
   floor(K,rm,X,Y){rm?tiles(K,X,Y,12,'#8f9e9a','#82928e','#5f706c'):slab(K,X,Y,['#525e60','#4e5a5c','#566264'],'#333e40')},
   flat(K){for(const[x,y]of[[9,5.7],[15,5.7],[12,19.1]])stripes(K,x,y,3)}},
  {...LAB,key:'l5',name:'Test chamber',first:11,way:'stairs up',crowd:.4,roomy:1,mic:[26,13.6],f:[['socket',8,8,2,2],['socket',17,8,2,2],['socket',8,15,2,2],['socket',17,15,2,2],['console2',12,12,2,1],['onair',25,12,2,1]],tubes:[[8,8,2,2],[17,8,2,2],[8,15,2,2],[17,15,2,2]],pins:[['warn','screen'],['photo','notice']],walls:['#7f9692','#8f8470'],mini:['#6a8a86','#8a7a5e'],glows:[['#ffb14a',25.6,12.2,40,.2]],

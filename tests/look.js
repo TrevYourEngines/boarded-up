@@ -7,9 +7,9 @@ let p=await open(393,739,{look:{skin:3,hair:2,style:1,top:5,pants:2,pack:5,hat:4
 ok('an old save keeps its look, and gets nothing new',await p.evaluate(()=>{const L=__game.CFG.look;return[L.skin,L.hair,L.style,L.top,L.pants,L.pack,L.hat].join()==='3,2,1,5,2,5,4'&&['body','beard','worn','cut','hatc'].every(k=>L[k]===0)}));
 /* every shape and color, both bodies, from three sides in four steps: different from the first, and never cut off by the frame */
 const r=await p.evaluate(()=>{const{OPT,chr,refreshLook,CFG}=__game,L=CFG.look,o={same:[],cut:[],n:0};
- const shots=()=>{refreshLook();let s='';for(let f=0;f<3;f++)for(let n=0;n<4;n++){const c=chr('player',0,f,n).c;s+=c.toDataURL();const d=c.getContext('2d').getImageData(0,0,30,40).data;let e=0;
+ const shots=()=>{refreshLook();let s='';for(let f=0;f<3;f++)for(let n=0;n<8;n+=2){const c=chr('player',0,f,n).c;s+=c.toDataURL();const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data;let e=0;
   /* the outline is one dot wide, so anything lighter on the edge means the outline didn't fit */
-  for(let i=0;i<30;i++)for(const y of[0,39]){const q=(y*30+i)*4;if(d[q+3]===255&&d[q]+d[q+1]+d[q+2]>150)e=1}for(let y=0;y<40;y++)for(const x of[0,29]){const q=(y*30+x)*4;if(d[q+3]===255&&d[q]+d[q+1]+d[q+2]>150)e=1}
+  for(let i=0;i<W;i++)for(const y of[0,H-1]){const q=(y*W+i)*4;if(d[q+3]===255&&d[q]+d[q+1]+d[q+2]>150)e=1}for(let y=0;y<H;y++)for(const x of[0,W-1]){const q=(y*W+x)*4;if(d[q+3]===255&&d[q]+d[q+1]+d[q+2]>150)e=1}
   if(e)o.cut.push([L.body,k,L[k],f,n].join())}return s};let k='';
  for(const body of[0,1]){for(k in OPT){for(const q in L)L[q]=0;L.body=body;if(k==='body')continue;if(k==='hatc')L.hat=1;const seen=new Set();for(let i=0;i<OPT[k].length;i++){L[k]=i;const s=shots();o.n++;if(seen.has(s)&&!(k==='hatc'))o.same.push(k+i);seen.add(s)}}}
  for(const q in L)L[q]=0;const a=shots();L.body=1;o.bodies=a!==shots();L.body=0;return o});

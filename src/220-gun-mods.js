@@ -10,6 +10,6 @@ const steadied=w=>mod(w,'grip')?1+(GUNS[w.id].steady?.15:0)+(byHand()?.1:0):1;
 const reloadOf=w=>GUNS[w.id].rel*(S.perks.Q?.5:1)*(mod(w,'dmag')&&!w.turned?1/3:1);
 /* one roll for each zombie a shot hits. In Holdout only bought attachments raise it */
 function headshot(z){
- if(rnd()>=critChance())return 1;burst(z.x,z.y,22,6,['#ffe36b','#fff6c8'],70);
+ if(rnd()>=critChance()||z.plate>0)return 1;burst(z.x,z.y,22,6,['#ffe36b','#fff6c8'],70);
  if(S.t-(S.headT||-9)>.5){S.headT=S.t;float(z.x,z.y-34,'HEADSHOT','#ffe36b')}return mod(S.guns[S.cur],'sight')&&mod(S.guns[S.cur],'crit')?3:2;
 }
