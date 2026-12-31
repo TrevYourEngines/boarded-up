@@ -31,7 +31,7 @@ MAPS.hide=(()=>{
  const box=R=>(x,y,w,h,c)=>{R(x,y,w,h,'#0d0b10');R(x+1,y+1,w-2,h-2,c);R(x+1,y+1,w-2,1,shade(c,1.3));R(x+1,y+h-3,w-2,2,shade(c,.6))};
  const candle=(R,x,y)=>{R(x-3,y+5,8,2,'#0d0b10');R(x-1,y-2,4,8,'#e8e2cf');R(x-1,y+3,4,3,'#c9b48a')};
  const can=(R,x,y,c)=>{R(x+1,y+17,13,3,'#0006');R(x,y,13,18,'#0d0b10');R(x+1,y+1,11,16,c);R(x+1,y+1,2,16,shade(c,1.3));R(x+3,y-3,6,4,'#0d0b10');R(x+4,y-2,4,3,shade(c,.7));R(x+3,y+6,7,4,'#f0dc9a')};
- return{...H,name:'Old hospital',deep:true,hide:true,crowd:1,rows,cost:{},links:[],lamps:[],glows:[],fires:[],term:null,tree:[-9,-9],lit:[],front:[9,21],
+ return{...H,name:'Old hospital',deep:true,hide:true,crowd:1,rows,cost:{},links:[],lamps:[],glows:[],fires:[],live:[['cooker',17,4,1,1],['genset',4,5,4,2],['candle',7.875,16.25,.2,.2]],term:null,tree:[-9,-9],lit:[],front:[9,21],
   rooms:[['Living room',3,13,10,8],['Garage',3,3,9,6],['Ward',19,3,6,9],['Workshop',20,13,5,7],['Kitchen',13,4,5,5],['Hall',3,10,15,2],['Bedroom',14,13,5,6]],walls:['#80664a','#7d5f50','#6f8682','#6a6e74','#8a7a5c','#75604c','#6a5a70'],mini:['#5a4434','#4a4644','#5f7270','#50545a','#6e6a58','#5a4434','#54465a'],
   floor(K,rm,...a){H.floor(K,LIKE[rm],...a)},wall(K,rb,...a){H.wall(K,LIKE[rb],...a)},
   flat({R}){R(5*TS,13*TS+16,100,30,'#4a2430');R(5*TS+2,13*TS+18,96,26,'#6a3a44');

@@ -42,7 +42,7 @@ Object.assign(FURN,{
  hearth(K,X,Y,w,h){const{R}=K;underneath(R,X+w/2,Y+h/2+4,25,20);painted(K,X,Y-6,w,h+8,({ball,limb,poly,line,dot})=>{ball(24,31,19,15,'#1a1412',{flat:1});ball(24,33,14,10,'#3a2620',{ink:0,n:.9});
   for(let i=0;i<11;i++){const u=i*Math.PI*2/11+.2;ball(24+Math.cos(u)*18,31+Math.sin(u)*14,4.6+(i*3%4)*.35,4+(i*5%3)*.4,i%3?'#7c818a':'#696d76')}
   limb([[14,38,2.6],[33,28,2.4]],'#5f3c26');limb([[34,38,2.6],[16,27,2.4]],'#4a2f1e');limb([[24,41,2.4],[25,28,2]],'#6b4630');for(const[a,b]of[[17,35],[30,35],[22,39],[27,37]])dot(a,b,2,1,'#ff8a2a');
-  poly([[24,4],[28,13],[31,11],[34,22],[32,32],[27,36],[20,36],[15,31],[14,21],[18,14],[20,17]],'#d8501c',{flat:1});poly([[24,12],[27,20],[30,20],[30,30],[26,35],[21,35],[18,30],[18,22],[21,22]],'#ff9a34',{flat:1,ink:0});poly([[24,20],[27,27],[26,33],[22,34],[20,30],[22,26]],'#ffe08a',{flat:1,ink:0});dot(33,7,1,2,'#ff9a34');dot(17,9,1,1,'#ffd86b')})},
+  poly([[24,15],[28,22],[29,30],[26,35],[21,35],[18,30],[20,22]],'#ff9a34',{flat:1,ink:0});poly([[24,23],[26,28],[25,33],[22,34],[21,30]],'#ffe08a',{flat:1,ink:0})})},
  log(K,X,Y,w,h){const{R}=K;underneath(R,X+w/2,Y+h-3,w/2,5);painted(K,X,Y-2,w,h+2,({limb,ball,line,dot,arc})=>{limb([[w*.4,8,2.6],[w*.4+5,2,2]],'#5a412c');limb([[8,14,7.4],[w-9,14,8.2]],'#6a4c34',{n:.7});
   for(let i=0;i<w/11;i++){const a=8+i*11+(i*7%5);line(a,9+i*5%9,a+5+i%3,9+i*5%9,'#3a291b')}for(let i=0;i<3;i++)dot(6+i*4,8-(i&1),5,2,i&1?'#5d8048':'#4a6a3a');dot(w*.62,7,7,2,'#4a6a3a');
   ball(w-7,14,5,8.2,'#b08a5a');arc(w-7,14,3,5.4,0,6.3,'#8a6640');arc(w-7,14,1.4,2.6,0,6.3,'#8a6640');line(w-7,14,w-5,18,'#6a4a2c')})},
@@ -65,6 +65,12 @@ Object.assign(FURN,{
   /* the load bed is sunk between its sides: a spare wheel, a rope and a shovel */
   P(5,52,w-10,h-61,I);P(7,55,w-14,h-66,'#2c362a');P(7,53,w-14,3,'#171c16');for(let i=0;i<5;i++)P(10+i*7,56,2,h-67,'#3a4636');P(9,h-28,14,14,I);P(10,h-27,12,12,'#2a2a30');P(13,h-24,6,6,'#7a808a');P(15,h-22,2,2,I);P(w-14,57,3,16,'#9a7248');P(w-16,72,7,8,'#7a808a');
   P(4,h-9,w-8,5,'#5f7d58');P(4,h-9,w-8,1,'#83a07a');P(4,h-7,5,3,'#c83a30');P(w-9,h-7,5,3,'#c83a30');P(19,h-7,10,3,'#d8d4c0')},
+ /* a concrete storm pipe that lies on its side and comes through the fence. Its mouth faces east, so you see it edge on. The water in it runs out: spring() in 090 */
+ culvert(K,X,Y,w,h){const{R}=K,L=X-20,l=w+24,top=Y-6,d=40;R(L+4,top+d-3,l+3,8,'#0006');for(let j=0;j<d;j++){const v=(j-d/2+.5)/(d/2),k=.42+.72*Math.sqrt(Math.max(0,1-(v+.4)*(v+.4)/1.96));R(L,top+j,l,1,j===0||j===d-1?'#0d0b10':shade('#74787d',k));if(j>1&&j<d-2)for(const a of[7,31])R(L+a+(Math.sqrt(1-v*v)*4|0),top+j,2,1,shade('#4e5257',k))}
+  for(let i=0;i<9;i++)R(L+3+i*5,top+2+i*7%5,4,2,i&1?'#5d8048':'#46603a');for(let i=0;i<5;i++)R(L+24+i*3,top+16+i*3,2,3,'#5a5e64');
+  /* the far end goes into a bank of earth */
+  painted(K,L-20,top-8,44,d+18,({ball,dot})=>{ball(20,30,17,25,'#2c3c26',{n:.7});ball(13,42,12,13,'#26351f',{n:.7});ball(27,16,10,11,'#33452b',{n:.7});for(let i=0;i<22;i++){const u=i*2.4,q=Math.sqrt(i/22);dot(20+Math.cos(u)*13*q,30+Math.sin(u)*20*q,1,3,i&1?'#4f7040':'#46603a')}dot(24,44,5,3,'#6a665e');dot(12,20,4,3,'#6a665e')});
+  painted(K,L+l-12,top-2,26,d+6,({ball,dot,arc})=>{ball(11,22,9.4,21.4,'#a4a8ae');ball(12,22,6.6,17.4,'#0b0c10',{ink:0,flat:1});for(let i=0;i<5;i++)dot(9+i%2,9+i*4,1,3,'#22262c');dot(8,32,10,6,'#1f4450');dot(9,32,8,1,'#5f98a4');for(const[a,b]of[[4,10],[3,28],[5,35]])dot(a,b,3,2,'#5d8048')})},
  /* ----- the hotel ----- */
  /* top loaders with their backs to the wall behind them. One stands open */
  wash(K,X,Y,w,h){const{R}=K;R(X+2,Y+h-1,w-2,5,'#0005');for(let i=0;i<w/24;i++){const x=X+i*24,P=(a,b,l,t,q)=>R(x+a,Y+b,l,t,q),I='#0d0b10';P(0,1,24,h-1,I);P(1,2,22,h-4,'#d3dada');P(1,2,22,2,'#f2f6f4');P(1,2,1,h-4,'#eef2f0');P(22,2,1,h-4,'#98a4a6');

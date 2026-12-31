@@ -2,6 +2,16 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.47.0 - 2026-12-31
+
+Fires, lights and machines move now, in every mode.
+
+- Campfires, stoves, boiler fires and candles burn, and their light flickers on the floor and walls around them.
+- Fans turn on the tower's cooling units, until the power goes out. Lights blink on the server cabinets and the radio mast.
+- Lab screens draw their lines, pots steam, the creek runs, and Daybreak's generator smokes once it has fuel.
+- Storm pipe: the pipe you crawl out of lies on its side now, and its water runs into the creek.
+- With Reduce motion on, fires burn slowly, and fans and lights stand still.
+
 ## 1.46.3 - 2026-12-31
 
 - Daybreak: walking over a medkit with nothing to heal now says "YOUR HEALTH IS FULL". It stays on the floor until you leave, so you can come back for it when you're hurt.
