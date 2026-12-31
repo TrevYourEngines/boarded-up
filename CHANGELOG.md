@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.45.4 - 2026-12-31
+
+- Start screens: the rifle your survivor holds is no longer stretched. It looks the same as in play.
+
 ## 1.45.3 - 2026-12-31
 
 - The Conductor looks like a railwayman now, not a train: a tall old man in a caped greatcoat, with a lantern that turns red when he whistles a wagon in.

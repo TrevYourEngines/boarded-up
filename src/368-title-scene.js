@@ -198,15 +198,13 @@ function streetArt(w,h,gy){
  const X_=CFG.holiday,pitch=Math.max(150,w+24),high=gy-88>=(w>=172?36:62),key=[w,h,gy,X_].join();
  if(!art||art.key!==key){art={key,pitch,high,sky:buildSky(w,h,gy),dawn:buildSky(w,h,gy,DAWNSKY),far:buildFar(w+Math.ceil(pitch*1.6),h,gy,X_),st:buildStreet(w,h,gy,pitch,X_,high)}}return art;
 }
-/* the survivor with an Assault Rifle in the right hand, feet at 0,0: f 1 from behind, 2 from the side. The hand is on the grip with the arm behind the stock,
-   the muzzle points up to the right and you see the gun's right side. Each column of the gun moves up three pixels for every four to the right, because
-   turning the picture, as gunAt does, tears it at this size. The dots of the rail are left out: on a slope they look like damage */
-let slung;
+/* the survivor with an Assault Rifle in the right hand, feet at 0,0: f 1 from behind, 2 from the side. The gun is the picture play uses, turned to
+   point up to the right (14 of 16), with the hand on its grip and the arm behind its stock */
+const CARRY={sight:1,crit:1,grip:1};
 function carry(g,f,fr){
- slung=slung||sprite(40,44,R=>{const at=(x,y,w,h,q)=>{if(y===3&&w===1&&h===1)return;for(let i=x;i<x+w;i++)R(i+9,y+20-Math.round((i-7)*.75),1,h,q)};GA.ar(at);for(const k of['grip','crit','sight'])PARTS.ar[k](at,1)});
- const L=lookOf(CFG.look),S=L.skin,A=sleeve(L),b=fr&1?0:1,side=f===2,x=side?12:18,h=side?18:22,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x-12,y-28,w,h)};
+ const L=lookOf(CFG.look),S=L.skin,A=sleeve(L),b=fr&1?0:1,x=f===2?12:18,h=22,R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x-12,y-28,w,h)};
  g.drawImage(chr('player',1,f,fr).c,-15,-37);R(x,16+b,h-x,3,A);R(x,18+b,h-x,1,shade(A,.7));
- g.drawImage(slung,h-28,b-39);R(h,17+b,2,3,S);R(h,17+b,3,1,shade(S,1.18))
+ g.drawImage(gunAt('ar',14,CARRY),h-39,b-38);R(h,17+b,2,3,S);R(h,17+b,3,1,shade(S,1.18))
 }
 function paintScene(cv,w,h,gy,v,t){
  const X_=CFG.holiday,wide=w>=172,{pitch}=streetArt(w,h,gy);
