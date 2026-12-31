@@ -2,6 +2,11 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.43.1 - 2026-12-31
+
+- Start screen: the order is now Holdout, Night shift, Daybreak. Each mode's own screen shows one short line instead of a paragraph.
+- Daybreak keeps its beta label for now.
+
 ## 1.43.0 - 2026-12-31
 
 Daybreak has an ending:

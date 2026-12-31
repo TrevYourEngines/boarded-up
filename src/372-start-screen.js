@@ -7,17 +7,17 @@ const VIEW={at:HOME,from:HOME,to:HOME,near:0,nearFrom:0,nearTo:0,t0:0,ms:0,door:
 const calmMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FIRSTMAP=STOPS.findIndex(q=>MAPS[q.k]),stopOf=k=>Math.max(FIRSTMAP,STOPS.findIndex(q=>q.k===k));
 const plate=(a,t,kind,cls='')=>`<button class="go f-${kind}${cls?' '+cls:''}" data-a="${a}">${t}</button>`;
-/* one row for each mode. d is on its sign, more on its own screen. saved and best say how far you are, or nothing.
+/* one row for each mode, in the order of the signs. d says what kind of game it is, on its sign and its own screen. saved and best say how far you are, or nothing.
    fresh and resume start it, once you are through the door */
 const PLAYS={
- night:{n:'Night shift',d:'A roguelike journey through the city.',more:'A roguelike journey through the city. Clear a floor, pick a card that makes you stronger, and move on. Every fifth floor has a boss. Die and you start over.',
+ holdout:{n:'Holdout',d:'A classic zombie defense mode.',
+  saved:()=>SAVES.classic&&'Round '+(SAVES.classic.s.round+1),best:()=>{const b=Math.max(...STOPS.slice(FIRSTMAP).map(q=>bestOf(MODES.classic,MAPS[q.k])));return b?'Best: round '+b:''},
+  fresh(){dropSave();newGame()},resume:()=>loadRun('classic')},
+ night:{n:'Night shift',d:'A roguelike journey through the city.',
   saved:()=>SAVES.night&&saveName('night'),best:()=>{const b=bestOf(MODES.night);return b?'Best: floor '+b:''},
   fresh(){CFG.mode='night';dropSave();newGame()},resume:()=>loadRun('night')},
- dawn:{n:'Daybreak',d:'A survival game with a home to defend.',more:'A survival game with a home to defend. By day, fix up the house and give people jobs. By night, go out for food, fuel and ammo. Some nights the zombies come to you.',
-  saved:()=>CAMPHELD&&campSaid(CAMPHELD),best:()=>{const b=campBest();return b?'Best: '+b+(b===1?' night':' nights'):''},fresh:startCamp,resume:campLoad},
- holdout:{n:'Holdout',d:'A classic zombie defense mode.',more:'Board up the windows, earn points and buy guns. Every round is harder.',
-  saved:()=>SAVES.classic&&'Round '+(SAVES.classic.s.round+1),best:()=>{const b=Math.max(...STOPS.slice(FIRSTMAP).map(q=>bestOf(MODES.classic,MAPS[q.k])));return b?'Best: round '+b:''},
-  fresh(){dropSave();newGame()},resume:()=>loadRun('classic')}};
+ dawn:{n:'Daybreak',beta:true,d:'A survival game with a home to defend.',
+  saved:()=>CAMPHELD&&campSaid(CAMPHELD),best:()=>{const b=campBest();return b?'Best: '+b+(b===1?' night':' nights'):''},fresh:startCamp,resume:campLoad}};
 let picked='night';
 const beta=q=>q.beta?' <i class="beta">Beta</i>':'';
 /* a saved run comes first. Starting a new one leaves it alone until the new run has something to save */
@@ -27,13 +27,13 @@ function titleScreen(){
  return`<canvas id="art" aria-hidden="true"></canvas><h1 class="hid">Boarded Up</h1><div class="home"><div class="modes">${Object.keys(PLAYS).map(modeSign).join('')}</div><div class="two low">${RUNS.some(goodRun)?plate('runs','Records','slate'):plate('help','How to play','slate')}${plate('settings','Settings','slate')}</div></div>`}
 function pickScreen(){
  const q=PLAYS[picked],top=h=>`<canvas id="art" aria-hidden="true"></canvas><div class="bar">${plate('back','Back','slate')}${h}</div>`;
- if(picked!=='holdout')return top('')+`<div class="home one"><div id="stop"><h1>${q.n}${beta(q)}</h1><p class="more">${q.more}</p><p class="best">${q.best()||(q.saved()?'':'Not played yet')}</p></div><div id="go">${runButtons(q.saved(),'New run')}</div></div>`;
+ if(picked!=='holdout')return top('')+`<div class="home one"><div id="stop"><h1>${q.n}${beta(q)}</h1><p>${q.d}</p><p class="best">${q.best()||(q.saved()?'':'Not played yet')}</p></div><div id="go">${runButtons(q.saved(),'New run')}</div></div>`;
  return top('<h1>Holdout</h1>')+`${plate('prev','&lsaquo;','slate','arrow l')}${plate('next','&rsaquo;','slate','arrow r')}<div class="home"><div id="stop" role="status"></div><div class="stops" role="group" aria-label="Map">${STOPS.slice(FIRSTMAP).map(q=>`<button data-m="${q.k}" aria-label="${q.n}"><i></i></button>`).join('')}</div><div id="go"></div></div>`}
 /* what the map screen says about the stop you are at */
 function pickInfo(){
  if(picked!=='holdout')return;
  const i=stopOf(CFG.map),q=STOPS[i],b=bestOf(MODES.classic,MAPS[q.k]),s=SAVES.classic,o=$('ov');
- $('stop').innerHTML=`<h2>${q.n}</h2><p>${q.d}</p><p class="more">${PLAYS.holdout.more}</p><p class="best">${b?'Best round: '+b:'Not played yet'}</p>`;
+ $('stop').innerHTML=`<h2>${q.n}</h2><p>${q.d}</p><p class="best">${b?'Best round: '+b:'Not played yet'}</p>`;
  $('go').innerHTML=runButtons(s&&s.map===q.k&&'Round '+(s.s.round+1),'New run');
  for(const e of o.querySelectorAll('[data-m]'))e.setAttribute('aria-pressed',e.dataset.m===q.k);
  for(const[a,v]of[['prev',i<=FIRSTMAP],['next',i>=STOPS.length-1]]){const e=o.querySelector(`[data-a=${a}]`);e.disabled=v;e.setAttribute('aria-label',a==='prev'?'Previous map':'Next map')}

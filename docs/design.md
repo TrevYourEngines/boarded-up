@@ -97,8 +97,8 @@ These are the choices behind the game. Change them on purpose, not by accident.
 
 ## Screens
 
-- The start screen has five buttons: an equal sign for each of the three modes, then Records and Settings. A sign has the name, one line on what it is, and the saved run or the best so far. Nothing starts from here. Continue and New run are on the mode's own screen, which costs one more tap and makes every mode work the same way. Each mode's screen moves the picture to its own place: the hotel's doors open on red light for Night shift, the hospital at sunrise for Daybreak, the five maps for Holdout. All of them are drawn at the same scale. How to play takes the place of Records until there is a first run.
-- A mode that has no ending yet is marked as beta, with `beta` in its row in `PLAYS`. Daybreak was until 1.43.0.
+- The start screen has five buttons: an equal sign for Holdout, Night shift and Daybreak, in that order, then Records and Settings. A sign has the name, one line on what it is, and the saved run or the best so far. Nothing starts from here. Continue and New run are on the mode's own screen, which costs one more tap and makes every mode work the same way. Each mode's screen moves the picture to its own place: the hotel's doors open on red light for Night shift, the hospital at sunrise for Daybreak, the five maps for Holdout. All of them are drawn at the same scale. How to play takes the place of Records until there is a first run.
+- Daybreak is marked as beta, with `beta` in its row in `PLAYS`. The label is the maintainer's call: don't take it off because a feature got finished.
 - A new run leaves a saved one alone until it has something to save. Daybreak saves as its first floor begins, so there New run asks first.
 - The game had a daily run until 1.36.0. It was dropped when the third mode came.
 - The move through the door plays only from a mode's screen. A tap skips it, and it never stands between dying and playing again.
