@@ -41,14 +41,22 @@ const STIRS={
  cooker({R,t}){R(3,0,18,11,'#3a120a');blaze(8,11,7,8,t);blaze(16,11,7,7,t,1)},
  genset({R,t,calm}){const on=S.camp&&S.camp.light>0;led(R,15,33,3,3,on,'#5dff8a');R(7,32,6,6,'#e8e2cf');R(on?10+(Math.sin(t*9)>.3?1:0):8,on?32:34,1,3,'#c8302c');if(on&&!calm)puffs(45,-8,4,22,t*1.4,'#8a8f98',.34)},
  candle({R,t}){if(S.camp&&S.camp.light)return;const k=(t*9|0)&3;R(0,-4-(k===1?1:0),2,4+(k===1?1:0),'#ffc85a');R(0,-2,1,2,'#fff2c0')}};
-/* the creek runs. Which rows of it are open water is read once from the finished room, so nothing glitters on a bridge, a boat or a rock */
-let CREEKOF=null,CREEKS=[];
-function findCreeks(c){CREEKOF=c;CREEKS=(MP.creek||[]).map(([x,w,a,b])=>{const X0=x*TS|0,W=w*TS|0,y0=Math.max(0,a*TS|0),y1=Math.min(MH,b*TS|0),n=mkc(W+24,y1-y0),q=n.getContext('2d');if(MP.flip){q.translate(W+24,0);q.scale(-1,1)}q.drawImage(c,MP.flip?MW-X0-W-12:X0-12,y0,W+24,y1-y0,0,0,W+24,y1-y0);
- const d=q.getImageData(0,0,W+24,y1-y0).data,rows=new Uint8Array(y1-y0);for(let y=0;y<y1-y0;y++){const o=12+creekAt(y+y0);let ok=1;for(let i=6;i<W-4;i+=4){const j=(y*(W+24)+o+i)*4;if(d[j+2]<d[j]+18)ok=0}rows[y]=ok}return{X0,W,y0,y1,rows}})}
-const creekAt=y=>{y&=~1;return Math.sin(y*.07)*7+Math.sin(y*.19)*3|0};
+/* the creek runs. Which pixels are open water is read once from the finished room, so the current goes round rocks and under bridges and boats.
+   Each creek keeps a mask of its water, and the spots where water meets something, for foam */
+let CREEKOF=null,CREEKS=[],FLOWC=null;
+function findCreeks(c){CREEKOF=c;CREEKS=(MP.creek||[]).map(([x,w,a,b])=>{const X0=(x*TS|0)-14,W=(w*TS|0)+28,y0=Math.max(0,a*TS|0),y1=Math.min(MH,b*TS|0),H=y1-y0,m=mkc(W,H),q=m.getContext('2d',{willReadFrequently:true});if(MP.flip){q.translate(W,0);q.scale(-1,1)}q.drawImage(c,MP.flip?MW-X0-W:X0,y0,W,H,0,0,W,H);
+ const I=q.getImageData(0,0,W,H),d=I.data,on=new Uint8Array(W*H),foam=[];
+ for(let v=0;v<H;v++){const lo=15+creekAt(v+y0)+bankAt(v+y0,0),hi=W-15+creekAt(v+y0)+bankAt(v+y0,1);for(let u=0;u<W;u++){const k=v*W+u,o=k*4;on[k]=u>lo&&u<hi&&u+X0<MW&&d[o+2]>d[o]+15?1:0;d[o]=d[o+1]=d[o+2]=255;d[o+3]=on[k]*255}}
+ for(let v=2;v<H-2;v+=3)for(let u=3;u<W-3;u++){const k=v*W+u;if(!on[k])continue;const l=!on[k-1]&&on[k+1]&&on[k+3],e=!on[k+1]&&on[k-1]&&on[k-3];if(l||e)foam.push([u+X0,v+y0,l?1:-1,odds(u,v)])}
+ q.setTransform(1,0,0,1,0,0);q.putImageData(I,0,0);return{X0,W,y0,y1,H,m,foam}})}
 function drawCreeks(oy,t){
- for(const C of CREEKS)for(let k=Math.floor((oy-t*16)/9);k<(oy+VH-t*16)/9;k++){const y=k*9+t*16|0,r=(k*37%101+101)%101/101,l=5+(r*7|0);if(r>.72)continue;let ok=y>=C.y0&&y<C.y1;for(let i=-1;ok&&i<2;i++)ok=C.rows[y-C.y0+i];if(!ok)continue;
-  g.globalAlpha=.3+r*.5;g.fillStyle=k&1?'#8fc4cc':'#4f8a96';g.fillRect(C.X0+creekAt(y)+4+(r*1.35*(C.W-l-8)|0),y,l,1)}
+ for(const C of CREEKS){const top=Math.max(C.y0,oy|0),h=Math.min(C.y1,(oy|0)+VH+1)-top;if(h<=0)continue;
+  if(!FLOWC||FLOWC.width<C.W||FLOWC.height<h)FLOWC=mkc(Math.max(C.W,FLOWC?FLOWC.width:0),Math.max(h,VH+1));const q=FLOWC.getContext('2d');q.globalCompositeOperation='source-over';q.globalAlpha=1;q.clearRect(0,0,FLOWC.width,FLOWC.height);
+  /* bent ripples ride the current, quicker in the middle than along the banks */
+  const P=C.H+30,n=C.H/5|0,wide=C.W-30;for(let k=0;k<n;k++){const u=odds(k,1),v=odds(k,2),y=((v*P+t*(26-Math.abs(u-.5)*30))%P+C.y0-15)|0;if(y<top-3||y>top+h)continue;const l=3+odds(k,3)*7|0,x=15+creekAt(y)+u*wide-(l>>1)|0,s=y-top,big=k%3;q.globalAlpha=big?.34+v*.3:.5;q.fillStyle=big===1?'#10303f':big?'#4f8f98':'#a9d8dc';q.fillRect(x,s,l,1);q.fillRect(x-2,s-1,2,1);q.fillRect(x+l,s-1,2,1);if(l>7){q.fillRect(x-3,s-2,1,1);q.fillRect(x+l+2,s-2,1,1)}}
+  q.globalAlpha=1;q.globalCompositeOperation='destination-in';q.drawImage(C.m,0,top-C.y0,C.W,h,0,0,C.W,h);g.drawImage(FLOWC,0,0,C.W,h,C.X0,top,C.W,h);
+  /* foam laps along the banks and round whatever stands in the water */
+  g.fillStyle='#cfe6e4';for(const[x,y,s,r]of C.foam){if(y<top||y>=top+h)continue;const k=Math.sin(t*(1.6+r)+r*40+y*.09);if(k<-.1)continue;const l=1+(k+r)*2|0;g.globalAlpha=.22+.4*k*r;g.fillRect(s>0?x:x-l+1,y,l,1)}}
  g.globalAlpha=1}
 function drawMoving(ox,oy,on){
  const calm=REDUCE.matches,t=calm?S.t*.2:S.t,c=bg(on?1:0),seen=MP.flip?MW-ox-VW:ox;if(CREEKOF!==c)findCreeks(c);g.save();if(MP.flip){g.translate(MW-ox,-oy);g.scale(-1,1)}else g.translate(-ox,-oy);

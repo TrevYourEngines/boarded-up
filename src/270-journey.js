@@ -75,8 +75,8 @@ function paintWater(){
  const F=S.flood,w=COLS*6,h=ROWS*6;if(!WIMG||WIMG.width!==w||WIMG.height!==h)WIMG=mkc(w,h);const q=WIMG.getContext('2d'),I=q.createImageData(w,h),d=I.data;WSEEN=F.l;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const tx=x/6|0,ty=y/6|0,c=ty*COLS+tx;if(WALK[c]&&!(MP.tank&&RANK[c]<0))continue;
   const u=(x+.5)/6-.5,v=(y+.5)/6-.5,a=Math.max(0,u|0),b=Math.max(0,v|0),fu=u-a,fv=v-b,i=b*COLS+a,g0=k=>RANK[k]>1.5?RANK[c]:RANK[k];
-  const H=(g0(i)*(1-fu)+g0(i+1)*fu)*(1-fv)+(g0(i+COLS)*(1-fu)+g0(i+COLS+1)*fu)*fv+((x*7+y*13)%5-2)*.0018,e=F.l-H;if(e<=0)continue;
-  const j=(y*w+x)*4,k=Math.min(1,e*3.2),o=e<.009;d[j]=o?120:34-14*k;d[j+1]=o?178:92-34*k;d[j+2]=o?182:104-30*k;d[j+3]=o?105:Math.min(1,.45+e*9)*(128+72*k)}
+  const H=(g0(i)*(1-fu)+g0(i+1)*fu)*(1-fv)+(g0(i+COLS)*(1-fu)+g0(i+COLS+1)*fu)*fv+((x*7+y*13)%5-2)*.0018,e=F.l-H,j=(y*w+x)*4;/* the floor is wet a little way out from the water's edge */if(e<=0){if(e>-.03&&!WALK[c]){d[j]=8;d[j+1]=20;d[j+2]=26;d[j+3]=95*(1+e/.03)}continue}
+  const k=Math.min(1,e*3.2),o=e<.009;d[j]=o?120:34-14*k;d[j+1]=o?178:92-34*k;d[j+2]=o?182:104-30*k;d[j+3]=o?105:Math.min(1,.45+e*9)*(128+72*k);/* light that bends on the bottom */if(!o&&Math.sin(x*.55+Math.sin(y*.33)*2)+Math.sin(y*.62+Math.sin(x*.27)*2)>1.5){d[j]+=14;d[j+1]+=26;d[j+2]+=26}}
  q.putImageData(I,0,0);
 }
 function drawWater(ox,oy){
@@ -85,7 +85,7 @@ function drawWater(ox,oy){
  g.drawImage(WIMG,-ox,-oy,WIMG.width*4,WIMG.height*4);
  /* slow glints */
  const x0=Math.max(0,ox/TS|0),y0=Math.max(0,oy/TS|0);g.fillStyle='#a8dce0';
- for(let y=y0;y<y0+VH/TS+2&&y<ROWS;y++)for(let x=x0;x<x0+VW/TS+2&&x<COLS;x++){if(RANK[y*COLS+x]>F.l-.03||(WALK[y*COLS+x]&&!MP.tank))continue;const s=(x*37+y*91)%17/17,q=(S.t*.35+s)%1;if(q>.5)continue;g.globalAlpha=.4*Math.sin(q*TAU);g.fillRect(x*TS-ox+4+s*8+q*8|0,y*TS-oy+4+((x*5+y*3)%14),5+s*5|0,1)}
+ for(let y=y0;y<y0+VH/TS+2&&y<ROWS;y++)for(let x=x0;x<x0+VW/TS+2&&x<COLS;x++){if(RANK[y*COLS+x]>F.l-.03||(WALK[y*COLS+x]&&!MP.tank))continue;const s=(x*37+y*91)%17/17,q=(S.t*.35+s)%1;if(q>.5)continue;const l=5+s*5|0,X=x*TS-ox+4+s*8+q*8|0,Y=y*TS-oy+4+((x*5+y*3)%14);g.globalAlpha=.4*Math.sin(q*TAU);g.fillRect(X,Y,l,1);g.fillRect(X-2,Y-1,2,1);g.fillRect(X+l,Y-1,2,1)}
  g.globalAlpha=1;
  for(const D of F.D)if(D.t>0)for(let i=0;i<5;i++){const q=(S.t*2.2+i*.23)%1;g.globalAlpha=1-q;g.fillStyle=i&1?'#dff6f8':'#8fd0d8';const s=2+(q*4|0);g.fillRect((D.x-ox+Math.sin(i*2.4)*9|0)-(s>>1),(D.y-oy+Math.cos(i*3.1)*5|0)-(s>>1),s,s)}
  g.globalAlpha=1;

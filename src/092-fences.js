@@ -3,7 +3,7 @@
    Pickets always stand upright on the screen, whichever way the line goes. It stops at a post beside every opening, window and hut. */
 const hutWall=(x,y)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(isFloor(at(x+a,y+b))&&MP.hut.includes(roomOf(x+a,y+b)))return true;return false};
 function fenceLines(){
- const open=(x,y)=>walk(at(x,y))&&!gap(x,y),post=(x,y)=>at(x,y)!==','&&!walk(at(x,y))&&at(x,y)!=='W'&&!hutWall(x,y);
+ const open=(x,y)=>walk(at(x,y))&&!gap(x,y),post=(x,y)=>at(x,y)!==','&&!walk(at(x,y))&&at(x,y)!=='W'&&!hutWall(x,y)&&!(MP.works&&x<5);
  const D=[[1,0],[0,1],[-1,0],[0,-1]],beside=(x,y)=>D.some(([a,b])=>open(x+a,y+b));
  /* a tile that only touches the ground with its tip is left out, so the line cuts that corner */
  const node=(x,y)=>post(x,y)&&beside(x,y);

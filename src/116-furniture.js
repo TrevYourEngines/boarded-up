@@ -66,10 +66,9 @@ Object.assign(FURN,{
   P(5,52,w-10,h-61,I);P(7,55,w-14,h-66,'#2c362a');P(7,53,w-14,3,'#171c16');for(let i=0;i<5;i++)P(10+i*7,56,2,h-67,'#3a4636');P(9,h-28,14,14,I);P(10,h-27,12,12,'#2a2a30');P(13,h-24,6,6,'#7a808a');P(15,h-22,2,2,I);P(w-14,57,3,16,'#9a7248');P(w-16,72,7,8,'#7a808a');
   P(4,h-9,w-8,5,'#5f7d58');P(4,h-9,w-8,1,'#83a07a');P(4,h-7,5,3,'#c83a30');P(w-9,h-7,5,3,'#c83a30');P(19,h-7,10,3,'#d8d4c0')},
  /* a concrete storm pipe that lies on its side and comes through the fence. Its mouth faces east, so you see it edge on. The water in it runs out: spring() in 090 */
- culvert(K,X,Y,w,h){const{R}=K,L=X-20,l=w+24,top=Y-6,d=40;R(L+4,top+d-3,l+3,8,'#0006');for(let j=0;j<d;j++){const v=(j-d/2+.5)/(d/2),k=.42+.72*Math.sqrt(Math.max(0,1-(v+.4)*(v+.4)/1.96));R(L,top+j,l,1,j===0||j===d-1?'#0d0b10':shade('#74787d',k));if(j>1&&j<d-2)for(const a of[7,31])R(L+a+(Math.sqrt(1-v*v)*4|0),top+j,2,1,shade('#4e5257',k))}
-  for(let i=0;i<9;i++)R(L+3+i*5,top+2+i*7%5,4,2,i&1?'#5d8048':'#46603a');for(let i=0;i<5;i++)R(L+24+i*3,top+16+i*3,2,3,'#5a5e64');
-  /* the far end goes into a bank of earth */
-  painted(K,L-20,top-8,44,d+18,({ball,dot})=>{ball(20,30,17,25,'#2c3c26',{n:.7});ball(13,42,12,13,'#26351f',{n:.7});ball(27,16,10,11,'#33452b',{n:.7});for(let i=0;i<22;i++){const u=i*2.4,q=Math.sqrt(i/22);dot(20+Math.cos(u)*13*q,30+Math.sin(u)*20*q,1,3,i&1?'#4f7040':'#46603a')}dot(24,44,5,3,'#6a665e');dot(12,20,4,3,'#6a665e')});
+ culvert(K,X,Y,w,h){const{R}=K,L=X+3,l=w+1,top=Y-6,d=40;R(L+4,top+d-3,l+3,8,'#0006');for(let j=0;j<d;j++){const v=(j-d/2+.5)/(d/2),k=.42+.72*Math.sqrt(Math.max(0,1-(v+.4)*(v+.4)/1.96));R(L,top+j,l,1,j===0||j===d-1?'#0d0b10':shade('#74787d',k));}
+  /* a thick block of concrete holds it where it leaves the water works */
+  R(L-14,top-7,20,d+15,'#0d0b10');R(L-13,top-6,18,d+13,'#7c8084');R(L-13,top-6,18,3,'#a8acb0');R(L+2,top-6,3,d+13,'#565a5e');for(let i=0;i<5;i++)R(L-11+i*3,top+d+1-i%2*2,3,3,'#46603a');
   painted(K,L+l-12,top-2,26,d+6,({ball,dot,arc})=>{ball(11,22,9.4,21.4,'#a4a8ae');ball(12,22,6.6,17.4,'#0b0c10',{ink:0,flat:1});for(let i=0;i<5;i++)dot(9+i%2,9+i*4,1,3,'#22262c');dot(8,32,10,6,'#1f4450');dot(9,32,8,1,'#5f98a4');for(const[a,b]of[[4,10],[3,28],[5,35]])dot(a,b,3,2,'#5d8048')})},
  /* ----- the hotel ----- */
  /* top loaders with their backs to the wall behind them. One stands open */

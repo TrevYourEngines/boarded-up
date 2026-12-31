@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.49.0 - 2026-12-31
+
+The woods have a world around them, with better water and grass.
+
+- Storm pipe: the pipe now comes out of the old water works, a big concrete building that fills the whole left side of the floor, with a settling tank, a basin and two places where the roof fell in.
+- The river stays on your right on every floor of the woods. Dirt roads run on past the fences, and a power line leads from the water works to the ranger station.
+- Water: rivers and creeks have banks of earth and mud with stones in them, shallows and a deep middle. The current moves around rocks and under bridges, and foam laps at the edges. Floodwater wets the floor ahead of it.
+- Grass grows in soft patches with tufts, clover and a few flowers, in the woods and on every lawn. Ferns, stumps and stones fill the bare forest floor.
+
 ## 1.48.2 - 2026-12-31
 
 What you search in Daybreak looks like the real thing, and zombies swing at you through a window with real arms.

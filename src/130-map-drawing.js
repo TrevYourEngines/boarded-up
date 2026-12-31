@@ -1,8 +1,7 @@
 /* one tile of open country: grass, or snow in the holidays */
 function openGround({R,r,pick,X_},X,Y){
    if(X_){R(X,Y,TS,TS,pick(['#a9bccf','#a3b6ca','#b0c2d3']));for(let i=0;i<5;i++)R(X+(r()*20|0),Y+(r()*22|0),4,1,pick(['#c4d3e0','#93a7bd']));if(r()<.2){const a=X+4+(r()*10|0),b=Y+8+(r()*6|0);R(a,b+2,8,3,'#3a4048');R(a-1,b,10,3,'#dbe6ef')}}
-   else{R(X,Y,TS,TS,pick(['#1d2a22','#1b2720','#1f2d24']));
-    for(let i=0;i<7;i++){const a=X+(r()*22|0),b=Y+(r()*20|0);R(a,b,1,3,'#2c4030');R(a+1,b+1,1,2,'#35503a')}
+   else{turf({R,r,pick},X,Y,.74);
     if(r()<.18){const a=X+4+(r()*10|0),b=Y+6+(r()*8|0);R(a,b,6,4,'#3a4048');R(a,b,6,1,'#565e68')}
     if(r()<.3){const a=X+(r()*18|0),b=Y+(r()*18|0);R(a,b,3,2,pick(['#6b4a24','#7a5a28','#54381e']));R(a+3,b+1,1,1,'#3a2a18')}}
 }

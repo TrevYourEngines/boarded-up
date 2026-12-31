@@ -42,6 +42,12 @@ The choices are the lists in `OPT`, `src/020-choices.js`. A save keeps the place
 
 Floors 16 to 20 tell one story, so they always come in the same order, on later nights too. `src/103-map-station.js` is the station. The train there is drawn over wall tiles, and `onTail` keeps stalls, keys and containers off it. On floors 17 to 19 (`moving` on the map) the map stands still and the ground rolls by behind it, so the ground tiles of these maps are left transparent. `src/292-moving-train.js` has all of it, with the numbers in `RIDE`: `depart` starts at the platform, and `brake` stops the train once the floor is clear. Zombies jump on at the windows (`hopOn`). A device set to reduce motion sees the ground barely move. `tests/ntest.js` checks the rules, and `tests/trshots.js` takes pictures.
 
+## Outside the fences
+
+`src/094-woods-edge.js` draws what lies around the woods floors. A floor can have `creek:[[x,w,from row,to row]]`, `road` (the same four numbers), `lane:[row,height]` for a road across, `poles:[[x,row]]` for the power line, and `works:1` for the water works, which takes the place of the fence on the left. None of it changes where anyone can walk.
+
+`water()` in `src/090-map-woods.js` paints a creek in the layers of `RIVERBED`, and `spring()` the place where one begins. `findCreeks()` in `src/345-moving-things.js` finds open water by its color, bluer than red by more than 15, so keep any new water color that way. `turf()` is the grass, for the woods and every lawn.
+
 ## Things that move by themselves
 
 A room is one finished picture, drawn once. `src/345-moving-things.js` draws fires, fans, blinking lights and running water over it, each frame, only for what is on screen. `STIRS` holds one function for each kind of furniture, drawn from its own top left corner. A map without a list of furniture can name its things in `live`, as the hideout does. A glow in a fire color, listed in `FIRELIGHT`, flickers. All of it is worked out from the clock and never uses the dice. `tests/moving.js` checks that, and that each thing moves, stays at its place, and holds still with Reduce motion on.
