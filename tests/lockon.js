@@ -1,4 +1,4 @@
-// auto aim: the wait to lock on, misses from afar, what attachments take away, and that twin sticks have neither
+// auto aim: the turn to a zombie outside the beam, the wait to lock on, misses from afar, what attachments take away, and that twin sticks have neither
 const {GAME,chromium}=require('./lib');
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:393,height:739}}),er=[],bad=[];p.on('pageerror',e=>er.push(e.message));const ok=(n,v,x='')=>{if(!v)bad.push(n+' '+JSON.stringify(x))},near=(a,c,e=.03)=>Math.abs(a-c)<=e;
 await p.addInitScript(()=>localStorage.setItem('bu_cfg','{"mode":"classic","map":"hotel"}'));await p.goto(GAME);await p.waitForTimeout(250);
@@ -9,9 +9,13 @@ let v=await p.evaluate(()=>{const G=__game,f=(m,d)=>[G.lockTime({id:'ar',m},d*24
 ok('close is instant and exact',v[0][0]===0&&v[0][1]===0,v);ok('grows with distance, to a limit',v[1][0]>0&&v[1][0]<v[2][0]&&v[2][0]===v[3][0]&&v[1][1]<v[2][1]&&v[2][1]===v[3][1],v);
 ok('sight and grip take half each, Headhunter a quarter',[0,1].every(i=>near(v[4][i],v[2][i]/2,1e-9)&&near(v[5][i],v[2][i]/2,1e-9)&&near(v[6][i],v[2][i]*.75,1e-9)&&v[7][i]===0&&v[8][i]===0),v);
 /* played out: steps until the first shot at a zombie straight above, then at a second one after the first is gone */
-const first=(m,d,twin)=>p.evaluate(([m,d,twin])=>{const G=__game,S=field(m);G.CFG.twin=twin;if(twin){G.aim.on=true;G.aim.dx=0;G.aim.dy=-1}S.p.ang=0;const z=put(S,0,-d*24),n0=S.guns[0].mag,f=()=>{const n=S.guns[0].mag;let i=0;while(S.guns[0].mag===n&&i<200){z.x=S.p.x;z.y=S.p.y-d*24;G.step();i++}return i};const a=f();const o=[a,S.target===z,S.p.ang];G.CFG.twin=false;G.aim.on=false;return o},[m,d,twin]);
+const first=(m,d,twin,turn=0)=>p.evaluate(([m,d,twin,turn])=>{const G=__game,S=field(m);G.CFG.twin=twin;if(twin){G.aim.on=true;G.aim.dx=0;G.aim.dy=-1}S.p.ang=-Math.PI/2+turn;const z=put(S,0,-d*24),n0=S.guns[0].mag,f=()=>{const n=S.guns[0].mag;let i=0;while(S.guns[0].mag===n&&i<200){z.x=S.p.x;z.y=S.p.y-d*24;G.step();i++}return i};const a=f();const o=[a,S.target===z,S.p.ang];G.CFG.twin=false;G.aim.on=false;return o},[m,d,twin,turn]);
 v=[await first(null,2,false),await first(null,6,false),await first({sight:1},6,false),await first({sight:1,grip:1},6,false),await first(null,6,true)];
 ok('fires at once up close',v[0][0]===1,v);ok('waits from afar',near(v[1][0]/60,.4*4/6,.04),v);ok('half with a sight',near(v[2][0]/60,.2*4/6,.04),v);ok('at once with both',v[3][0]===1,v);ok('twin sticks never wait',v[4][0]===1,v);ok('ends up on target',v.every(q=>q[1]&&near(q[2],-Math.PI/2,.001)),v);
+/* the turn: a full one takes a second, the wait starts after it, attachments don't shorten it, and the gun never jumps */
+const H=Math.PI/2,both={sight:1,grip:1};v=[await first(null,2,false,H),await first(null,2,false,-2*H*.99),await first(both,2,false,H),await first(null,6,false,2*H*.99),await first(both,6,true,H)].map(q=>q[0]/60);
+ok('turns first',near(v[0],.25)&&near(v[1],.5)&&near(v[2],.25)&&near(v[3],145/360+.4*4/6,.05)&&v[4]<.02,v);
+v=await p.evaluate(()=>{const G=__game,S=field();S.p.ang=Math.PI/2;put(S,0,-100);let m=0;for(let i=0;i<90;i++){const a=S.p.ang;G.step();m=Math.max(m,Math.abs(Math.atan2(Math.sin(S.p.ang-a),Math.cos(S.p.ang-a))))}return[m,S.p.ang]});ok('never jumps',v[0]<2*Math.PI/60+.001&&near(v[1],-H,.03),v);
 /* stays on its zombie until another is clearly closer */
 v=await p.evaluate(()=>{const G=__game,S=field({sight:1,grip:1}),a=put(S,0,-100),o=[],go=()=>{G.step();o.push(S.target===a?'a':S.target?'b':'')};go();const b2=put(S,0,-80);const hold=()=>{a.x=S.p.x;a.y=S.p.y-100};hold();go();b2.x=S.p.x;b2.y=S.p.y-50;hold();go();return o});ok('stays, then switches',v.join('')==='aab',v);
 /* counted over many shots at eight steps */
