@@ -2,6 +2,15 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.51.1 - 2026-12-31
+
+A full pack in Daybreak shows what you found, and you can change your mind.
+
+- The pack's screen has a picture of each thing, your pack above and what lies here below. Things go down when you drop them and up when you take them, with new arrows on the buttons.
+- When you find something and the pack is full, the new thing is lit up, and one tap on what you leave behind swaps the two.
+- Left something? Stand next to it and press Swap items or Pick up, as long as you are on that floor. Before, a container you had said no to wouldn't open again while the pack was full.
+- In a fight, the message says what didn't fit and how much of it.
+
 ## 1.51.0 - 2026-12-31
 
 Daybreak's house stands in a real yard, and the morning sun covers all of it.

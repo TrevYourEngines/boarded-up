@@ -295,11 +295,15 @@ function firstCans(){
 const at_=i=>at(i%COLS,i/COLS|0);
 /* puts things in the pack and gives back what doesn't fit */
 function stow(k,n,x,y){if(k==='aid'){if(heal(35)){sfx('up');return 0}if(!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR HEALTH IS FULL','#ff8a5a',1)}return n}
- const T=S.camp.trip,a=Math.min(n,Math.floor(packRoom()+1e-6));if(a>0){T.pack[k]=(T.pack[k]||0)+a;sfx('buy');float(x,y-30,'+'+a+' '+GOODS[k][0].toUpperCase(),GOODS[k][1],1)}if(a<n&&!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,'YOUR PACK IS FULL','#ff8a5a',1)}return n-Math.max(0,a)}
+ const T=S.camp.trip,a=Math.min(n,Math.floor(packRoom()+1e-6));if(a>0){T.pack[k]=(T.pack[k]||0)+a;sfx('buy');float(x,y-30,'+'+a+' '+GOODS[k][0].toUpperCase(),GOODS[k][1],1)}if(a<n&&!(S.fullT>S.t)){S.fullT=S.t+2;float(S.p.x,S.p.y-46,`PACK FULL, ${n-a} ${GOODS[k][0].toUpperCase()} LEFT`,'#ff8a5a',1)}return n-Math.max(0,a)}
+/* a full pack: one thing stays here, and one of what lies here comes along */
+function swapOne(out,k){if(out===k||!(S.camp.trip.pack[out]>0)||!here(k))return;dropOne(out);takeOne(k)}
 /* one thing out of the pack or back in. What you drop lies on this floor until you leave it */
-const nearCan=k=>(S.cans||[]).find(q=>q.seen&&q.n>0&&!q.lost&&q.k===k&&hyp(q.x-S.p.x,q.y-S.p.y)<44),here=k=>(S.heap[k]||0)+((nearCan(k)||{n:0}).n);
+const nearCan=k=>(S.cans||[]).find(q=>q.seen&&q.n>0&&!q.lost&&q.k===k&&hyp(q.x-S.p.x,q.y-S.p.y)<44),nearLoose=k=>(S.loose||[]).find(q=>q.k===k&&q.n>0&&hyp(q.x-S.p.x,q.y-S.p.y)<44),here=k=>(S.heap[k]||0)+((nearCan(k)||{n:0}).n)+((nearLoose(k)||{n:0}).n);
+/* the kinds that lie next to you: in a searched container, loose on the floor, or in the heap of what was put down */
+const atFeet=()=>GOODKEYS.filter(k=>nearCan(k)||nearLoose(k)||S.heap[k]>0&&S.heapAt&&hyp(S.heapAt.x-S.p.x,S.heapAt.y-S.p.y)<44);
 function dropOne(k){const T=S.camp.trip;if(!(T.pack[k]>0))return;T.pack[k]--;S.heap[k]=(S.heap[k]||0)+1;S.heapAt=S.heapAt||{x:S.p.x,y:S.p.y+4}}
-function takeOne(k){const T=S.camp.trip;if(packRoom()<1||!here(k))return;const q=nearCan(k);if(q)q.n--;else S.heap[k]--;T.pack[k]=(T.pack[k]||0)+1}
+function takeOne(k){const T=S.camp.trip;if(packRoom()<1||!here(k))return;const q=nearCan(k)||nearLoose(k);if(q)q.n--;else S.heap[k]--;T.pack[k]=(T.pack[k]||0)+1}
 function searched(q){
  q.t=CAMP.scan;q.seen=true;if(q.lost){const L=q.lost;let left=0;for(const k of GOODKEYS){const n=L.pack[k]||0;if(n){left=stow(k,n,q.x+ri(30)-15,q.y-ri(20));if(left>0){S.heap[k]=(S.heap[k]||0)+left;S.heapAt=S.heapAt||{x:q.x+16,y:q.y+6}}}}S.camp.trip.guns.push(...L.guns||[]);S.camp.lost=null;q.n=0;float(q.x,q.y-50,L.n.toUpperCase()+'\'S PACK','#8fd0ff',1);return}
  q.n=stow(q.k,q.n,q.x,q.y);if(q.n>0)q.t=CAMP.scan-.6;else burst(q.x,q.y-10,10,5,['#ffd86b','#fff6c8'],40,1);
@@ -310,7 +314,7 @@ function stepCamp(dt){
  if(S.sun>0){if((S.sun-=dt)<=0){raidOver();return true}sunrise()}
  if(S.pair&&S.pair.stray)for(const q of S.pair.folk)if(q.leave&&!q.gone&&stroll(q,dt))q.gone=true;
  if(onTrip()){
-  if(!p.moving&&S.phase!=='calm')for(const q of S.cans)if(q.n>0&&by(q)<30&&(packRoom()>=1||!q.seen)){S.scan=q;q.t+=dt;sfx('tick',200);if(q.t>=CAMP.scan){searched(q);/* no room for all of it: the pack opens, once it is quiet */if(packRoom()<1&&(q.n>0||q.lost)&&S.phase==='exit'&&!(S.deal>0)&&GOODKEYS.some(here)){openCamp('pack');return true}}break}
+  if(!p.moving&&S.phase!=='calm')for(const q of S.cans)if(q.n>0&&by(q)<30&&(packRoom()>=1||!q.seen)){S.scan=q;q.t+=dt;sfx('tick',200);if(q.t>=CAMP.scan){searched(q);/* no room for all of it: the pack opens, once it is quiet */if(packRoom()<1&&(q.n>0||q.lost)&&S.phase==='exit'&&!(S.deal>0)&&GOODKEYS.some(here)){openCamp('pack',nearCan(q.k)?q.k:GOODKEYS.find(here));return true}}break}
   for(const q of S.loose)if(q.n&&by(q)<18)q.n=stow(q.k,q.n,q.x,q.y);keep(S.loose,q=>q.n>0);if(S.relic&&by(S.relic)<20)takeLeft();
   /* a cleared floor stays quiet for a while. Then they climb back in, two at a time */
   if(C.step==='trip'&&S.phase==='exit'&&!(S.deal>0)&&(S.quiet-=dt)<=0&&alive()<2&&(S.lag-=dt)<=0){if(!S.told){S.told=true;float(p.x,p.y-34,'MORE ARE COMING IN','#ff8a5a',1)}S.lag=3;spawnZ()}
@@ -417,7 +421,7 @@ function packHud(u){
 }
 /* ----- what you can use at home ----- */
 function campInfo(){
- if(onTrip()&&S.phase==='exit'&&!(S.deal>0)){const w=stray(),r=radioInfo();if(r)return r;if(w&&hyp(w.x-S.p.x,w.y-S.p.y)<46)return aliveFolk().length>=CAMP.house?{t:'The house is full',sub:`${CAMP.house} people is all it holds`,ok:false}:{t:'Bring '+w.n+' home',sub:FOLK[S.pair.stray].t,ok:true,go:bringHome};return null}
+ if(onTrip()&&S.phase==='exit'&&!(S.deal>0)){const w=stray(),r=radioInfo();if(r)return r;if(w&&hyp(w.x-S.p.x,w.y-S.p.y)<46)return aliveFolk().length>=CAMP.house?{t:'The house is full',sub:`${CAMP.house} people is all it holds`,ok:false}:{t:'Bring '+w.n+' home',sub:FOLK[S.pair.stray].t,ok:true,go:bringHome};const l=atFeet();if(l.length)return{t:packRoom()<1?'Swap items':'Pick up',sub:l.map(k=>here(k)+' '+k).join(', ')+' here',ok:true,go(){openCamp('pack',l[0])}};return null}
  if(!athome()||!S.pair)return null;const p=S.p,d=(x,y)=>hyp(x*TS-p.x,y*TS-p.y),C=S.camp,set=WINS.every(w=>!S.rooms[w.room]||w.boards>5);
  const q=S.pair.folk.map(q=>[hyp(q.x-p.x,q.y-p.y),q]).sort((a,b)=>a[0]-b[0])[0];
  if(C.day===1)return q&&q[0]<40||d(8,17)<62||d(9.5,3.4)<44?set?{t:'Wait for dark',sub:'Night 2 begins',ok:true,go(){toRaid()}}:{t:'Not yet',sub:'Board up the windows first',ok:false}:null;

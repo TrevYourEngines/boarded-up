@@ -1,9 +1,10 @@
 /* ===== 9b2. Daybreak's screens: one for the morning, the day's jobs, tonight, the stairs of a trip, and coming home. =====
    All of them are screen('camp') with a view of their own, and every button names what it does in data-k. Nothing is spent until night falls */
-let campView='',campFrom='',campGo={k:'',who:0,ammo:0};
-const TRAILGLYPH='0808087f3e1c0800',HOMEGLYPH='183c7effe7e7e7ff',PACKGLYPH='3c42ffc3dbc3ffff',NIGHTGLYPH='0c183060fe0c1830',JOBGLYPH={desk:'ff81bd81bd81bdff',rest:'187e66c3c3667e18',board:'3c7e5bdfdb5b7e3c',press:'081c3e1c1c1c1c3e',light:'3c7ec3dbdb7e3c18',fire:'1c083c7e7e7e7e3c',stove:'0c18183c7e7e7e3c',pack:PACKGLYPH,muffler:'183c7effe7e7e7ff'};
-function openCamp(v){
- if(v==='pack')campFrom=mode==='camp'?campView:'';campView=v;mode='camp';joyEnd();for(const k in keys)keys[k]=false;dealtAt=performance.now();
+let campView='',campFrom='',campGo={k:'',who:0,ammo:0},packFor='';/* packFor: what you want from the floor while the pack is full */
+const TRAILGLYPH='0808087f3e1c0800',HOMEGLYPH='183c7effe7e7e7ff',PACKGLYPH='3c42ffc3dbc3ffff',DROPGLYPH='1818187e3c1800ff',TAKEGLYPH='183c7e18181800ff',SWAPGLYPH='66f6666666666f66',NIGHTGLYPH='0c183060fe0c1830',JOBGLYPH={desk:'ff81bd81bd81bdff',rest:'187e66c3c3667e18',board:'3c7e5bdfdb5b7e3c',press:'081c3e1c1c1c1c3e',light:'3c7ec3dbdb7e3c18',fire:'1c083c7e7e7e7e3c',stove:'0c18183c7e7e7e3c',pack:PACKGLYPH,muffler:'183c7effe7e7e7ff'};
+const GOODPICS={},goodPic=k=>GOODPICS[k]||(GOODPICS[k]=(()=>{const c=mkc(17,16);drawGood(k,8,12,c.getContext('2d'));return c.toDataURL()})());
+function openCamp(v,want=''){
+ if(v==='pack'){campFrom=mode==='camp'?campView:'';packFor=want}campView=v;mode='camp';joyEnd();for(const k in keys)keys[k]=false;dealtAt=performance.now();
  if(v==='night')campGo={k:wanted(),who:canWalk(S.camp.me)?S.camp.me:(aliveFolk().find(q=>canWalk(q.i))||{i:S.camp.me}).i,ammo:0},fitAmmo();if(v==='plan')planOn='';screen('camp');
 }
 function closeCamp(){mode='play';screen();acc=0;hud()}
@@ -37,9 +38,13 @@ const CV={
   return`<h1>Day ${C.day}${nightsLeft()?', '+leftText().toLowerCase():''}</h1><p class="have">${free?`Pick ${n>1?'up to '+n+' jobs':'one job'} for today.`:'All set for today.'}</p><div class="slots">${slots.join('')}</div><div class="chips goods">${goodsLine(C,setAside(),fuelAside())}</div>
   <div class="cmap plan"><canvas id="hmap" width="384" height="320" aria-hidden="true"></canvas>${all.map(k=>{const[x,y]=PLAN_AT[k],on=l.filter(j=>j===k).length,done=!today.includes(k),can=!done&&(on||toggleJob(k,true));return`<button data-k="job${k}" class="${done?'done':on?'on':can?'':'cant'}" style="left:${x}%;top:${y}%" aria-pressed="${on>0}" aria-disabled="${!can}">${glyph(JOBGLYPH[k])}<b>${k==='light'?['Generator','Ward light','Shop light','Lights'][C.light]:SIGNSAY[k]}</b><span>${done?'<i>'+(k==='board'?'All up':'Built')+'</i>':on?`<i>${on>1?'Picked x'+on:'Picked'}</i>`:short(k)}</span></button>`}).join('')}${[['ward',2],['shop',3]].map(([k,o])=>`<button data-k="room${k}" class="room${C.light<o?' shut':''}" style="left:70%;top:${o<3?17:66}%"><b>${o<3?'Ward':'Workshop'}</b>${C.light<o?'<small>Locked</small>':''}</button>`).join('')}</div>
   ${planText()}<p class="lab">${rest.length?`${l.length?rest.length>1?'Everyone else rests':rest[0]+(be?' rest':' rests'):'Everyone rests'} and ${be&&rest.length<2&&l.length?'heal':'heals'} ${rested()}.`:''} ${folkLine()}</p><div class="take"><div class="duo">${cBtn('ok','Close','steel')}${cBtn('night','Tonight')}</div></div>`},
- pack(){const C=S.camp,T=C.trip,room=packRoom(),any=GOODKEYS.some(here),stairs=campFrom==='stairs';return`<h1>Your pack</h1><p class="have">${packed()} of ${packCap()}${room>0?'':'. Full, so drop something first.'}</p>
-  <div class="packs">${GOODKEYS.map(k=>{const n=T.pack[k]||0,h=here(k),m=plainN(C[k]);return`<div class="pk" style="--c:${GOODS[k][1]}"><b>${n}</b><span><strong>${GOODS[k][0]}</strong><small>${C.step==='n1'?'Marta has '+m:m+' at home'}${h?`<em>${h} more here</em>`:''}</small></span><button data-k="drop${k}" aria-label="Drop one ${k}"${n?'':' disabled'}>Drop</button><button data-k="take${k}" aria-label="Take one ${k}"${h&&room>0?'':' disabled'}>Take</button></div>`}).join('')}</div>
-  <p class="lab">You can take back what you drop until you leave this floor.</p>${cBtn('packok',stairs?'Back to the stairs':'Close')}`},
+ /* the pack above, the floor below, one column for each kind, so a thing goes down when it is dropped and up when it is taken. Nothing moves about while you tap */
+ pack(){const C=S.camp,T=C.trip,full=packRoom()<1,l=GOODKEYS.filter(here),stairs=campFrom==='stairs',w=full&&here(packFor)?packFor:'',say=l.map(k=>here(k)+' '+k).join(', ');
+  const cell=(k,n,a,t,i,off,small,on)=>`<button data-k="${a+k}" style="--c:${GOODS[k][1]}" aria-label="${t} one ${k}, ${n} ${a==='drop'?'in the pack':'here'}"${on===undefined?'':` aria-pressed="${on}"`} class="${n?'':'none'}"${off?' disabled':''}><span><img src="${goodPic(k)}" alt=""><b>${n}</b></span><strong>${GOODS[k][0]}</strong>${small?`<small>${small}</small>`:''}<em>${glyph(i)}${t}</em></button>`;
+  return`<h1>Your pack</h1><p class="have packsay" role="status">${w?`Your pack is full. Tap what to leave behind for 1 ${w}.`:full?l.length?`Full. Tap what you want from here: ${say}.`:'Full.':l.length?`Room for ${packRoom()}. Here: ${say}.`:`Room for ${packRoom()}.`}</p>
+  <div class="packs"><section><p class="lab">In your pack <b${full?' class="bad"':''}>${packed()}/${packCap()}</b></p><div class="cells">${GOODKEYS.map(k=>{const n=T.pack[k]||0;return cell(k,n,'drop',w&&w!==k?'Swap':'Drop',w&&w!==k?SWAPGLYPH:DROPGLYPH,!n||w===k,`${plainN(C[k])} ${C.step==='n1'?'at Marta\'s':'at home'}`)}).join('')}</div></section>
+  <section class="floor"><p class="lab">Here</p><div class="cells">${GOODKEYS.map(k=>{const n=here(k);return cell(k,n,'take','Take',TAKEGLYPH,!n,'',full&&n?w===k:undefined)}).join('')}</div></section></div>
+  ${cBtn('packok',stairs?'Back to the stairs':'Close')}`},
  night(){const C=S.camp;if(lastNight())return`<h1>The last night</h1><div class="chips goods">${goodsLine(C,setAside(),fuelAside())}</div><p>Nobody goes out. ${ENDING.waves} waves come at every window, and the helicopter lands at sunrise.</p><p class="have">You fight with all the ammo in the house. ${2+C.fire+doing('fire').length*CAMP.fire} grenades.</p>${gunRow(C.me)}<div class="take"><div class="duo">${cBtn('ok','Not yet','steel')}${cBtn('last','Nightfall')}</div></div>`;
   const G=campGo,l=aliveFolk(),w=gunOf(G.who),ammo=[...new Set([0,2,4,6].map(n=>Math.min(n,Math.floor(C.ammo+1e-6))))];
   return`<h1>Night ${nightNo()}${nightsLeft()?', '+leftText().toLowerCase():''}</h1><div class="chips goods">${goodsLine(C,setAside(),fuelAside())}</div>${foodDays(C.food)<4?`<p class="have">Food lasts ${dayText(foodDays(C.food))}.</p>`:''}
@@ -114,8 +119,8 @@ function campTap(k){
  if(mode!=='camp'||performance.now()-dealtAt<350)return;const C=S.camp,y=$('ov').scrollTop,again=()=>{sfx('step');screen('camp');$('ov').scrollTop=y;if(pad.on)padFocus(document.querySelector(`#ov [data-k="${k}"]`))},num=n=>+k.slice(n);
  if(k==='ok'){sfx('step');return closeCamp()}
  if(k==='packok'){sfx('step');return campFrom==='stairs'?openCamp('stairs'):closeCamp()}
- if(k.startsWith('drop')){dropOne(k.slice(4));return again()}
- if(k.startsWith('take')){takeOne(k.slice(4));return again()}
+ if(k.startsWith('drop')){const o=k.slice(4);if(packRoom()<1&&here(packFor)){swapOne(o,packFor);if(!here(packFor))packFor=''}else dropOne(o);return again()}
+ if(k.startsWith('take')){const o=k.slice(4);if(packRoom()<1)packFor=packFor===o?'':o;else{packFor='';takeOne(o)}return again()}
  if(k==='plan'||k==='night'||k==='pack'){sfx('step');return openCamp(k)}
  if(k.startsWith('job')){planOn=k.slice(3);if(!pickJob(planOn))sfx('no');return again()}
  if(k.startsWith('room')){planOn=k.slice(4);return again()}
