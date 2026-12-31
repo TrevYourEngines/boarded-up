@@ -1,6 +1,6 @@
 /* ===== 9c. The start screen, a screen for each mode, and the moves between them and into the game =====
    'title' has a sign for each mode. 'pick' is the screen of one mode, named in picked: what it is, Continue and New run.
-   Holdout's is the street further along, one stop for each map. Night shift's steps up to the hotel's door,
+   Holdout's is the street further along, one stop for each map. Night shift's stays put and the hotel's doors open,
    and Daybreak's goes the other way, to the hospital.
    The picture is src/368-title-scene.js. A slide or the move through the door only changes VIEW. */
 const VIEW={at:HOME,from:HOME,to:HOME,near:0,nearFrom:0,nearTo:0,t0:0,ms:0,door:0,then:null,key:'',gy:0},DOORMS=1400;

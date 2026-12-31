@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.40.1 - 2026-12-31
+
+- Start screen: Night shift's picture is now the same size as Daybreak's and Holdout's. The hotel's doors open instead of the camera moving closer.
+
 ## 1.40.0 - 2026-12-31
 
 - Daybreak: the other survivors take the best gun you haven't picked, by themselves. The morning says who took what.

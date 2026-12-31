@@ -192,7 +192,7 @@ function plankName(g,m,ty,wide,X_){
 /* it drifts up from the hospital's stove */
 function stoveSmoke(g,cx,gy,t){const y0=gy-(art.high?100:82);for(let i=0;i<7;i++){const q=(t*.12+i/7)%1,n=3+q*8|0;g.globalAlpha=.5*(1-q);g.fillStyle=i&1?'#e8d8d0':'#cfc0c4';g.fillRect(Math.round(cx+34+Math.sin(q*5+i)*3+q*16-n/2),Math.round(y0-q*44),n,n)}g.globalAlpha=1}
 const smooth=q=>q*q*(3-2*q);
-/* v: {at: which stop, and between two while it slides; dir: which way he walks, 0 when he stands; door: 0 to 1, how far through the door; name: how far down the game's name goes; near: 0 to 1, how close to the hotel's door Night shift's screen stands} */
+/* v: {at: which stop, and between two while it slides; dir: which way he walks, 0 when he stands; door: 0 to 1, how far through the door; name: how far down the game's name goes; near: 0 to 1, how far the hotel's doors stand open on Night shift's screen} */
 function paintScene(cv,w,h,gy,v,t){
  const X_=CFG.holiday,pitch=Math.max(150,w+24),wide=w>=172,high=gy-88>=(wide?36:62),key=[w,h,gy,X_].join();
  if(!art||art.key!==key){art={key,pitch,high,sky:buildSky(w,h,gy),dawn:buildSky(w,h,gy,DAWNSKY),far:buildFar(w+Math.ceil(pitch*1.6),h,gy,X_),st:buildStreet(w,h,gy,pitch,X_,high)}}
@@ -200,7 +200,7 @@ function paintScene(cv,w,h,gy,v,t){
  const g=cv.getContext('2d'),m=w>>1,cam=Math.round(v.at*pitch+pitch/2-m),q=v.door||0,nr=v.near||0,sun=clamp(HOME-v.at,0,1),near=Math.round(v.at),D=art.st.at[near].door,walk=!!v.dir;
  g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
  /* going in: the picture grows around the door until the doorway fills it */
- const e=q*q*(1.6-.6*q),z=1+nr+e*7,dx=D.x+D.w/2-cam,dy=D.y+D.h*.55,fx=m,fy=h*.44,k=Math.min(1,q*1.5),ax=dx+(fx-dx)*k,ay=dy+(fy-dy)*k+(1-k)*nr*(dy-gy);
+ const e=q*q*(1.6-.6*q),z=1+e*7,dx=D.x+D.w/2-cam,dy=D.y+D.h*.55,fx=m,fy=h*.44,k=Math.min(1,q*1.5),ax=dx+(fx-dx)*k,ay=dy+(fy-dy)*k;
  g.drawImage(art.sky,0,0);if(sun){g.globalAlpha=sun;g.drawImage(art.dawn,0,0);g.globalAlpha=1}
  g.setTransform(z,0,0,z,ax-dx*z,ay-dy*z);
  {/* the tower on the horizon gets closer as the street goes by, and is gone once you stand at its foot */
@@ -211,7 +211,7 @@ function paintScene(cv,w,h,gy,v,t){
  }
  g.drawImage(art.st.c,-cam,0);
  if(sun)stoveSmoke(g,art.st.at[0].cx-cam,gy,t);
- if(nr){/* close to the hotel: the doors stand ajar on the red light of the basement, and it flickers in the windows */
+ if(nr){/* Night shift's own screen: the doors stand ajar on the red light of the basement, and it flickers in the windows */
   const X=D.x-cam,R=pen(g),n=Math.round(D.w*.24*nr),f=.75+.25*Math.sin(t*3)*Math.sin(t*7.3),M=X+D.w/2;
   R(M-n,D.y,n*2,D.h,'#1c0808');for(let i=0;i<6;i++)R(M-n+(i>>1),D.y+D.h-4-i*4,Math.max(0,(n-(i>>1))*2),3,['#e0532e','#b83c26','#8e2c20','#66201a','#451614','#2c0f0f'][i]);
   R(M-n-1,D.y,1,D.h,'#d8603a');R(M+n,D.y,1,D.h,'#d8603a');
@@ -228,7 +228,7 @@ function paintScene(cv,w,h,gy,v,t){
   if(st.k==='dawn')[[1,-34,17],[2,33,20]].forEach(([k,x,y])=>{const X=Math.round(ox+x),Y=gy+y+4;if(X<-16||X>w+16)return;g.fillStyle='#0006';g.fillRect(X-8,Y-2,16,4);g.drawImage(chr('friend',k,0,(t*1.3+k|0)&1?0:2).c,X-15,Y-37)})});
  g.setTransform(1,0,0,1,0,0);
  /* the survivor, seen from behind. He walks along with the street, and the camera passes over his shoulder on the way in */
- {const f=walk?2:1,fr=walk||q&&q<.8?(t*8|0)&3:(t*1.6|0)&1?0:2,c=chr('player',0,f,fr).c,p=1+nr*.5+smooth(Math.min(1,q*1.35))*(5.5-nr*.5),ex=Math.max(0,q-.45)/.55,X=m-Math.max(nr*.2,smooth(Math.min(1,q*1.6))*.3)*w-ex*w*.9,Y=gy+34+nr*2*(1-q)+smooth(Math.min(1,q*1.4))*h*.46+ex*h*.35;
+ {const f=walk?2:1,fr=walk||q&&q<.8?(t*8|0)&3:(t*1.6|0)&1?0:2,c=chr('player',0,f,fr).c,p=1+smooth(Math.min(1,q*1.35))*5.5,ex=Math.max(0,q-.45)/.55,X=m-smooth(Math.min(1,q*1.6))*w*.3-ex*w*.9,Y=gy+34+smooth(Math.min(1,q*1.4))*h*.46+ex*h*.35;
   g.save();g.translate(X,Y);if(walk&&v.dir<0)g.scale(-1,1);g.scale(p,p);g.fillStyle='#0007';g.fillRect(-9,-2,18,4);
   if(walk)g.drawImage(c,-15,-37),g.drawImage(gunAt('pump',1),-22,-41);else{g.drawImage(gunAt('pump',13),-17,-46);g.drawImage(c,-15,-37)}g.restore()}
  if(X_){g.fillStyle='#fff';for(let i=0;i<70;i++){const s=8+i%5*4,x=(i*47.7+Math.sin(t*.7+i)*6+w)%w,y=(i*31.3+t*s)%h;g.fillRect(x|0,y|0,i%9?1:2,i%9?1:2)}}

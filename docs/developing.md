@@ -22,7 +22,7 @@ All the files in `src/` share one scope, so a `const` must come before the file 
 
 ## The start screen
 
-`src/368-title-scene.js` draws one long street with seven stops: Daybreak's hospital, Night shift's hotel, where the start screen stands (`HOME`), then one stop for each Holdout map. `src/372-start-screen.js` has the buttons and the moves, and `VIEW` says where the camera stands. `near` in it is the step up to the hotel's door. A new Holdout map needs a row in `STOPS`, its building and its ground in `buildStreet`, and a line of holiday lights in `EAVES`.
+`src/368-title-scene.js` draws one long street with seven stops: Daybreak's hospital, Night shift's hotel, where the start screen stands (`HOME`), then one stop for each Holdout map. `src/372-start-screen.js` has the buttons and the moves, and `VIEW` says where the camera stands. `near` in it is how far the hotel's doors stand open. A new Holdout map needs a row in `STOPS`, its building and its ground in `buildStreet`, and a line of holiday lights in `EAVES`.
 
 `PLAYS` has a row for each mode: its texts, what is saved, its best, and how it starts and continues. A new mode needs a row there and a stop.
 
