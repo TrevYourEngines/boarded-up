@@ -2,6 +2,10 @@
 
 The newest entry is the version the game shows in Settings.
 
+## 1.60.2 - 2026-12-31
+
+- The woods no longer show a thin dark box around you where the fog begins. It was easiest to see on a computer.
+
 ## 1.60.1 - 2026-12-31
 
 - The station benches are smaller, so they fit the people beside them. They seat three and leave more room to walk.
